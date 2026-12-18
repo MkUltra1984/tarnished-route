@@ -16,7 +16,7 @@ const nrm = t => t.toLowerCase().replace(/[‘’]/g, "'").replace(/[^a-z0-9]+/g
 const base = t => t.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+-\s+.*$/, '').trim();
 const kind = i => MK.cats[L[i][3]].kind, KEYS = ['m', 'n', 'sell', 'farm'];
 const at = new Map(); route.forEach((s, k) => KEYS.forEach(key => (s[key] || []).forEach(i => at.set(i, [k, key]))));
-const bosses = L.flatMap((a, i) => a[3] === 'Bosses' && at.has(i) ? [[nrm(base(a[4])), i]] : []).sort((a, b) => b[0].length - a[0].length);
+const bosses = L.flatMap((a, i) => (a[3] === 'Bosses' || a[3] === 'NPC Invaders') && at.has(i) ? [[nrm(base(a[4])), i]] : []).sort((a, b) => b[0].length - a[0].length);
 const people = L.flatMap((a, i) => a[3] === 'NPCs' ? [[nrm(base(a[4])), i]] : []);
 
 // the lines that speak of this very thing: the marker's own, then the page's lines that name the step's place or
@@ -45,7 +45,12 @@ const report = [], gates = [], count = {}, bump = k => count[k] = (count[k] || 0
 const A = { with: 0, without: [] }, B = [], Cv = [], D = [];
 const stepNo = k => String(k + 1).padStart(4);
 for (const [i, [k, key]] of at) {
-  if (kind(i) !== 'g' || ['Sites of Grace', 'Bosses', 'NPC Invaders'].includes(L[i][3])) continue;
+  // a grace that only appears once a boss is down (its own map line says so) gets an order, nothing else
+  if (L[i][3] === 'Sites of Grace') { for (const mm of (L[i][5] || '').matchAll(/\b(?:after|once|upon)\s+(?:you(?:'ve| have)?\s+)?(?:defeat(?:ing|ed)?|kill(?:ing|ed)?)\s+(?:the\s+)?(?:boss\s+)?([^.;:()]{4,80})/gi)) { const said = nrm(mm[1]), hit = bosses.filter(([n]) => n.length > 5 && said.startsWith(n));
+      if (hit.length) { const same = hit.filter(h => h[0] === hit[0][0]).map(h => h[1]), d = j => L[j][0] === L[i][0] ? Math.hypot(L[j][1] - L[i][1], L[j][2] - L[i][2]) : 9, b = same.reduce((a, c) => a == null || d(c) < d(a) ? c : a, null);
+        gates.push({ thing: L[i][4], cat: L[i][3], marker: i, after: L[b][4], afterMarker: b, certain: same.length === 1, own: true, source: mm[0].slice(0, 200) }); if (at.get(b)[0] > k) Cv.push(`${stepNo(k)} ${route[k].title} | the grace ${L[i][4]} is listed before ${L[b][4]} (step ${at.get(b)[0] + 1}) | "${mm[0].slice(0, 160)}"`); } }
+    continue; }
+  if (kind(i) !== 'g' || ['Bosses', 'NPC Invaders'].includes(L[i][3])) continue;
   const s = route[k], ls = lines(i, s), text = ls.join(' ');
   if (!ls.length) { A.without.push(i); continue; } A.with++;
   const own = L[i][5] || ls[0], method = (METHOD.find(([, re]) => re.test(own)) || METHOD.find(([, re]) => re.test(text)) || ['unclear'])[0];
@@ -60,7 +65,7 @@ for (const [i, [k, key]] of at) {
     B.push(`${stepNo(k)} ${s.title} | ${L[i][4]}: the wiki says enemies drop it by chance, the step lists it as a plain pickup | "${own.slice(0, 160)}"`);
   // C. after defeating <boss>
   // the marker's own line speaks of this copy; the page's lines only when that line names no boss ("own": false)
-  const RE = /\b(?:after|once|upon)\s+(?:you(?:'ve| have)?\s+)?(?:defeat(?:ing|ed)?|kill(?:ing|ed)?|beat(?:ing|en)?|slay(?:ing)?)\s+(?:the\s+)?([^.;:()]{4,80})/gi;
+  const RE = /\b(?:(?:after|once|upon)\s+(?:you(?:'ve| have)?\s+)?(?:defeat(?:ing|ed)?|kill(?:ing|ed)?|beat(?:ing|en)?|slay(?:ing)?)|dropp?ed by|drops? from|reward for defeating|obtained by defeating)\s+(?:the\s+)?([^.;:()]{4,80})/gi;
   const mine = [...(L[i][5] || '').matchAll(RE)], m = mine.length ? mine : [...text.matchAll(RE)], _ = [...''.matchAll(/\b(?:after|once|upon)\s+(?:you(?:'ve| have)?\s+)?(?:defeat(?:ing|ed)?|kill(?:ing|ed)?|beat(?:ing|en)?|slay(?:ing)?)\s+(?:the\s+)?([^.;:()]{4,80})/gi)];
   for (const mm of m) { const said = nrm(mm[1]); const hit = bosses.filter(([n]) => n.length > 5 && said.startsWith(n) || said.includes(' ' + n + ' ') || said.endsWith(' ' + n) || said === n);
     if (!hit.length) continue; const names = new Set(hit.map(h => h[0])), longest = hit[0][0];

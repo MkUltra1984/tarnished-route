@@ -19,12 +19,10 @@ East Altus: 25 sheet steps -> 19 wiki-led stops + 0 kept sheet steps + 0 hand-pl
 Central Altus: 23 sheet steps -> 23 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 84 things, 47 objectives
 The Shaded Castle: 7 sheet steps -> 7 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 38 things, 15 objectives
 West Altus: 36 sheet steps -> 32 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 113 things, 63 objectives
-Moonlight Altar: 10 sheet steps -> 11 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 31 things, 18 objectives
+Moonlight Altar: 10 sheet steps -> 11 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 30 things, 17 objectives
 Lake of Rot: 9 sheet steps -> 6 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 44 things, 11 objectives
 Nokstella: 17 sheet steps -> 16 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 82 things, 30 objectives
 Deeproot Depths: 16 sheet steps -> 17 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 77 things, 30 objectives
-Carian Study Hall (2): 12 sheet steps -> 7 wiki-led stops + 1 kept sheet steps + 0 hand-placed; 27 things, 19 objectives
-Carian Study Hall: 15 sheet steps -> 14 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 47 things, 27 objectives
 Nokron: 24 sheet steps -> 22 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 2 oversized stops split; 91 things, 44 objectives
 Redmane Castle: 16 sheet steps -> 15 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 46 things, 27 objectives
 Sellia: 24 sheet steps -> 24 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 80 things, 43 objectives
@@ -177,8 +175,6 @@ wiki paragraph with materials only, kept as map references: Abandoned Cave
 wiki paragraph with materials only, kept as map references: Fort Faroth
 wiki paragraph with materials only, kept as map references: Sellia Gateway
 wiki paragraph with materials only, kept as map references: Gowry's Shack
-wiki paragraph with materials only, kept as map references: Sage's Cave
-kept from the sheet (no wiki stop within 160 px): Magic Scorpion Charm [Magic Scorpion Charm] -> after "Talk to Pidia, Carian Servant"
 wiki paragraph with materials only, kept as map references: Lake of Rot and the Grand Cloister
 wiki paragraph with materials only, kept as map references: Moonfolk Ruins
 wiki paragraph with materials only, kept as map references: Unsightly Catacombs
@@ -215,4 +211,4 @@ wiki paragraph with materials only, kept as map references: Complete Elphael, Br
 wiki paragraph with materials only, kept as map references: Miquella's Haligtree Town
 wiki paragraph with materials only, kept as map references: Complete Elphael, Brace of the Haligtree
 kept from the sheet (no wiki stop within 160 px): Pearldrake Talisman [Pearldrake Talisman] -> after "Forge of the Giants"
-19 rewards moved behind the boss the wiki says they come after
+85 things moved behind the boss, key or quest step the wiki says they come after

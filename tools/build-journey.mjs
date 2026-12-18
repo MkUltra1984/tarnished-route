@@ -74,7 +74,12 @@ const REACH = 160;   // an objective the wiki text does not place joins a stop o
 // their order come from whichever sections of the wiki walkthrough speak of those things. A chapter the journey visits
 // twice (Carian Study Hall, Leyndell) is two runs, each rebuilt on its own.
 const chapterOf = s => s.region.split(' · meeting')[0];
-const SKIP = /^(Starting Out|Endings|New Game Plus Preparation|Seluvis · Leyndell detour|Stormveil revisited)$/;
+// Carian Study Hall is Ranni's quest, step by step: the wiki sections that name its things walk other places.
+const SKIP = /^(Starting Out|Endings|New Game Plus Preparation|Seluvis · Leyndell detour|Stormveil revisited|Carian Study Hall)$/;
+// Ranni hands over the Carian Inverted Statue in the step that says so (the sheet had its marker on the Nepheli puppet step)
+{ const i = L.findIndex(a => a[4] === 'Carian Inverted Statue' && a[3] === 'Key Items'), to = steps.find(s => s.id === 'rm:w23-45');
+  if (i >= 0 && to) { for (const s of steps) for (const k of ['m', 'n']) if (s[k].includes(i)) { s[k] = s[k].filter(j => j !== i); if (s.card === i) { if (s.m.length) s.card = s.m[0]; else delete s.card; } }
+    steps.splice(steps.indexOf(to) + 1, 0, { id: 'rm:w23-45:statue', game: to.game, region: to.region, title: "Ranni's Rise · Carian Inverted Statue", map: MK.maps[L[i][0]], x: L[i][1], y: L[i][2], text: to.text.filter(p => /Inverted Statue/.test(p)), miss: null, boss: false, m: [i], n: [], imgs: [], place: null, card: i, was: [to.id], hand: true }); } }
 { const runs = []; for (const s of steps) { if (s.game !== 'base' || s.journey) continue; const l = chapterOf(s), r = runs.at(-1); if (r && r.name === l && steps.indexOf(s) === steps.indexOf(r.steps.at(-1)) + 1) r.steps.push(s); else runs.push({ name: l, steps: [s] }); }
   const seen = {}; for (const r of runs) { const n = seen[r.name] = (seen[r.name] || 0) + 1; if (!SKIP.test(r.name)) PILOT.push({ name: r.name + (n > 1 ? ' (' + n + ')' : ''), game: 'base', region: r.name, steps: r.steps, key: r.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + (n > 1 ? n : '') }); } }
 
@@ -236,25 +241,36 @@ for (const P of PILOT) {
   report.unshift(`${P.name}: ${whole.length} sheet steps -> ${out.length} wiki-led stops + ${left.size} kept sheet steps + ${hand.length} hand-placed${split ? `, ${split} oversized stops split` : ''}; ${from.size} things, ${[...from.keys()].filter(i => kindOf(i) === 'g').length} objectives`);
 }
 
-// ---------- 2b. a boss's reward never comes before the boss ----------
-// data/gates-auto.json (tools/reconcile.mjs) holds every "after defeating <boss>" the wiki states for a thing. Where the
-// route had the thing a few stops before that boss, it goes into the boss's stop if it lies there, otherwise into a
-// stop of its own right behind the boss. Far apart (another chapter) only when the thing's own map line names a boss there is one of; the rest stays in the reconcile report.
-if (fs.existsSync('data/gates-auto.json')) { let moved = 0; const holds = (s, i) => KEYS.find(k => (s[k] || []).includes(i));
-  for (const g of read('data/gates-auto.json')) { if (/\bor\b/.test(g.source)) continue;
-    const s = steps.find(s => holds(s, g.marker)), b = steps.find(s => holds(s, g.afterMarker)); if (!s || !b) continue;
-    const si = steps.indexOf(s), bi = steps.indexOf(b); if (si >= bi || bi - si > 40 && !(g.certain && g.own) || s.journey || b.journey || s.game !== b.game) continue;
-    const i = g.marker, key = holds(s, i); s[key] = s[key].filter(j => j !== i);
-    if (!s.m.length && s.n.some(j => kindOf(j) === 'g')) { const h = s.n.find(j => kindOf(j) === 'g'); s.m = [h]; s.n = s.n.filter(j => j !== h); }
-    if (s.card === i) { if (s.m.length) s.card = s.m[0]; else delete s.card; }
-    const empty = !KEYS.some(k => (s[k] || []).some(j => kindOf(j) === 'g')) && /^fx:/.test(s.id);
-    if (MK.maps[L[i][0]] === b.map && px(L[i][1], L[i][2], b.x, b.y) <= radius) { (key === 'm' ? b.n : b[key] ??= []).push(i); if (empty) b.was = [...new Set([...(b.was || []), ...(s.was || [s.id])])]; }
-    else { let at = bi + 1; while (steps[at] && /^after:/.test(steps[at].id) && steps[at].after === b.id) at++;
-      steps.splice(at, 0, { id: 'after:' + L[i].slice(0, 5).join('|'), game: b.game, region: b.region, area: b.area, title: base(L[i][4]), map: MK.maps[L[i][0]], x: L[i][1], y: L[i][2], text: L[i][5] ? [L[i][5]] : [], miss: null, boss: false, m: [i], n: [], imgs: [], place: null, card: i, was: s.was || [s.id], after: b.id }); }
-    if (empty) { for (const k of KEYS) for (const j of s[k] || []) refs.push(j); steps.splice(steps.indexOf(s), 1); }
-    moved++; }
+// ---------- 2b. nothing comes before what opens the way to it ----------
+// Two tables say what must come first. data/gates-auto.json (tools/reconcile.mjs): every "after defeating <boss>" and
+// "dropped by <boss>" the wiki states for a thing. data/gates.json (kept by hand, each row with its wiki sentence):
+// keys, doors and quest states. Where the route had a thing before its gate, the thing moves behind the gate: into the
+// first later stop it lies at, otherwise into a stop of its own right behind the gate.
+// Read from a page (not the thing's own map line) or a boss name there are several of: only when a few stops apart
+// in the route and within 300 px on the map (a "Grafted Scion" elsewhere is another one).
+{ let moved = 0; const holds = (s, i) => KEYS.find(k => (s[k] || []).includes(i)), stepOf = i => steps.find(s => holds(s, i));
+  const titled = (t, cat) => L.flatMap((a, i) => (a[4] === t || base(a[4]) === t) && (!cat || a[3] === cat) ? [i] : []);
+  const rows = [];
+  if (fs.existsSync('data/gates-auto.json')) for (const g of read('data/gates-auto.json')) if (!/\bor\b/.test(g.source)) { const a = L[g.marker], b = L[g.afterMarker], far = g.certain && g.own;
+    if (far || a[0] === b[0] && px(a[1], a[2], b[1], b[2]) <= 300) rows.push({ i: g.marker, gate: [g.afterMarker], far }); }
+  if (fs.existsSync('data/gates.json')) for (const g of read('data/gates.json').gates) { if (!g.thing || !g.sure) continue;
+    const gate = [g.after].flat().map(t => titled(t, g.afterCat).find(stepOf)).filter(i => i != null); if (gate.length) for (const i of titled(g.thing, g.cat)) rows.push({ i, gate, far: true }); }
+  for (let pass = 0, again = true; again && pass < 6; pass++) { again = false;
+    for (const g of rows) { const s = stepOf(g.i); if (!s || s.journey) continue;
+      const b = g.gate.map(stepOf).filter(Boolean).reduce((a, c) => !a || steps.indexOf(c) > steps.indexOf(a) ? c : a, null); if (!b || b.journey || s.game !== b.game) continue;
+      const si = steps.indexOf(s), bi = steps.indexOf(b); if (si >= bi || bi - si > 40 && !g.far) continue;
+      const i = g.i, key = holds(s, i); s[key] = s[key].filter(j => j !== i);
+      if (!s.m.length && s.n.some(j => kindOf(j) === 'g')) { const h = s.n.find(j => kindOf(j) === 'g'); s.m = [h]; s.n = s.n.filter(j => j !== h); }
+      if (s.card === i) { if (s.m.length) s.card = s.m[0]; else delete s.card; }
+      const empty = !KEYS.some(k => (s[k] || []).some(j => kindOf(j) === 'g' || L[j][3] === 'NPCs' && k === 'm')) && /^fx:/.test(s.id);
+      const host = steps.slice(bi).find(t => !t.journey && t.game === s.game && t.map === MK.maps[L[i][0]] && px(L[i][1], L[i][2], t.x, t.y) <= radius);
+      if (host) { (key === 'm' && host.m.length ? host.n : host[key] ??= []).push(i); if (empty) host.was = [...new Set([...(host.was || [host.id]), ...(s.was || [s.id])])]; }
+      else { let at = bi + 1; while (steps[at] && steps[at].after === b.id) at++;
+        steps.splice(at, 0, { id: 'after:' + L[i].slice(0, 5).join('|'), game: b.game, region: b.region, area: b.area, title: (L[i][3] === 'NPCs' ? 'Talk to ' : '') + base(L[i][4]), map: MK.maps[L[i][0]], x: L[i][1], y: L[i][2], text: L[i][5] ? [L[i][5]] : [], miss: null, boss: L[i][3] === 'Bosses', m: [i], n: [], imgs: [], place: null, card: i, was: s.was || [s.id], after: b.id }); }
+      if (empty) { for (const k of KEYS) for (const j of s[k] || []) refs.push(j); steps.splice(steps.indexOf(s), 1); }
+      moved++; again = true; } }
   for (const s of steps) delete s.after;
-  report.push(`${moved} rewards moved behind the boss the wiki says they come after`); }
+  report.push(`${moved} things moved behind the boss, key or quest step the wiki says they come after`); }
 
 // nearest grace for a stop far from the one before (the same rule journey.cjs uses, for the rebuilt chapters)
 const graces = L.flatMap((a, i) => a[3] === 'Sites of Grace' ? [i] : []);

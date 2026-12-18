@@ -1,0 +1,296 @@
+{
+ "about": "Hand-kept table for tools/validate-route.mjs: what must come before what. A row says: 'thing' (a marker's exact title, or its title without the '(...)' / ' - place' ending; 'cat' narrows it) or 'region' (a regular expression on a step's chapter) may not be listed before 'after' (a marker title; 'afterCat' narrows it; several titles in a list = all of them). Every row carries the saved wiki text it was read from ('source': where it is saved, then the quote). 'sure': false marks a row whose text leaves room for another way in; a violation of such a row goes on the in-game check list. Fill this only from saved wiki material, never from memory.",
+ "gates": [
+  {
+   "region": "^Academy of Raya Lucaria",
+   "after": "Academy Glintstone Key (A)",
+   "sure": true,
+   "source": "data/walkthrough-base.json [Find the Academy Glintstone Key]: \"The only way in is by passing through the South Raya Lucaria Gate which is actually blocked by a barrier and can only be entered if the person is holding the Academy Glintstone Key.\""
+  },
+  {
+   "thing": "Academy Glintstone Staff",
+   "cat": "Weapons",
+   "after": "Academy Glintstone Key (B)",
+   "sure": true,
+   "source": "markers.json description: \"Can be found on Sorcerer Thops' body near the Schoolhouse Classroom site of grace after giving him the Academy Glintstone Key.\""
+  },
+  {
+   "thing": "Thop's Barrier",
+   "cat": "Spells",
+   "after": "Academy Glintstone Key (B)",
+   "sure": true,
+   "source": "markers.json description: \"Looted from Thop's body found near the Schoolhouse Classroom site of grace after giving him the Academy Glintstone Key.\""
+  },
+  {
+   "thing": "Ranni's Rise",
+   "after": "Royal Knight Loretta",
+   "afterCat": "Bosses",
+   "sure": true,
+   "source": "markers.json description of the location Ranni's Rise: \"Three Sisters is accessible after completing Caria Manor and defeating Royal Knight Loretta.\""
+  },
+  {
+   "thing": "Seluvis's Rise",
+   "after": "Royal Knight Loretta",
+   "afterCat": "Bosses",
+   "sure": true,
+   "source": "markers.json description of the location Seluvis's Rise: \"Three Sisters is accessible after completing Caria Manor and defeating Royal Knight Loretta.\""
+  },
+  {
+   "thing": "Renna's Rise",
+   "after": "Royal Knight Loretta",
+   "afterCat": "Bosses",
+   "sure": true,
+   "source": "markers.json description of the location Renna's Rise: \"Three Sisters is accessible after completing Caria Manor and defeating Royal Knight Loretta.\""
+  },
+  {
+   "thing": "Glintstone Dragon Adula (Three Sisters)",
+   "cat": "Bosses",
+   "after": "Royal Knight Loretta",
+   "afterCat": "Bosses",
+   "sure": true,
+   "source": "markers.json description: \"Found roaming the sub-region of Three Sisters\" + location Ranni's Rise: \"Three Sisters is accessible after completing Caria Manor and defeating Royal Knight Loretta.\""
+  },
+  {
+   "thing": "Carian Inverted Statue",
+   "cat": "Key Items",
+   "after": "Fingerslayer Blade",
+   "sure": true,
+   "source": "markers.json description: \"Quest Item. Given by Ranni after giving her the Fingerslayer Blade.\""
+  },
+  {
+   "thing": "Godskin Noble (Divine Tower of Liurnia)",
+   "cat": "Bosses",
+   "after": "Carian Inverted Statue",
+   "sure": true,
+   "source": "markers.json description: \"Only accessible after progressing Ranni's questline and acquiring the Carian Inverted Statue, allowing access to a secret area in Carian Study Hall\""
+  },
+  {
+   "thing": "Mask of Confidence",
+   "cat": "Armor",
+   "after": "Carian Inverted Statue",
+   "sure": true,
+   "source": "markers.json description: \"Found on a corpse laying on the walls of the secret area of the Carian Study Hall unlocked using the Carian Inverted Statue.\""
+  },
+  {
+   "thing": "Lucidity",
+   "cat": "Spells",
+   "after": "Carian Inverted Statue",
+   "sure": true,
+   "source": "markers.json description: \"Dropped by Preceptor Miriam in the secret area of the Carian Study Hall unlocked using the Carian Inverted Statue.\""
+  },
+  {
+   "thing": "Cursemark of Death",
+   "cat": "Key Items",
+   "after": "Carian Inverted Statue",
+   "sure": true,
+   "source": "markers.json descriptions: Cursemark of Death \"Found on a body lying at the top of the Divine Tower of Liurnia.\" + Godskin Noble (Divine Tower of Liurnia) \"guarding the bridge to the Divine Tower of Liurnia. Only accessible after ... acquiring the Carian Inverted Statue\""
+  },
+  {
+   "thing": "Radiant Baldachin's Blessing",
+   "cat": "Key Items",
+   "after": "Cursemark of Death",
+   "sure": true,
+   "source": "markers.json description: \"Talk to her in secret twice, then give her the Cursemark of Death to receive the Radiant Baldachin's Blessing\""
+  },
+  {
+   "thing": "Discarded Palace Key",
+   "cat": "Key Items",
+   "after": "Baleful Shadow",
+   "afterCat": "NPC Invaders",
+   "sure": true,
+   "source": "data/walkthrough-base.json [Nokstella, Eternal City]: \"Fighting the Baleful Shadow here grants you the Discarded Palace Key to be used in the Raya Lucaria Grand Library.\""
+  },
+  {
+   "thing": "Dark Moon Ring",
+   "cat": "Key Items",
+   "after": "Discarded Palace Key",
+   "sure": true,
+   "source": "markers.json description: \"Found in a locked chest next to the Raya Lucaria Grand Library Site of Grace. Unlocked using the Discarded Palace Key.\""
+  },
+  {
+   "thing": "Moonlight Altar",
+   "cat": "Sites of Grace",
+   "after": "Astel, Naturalborn of the Void",
+   "afterCat": "Bosses",
+   "sure": true,
+   "source": "data/walkthrough-base.json [Lake of Rot and the Grand Cloister]: \"head north past his boss room to find a lift that takes you back to the surface at Deep Ainsel Well. Head northeast and you'll come to the Moonlight Altar grace site, located in Western Liurnia, which if you've been following the walkthrough, were inaccessible until now.\""
+  },
+  {
+   "thing": "Blaidd's Set (No helmet)",
+   "cat": "Armor",
+   "after": "Dark Moon Ring",
+   "sure": true,
+   "source": "markers.json description: \"Return to Ranni's Rise after giving Ranni the Dark Moon Ring, to find Blaidd who will become hostile. The set is dropped by defeating him\""
+  },
+  {
+   "thing": "Red Letter",
+   "cat": "Key Items",
+   "after": "Drawing-Room Key",
+   "sure": true,
+   "source": "markers.json description: \"Found in a room unlocked using the Drawing-Room Key.\""
+  },
+  {
+   "thing": "Letter from Volcano Manor",
+   "cat": "Key Items",
+   "after": "Drawing-Room Key",
+   "sure": true,
+   "source": "markers.json description: \"Found in a room unlocked using the Drawing-Room Key.\""
+  },
+  {
+   "thing": "Rold Medallion",
+   "cat": "Key Items",
+   "after": "Morgott, The Omen King",
+   "afterCat": "Bosses",
+   "sure": true,
+   "source": "markers.json description: \"Given by Melina at the Site of Grace once you defeat Morgott, The Omen King.\""
+  },
+  {
+   "thing": "Grand Lift of Rold (Site of Grace)",
+   "cat": "Sites of Grace",
+   "after": "Rold Medallion",
+   "sure": false,
+   "source": "markers.json description of the location Grand Lift of Rold: \"Elevator connecting Lyndell and Mountaintop of the Giants.\" + data/walkthrough-base.json [After Morgott's Fight]: \"Melina will provide a way to deal with the Erdtree's thorns and give you the Rold Medallion.\" (the saved text does not say in so many words that the way to the lift itself is shut before)"
+  },
+  {
+   "thing": "Haligtree Secret Medallion (Left)",
+   "cat": "Key Items",
+   "after": "Commander Niall",
+   "afterCat": "Bosses",
+   "sure": true,
+   "source": "markers.json description: \"Found in the castle's northeast tower after defeating Commander Niall.\""
+  },
+  {
+   "region": "^Consecrated Snowfield",
+   "after": [
+    "Haligtree Secret Medallion (Left)",
+    "Haligtree Secret Medallion (Right)"
+   ],
+   "sure": true,
+   "source": "markers.json description of the location Hidden Path to the Haligtree: \"Can only be accessed by those who have found both pieces of the Haligtree Secret Medallion\" + data/walkthrough-base.json [Elden Ring Walkthrough - Castle Sol]: \"Once you have both pieces of the medallion, go to the Grand Lift of Rold and select 'Hoist secret Medallion'\""
+  },
+  {
+   "thing": "Dung Eater (Subterranean Shunning-Grounds)",
+   "cat": "NPCs",
+   "after": "Sewer-Gaol Key",
+   "sure": true,
+   "source": "markers.json description: \"It is unlocked using the Sewer-Gaol Key given by the same NPC but in his non-corporeal form at the Roundtable Hold\""
+  },
+  {
+   "thing": "Dung Eater (Royal Capital Moat)",
+   "cat": "NPC Invaders",
+   "after": "Dung Eater (Subterranean Shunning-Grounds)",
+   "afterCat": "NPCs",
+   "sure": true,
+   "source": "markers.json description: \"Found after releasing Dung Eater's corporeal body from his cell in the Subterranean Shunning-Grounds and then reading his message at the Roundtable Hold.\""
+  },
+  {
+   "thing": "Hornsent Grandam - Belurat Tower Settlement",
+   "cat": "NPCs",
+   "after": "Storeroom Key - Belurat Tower Settlement",
+   "sure": true,
+   "source": "markers.json description: \"Hornsent Grandam can be found inside the storeroom. You will need to use the Storeroom Key to unlock the door.\""
+  },
+  {
+   "thing": "Lamenting Visage - Lamenter's Gaol",
+   "cat": "Weapons",
+   "after": "Gaol Lower Level Key - Lamenter's Gaol",
+   "sure": true,
+   "source": "markers.json description: \"Inside a room on the lower level of the Lamenter's Gaol, you'll need to obtain the Gaol Lower Level Key to gain access.\""
+  },
+  {
+   "thing": "Lamenter - Lamenter's Gaol",
+   "cat": "Bosses",
+   "after": "Gaol Lower Level Key - Lamenter's Gaol",
+   "sure": true,
+   "source": "data/walkthrough-dlc.json [Facing The Lamenter]: \"You can use the Gaol Lower Level Key to open the locked door. Once you have unlocked the door, go down the ladder. You will see a boss fog directly in front of you.\""
+  },
+  {
+   "thing": "Gaol Lower Level Key - Lamenter's Gaol",
+   "cat": "Key Items",
+   "after": "Gaol Upper Level Key - Lamenter's Gaol",
+   "sure": false,
+   "source": "data/walkthrough-dlc.json [Lamenter's Gaol]: \"open the chest to receive x1 Gaol Upper Level Key, which will be used to open the locked gate that you encountered earlier.\" (the wiki finds the lower key in a later section; the text does not say the lower key lies behind that gate)"
+  },
+  {
+   "thing": "Crimson Seed Talisman +1",
+   "cat": "Talismans",
+   "after": "Hole-Laden Necklace",
+   "sure": true,
+   "source": "markers.json description: \"sound the hanging bell from one of the fingers that's pointing down. The Hole-Laden Necklace given by Ymir is required to sound it.\""
+  },
+  {
+   "thing": "Metyr, Mother of Fingers",
+   "cat": "Bosses",
+   "after": "Hole-Laden Necklace",
+   "sure": false,
+   "source": "markers.json description: \"Boss found only by progressing Ymir's questline and finding the secret Finger Ruins of Myir under the Cathedral of Manus Metyr, and using the bell there.\" (the necklace is named for the bells in the description of Crimson Seed Talisman +1, not here)"
+  },
+  {
+   "thing": "Prayer Room Key",
+   "cat": "Key Items",
+   "after": "Fire Knight Queelign",
+   "afterCat": "NPC Invaders",
+   "sure": true,
+   "source": "markers.json description: \"Acquired as a drop upon defeating the NPC Invader Fire Knight Queelign for the second time.\""
+  },
+  {
+   "thing": "Fire Knight Queelign (NPC)",
+   "cat": "NPCs",
+   "after": "Prayer Room Key",
+   "sure": true,
+   "source": "data/walkthrough-dlc.json [THE PRAYER ROOM: FIRE KNIGHT QUEELIGN]: \"you'll locate a locked door, this is the Prayer Room that requires the Prayer Room Key, a key that drops upon defeating the NPC Invader Fire Knight Queelign, encountered for the second time at the Church of the Crusade\""
+  },
+  {
+   "thing": "Fire Knight Queelign",
+   "cat": "Spirit Ashes",
+   "after": "Prayer Room Key",
+   "sure": true,
+   "source": "data/walkthrough-dlc.json [Elden Ring Shadow of the Erdtree Walkthrough - Shadow Keep (Church District and Scadutree Base)]: \"Use the Prayer Room Key (from Church of the Crusade) to speak with Fire Knight Queelign: Give him Iris of Grace or Iris of Occultation.\""
+  },
+  {
+   "thing": "Messmer's Kindling",
+   "cat": "Key Items",
+   "after": "Messmer the Impaler",
+   "afterCat": "Bosses",
+   "sure": true,
+   "source": "data/walkthrough-dlc.json [THE DARK CHAMBER]: \"After defeating Messmer the Impaler, you will receive Messmer's Kindling along with the Remembrance of the Impaler.\""
+  },
+  {
+   "region": "^Enir-Ilim",
+   "after": [
+    "Messmer's Kindling",
+    "Romina, Saint of the Bud"
+   ],
+   "sure": true,
+   "source": "data/walkthrough-dlc.json [Fight Romina in the Church of the Bud]: \"This fight will also let you access the Sealing Tree behind the arena. You will need Messmer's Kindling to burn the Sealing Tree to gain access to the final legacy dungeon.\""
+  },
+  {
+   "thing": "Golden Braid",
+   "cat": "Talismans",
+   "after": "O Mother (Gesture)",
+   "sure": true,
+   "source": "markers.json description: \"The Shaman Village is located in Scaduview, which can be accessed by using the O Mother gesture in front of the statue of Marika located near the Back Gate Site of Grace\""
+  },
+  {
+   "region": "^Hinterlands",
+   "after": "O Mother (Gesture)",
+   "sure": true,
+   "source": "data/walkthrough-dlc.json [How to Access Hinterlands]: \"At the altar, you will need to perform the O Mother Gesture in front of the altar to trigger it to move.\""
+  },
+  {
+   "thing": "Letter for Freyja",
+   "cat": "Key Items",
+   "after": "Secret Rite Scroll",
+   "sure": true,
+   "source": "markers.json description: \"Given by Sir Ansbach after handing over the Secret Rite Scroll.\""
+  },
+  {
+   "thing": "Smithing Master Iji (Spectral)",
+   "cat": "NPCs",
+   "after": "Royal Knight Loretta",
+   "afterCat": "Bosses",
+   "sure": true,
+   "source": "markers.json description: \"Appears in spectral form by the lift on the first floor after speaking to Ranni for the first time.\" Ranni's Rise lies in Three Sisters, behind Loretta (row \"Ranni's Rise\")."
+  }
+ ]
+}

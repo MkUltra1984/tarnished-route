@@ -1,0 +1,237 @@
+// Validates the built route (PLAN.md, "Validation on every rebuild"). Run after node tools/build-journey.mjs:
+//
+//   node tools/validate-route.mjs            writes data/validation-report.txt, prints the count of every check
+//   node tools/validate-route.mjs --strict   the same, and exit code 1 if a HARD check fails (tools/test-validate.cjs)
+//
+// Reads app/data/route.json, app/data/markers.json, app/data/cards.json, data/route-redmaw.json, data/gates.json.
+// Three kinds of checks:
+//   HARD  the files contradict themselves (wrong map, thing listed twice, missing picture ...). These fail the test.
+//   SOFT  something a person should look at (backtracking, a thing listed before what opens the way to it).
+//   CHECK needs the game: an automated pass cannot prove terrain access, event triggers or drop availability.
+// Gates come from two places: data/gates.json (kept by hand, each row with the saved wiki text it was read from) and
+// the marker descriptions themselves ("Dropped by <boss>", "unlocked using the <key>"), matched by name: "derived".
+import fs from 'node:fs';
+
+const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+const route = read('app/data/route.json'), MK = read('app/data/markers.json'), sheet = read('data/route-redmaw.json');
+const CARDS = fs.existsSync('app/data/cards.json') ? read('app/data/cards.json') : { by: {}, pages: {} };
+const GATES = fs.existsSync('data/gates.json') ? read('data/gates.json').gates : [];
+const L = MK.list, radius = MK.radius || 112;
+const KEYS = ['m', 'n', 'sell', 'farm'];
+const all = s => KEYS.flatMap(k => s[k] || []);
+const px = (ax, ay, bx, by) => 8192 * Math.hypot(ax - bx, ay - by);
+const kind = i => MK.cats[L[i][3]]?.kind;
+const base = t => t.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+-\s+.*$/, '').trim();
+const chapter = s => s.region.split(' · meeting')[0];
+const no = k => String(k + 1).padStart(4);
+const label = k => `step ${no(k)} "${route[k].title}" [${chapter(route[k])}]`;
+
+const checks = [];   // { level, name, why, rows }
+const add = (level, name, why, rows) => checks.push({ level, name, why, rows });
+
+// ---------------------------------------------------------------- 1. structure
+{ const ids = new Set(), twice = [], shape = [], badIndex = [], inTwo = [], wrongMap = [], far = [], card = [], show = [], second = [];
+  const where = new Map();
+  route.forEach((s, k) => {
+    if (ids.has(s.id)) twice.push(`${label(k)}: id ${s.id}`); ids.add(s.id);
+    if (!s.title || !s.region || !s.map || !Array.isArray(s.text) || !Array.isArray(s.imgs) || !Array.isArray(s.m) || !Array.isArray(s.n) || typeof s.x !== 'number' || typeof s.y !== 'number') shape.push(label(k) + ': a field is missing (title, region, map, x, y, text, imgs, m, n)');
+    if (!MK.maps.includes(s.map)) wrongMap.push(`${label(k)}: map "${s.map}" does not exist`);
+    for (const key of KEYS) for (const i of s[key] || []) {
+      if (!Number.isInteger(i) || !L[i]) { badIndex.push(`${label(k)}: ${key} holds marker ${i}, which does not exist`); continue; }
+      if (where.has(i)) inTwo.push(`${L[i][4]} (${L[i][3]}, marker ${i}): ${label(where.get(i))} and ${label(k)}`); else where.set(i, k);
+      if (MK.maps[L[i][0]] !== s.map) wrongMap.push(`${label(k)}: ${L[i][4]} lies on "${MK.maps[L[i][0]]}", the step on "${s.map}"`);
+      else { const d = px(s.x, s.y, L[i][1], L[i][2]); if (d > radius + 0.01) far.push(`${label(k)}: ${L[i][4]} is ${Math.round(d)} px away (limit ${radius})`); }
+      if (L[i][3] === 'NPCs' && (key === 'sell' || key === 'farm')) shape.push(`${label(k)}: the person ${L[i][4]} is listed under "${key}"`);
+    }
+    if (s.card != null && !(s.m || []).includes(s.card)) card.push(`${label(k)}: card ${s.card} (${L[s.card]?.[4] ?? 'no such marker'}) is not one of the step's main things`);
+    if (s.show && !(Array.isArray(s.show) && s.show.length === 2 && s.show[0] >= 0 && s.show[0] < s.show[1] && s.show[1] <= s.text.filter(p => true).length)) show.push(`${label(k)}: show = ${JSON.stringify(s.show)} with ${s.text.length} paragraphs`);
+  });
+  const j2 = route.findIndex(s => s.journey === 2);
+  if (j2 >= 0) route.slice(j2).forEach((s, k) => { if (s.journey !== 2) second.push(`${label(j2 + k)} follows a second-journey step but is not one`); });
+  add('HARD', 'step id used twice', 'Saved progress is stored by step id.', twice);
+  add('HARD', 'step with a missing field', '', shape);
+  add('HARD', 'marker that does not exist', '', badIndex);
+  add('HARD', 'thing listed in two steps', 'Duplicated objective: it would be ticked in one place and stay open in the other.', inTwo);
+  add('HARD', 'thing on another map than its step', '', wrongMap);
+  add('HARD', `thing further than ${radius} px from its step`, 'A distant pickup: the step would send the player somewhere it does not describe.', far);
+  add('HARD', 'card picture that is not a main thing of the step', '', card);
+  add('HARD', 'fold range outside the text', 'route.json "show" = [from, to) must lie inside the step\'s paragraphs.', show);
+  add('HARD', 'first-journey step after the second journey began', '', second);
+
+  // nothing lost against the sheet's route; no objective demoted to a map reference; aliases
+  const assigned = new Set(where.keys()), raw = new Set(sheet.flatMap(all)), lost = [], demoted = [], alias = [], refsTwice = [];
+  const known = new Set([...assigned, ...(MK.refs || []), ...(MK.hold || []), ...Object.keys(MK.alias || {}).map(Number)]);
+  for (const i of raw) if (!known.has(i)) lost.push(`${L[i]?.[4]} (${L[i]?.[3]}, marker ${i}) was in the sheet's route and is nowhere now`);
+  for (const i of known) if (!raw.has(i)) lost.push(`${L[i]?.[4]} (${L[i]?.[3]}, marker ${i}) is in the built route but not in the sheet's`);
+  for (const i of MK.refs || []) { if (assigned.has(i)) refsTwice.push(`${L[i][4]} (marker ${i}) is a map reference and also in ${label(where.get(i))}`); if (kind(i) === 'g') demoted.push(`${L[i][4]} (${L[i][3]}, marker ${i}) is an objective but only a map reference`); }
+  for (const [a, b] of Object.entries(MK.alias || {})) {
+    if (!L[a] || !L[b]) alias.push(`alias ${a} -> ${b}: no such marker`);
+    else { if (assigned.has(+a)) alias.push(`${L[a][4]} (marker ${a}) is an alias of marker ${b} and still listed in ${label(where.get(+a))}: one item, two ticks`);
+      if (MK.alias[b] != null) alias.push(`alias ${a} -> ${b} -> ${MK.alias[b]}: a chain`);
+      if (!assigned.has(b) && !(MK.hold || []).includes(b) && !(MK.refs || []).includes(b)) alias.push(`${L[a][4]} (marker ${a}) is an alias of ${L[b][4]} (marker ${b}), which is nowhere in the route`); }
+  }
+  add('HARD', 'thing lost or added against the sheet\'s route', 'Every marker of data/route-redmaw.json must be in a step, a map reference, held for the Roundtable, or an alias.', lost);
+  add('HARD', 'objective demoted to a map reference', '', demoted);
+  add('HARD', 'map reference that is also in a step', '', refsTwice);
+  add('HARD', 'alias of one unique item ticked twice, or broken alias', '', alias);
+
+  // pictures and references
+  const walk = new Set(fs.existsSync('app/walk') ? fs.readdirSync('app/walk') : []), cardFiles = new Set(fs.existsSync('app/cards') ? fs.readdirSync('app/cards') : []);
+  const icons = new Set(fs.existsSync('app/icons') ? fs.readdirSync('app/icons') : []);
+  const noImg = [], noIcon = [], noCardFile = [], wasBad = [], empty = [], bare = [];
+  const sheetIds = new Set(sheet.map(s => s.id));
+  route.forEach((s, k) => {
+    for (const f of s.imgs) if (!walk.has(f)) noImg.push(`${label(k)}: app/walk/${f}`);
+    for (const w of s.was || []) if (!sheetIds.has(w) && !/^(local|altar|arrival|rm:extra):/.test(w) && !/^(altar|arrival):/.test(w)) wasBad.push(`${label(k)}: "was" names ${w}, which is no step of the sheet's route`);
+    const goals = [...s.m, ...s.n].filter(i => L[i] && (kind(i) === 'g' || L[i][3] === 'NPCs')), words = s.text.join('').length + (s.advice || '').length + (s.tips || []).reduce((n, t) => n + t.text.join('').length, 0);
+    if (!all(s).length && !words) empty.push(label(k) + ': nothing to do and nothing to read');
+    else if (!goals.length) bare.push(`${label(k)}: no objective and no person (${all(s).length} other things, ${words} characters of text)`);
+  });
+  for (const [c, v] of Object.entries(MK.cats)) if (!icons.has(v.f + '.png')) noIcon.push(`category ${c}: app/icons/${v.f}.png`);
+  const pages = new Set(); for (const p of Object.values(CARDS.pages || {})) if (p.img) { if (!cardFiles.has(p.img)) pages.add(p.img); }
+  for (const f of pages) noCardFile.push('app/cards/' + f);
+  add('HARD', 'walkthrough picture missing in app/walk', '', noImg);
+  add('HARD', 'category icon missing in app/icons', '', noIcon);
+  add('HARD', 'card picture named in cards.json but missing in app/cards', 'The app shows cards/<img> for a thing whose title is in cards.json "by".', noCardFile);
+  add('HARD', 'step with nothing to do and nothing to read', '', empty);
+  add('SOFT', '"was" id that is no step of the sheet', 'Old saves are carried over through "was"; an unknown id is ignored by the app.', wasBad);
+  add('SOFT', 'step without an objective or a person', 'Only things to buy, farm or gather, or a note.', bare);
+
+  // artwork: the app shows the category icon when cards.json has no picture for the title
+  const artOf = t => { const c = (CARDS.pages || {})[(CARDS.by || {})[t]]; return c && c.img; };
+  const noArt = {}; let nArt = 0;
+  for (const i of assigned) if (kind(i) === 'g' && !['Sites of Grace', 'Maps', 'Scadutree Fragments', "Miquella's Cross", 'Flask Upgrades'].includes(L[i][3]) && !artOf(L[i][4])) { (noArt[L[i][3]] ??= []).push(L[i][4]); nArt++; }
+  const artRows = Object.entries(noArt).sort((a, b) => b[1].length - a[1].length).map(([c, l]) => `${c}: ${l.length} — ${[...new Set(l)].slice(0, 12).join('; ')}${l.length > 12 ? '; ...' : ''}`);
+  add('SOFT', `objective without its own picture (${nArt} things; the app falls back to the category icon)`, 'Sites of Grace, maps, fragments, crosses and flask upgrades are not counted.', artRows);
+
+  // two objectives with one name: either two sources of one item, or one unique item marked twice
+  const REPEAT = /^(Golden Seed|Sacred Tear|Stonesword Key|Larval Tear|Scadutree Fragment|Revered Spirit Ash|Dragon Heart|Memory Stone|Talisman Pouch|Rune Arc|Deathroot|Seedbed Curse|Lost Ashes of War|Starlight Shards|Ancient Dragon Smithing Stone|Somber Ancient Dragon Smithing Stone|Golden Rune|Imbued Sword Key|Gold-Tinged Excrement|Celestial Dew|Miquella's Cross|Great Ghost Glovewort|Great Grave Glovewort|Shadow Realm Rune|Hero's Rune|Lord's Rune|Numen's Rune|Broken Rune|Marika's Rune|Perfume Bottle|Cracked Pot|Ritual Pot|Hefty Cracked Pot|Prattling Pate|Painting|Blessing of Marika|Iris of Grace|Iris of Occultation|Margit's Shackle|Mohg's Shackle|Dragonwound Grease|Sewing Needle|Furlcalling Finger Remedy)/i;
+  const byName = new Map();
+  for (const i of assigned) { if (!['Weapons', 'Armor', 'Shields', 'Talismans', 'Spells', 'Ashes of War', 'Spirit Ashes', 'Key Items'].includes(L[i][3])) continue;
+    const s = route[where.get(i)], how = KEYS.find(k => (s[k] || []).includes(i)); if (how === 'sell' || how === 'farm' || s.journey === 2) continue;
+    const n = L[i][3] + ' | ' + base(L[i][4]); if (REPEAT.test(base(L[i][4]))) continue; (byName.get(n) || byName.set(n, []).get(n)).push(i); }
+  const dup = [...byName].filter(([, l]) => l.length > 1).map(([n, l]) => `${n}: ${l.map(i => `${no(where.get(i)).trim()} (${L[i][4]})`).join(', ')}`);
+  add('CHECK', 'one name, two objectives in the first journey', 'Either the item really has two sources (then one is an alias and should be hidden) or the game hands it out twice. Uncertain match: by name only.', dup);
+}
+
+// ---------------------------------------------------------------- 2. flow
+const first = route.filter(s => s.journey !== 2);
+{ const jumps = [], mapJump = [];
+  first.forEach((s, k) => { const p = first[k - 1]; if (!p) return;
+    if (s.map !== p.map) { if (!s.travel) mapJump.push(`${label(k)}: comes from "${p.title}" on the ${p.map} map, no grace to travel to is named`); return; }
+    const d = px(s.x, s.y, p.x, p.y); if (d > 320 && !s.travel) jumps.push([d, `${label(k)}: ${Math.round(d)} px from the step before ("${p.title}"), no grace to travel to is named`]); });
+  jumps.sort((a, b) => b[0] - a[0]);
+  add('SOFT', 'long jump without a grace to travel to', 'More than 320 map px from the step before and no "travel" line (the build names a grace only if one lies within 410 px of the step).', jumps.map(j => j[1]));
+  add('SOFT', 'change of map without a grace to travel to', '', mapJump);
+
+  // chapters: a chapter that is left and entered again
+  const runs = []; first.forEach((s, k) => { const c = chapter(s), r = runs.at(-1); if (r && r.c === c) r.to = k; else runs.push({ c, from: k, to: k }); });
+  const back = [], seen = new Map();
+  runs.forEach((r, n) => { if (seen.has(r.c)) { const p = runs[seen.get(r.c)], away = r.from - p.to - 1, mid = runs.slice(seen.get(r.c) + 1, n).map(x => x.c);
+      back.push([away, `${r.c}: left after step ${p.to + 1}, entered again at step ${r.from + 1} ("${route[r.from].title}") — ${away} steps away in ${[...new Set(mid)].join(', ')}${away <= 8 ? '   <- short detour, suspicious' : ''}`]); }
+    seen.set(r.c, n); });
+  back.sort((a, b) => a[0] - b[0]);
+  add('SOFT', 'chapter left and entered again', 'An unexplained change of region back and forth. Deliberate returns (Carian Study Hall, Leyndell, Roundtable) appear here too; the short detours come first.', back.map(b => b[1]));
+
+  // inside a chapter: away and straight back
+  const pong = [], areaPong = [];
+  for (let k = 1; k < first.length - 1; k++) { const a = first[k - 1], b = first[k], c = first[k + 1];
+    if (a.map !== b.map || b.map !== c.map || chapter(a) !== chapter(c)) continue;
+    const ab = px(a.x, a.y, b.x, b.y), bc = px(b.x, b.y, c.x, c.y), ac = px(a.x, a.y, c.x, c.y);
+    if (ab > 250 && bc > 250 && ac < 100) pong.push([ab, `${label(k)}: ${Math.round(ab)} px away from "${a.title}", and the next step "${c.title}" is back within ${Math.round(ac)} px of it`]); }
+  pong.sort((a, b) => b[0] - a[0]);
+  add('SOFT', 'there and straight back', 'A step far from the one before, followed by a step back where the player just was.', pong.map(p => p[1]));
+  { const ar = []; first.forEach((s, k) => { const c = chapter(s) + ' | ' + (s.area || s.title), r = ar.at(-1); if (r && r.c === c) r.to = k; else ar.push({ c, a: s.area || s.title, ch: chapter(s), from: k, to: k }); });
+    for (let n = 2; n < ar.length; n++) { const A = ar[n - 2], B = ar[n - 1], C = ar[n]; if (A.c === C.c && B.ch === A.ch && B.to - B.from < 3 && route[A.from].area) {
+      const d = px(route[A.to].x, route[A.to].y, route[B.from].x, route[B.from].y); if (route[A.to].map !== route[B.from].map || d > 200) areaPong.push(`${A.ch}: "${A.a}" (to step ${A.to + 1}) is interrupted by "${B.a}" (step ${B.from + 1}${B.to > B.from ? '-' + (B.to + 1) : ''}, ${route[A.to].map !== route[B.from].map ? 'another map' : Math.round(d) + ' px away'}) and resumes at step ${C.from + 1}`); } } }
+  add('SOFT', 'place interrupted by a short visit elsewhere', 'Inside one chapter: place A, then one or two steps of place B more than 200 px away, then place A again.', areaPong);
+
+  // per chapter: how much walking
+  const table = runs.map(r => { let sum = 0, far = 0; for (let k = r.from + 1; k <= r.to; k++) { if (first[k].map !== first[k - 1].map) { far++; continue; } const d = px(first[k].x, first[k].y, first[k - 1].x, first[k - 1].y); sum += d; if (d > 400) far++; } return [far, `${r.c.padEnd(44)} steps ${String(r.from + 1).padStart(4)}-${String(r.to + 1).padEnd(4)} ${String(Math.round(sum)).padStart(6)} px walked, ${far} jumps over 400 px`]; }).filter(t => t[0] >= 3).sort((a, b) => b[0] - a[0]);
+  add('SOFT', 'chapter with three or more jumps over 400 px', 'Not wrong by itself; the chapters where the order is most worth a look.', table.map(t => t[1]));
+}
+
+// ---------------------------------------------------------------- 3. gates
+const stepOf = new Map(); route.forEach((s, k) => all(s).forEach(i => { if (!stepOf.has(i)) stepOf.set(i, k); }));
+const parent = new Map(); for (const [p, ch] of Object.entries(MK.drops || {})) for (const c of ch) parent.set(c, +p);
+// where a marker is in the route: its own step, or the step of what it is an alias of, or of the boss that drops it
+const at = i => { for (let n = 0; n < 6 && i != null; n++) { if (stepOf.has(i)) return stepOf.get(i); i = MK.alias?.[i] ?? parent.get(i); } return null; };
+const inFirst = k => k != null && route[k].journey !== 2;
+const named = (t, cat) => L.flatMap((a, i) => (a[4] === t || base(a[4]) === t) && (!cat || a[3] === cat) ? [i] : []);
+const exact = (t, cat) => { const l = L.flatMap((a, i) => a[4] === t && (!cat || a[3] === cat) ? [i] : []); return l.length ? l : named(t, cat); };
+const hardGate = [], softGate = [], unmatched = [], okRows = [];
+for (const g of GATES) {
+  const what = g.thing ? `${g.thing}${g.cat ? ' (' + g.cat + ')' : ''}` : `chapter /${g.region}/`;
+  if (!g.source) unmatched.push(`${what}: the row has no source text`);
+  const afters = [].concat(g.after).map(t => { const l = exact(t, g.afterCat).map(i => [i, at(i)]).filter(x => inFirst(x[1])); return { t, l }; });
+  const missing = afters.filter(a => !a.l.length); if (missing.length) { unmatched.push(`${what}: gate "${missing.map(m => m.t).join('", "')}" is not in the first journey (no such marker, or it is not in a step)`); continue; }
+  // all gates must be passed: the latest of their earliest places
+  const gateAt = Math.max(...afters.map(a => Math.min(...a.l.map(x => x[1])))), gateName = afters.map(a => a.t).join(' + ');
+  let things;
+  if (g.region) { const re = new RegExp(g.region), k = route.findIndex(s => s.journey !== 2 && re.test(chapter(s))); things = k < 0 ? [] : [[null, k]]; }
+  else things = exact(g.thing, g.cat).map(i => [i, at(i)]).filter(x => inFirst(x[1]));
+  if (!things.length) { unmatched.push(`${what}: not in the first journey (no such marker or chapter, or it is not in a step)`); continue; }
+  let bad = false;
+  for (const [i, k] of things) if (k < gateAt) { bad = true; (g.sure === false ? softGate : hardGate).push([gateAt - k, `${label(k)}: ${i == null ? 'the chapter begins' : L[i][4] + ' (' + L[i][3] + ') is listed'} ${gateAt - k} steps before ${gateName} (step ${gateAt + 1} "${route[gateAt].title}")\n        source: ${g.source}`]); }
+  if (!bad) okRows.push(`${what} after ${gateName}: step ${things.map(t => t[1] + 1).join(', ')} / gate at step ${gateAt + 1}`);
+}
+// derived from the marker descriptions
+const derived = [], guesses = [];
+{ const bosses = new Map(); L.forEach((a, i) => { if (a[3] === 'Bosses' || a[3] === 'NPC Invaders') { const k = base(a[4]).toLowerCase(); (bosses.get(k) || bosses.set(k, []).get(k)).push(i); } });
+  const names = [...bosses.keys()].filter(n => n.length > 5).sort((a, b) => b.length - a.length);
+  const DROP = /(?:after (?:defeating|you defeat|killing|you kill|beating)|dropped by|drops from|drop from|reward for defeating|obtained by defeating|upon defeating|for defeating|once you defeat) (?:the |mini-boss |npc invader |npc |boss |a |an )*([^.;:(\[]{3,70})/i;
+  const keyItems = new Map(); L.forEach((a, i) => { if (a[3] === 'Key Items' && /\bKey\b|Medallion|Inverted Statue|Kindling|Hole-Laden Necklace/.test(a[4]) && !/Stonesword|Bell Bearing|Imbued Sword Key/.test(a[4])) { const k = base(a[4]); (keyItems.get(k) || keyItems.set(k, []).get(k)).push(i); } });
+  const OPEN = /(unlock|requir|need|access|open|locked)/i;
+  let nBoss = 0, nKey = 0;
+  const bought = new Set(route.flatMap(s => [...s.sell || [], ...s.farm || []]));   // farmed and bought things have other sources
+  L.forEach((a, i) => { const k = at(i); if (!inFirst(k) || kind(i) === 'x' || bought.has(i)) return; const d = a[5] || '';
+    // dropped by / after defeating a boss
+    if (a[3] !== 'Bosses' && a[3] !== 'NPC Invaders') { const m = d.match(DROP);
+      if (m) { const t = m[1].toLowerCase(), hit = names.find(n => t.startsWith(n)) || names.find(n => t.includes(n));
+        if (hit) { const cand = bosses.get(hit).filter(j => inFirst(at(j))); let b = null, sure = true;
+          if (cand.length) { const near = cand.filter(j => L[j][0] === a[0]).sort((x, y) => px(a[1], a[2], L[x][1], L[x][2]) - px(a[1], a[2], L[y][1], L[y][2]))[0]; if (near != null && px(a[1], a[2], L[near][1], L[near][2]) <= 300) b = near; else { guesses.push(`${a[4]} (${a[3]}), step ${k + 1}: "${d.slice(0, 110)}" — ${cand.length === 1 ? 'the boss called' : cand.length + ' bosses are called'} ${base(L[cand[0]][4])}, none within 300 px on the same map: not checked`); return; } }
+          if (b != null) { nBoss++; const gk = at(b); if (k < gk) derived.push([gk - k, `${label(k)}: ${a[4]} (${a[3]}) is listed ${gk - k} steps before ${L[b][4]} (step ${gk + 1} "${route[gk].title}")\n        marker text: "${d.slice(0, 200)}"`]); } } } }
+    // unlocked with a named key
+    for (const [name, l] of keyItems) { if (base(a[4]) === name || !d.includes(name)) continue; const sent = d.split(/(?<=[.!?])\s+/).find(x => x.includes(name)) || d; if (!OPEN.test(sent) || /^(Given by|Return it|Dropped by)/i.test(sent)) continue;
+      const ks = l.map(at).filter(inFirst); if (!ks.length) continue; nKey++; const gk = Math.min(...ks);
+      if (k < gk) derived.push([gk - k, `${label(k)}: ${a[4]} (${a[3]}) is listed ${gk - k} steps before ${name} (step ${gk + 1} "${route[gk].title}")\n        marker text: "${sent.slice(0, 220)}"`]); }
+  });
+  hardGate.sort((a, b) => b[0] - a[0]); softGate.sort((a, b) => b[0] - a[0]); derived.sort((a, b) => b[0] - a[0]);
+  add('SOFT', `thing listed before what opens the way to it — data/gates.json (${GATES.length} rows, ${okRows.length} in order)`, 'Each row is a sentence of the saved wiki text. A thing in the same step as its gate is in order.', hardGate.map(x => x[1]));
+  add('SOFT', `thing listed before the boss that drops it or the key that unlocks it — derived from ${nBoss} + ${nKey} marker descriptions`, 'Matched by name; a boss name used several times is matched to the nearest one within 300 px.', derived.map(x => x[1]));
+  add('SOFT', 'row of data/gates.json that matches nothing', 'A title changed, or the thing is held back for the second journey.', unmatched);
+  add('CHECK', 'gate the saved text does not state outright ("sure": false) and the route breaks', 'Needs a look in the game.', softGate.map(x => x[1]));
+  add('CHECK', 'drop whose boss could not be told apart', 'The name in the marker text matches a boss, but none of that name lies within 300 px: another enemy of the same name, or a reward handed over elsewhere.', guesses);
+  add('INFO', 'rows of data/gates.json the route keeps', '', okRows);
+}
+
+// ---------------------------------------------------------------- 4. things the files cannot settle
+{ const rows = [];
+  // imp statue seals: the route cannot know how many Stonesword Keys the player holds at that point
+  const seals = []; let keys = 0; const keyAt = [];
+  route.forEach((s, k) => { if (s.journey === 2) return; for (const i of all(s)) { const a = L[i]; if (/^Stonesword Key/.test(a[4]) && a[3] === 'Key Items' && !(s.sell || []).includes(i)) keyAt.push(k); } });
+  route.forEach((s, k) => { if (s.journey === 2) return; for (const i of all(s)) { const d = L[i][5] || ''; if (kind(i) === 'g' && /imp statue|stonesword key/i.test(d) && !/^Stonesword Key/.test(L[i][4])) { const n = +(d.match(/(\d)x? ?stonesword keys?/i)?.[1] || d.match(/requires (\d)/i)?.[1] || 1); seals.push({ k, i, n }); } } });
+  // seals in one step and within 60 px of each other are one seal
+  const groups = []; for (const s of seals) { const g = groups.find(g => g.k === s.k && px(L[g.i][1], L[g.i][2], L[s.i][1], L[s.i][2]) < 60); if (g) { g.n = Math.max(g.n, s.n); g.names.push(L[s.i][4]); } else groups.push({ ...s, names: [L[s.i][4]] }); }
+  let spent = 0; const short = [];
+  for (const g of groups.sort((a, b) => a.k - b.k)) { const have = keyAt.filter(k => k <= g.k).length; spent += g.n; if (spent > have) short.push(`${label(g.k)}: ${g.names.join(', ')} needs ${g.n} Stonesword Key${g.n > 1 ? 's' : ''}; ${have} picked up so far, ${spent} needed for the seals the marker texts name up to here`); }
+  add('CHECK', `Stonesword Keys: seals named in marker texts (${groups.length}) against keys picked up before them (${keyAt.length} in the first journey, bought ones not counted)`, 'Only seals whose marker text says so are counted, so the true need is higher. A row here means: even by this count the keys run out.', short);
+  add('CHECK', 'what no automated pass can prove', '', [
+    'Terrain: every thing is within ' + radius + ' px of its step on the map; cliffs, floors of a dungeon and one-way drops are not known to the files.',
+    'Night-only bosses, weather and time of day are in the marker texts but not checked.',
+    'Quest states: only the rows of data/gates.json are checked. An NPC who has moved on is not detected.',
+    'Drop chances and whether a farmed piece is still obtainable after an area changes are not checked.',
+    'The gates derived from marker descriptions are matched by name; each violation above should be read once.' ]);
+}
+
+// ---------------------------------------------------------------- report
+const out = [`Route validation — ${route.length} steps, ${L.length} markers, ${GATES.length} hand-kept gates. ${new Date().toISOString().slice(0, 10)}`, ''];
+const order = ['HARD', 'SOFT', 'CHECK', 'INFO'], title = { HARD: 'HARD — the files contradict themselves (these fail npm test)', SOFT: 'SOFT — worth a look', CHECK: 'CHECK — needs a look in the game', INFO: 'INFO' };
+out.push('Summary'); for (const lv of order) for (const c of checks.filter(c => c.level === lv)) out.push(`  ${lv.padEnd(5)} ${String(c.rows.length).padStart(5)}  ${c.name}`); out.push('');
+for (const lv of order) { out.push('='.repeat(100), title[lv], '='.repeat(100), '');
+  for (const c of checks.filter(c => c.level === lv)) { out.push(`--- ${c.name}: ${c.rows.length}`); if (c.why) out.push('    ' + c.why); for (const r of c.rows) out.push('  ' + r); out.push(''); } }
+fs.writeFileSync('data/validation-report.txt', out.join('\n') + '\n');
+for (const lv of order) for (const c of checks.filter(c => c.level === lv)) if (lv !== 'INFO') console.log(`${lv.padEnd(5)} ${String(c.rows.length).padStart(5)}  ${c.name}`);
+const hard = checks.filter(c => c.level === 'HARD').reduce((n, c) => n + c.rows.length, 0);
+console.log(`\n${hard} hard failures. Report: data/validation-report.txt`);
+if (process.argv.includes('--strict') && hard) { for (const c of checks.filter(c => c.level === 'HARD' && c.rows.length)) console.error(`\n${c.name}:\n  ` + c.rows.slice(0, 10).join('\n  ')); process.exit(1); }
