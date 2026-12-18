@@ -53,25 +53,38 @@ const base = t => t.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+-\s+.*$/, '').tr
 const KEYS = ['m', 'n', 'sell', 'farm'];
 const REACH = 160;   // an objective the wiki text does not place joins a stop only this close to it (map px)
 
+// The base game: every chapter of the sheet stays where it is and keeps its name and its things. Inside, the stops and
+// their order come from whichever sections of the wiki walkthrough speak of those things. A chapter the journey visits
+// twice (Carian Study Hall, Leyndell) is two runs, each rebuilt on its own.
+const chapterOf = s => s.region.split(' · meeting')[0];
+const SKIP = /^(Starting Out|Endings|New Game Plus Preparation|Seluvis · Leyndell detour|Stormveil revisited)$/;
+{ const runs = []; for (const s of steps) { if (s.game !== 'base' || s.journey) continue; const l = chapterOf(s), r = runs.at(-1); if (r && r.name === l && steps.indexOf(s) === steps.indexOf(r.steps.at(-1)) + 1) r.steps.push(s); else runs.push({ name: l, steps: [s] }); }
+  const seen = {}; for (const r of runs) { const n = seen[r.name] = (seen[r.name] || 0) + 1; if (!SKIP.test(r.name)) PILOT.push({ name: r.name + (n > 1 ? ' (' + n + ')' : ''), game: 'base', region: r.name, steps: r.steps, key: r.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + (n > 1 ? n : '') }); } }
+
 for (const P of PILOT) {
-  const chapterOf = s => s.region.split(' · meeting')[0];
-  const mine = s => !s.journey && s.game === 'dlc' && P.sheet.test(s.region) && !(P.keep || []).includes(s.id);
+  const mine = s => P.steps ? P.steps.includes(s) : !s.journey && s.game === 'dlc' && P.sheet.test(s.region) && !(P.keep || []).includes(s.id);
+  const regionOf = f => P.region || chapterOf(f), GAME = P.game || 'dlc';
   // steps ordered or rewritten by hand (journey.cjs) stay whole; the others give their things to the wiki's stops
-  const whole = steps.filter(mine), hand = whole.filter(s => s.hand), pool = whole.filter(s => !s.hand), first = steps.findIndex(mine);
+  // In the base game so do the steps that carry a route note (they are the points where something closes), and the
+  // boss a chapter ends with stays its end.
+  const whole = steps.filter(mine), endBoss = P.steps && whole.at(-1).boss ? whole.at(-1) : null;
+  const hand = whole.filter(s => s.hand || P.steps && (s.advice || s === endBoss)), pool = whole.filter(s => !hand.includes(s)), first = steps.findIndex(mine);
   if (!pool.length) { report.push(P.name + ': nothing to rebuild'); continue; }
   const from = new Map();   // marker -> [the sheet's step, which list it was in]
   for (const s of pool) for (const k of KEYS) for (const i of s[k] || []) from.set(i, [s, k]);
 
   // the wiki's sections, cut into stops: one paragraph that names something = one activity
   const stops = [];
-  for (const f of FX.filter(f => P.wiki.test(f.region))) {
-    const claim = [...f.m, ...f.n].filter(i => from.has(i)); if (!claim.length) { report.push(`wiki section without anything of this chapter, left out: ${f.title}`); continue; }
+  for (const f of FX.filter(f => f.game === GAME && (!P.wiki || P.wiki.test(f.region)))) {
+    const claim = [...f.m, ...f.n].filter(i => from.has(i)); if (!claim.length) { if (P.wiki) report.push(`wiki section without anything of this chapter, left out: ${f.title}`); continue; }
     const paras = f.text.filter(p => !p.startsWith('## ')), parts = paras.map(p => ({ text: [p], ids: [] })), low = paras.map(p => p.toLowerCase());
     const loose = [];
     for (const i of claim) { const n = base(L[i][4]).toLowerCase(); let at = f.m.includes(i) ? low.findIndex((p, k) => p.includes(n) && !parts[k].ids.some(j => base(L[j][4]).toLowerCase() === n)) : -1; if (at < 0 && f.m.includes(i)) at = low.findIndex(p => p.includes(n)); if (at < 0) loose.push(i); else parts[at].ids.push(i); }
     // paragraphs that name nothing to tick belong to the activity they lead up to (or, at the end, the one before)
+    // in the base game a section can serve two chapters: a paragraph about another chapter's things is not shown here
+    const others = P.steps ? f.m.filter(i => !from.has(i)).map(i => base(L[i][4]).toLowerCase()).filter(n => n.length > 5) : [];
     const acts = []; let lead = [];
-    for (const p of parts) { if (p.ids.some(i => kindOf(i) === 'g' || L[i][3] === 'NPCs' && from.get(i)[1] === 'm')) { acts.push({ text: [...lead, ...p.text], ids: p.ids }); lead = []; } else { lead.push(...p.text); if (p.ids.length) (acts.at(-1) || (acts[0] = { text: [], ids: [] })).ids.push(...p.ids); } }
+    for (const p of parts) { if (!p.ids.length && others.some(n => p.text[0].toLowerCase().includes(n))) continue; if (p.ids.some(i => kindOf(i) === 'g' || L[i][3] === 'NPCs' && from.get(i)[1] === 'm')) { acts.push({ text: [...lead, ...p.text], ids: p.ids }); lead = []; } else { lead.push(...p.text); if (p.ids.length) (acts.at(-1) || (acts[0] = { text: [], ids: [] })).ids.push(...p.ids); } }
     if (!acts.length) acts.push({ text: [], ids: [] });
     acts.at(-1).text.push(...lead);
     // activities at one spot are one stop
@@ -86,6 +99,7 @@ for (const P of PILOT) {
     merged.forEach((a, k) => stops.push({ f, k, of: merged.length, ...a, spot: spot(a) }));
   }
 
+  if (!stops.length) { report.push(P.name + ': no wiki section speaks of this chapter, left as it is'); continue; }
   // what the wiki sections did not claim: the nearest stop if it is really close, otherwise the sheet's own step stays
   const taken = new Set(stops.flatMap(s => s.ids)), left = new Map();
   const dist = (i, s) => Math.min(px(L[i][1], L[i][2], ...s.spot), ...s.ids.filter(j => L[j][0] === L[i][0]).map(j => px(L[i][1], L[i][2], L[j][1], L[j][2])));
@@ -108,7 +122,7 @@ for (const P of PILOT) {
     const named = one != null && place(one) ? names[0] + ' · ' + place(one) : names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '') : own.length ? base(L[own[0]][4]) : ids.length ? base(L[ids[0]][4]) : null;
     const src = [...new Set(ids.map(i => from.get(i)[0]))].filter(s => /^rm:|^altar:/.test(s.id));
     const whole = !sub && st.of === 1;
-    const s = { id: 'fx:' + st.f.id.replace(/^dlc:/, '').replace(/:shadow:\d+$/, '') + (sub ? ':' + sub : st.of > 1 ? ':' + (st.k + 1) : ''), game: 'dlc', region: chapterOf(st.f), area: title1(st.f.title),
+    const s = { id: 'fx:' + (P.steps ? P.key + '/' + st.f.id.replace(/^base:/, '') : st.f.id.replace(/^dlc:/, '').replace(/:shadow:\d+$/, '')) + (sub ? ':' + sub : st.of > 1 ? ':' + (st.k + 1) : ''), game: GAME, region: regionOf(st.f), area: title1(st.f.title),
       title: whole || !named ? title1(st.f.title) : named, map: MK.maps[L[lead][0]], x: L[lead][1], y: L[lead][2], text, miss: [...new Set(src.map(s => s.miss).filter(Boolean))].join(' ') || null,
       boss: own.some(i => L[i][3] === 'Bosses'), m: [], n: [], imgs: sub ? [] : st.imgs || [], place: !sub && st.k === 0 ? st.f.place : null, card: lead };
     for (const i of ids) { const k = keyOf(i); if (k === 'sell' || k === 'farm') (s[k] ??= []).push(i); else (goal(i) && (k === 'm' || st.f.m.includes(i)) ? s.m : s.n).push(i); }
@@ -119,6 +133,7 @@ for (const P of PILOT) {
     if (!s.text.length && tips.length) { const want = own.map(i => base(L[i][4]).toLowerCase()); s.text = [...new Set(tips.flatMap(x => x.text).filter(p => want.some(n => p.toLowerCase().includes(n))))].slice(0, 6); }
     if (tips.length) s.tips = tips;
     if (!s.text.length) s.text = ids.filter(i => goal(i) && L[i][5]).map(i => base(L[i][4]) + ': ' + L[i][5]);
+    s.was = [...new Set(ids.map(i => from.get(i)[0].id))];   // for saved progress: the steps this stop replaces
     const adv = [...new Set(src.map(x => x.advice).filter(Boolean))]; if (adv.length) s.advice = adv.join(' ');
     const links = src.flatMap(x => x.links || []); if (links.length) s.links = links;
     out.push(s); return s;
@@ -148,10 +163,11 @@ for (const P of PILOT) {
   for (const id of P.keep || []) { const s = steps.find(s => s.id === id); if (s && out.length) s.region = out[0].region; }
   // a step kept whole follows the stop that took the things of the sheet step before it
   const home = new Map(); out.forEach(s => KEYS.forEach(k => (s[k] || []).forEach(i => home.set(i, s)))); const head = [];
-  for (const h of hand) { let host = null;
+  for (const h of hand) { let host = null; if (h === endBoss) continue;
     for (let k = whole.indexOf(h) - 1; k >= 0 && !host; k--) { const p = whole[k]; if (p.hand) continue; const n = new Map(); for (const [i, [s]] of from) if (s === p && home.has(i)) n.set(home.get(i), (n.get(home.get(i)) || 0) + 1); host = [...n].sort((a, b) => b[1] - a[1])[0]?.[0] || null; }
-    h.region = (host || out[0]).region; if (!host) head.push(h); else { if (!tail.has(host)) tail.set(host, []); tail.get(host).push(h); } }
+    if (!P.steps) h.region = (host || out[0]).region; if (!host) head.push(h); else { if (!tail.has(host)) tail.set(host, []); tail.get(host).push(h); } }
   const chapter = [...head]; for (const s of out) { chapter.push(s); chapter.push(...(tail.get(s) || [])); }
+  if (endBoss) chapter.push(endBoss);
   // put it in place of the sheet's chapters; the chapter the wiki walks in between moves with it
   const gone = new Set(whole); let rest = steps.filter(s => !gone.has(s));
   if (P.between) { const mid = rest.filter(s => !s.journey && P.between.sheet.test(s.region)); rest = rest.filter(s => !mid.includes(s)); const at = chapter.findLastIndex(s => s.region === P.between.after); chapter.splice(at + 1, 0, ...mid); }

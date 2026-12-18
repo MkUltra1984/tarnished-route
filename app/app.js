@@ -76,6 +76,8 @@
   // Retiring automatically generated sightings must never infer completion from later ticks.
   const knownIds=new Set(ROUTE.map(s=>s.id));
   const stale=Object.keys(S.st).filter(id=>!knownIds.has(id));
+  // a rebuilt stop knows which earlier steps it was made from ("was"): if you had been through all of them, you have been here
+  if (stale.length) for(const s of ROUTE) if(!S.st[s.id] && s.was && s.was.every(id=>S.st[id])) S.st[s.id]='d';
   for(const id of stale) delete S.st[id];
   S.hist=S.hist.filter(id=>knownIds.has(id));
   if (S.routeV!==ROUTE.length || stale.length) {
@@ -554,8 +556,8 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
       return catalogue(search?'Find gear & items':openCat,search?all:all.filter(m=>m.cat===openCat),()=>{openCat=null; renderCollection();});
     }
     listPage('Collection', count(all) + ' collected',
-      '<button class="group" data-c="@hold"><span>Roundtable Hold</span><span class="meta">Remembrances ›</span></button>'+
-      '<button class="group" data-c="@search"><span>Search all items</span><span class="meta">Missing · By area ›</span></button>'+
+      '<button class="group" data-c="@hold"><span><img src="icons/remembrance.png" alt="">Roundtable Hold</span><span class="meta">Remembrances ›</span></button>'+
+      '<button class="group" data-c="@search"><span><img src="icons/location.png" alt="">Search all items</span><span class="meta">Missing · By area ›</span></button>'+
 cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="group" data-c="${esc(c)}"><span><img src="icons/${MK.cats[c].f}.png" alt="">${esc(c)}</span><span class="meta">${count(l)}</span></button>`; }).join('') +
       (EXTRA.achievements.length ? `<button class="group" data-c="@achievements"><span><img src="icons/trophy.png" alt="">Achievements</span><span class="meta">${doneAll(EXTRA.achievements)} of ${sizeAll(EXTRA.achievements)}</span></button>` : '') +
       (EXTRA.ngplus.length ? `<button class="group" data-c="@ngplus"><span><img src="icons/cycle.png" alt="">New Game Plus</span><span class="meta">${doneAll(EXTRA.ngplus)} of ${sizeAll(EXTRA.ngplus)}</span></button>` : ''));
@@ -643,7 +645,7 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
     if(e.key==='ArrowRight') $('#forward')?.click();
   });
   function render() {
-    $('#tabs').innerHTML = TABS.map(t => `<button class="tab${S.tab === t[0] ? ' on' : ''}" data-t="${t[0]}"><span>${glyph(symbols[t[0]])}${t[1]}</span></button>`).join('');
+    $('#tabs').innerHTML = TABS.map(t => `<button class="tab${S.tab === t[0] ? ' on' : ''}" data-t="${t[0]}"><span><img src="icons/tab-${t[0]}.png" alt="">${t[1]}</span></button>`).join('');
     document.querySelectorAll('.tab').forEach(b => b.onclick = () => { S.tab = b.dataset.t; keptTab = null; save(); render(); $('#pane').scrollTop = 0; });
     refreshCounts = () => {};
     ({ route: renderRoute, bosses: renderBosses, collection: renderCollection, quests: renderQuests, materials: renderMaterials, settings: renderSettings }[S.tab] || renderRoute)();

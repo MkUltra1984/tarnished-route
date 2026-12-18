@@ -379,3 +379,18 @@ Not done: nobody has started the game with it yet. The Gauntlet tab in the app s
   because no wiki stop lies within 160 px, the wiki sections left out, and the paragraphs that only had materials.
 - Checked: npm test, the five browser tests, and every expansion step opened once in the headless browser.
   Not checked: whether the wiki's order inside each chapter is playable (keys, quest states). Base game not rebuilt yet.
+
+## UPDATE 21 (2026-12-18): base game rebuilt wiki-led; painted tab icons back
+- Owner: "painted icons back, then rebuild the base game". Tabs use icons/tab-*.png again; the two new Collection rows
+  have icons. The toolbar buttons (Jump to, Guides, bookmark) keep Astra's line glyphs: there is no painted art for them.
+- Base game (build-journey.mjs, block before the PILOT loop): every run of a sheet chapter stays where it is and keeps
+  its name and its things; inside, the stops and their order come from whichever wiki sections speak of those things.
+  No chapter mapping by hand. Left as they are: Starting Out, Endings, New Game Plus Preparation, the Seluvis detour,
+  Stormveil revisited. Steps moved or rewritten by hand, steps carrying a route note, and the boss a chapter ends with
+  stay whole. 1,156 steps in all (was 1,450); 434 material spots are map references now.
+- Saves: every rebuilt stop lists the earlier steps it replaces ("was"); the app marks a stop visited when all of them
+  were. Simulated saves from the live app (300 and 700 steps done, no ticks) resume in the chapter they were in.
+- Checked: npm test, five browser tests, every one of the 1,156 steps opened once without a page error.
+- Weak spots, same kind as in the expansion: big legacy-dungeon stops (Stormveil has one with 14 objectives), titles
+  from thing names, pictures on the wrong stop of a split section, wiki order inside a chapter not checked for keys
+  and quest states.
