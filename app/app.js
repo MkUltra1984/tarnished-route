@@ -399,6 +399,9 @@
     // what the step is about, and what merely lies close to its path
     const own = new Set(s.m), here = grab.filter(m => own.has(m.i)), onway = grab.filter(m => !own.has(m.i)), got = l => l.filter(m => S.got[m.i]).length, due = l => l.filter(m => !S.skip[m.i] || S.got[m.i]).length;
     const para = s.text.length ? s.text : ['Explore this place and pick up everything listed below.'];
+    // long wiki text: s.show = [from, to) is shown, the paragraphs before and after it are folded, never left out
+    const show = s.show || [0, para.length], paras = l => l.map(p => p.startsWith('## ') ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join('');
+    const fold = (a, b, label) => b > a ? `<details class="guide wfold"><summary>${label} &middot; ${b - a} paragraph${b - a > 1 ? 's' : ''}</summary>${paras(para.slice(a, b))}</details>` : '';
     const back = nearbyLeft(s), openAll = leftOpen().length;
     pane.innerHTML = `
       ${toolbar(s)}<div class="head">
@@ -411,7 +414,7 @@
         ${s.id==='rm:w49-6'||s.id==='rm:d20-64'||s.id==='rm:w15-72'?'<button class="link wide" id="hold">Roundtable checklist ›</button>':''}
         ${s.travel ? `<div class="travel">Nearest grace · <b>${esc(s.travel)}</b></div>` : ''}
         <div class="sechead"><span class="over">Walkthrough</span>${grab.length ? `<button class="link" id="jump">To do &middot; ${grab.length - open} of ${grab.length} &darr;</button>` : ''}</div>
-        <div class="dir">${shot(s.imgs[0], 'lead')}${s.card != null && cardOf(M[s.card]) && cardOf(M[s.card]).img ? `<img class="shot lead cardlead${cardOf(M[s.card]).boss ? '' : ' item'}" data-card="${s.card}" loading="lazy" src="cards/${esc(cardOf(M[s.card]).img)}?v=${CARDS.v || 1}" alt="">` : ''}${para.map(p => p.startsWith('## ') ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join('')}${s.imgs.length > 1 ? `<div class="strip">${s.imgs.slice(1).map(f => shot(f, 'thumb')).join('')}</div>` : ''}</div>
+        <div class="dir">${shot(s.imgs[0], 'lead')}${s.card != null && cardOf(M[s.card]) && cardOf(M[s.card]).img ? `<img class="shot lead cardlead${cardOf(M[s.card]).boss ? '' : ' item'}" data-card="${s.card}" loading="lazy" src="cards/${esc(cardOf(M[s.card]).img)}?v=${CARDS.v || 1}" alt="">` : ''}${fold(0, show[0], 'The way here')}${paras(para.slice(show[0], show[1]))}${fold(show[1], para.length, 'More from the wiki')}${s.imgs.length > 1 ? `<div class="strip">${s.imgs.slice(1).map(f => shot(f, 'thumb')).join('')}</div>` : ''}</div>
         ${s.place && (s.place.walk.length || s.place.notes.length || s.place.img) ? `<div class="over sechead">${esc(s.place.title)} in detail</div><div class="dir">${shot(s.place.img, 'lead')}${s.place.walk.map(p => p.startsWith('## ') ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join('')}${s.place.notes.length ? `<h3>Notes</h3><ul>${s.place.notes.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div>` : ''}
         ${(s.guide || []).map(g => `<details class="guide"><summary>Wiki walkthrough: ${esc(g.title)}</summary><div class="dir">${g.text.map(p => `<p>${esc(p)}</p>`).join('')}</div></details>`).join('')}
         ${(s.tips || []).length ? `<details class="guide"><summary>Completion sheet notes &middot; ${s.tips.length}</summary><div class="dir">${s.tips.map(g => `<h3>${esc(g.title)}</h3>${g.text.map(p => `<p>${esc(p)}</p>`).join('')}`).join('')}</div></details>` : ''}

@@ -429,3 +429,15 @@ Not done: nobody has started the game with it yet. The Gauntlet tab in the app s
 - Reworded: the note on the Endings step (it read as if Ranni's sign came before the Three Fingers).
 - Not found on the saved pages, left as written: "invade Varré before killing Mohg" (harmless order), Gideon's
   dialogue after the expansion, "exhaust Millicent's dialogue without landing on her".
+
+## UPDATE 24 (2026-12-18): no wiki text is dropped by length any more
+- Owner asked whether the 3,000-character limit of UPDATE 22 wipes walkthrough steps. It did: 74 stops lost about
+  111,000 characters, some of it real navigation (Fringefolk Hero's Grave: the two Stonesword Keys, the chariot).
+- The limit is gone. A stop keeps every paragraph of its wiki text. Only the old narrow rule still leaves a paragraph
+  out: base game, a paragraph that names nothing of this chapter but something of another chapter's.
+  (Widening that rule to the section's "nearby" things was tried and dropped: it removed useful paragraphs.)
+- Long text is folded, not cut: a stop with more than 2,200 characters gets "show": [from, to) in route.json, built
+  around the paragraphs that name its things (about 1,500 characters). The app shows those and folds the rest under
+  "The way here · n paragraphs" above and "More from the wiki · n paragraphs" below (details.guide.wfold). 125 stops.
+- Checked: the built text equals an unlimited build paragraph for paragraph; npm test, five browser tests, all 1,423
+  steps opened without a page error; both folds looked at open and closed on a phone-sized screen.

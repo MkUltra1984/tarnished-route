@@ -55,7 +55,7 @@ const KEYS = ['m', 'n', 'sell', 'farm'];
 const CAP = 6;       // a stop with more objectives than this gives those the wiki text does not name back to the sheet's own steps
 const WALKAT = fs.existsSync('data/walk-image-places.json') ? read('data/walk-image-places.json') : {};   // tools/walk-image-places.mjs
 const nrm = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '');
-const LIM = 3000;    // characters of wiki text a stop shows at most around the paragraph that names its objective
+const SHOW = 1500, FOLD = 2200;   // a stop with more wiki text than FOLD characters shows about SHOW of it; the rest is folded, never dropped
 const REACH = 160;   // an objective the wiki text does not place joins a stop only this close to it (map px)
 
 // The base game: every chapter of the sheet stays where it is and keeps its name and its things. Inside, the stops and
@@ -90,19 +90,17 @@ for (const P of PILOT) {
     // paragraphs that name nothing to tick belong to the activity they lead up to (or, at the end, the one before)
     // in the base game a section can serve two chapters: a paragraph about another chapter's things is not shown here
     const others = P.steps ? f.m.filter(i => !from.has(i)).map(i => base(L[i][4]).toLowerCase()).filter(n => n.length > 5) : [];
-    // a stop shows the paragraph that names its objective and what leads up to it, but not pages of it: of a long run of
-    // paragraphs that name nothing, the ones nearest to the objective stay
+    // nothing else is dropped: "core" remembers the paragraphs that name the stop's things, for folding long text in the app
     const acts = [], skipped = []; let lead = [];
-    const fit = (l, room, dir) => { const keep = []; for (const p of dir < 0 ? [...l].reverse() : l) { room -= p.length; if (room < 0 && keep.length + (dir > 0) > 0) break; keep.push(p); } for (const p of l) if (!keep.includes(p)) skipped.push(nrm(p)); return dir < 0 ? keep.reverse() : keep; };
-    for (const p of parts) { if (!p.ids.length && others.some(n => p.text[0].toLowerCase().includes(n))) { skipped.push(nrm(p.text[0])); continue; } if (p.ids.some(i => kindOf(i) === 'g' || L[i][3] === 'NPCs' && from.get(i)[1] === 'm')) { acts.push({ text: [...fit(lead, LIM - p.text.join('').length, -1), ...p.text], ids: p.ids }); lead = []; } else { lead.push(...p.text); if (p.ids.length) (acts.at(-1) || (acts[0] = { text: [], ids: [] })).ids.push(...p.ids); } }
-    if (!acts.length) acts.push({ text: [], ids: [] });
-    acts.at(-1).text.push(...fit(lead, LIM - acts.at(-1).text.join('').length, 1));
+    for (const p of parts) { if (!p.ids.length && others.some(n => p.text[0].toLowerCase().includes(n))) { skipped.push(nrm(p.text[0])); continue; } if (p.ids.some(i => kindOf(i) === 'g' || L[i][3] === 'NPCs' && from.get(i)[1] === 'm')) { acts.push({ text: [...lead, ...p.text], ids: p.ids, core: [...p.text] }); lead = []; } else { lead.push(...p.text); if (p.ids.length) (acts.at(-1) || (acts[0] = { text: [], ids: [], core: [] })).ids.push(...p.ids); } }
+    if (!acts.length) acts.push({ text: [], ids: [], core: [] });
+    acts.at(-1).text.push(...lead);
     // activities at one spot are one stop
     const spot = a => { const g = a.ids.filter(i => kindOf(i) === 'g'), l = g.length ? g : a.ids; return l.length ? [l.reduce((n, i) => n + L[i][1], 0) / l.length, l.reduce((n, i) => n + L[i][2], 0) / l.length] : [f.x, f.y]; };
     const merged = [];
     // ... as long as the stop stays small enough to read: a dungeon is walked paragraph by paragraph
     const size = a => a.ids.filter(i => goal(i) && !['sell', 'farm'].includes(keyOf(i))).length, len = a => a.text.join('').length;
-    for (const a of acts) { const b = merged.at(-1); if (b && px(...spot(a), ...spot(b)) < radius * 0.6 && size(a) + size(b) <= CAP && len(a) + len(b) <= 1500) { b.text.push(...a.text); b.ids.push(...a.ids); } else merged.push(a); }
+    for (const a of acts) { const b = merged.at(-1); if (b && px(...spot(a), ...spot(b)) < radius * 0.6 && size(a) + size(b) <= CAP && len(a) + len(b) <= 1500) { b.text.push(...a.text); b.ids.push(...a.ids); b.core.push(...a.core); } else merged.push(a); }
     merged.forEach(a => a.att = []);   // what the text does not name and only lies nearby
     for (const i of loose) { const [x, y] = [L[i][1], L[i][2]], a = merged.reduce((a, b) => px(x, y, ...spot(a)) <= px(x, y, ...spot(b)) ? a : b); a.ids.push(i); a.att.push(i); }
     // the section's pictures: each goes to the stop that holds the paragraph it sits at on the wiki page (or the next
@@ -144,6 +142,11 @@ for (const P of PILOT) {
     for (const i of ids) { const k = keyOf(i); if (k === 'sell' || k === 'farm') (s[k] ??= []).push(i); else (goal(i) && (k === 'm' || st.f.m.includes(i)) ? s.m : s.n).push(i); }
     if (!s.m.length && s.n.some(goal)) { const g = pick(s.n.filter(goal)); s.m = [g]; s.n = s.n.filter(i => i !== g); }
     if (!s.m.includes(s.card)) { if (s.m.length) s.card = s.m[0]; else delete s.card; }
+    // long wiki text: the paragraphs that name this stop's things show, with what fits around them; "show" = [from, to)
+    if (text.length && text === st.text && text.join('').length > FOLD) { const len = p => p.length; let a = text.findIndex(p => st.core.includes(p)), b = text.findLastIndex(p => st.core.includes(p)); if (a < 0) a = b = 0;
+      let room = SHOW - text.slice(a, b + 1).reduce((n, p) => n + len(p), 0);
+      while (a > 0 && room >= len(text[a - 1])) room -= len(text[--a]); while (b < text.length - 1 && room >= len(text[b + 1])) room -= len(text[++b]);
+      if (a > 0 || b < text.length - 1) s.show = [a, b + 1]; }
     // the sheet's own lines for these things: how exactly to get them
     const tips = src.filter(x => x.text.length).map(x => ({ title: x.title, text: x.text }));
     if (!s.text.length && tips.length) { const want = own.map(i => base(L[i][4]).toLowerCase()); s.text = [...new Set(tips.flatMap(x => x.text).filter(p => want.some(n => p.toLowerCase().includes(n))))].slice(0, 6); }
