@@ -14,8 +14,8 @@ From the repository root, run `python3 -m http.server 3000 --bind 127.0.0.1 --di
 
 ## Notes for contributors and AI assistants
 
-The numbered checklist starts with `app/data/route.json` and `app/data/markers.json`. The browser calls `planJourney` in [app/journey.js](app/journey.js) before displaying the route. Inspect the transformed steps when investigating incorrect objectives. Display numbers can change. Preserve stable IDs and saved marker keys when moving steps.
+The route the app shows is built, not computed in the browser: `node tools/build-journey.mjs` turns the completion sheet's order (`data/route-redmaw.json`, `data/markers-base.json`) into `app/data/route.json` and `app/data/markers.json`. [tools/journey.cjs](tools/journey.cjs) holds the two-journey plan and hand corrections; the `PILOT` list in [tools/build-journey.mjs](tools/build-journey.mjs) names the chapters rebuilt in the wiki walkthrough's order (so far Gravesite Plain). Display numbers can change. Preserve stable IDs and saved marker keys when moving steps.
 
-[tools/test-journey.cjs](tools/test-journey.cjs) checks the same transformation. Add a regression test when fixing a misplaced item. Distance alone cannot verify access across floors, quest stages or locked doors.
+`npm test` checks the built route. Add a regression line there when fixing a misplaced item. Distance alone cannot verify access across floors, quest stages or locked doors.
 
-[tools/guides.py](tools/guides.py) builds the Fextralife reading library separately from the numbered route. The full switch to Fextralife-led routing is planned in [PLAN.md](PLAN.md).
+[tools/guides.py](tools/guides.py) builds the Fextralife reading library. The roadmap is [PLAN.md](PLAN.md); the latest state is the last update in [HANDOFF.md](HANDOFF.md).

@@ -340,3 +340,30 @@ Not done: nobody has started the game with it yet. The Gauntlet tab in the app s
   bosses sheet (the Bosses tab is the wiki's).
 - Tests: test-app, test-fixes, test-drops, test-forget, test-extra (local or live), test-offline (live).
 - Step 1 is 'Character creation' (no objectives; keepsake line rewritten: skip the Fanged Imp Ashes, bought later at step 'Talk to Isolated Merchant (Raya Lucaria)'). Lines about origin/keepsake never match objectives.
+
+## UPDATE 19 (2026-12-18): Tarnished Route 2.0 started (branch rework/2.0, not pushed)
+- A second agent ("GPT Astra") delivered a rework as a bundle: route index (Jump to), browse arrows, bookmarks, DLC right
+  after Mohg, eleven second-journey stops, Roundtable remembrance plan, guides library, collection search, save backup,
+  map layer filter. It is squashed into this branch as the starting point. Its roadmap is PLAN.md; the owner said:
+  use Astra's changes as reference, follow the roadmap, start building.
+- The journey plan no longer runs in the browser. Build order:
+  `node tools/build-route.mjs` -> `node tools/build-route-redmaw.mjs` (writes data/route-redmaw.json and
+  data/markers-base.json) -> `node tools/build-journey.mjs` (writes app/data/route.json, markers.json,
+  data/journey-report.txt). tools/journey.cjs holds Astra's hand corrections (fixed step ids and marker numbers:
+  recheck them whenever the marker list is rebuilt). markers.json has new fields: hold, alias, refs, radius, key.
+  "key" keeps the saved-tick name of the markers the build moves.
+- Reachability rule (journey.cjs, localize): a thing more than 112 px from its step may move to another stop of its
+  own chapter or to a later stop, never to an earlier chapter that only lies close on the map.
+- Roadmap phase 1 pilot, Gravesite Plain (build-journey.mjs, PILOT): the wiki walkthrough's sections give the stops
+  and their order (centre, west, Belurat, east), cut at every paragraph that names something to do; the sheet decides
+  which things belong to the chapter (the wiki-ordered route had pulled in Ellac River and Belurat things from above);
+  every stop holds only what lies within 112 px; the sheet's own lines are kept per stop ("Completion sheet notes").
+  78 sheet steps became 50 stops. To add a chapter, add an entry to PILOT.
+- Known weak spots of the pilot: stop titles are made from the things' names; pictures of a split section are matched
+  to a stop by file name and can sit on the wrong stop; 46 material spots of the chapter became map references;
+  "Golden Hippopotamus" sits in Gravesite Plain (Eastern) because its map pin is there (check in the game).
+- App: a rebuilt route no longer throws a save back to the first new stop; it resumes where the walked stretch ends.
+  Old offline caches are deleted again. Tests: `npm test` (route, with regressions) and the browser tests as before.
+- Still Astra's and not yet reviewed line by line: the Journey 1 / Journey 2 quest advice texts in journey.cjs. They
+  were written by a model, not read from the wiki. Check them against the wiki pages before trusting them.
+- Not decided by the owner: Astra replaced the painted tab icons with line icons.

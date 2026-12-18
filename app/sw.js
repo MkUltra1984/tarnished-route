@@ -1,10 +1,10 @@
 // Offline support with automatic updates.
 // App files and data: always asked from the network first (revalidated, never a stale copy); the cached copy is only used offline.
 // Map tiles, walkthrough pictures and card pictures: served from the cache once seen, because they are large and do not change between app updates.
-const APP = 'tarnished-shell-v4', BIG = 'big-v2';
-const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'journey.js', 'data/guides.json', 'vendor/leaflet.js', 'vendor/leaflet.css', 'fonts/inter.woff2', 'fonts/marcellus.woff2', 'data/route.json', 'data/markers.json', 'data/cards.json', 'data/extra.json', 'tiles/meta.json', 'manifest.webmanifest'];
+const APP = 'tarnished-shell-v5', BIG = 'big-v2';
+const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'data/guides.json', 'vendor/leaflet.js', 'vendor/leaflet.css', 'fonts/inter.woff2', 'fonts/marcellus.woff2', 'data/route.json', 'data/markers.json', 'data/cards.json', 'data/extra.json', 'tiles/meta.json', 'manifest.webmanifest'];
 self.addEventListener('install', e => e.waitUntil(caches.open(APP).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('tarnished-shell-') && n !== APP).map(n => caches.delete(n)))).then(() => self.clients.claim())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== APP && n !== BIG).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;

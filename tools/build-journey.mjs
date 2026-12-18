@@ -1,0 +1,158 @@
+// Builds the route the app shows: app/data/route.json and app/data/markers.json.
+//
+//   node tools/build-route.mjs          wiki map markers, boss drops, the wiki-ordered route (data/route-fextra.json)
+//   node tools/build-route-redmaw.mjs   the completion sheet's order -> data/route-redmaw.json, data/markers-base.json
+//   node tools/build-journey.mjs        this file
+//
+// What happens here, in order:
+//   1. tools/journey.cjs: the two-journey plan (Shadow of the Erdtree right after Mohg, eleven second-journey stops),
+//      the hand corrections, and "local" objectives (nothing listed in a step lies more than 112 map px from it).
+//   2. Chapters rebuilt Fextralife-led (PILOT below): the wiki walkthrough gives the stops and their order, the
+//      completion sheet decides which objectives belong to the chapter, the map says where each one is.
+//   3. The files are written. The app does no route work of its own any more.
+//
+// Saved ticks are named by a marker's position. Markers this build moves keep their old name in markers.json "key".
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { planJourney, radius } = require('./journey.cjs');
+
+const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+const steps = read('data/route-redmaw.json'), MK = read('data/markers-base.json'), FX = read('data/route-fextra.json');
+const L = MK.list, before = L.map(a => a.slice(0, 3).join('_'));
+const report = [];
+
+const refs = planJourney(steps, MK);
+
+// ---------- 2. Fextralife-led chapters ----------
+// PILOT: which chapters of the sheet are replaced, by which sections of the wiki walkthrough, and where they go.
+const PILOT = [{
+  name: 'Gravesite Plain',
+  sheet: /Gravesite Plain/,                       // the sheet's chapters that give up their objectives
+  wiki: /^Gravesite Plain \((Central|Western|Eastern)\)/,   // the wiki walkthrough's sections that become the stops
+  keep: ['arrival:shadow'],                       // steps that stay exactly as they are, in front
+  // the wiki walks Belurat between the western and the eastern plain; the sheet's Belurat chapter moves there
+  between: { after: 'Gravesite Plain (Western)', sheet: /^Belurat, Tower Settlement/ },
+}];
+const px = (ax, ay, bx, by) => 8192 * Math.hypot(ax - bx, ay - by);
+const kindOf = i => MK.cats[L[i][3]].kind;
+const base = t => t.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+-\s+.*$/, '').trim();
+const KEYS = ['m', 'n', 'sell', 'farm'];
+const REACH = 160;   // an objective the wiki text does not place joins a stop only this close to it (map px)
+
+for (const P of PILOT) {
+  const chapterOf = s => s.region.split(' · meeting')[0];
+  const mine = s => !s.journey && s.game === 'dlc' && P.sheet.test(s.region) && !P.keep.includes(s.id);
+  const pool = steps.filter(mine), first = steps.findIndex(mine);
+  const from = new Map();   // marker -> [the sheet's step, which list it was in]
+  for (const s of pool) for (const k of KEYS) for (const i of s[k] || []) from.set(i, [s, k]);
+
+  // the wiki's sections, cut into stops: one paragraph that names something = one activity
+  const stops = [];
+  for (const f of FX.filter(f => P.wiki.test(f.region))) {
+    const claim = [...f.m, ...f.n].filter(i => from.has(i)); if (!claim.length) { report.push(`wiki section without anything of this chapter, left out: ${f.title}`); continue; }
+    const paras = f.text.filter(p => !p.startsWith('## ')), parts = paras.map(p => ({ text: [p], ids: [] })), low = paras.map(p => p.toLowerCase());
+    const loose = [];
+    for (const i of claim) { const n = base(L[i][4]).toLowerCase(); let at = f.m.includes(i) ? low.findIndex((p, k) => p.includes(n) && !parts[k].ids.some(j => base(L[j][4]).toLowerCase() === n)) : -1; if (at < 0 && f.m.includes(i)) at = low.findIndex(p => p.includes(n)); if (at < 0) loose.push(i); else parts[at].ids.push(i); }
+    // paragraphs that name nothing to tick belong to the activity they lead up to (or, at the end, the one before)
+    const acts = []; let lead = [];
+    for (const p of parts) { if (p.ids.some(i => kindOf(i) === 'g' || L[i][3] === 'NPCs' && from.get(i)[1] === 'm')) { acts.push({ text: [...lead, ...p.text], ids: p.ids }); lead = []; } else { lead.push(...p.text); if (p.ids.length) (acts.at(-1) || (acts[0] = { text: [], ids: [] })).ids.push(...p.ids); } }
+    if (!acts.length) acts.push({ text: [], ids: [] });
+    acts.at(-1).text.push(...lead);
+    // activities at one spot are one stop
+    const spot = a => { const g = a.ids.filter(i => kindOf(i) === 'g'), l = g.length ? g : a.ids; return l.length ? [l.reduce((n, i) => n + L[i][1], 0) / l.length, l.reduce((n, i) => n + L[i][2], 0) / l.length] : [f.x, f.y]; };
+    const merged = [];
+    for (const a of acts) { const b = merged.at(-1); if (b && px(...spot(a), ...spot(b)) < radius * 0.6) { b.text.push(...a.text); b.ids.push(...a.ids); } else merged.push(a); }
+    for (const i of loose) { const [x, y] = [L[i][1], L[i][2]]; merged.reduce((a, b) => px(x, y, ...spot(a)) <= px(x, y, ...spot(b)) ? a : b).ids.push(i); }
+    // the section's pictures go to the stop whose text speaks of what the file is named after
+    const words = n => n.toLowerCase().replace(/\.\w+$/, '').split(/[^a-z]+/).filter(w => w.length > 3 && !/^(elden|ring|wiki|guide|visualaid|shadow|erdtree|skip|place|location|walkthrough|sote|eldenring)$/.test(w));
+    merged.forEach(a => a.imgs = []);
+    for (const im of f.imgs || []) { const w = words(im); let best = merged[0], top = 1; for (const a of merged) { const hay = (a.text.join(' ') + ' ' + a.ids.map(i => L[i][4]).join(' ')).toLowerCase(), n = w.filter(x => hay.includes(x)).length; if (n > top) { top = n; best = a; } } best.imgs.push(im); }
+    merged.forEach((a, k) => stops.push({ f, k, of: merged.length, ...a, spot: spot(a) }));
+  }
+
+  // what the wiki sections did not claim: the nearest stop if it is really close, otherwise the sheet's own step stays
+  const taken = new Set(stops.flatMap(s => s.ids)), left = new Map();
+  const dist = (i, s) => Math.min(px(L[i][1], L[i][2], ...s.spot), ...s.ids.filter(j => L[j][0] === L[i][0]).map(j => px(L[i][1], L[i][2], L[j][1], L[j][2])));
+  for (const [i, [s]] of from) { if (taken.has(i)) continue;
+    const near = stops.filter(t => MK.maps[L[i][0]] === t.f.map).reduce((a, b) => !a || dist(i, b) < dist(i, a) ? b : a, null);
+    if (near && dist(i, near) <= REACH) { near.ids.push(i); taken.add(i); } else { if (!left.has(s)) left.set(s, []); left.get(s).push(i); } }
+
+  // build the steps. A stop holds what lies within reach of its main thing; what the same paragraph names further
+  // away becomes a stop of its own right behind it, with the sheet's line for it.
+  const out = [], title1 = s => /[a-z]/.test(s) ? s : s.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()).replace(/\b(The|Of|And|To|A)\b/g, w => w.toLowerCase()).replace(/^./, c => c.toUpperCase());
+  // something to do: an objective, or a person the sheet has you talk to (people are not ticked; the stop keeps the sheet's lines)
+  const keyOf = i => from.get(i)[1], talk = i => L[i][3] === 'NPCs' && keyOf(i) === 'm' && /^rm:/.test(from.get(i)[0].id), goal = i => kindOf(i) === 'g' || talk(i);
+  const pick = l => l.find(i => L[i][3] === 'Bosses' && keyOf(i) === 'm') ?? l.find(i => keyOf(i) === 'm' && L[i][3] !== 'Sites of Grace') ?? l.find(i => !['sell', 'farm'].includes(keyOf(i)) && L[i][3] !== 'Sites of Grace') ?? l[0];
+  const d2 = (i, j) => L[i][0] === L[j][0] ? px(L[i][1], L[i][2], L[j][1], L[j][2]) : Infinity;
+  function make(st, ids, lead, text, sub) {
+    const own = ids.filter(i => goal(i) && !['sell', 'farm'].includes(keyOf(i)));
+    const names = [...new Set([...own.filter(i => L[i][3] === 'Bosses'), ...own.filter(i => L[i][3] !== 'Bosses' && L[i][3] !== 'Sites of Grace')].map(i => (L[i][3] === 'Bosses' ? 'Boss: ' : L[i][3] === 'NPCs' ? 'Talk to ' : '') + base(L[i][4])))];
+    const place = i => { const m = L[i][4].match(/\s+-\s+(.*)$/) || L[i][4].match(/\(([^)]*)\)\s*$/); return m ? m[1] : null; };
+    const one = names.length === 1 && own.filter(i => L[i][3] !== 'Sites of Grace').length === 1 ? own.find(i => L[i][3] !== 'Sites of Grace') : null;
+    const named = one != null && place(one) ? names[0] + ' · ' + place(one) : names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '') : own.length ? base(L[own[0]][4]) : ids.length ? base(L[ids[0]][4]) : null;
+    const src = [...new Set(ids.map(i => from.get(i)[0]))].filter(s => /^rm:|^altar:/.test(s.id));
+    const whole = !sub && st.of === 1;
+    const s = { id: 'fx:' + st.f.id.replace(/^dlc:/, '').replace(/:shadow:\d+$/, '') + (sub ? ':' + sub : st.of > 1 ? ':' + (st.k + 1) : ''), game: 'dlc', region: chapterOf(st.f), area: title1(st.f.title),
+      title: whole || !named ? title1(st.f.title) : named, map: MK.maps[L[lead][0]], x: L[lead][1], y: L[lead][2], text, miss: [...new Set(src.map(s => s.miss).filter(Boolean))].join(' ') || null,
+      boss: own.some(i => L[i][3] === 'Bosses'), m: [], n: [], imgs: sub ? [] : st.imgs || [], place: !sub && st.k === 0 ? st.f.place : null, card: lead };
+    for (const i of ids) { const k = keyOf(i); if (k === 'sell' || k === 'farm') (s[k] ??= []).push(i); else (goal(i) && (k === 'm' || st.f.m.includes(i)) ? s.m : s.n).push(i); }
+    if (!s.m.length && s.n.some(goal)) { const g = pick(s.n.filter(goal)); s.m = [g]; s.n = s.n.filter(i => i !== g); }
+    if (!s.m.includes(s.card)) { if (s.m.length) s.card = s.m[0]; else delete s.card; }
+    // the sheet's own lines for these things: how exactly to get them
+    const tips = src.filter(x => x.text.length).map(x => ({ title: x.title, text: x.text }));
+    if (!s.text.length && tips.length) { const want = own.map(i => base(L[i][4]).toLowerCase()); s.text = [...new Set(tips.flatMap(x => x.text).filter(p => want.some(n => p.toLowerCase().includes(n))))].slice(0, 6); }
+    if (tips.length) s.tips = tips;
+    if (!s.text.length) s.text = ids.filter(i => goal(i) && L[i][5]).map(i => base(L[i][4]) + ': ' + L[i][5]);
+    const adv = [...new Set(src.map(x => x.advice).filter(Boolean))]; if (adv.length) s.advice = adv.join(' ');
+    const links = src.flatMap(x => x.links || []); if (links.length) s.links = links;
+    out.push(s); return s;
+  }
+  for (const st of stops) {
+    const goals = st.ids.filter(goal), rest = st.ids.filter(i => !goal(i));
+    if (!goals.length) { for (const i of rest) refs.push(i); report.push('wiki paragraph with materials only, kept as map references: ' + st.f.title); continue; }
+    // groups of things that lie together, the one with the stop's main thing first
+    const lead = pick(goals), groups = [[lead]];
+    for (const i of goals) { if (i === lead) continue; const g = groups.find(g => d2(i, g[0]) <= radius); if (g) g.push(i); else groups.push([i]); }
+    for (const i of rest) { const g = groups.find(g => d2(i, g[0]) <= radius); if (g) g.push(i); else refs.push(i); }
+    groups.forEach((g, k) => { const head = k ? pick(g.filter(goal)) : lead; if (k && head !== g[0]) { g.splice(g.indexOf(head), 1); g.unshift(head); }
+      const fit = g.filter(i => d2(i, head) <= radius), over = g.filter(i => !fit.includes(i));
+      make(st, fit, head, k ? [] : st.text, k ? L[head].slice(0, 5).join('|') : null);
+      for (const i of over) if (goal(i)) make(st, [i], i, [], L[i].slice(0, 5).join('|')); else refs.push(i); });
+  }
+  // the sheet's steps that keep something: after the stop nearest to them, in the sheet's order
+  const tail = new Map();
+  for (const [s, ids] of left) {
+    for (const k of KEYS) if (s[k]) s[k] = s[k].filter(i => ids.includes(i));
+    if (!s.m.length && s.n.some(i => kindOf(i) === 'g')) { const g = s.n.find(i => kindOf(i) === 'g'); s.m = [g]; s.n = s.n.filter(i => i !== g); }
+    if (!s.m.includes(s.card)) { if (s.m.length) s.card = s.m[0]; else delete s.card; }
+    if (s.m.length) Object.assign(s, { x: L[s.m[0]][1], y: L[s.m[0]][2] });
+    const host = out.filter(t => t.map === s.map).reduce((a, b) => !a || px(s.x, s.y, b.x, b.y) < px(s.x, s.y, a.x, a.y) ? b : a, null) || out.at(-1);
+    s.region = host.region; if (!tail.has(host)) tail.set(host, []); tail.get(host).push(s);
+    report.push(`kept from the sheet (no wiki stop within ${REACH} px): ${s.title} [${ids.map(i => L[i][4]).join(', ')}] -> after "${host.title}"`);
+  }
+  for (const id of P.keep) { const s = steps.find(s => s.id === id); if (s && out.length) s.region = out[0].region; }
+  const chapter = []; for (const s of out) { chapter.push(s); chapter.push(...(tail.get(s) || [])); }
+  // put it in place of the sheet's chapters; the chapter the wiki walks in between moves with it
+  const gone = new Set(pool); let rest = steps.filter(s => !gone.has(s));
+  if (P.between) { const mid = rest.filter(s => !s.journey && P.between.sheet.test(s.region)); rest = rest.filter(s => !mid.includes(s)); const at = chapter.findLastIndex(s => s.region === P.between.after); chapter.splice(at + 1, 0, ...mid); }
+  const at = rest.indexOf(steps.slice(0, first).reverse().find(s => rest.includes(s))) + 1;
+  steps.length = 0; steps.push(...rest.slice(0, at), ...chapter, ...rest.slice(at));
+  report.unshift(`${P.name}: ${pool.length} sheet steps -> ${out.length} wiki-led stops + ${left.size} kept sheet steps; ${from.size} things, ${[...from.keys()].filter(i => kindOf(i) === 'g').length} objectives`);
+}
+
+// nearest grace for a stop far from the one before (the same rule journey.cjs uses, for the rebuilt chapters)
+const graces = L.flatMap((a, i) => a[3] === 'Sites of Grace' ? [i] : []);
+steps.forEach((s, k) => { const p = steps[k - 1]; delete s.travel; if (!p || (s.map === p.map && px(s.x, s.y, p.x, p.y) <= 320)) return;
+  const near = graces.filter(i => MK.maps[L[i][0]] === s.map).reduce((a, b) => a == null || px(s.x, s.y, L[b][1], L[b][2]) < px(s.x, s.y, L[a][1], L[a][2]) ? b : a, null);
+  if (near != null && px(s.x, s.y, L[near][1], L[near][2]) < 410) s.travel = L[near][4]; });
+
+// ---------- 3. write ----------
+const ids = new Set(); for (const s of steps) { if (ids.has(s.id)) throw Error('step id twice: ' + s.id); ids.add(s.id); }
+MK.key = {}; L.forEach((a, i) => { if (a.slice(0, 3).join('_') !== before[i]) MK.key[i] = before[i]; });
+MK.refs = refs; MK.radius = radius;
+fs.writeFileSync('app/data/route.json', JSON.stringify(steps));
+fs.writeFileSync('app/data/markers.json', JSON.stringify(MK));
+fs.writeFileSync('data/journey-report.txt', report.join('\n') + '\n');
+console.log(steps.length, 'steps |', Object.keys(MK.key).length, 'markers moved (old save names kept) |', refs.length, 'map references');
+console.log(report.slice(0, 40).join('\n'));

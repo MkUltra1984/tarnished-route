@@ -10,9 +10,9 @@
     $('#pane').innerHTML='<p>Route data unavailable. Reconnect and reload.</p>';
     return;
   }
-  const savePositions=MK.list.map(a=>a.slice(0,3));
-  const previousIds=new Set(ROUTE.map(s=>s.id));
-  planJourney(ROUTE,MK);
+  // The route is put together by tools/build-journey.mjs; the app only shows it.
+  MK.hold ||= []; MK.alias ||= {}; MK.key ||= {};
+  const radius = MK.radius || 112;
   const MAPNAME = { overland: 'The Lands Between', underground: 'Underground', ashen: 'Leyndell, Ashen Capital', shadow: 'Realm of Shadow' };
   const TABS = [['route', 'Route'], ['bosses', 'Bosses'], ['collection', 'Collection'], ['quests', 'Quests'], ['materials', 'Materials'], ['settings', 'Settings']];
   const M = MK.list.map((a, i) => ({ i, src: a[7], map: MK.hold.includes(i)?null:MK.maps[a[0]], x: a[1], y: a[2], cat: a[3], title: a[4], desc: a[5], f: MK.cats[a[3]].f, label: MK.cats[a[3]].label, kind: MK.cats[a[3]].kind }));
@@ -41,7 +41,8 @@
   const S = Object.assign({ st: {}, got: {}, hist: [], size: 18, extras: false, all: false, tab: 'route' }, JSON.parse(localStorage.getItem(KEY) || '{}'));
   // Ticks are saved under a name that does not move when the marker list is rebuilt: map, position, kind and name.
   // (gotV 3. gotV 2 had map and position only, which two things at one spot shared; without gotV: by number.)
-  const originalSpot = new Map(MK.list.map((a,i)=>[a,savePositions[i].join('_')]));
+  // a marker the route build moved keeps the name it was saved under (markers.json "key")
+  const originalSpot = new Map(MK.list.map((a,i)=>[a,MK.key[i] || a.slice(0,3).join('_')]));
   const spotKey = a=>originalSpot.get(a), tickKey = a=>spotKey(a)+'_'+a[3]+'_'+a[4];
   const giveStart = () => { M.forEach(m => { if (m.src === 'start') S.got[m.i] = 1; }); S.startGiven = 1; };
   S.skip = S.skip || {}; S.chk = S.chk || {};   // chk: ticks of the checklists that are not on the map (questlines, achievements, New Game Plus), by the sheet's own line id
@@ -74,10 +75,19 @@
   const extraOf = s => [...new Set([...s.m, ...s.n])].map(i => M[i]).filter(m => m.kind === 'x');
   // Retiring automatically generated sightings must never infer completion from later ticks.
   const knownIds=new Set(ROUTE.map(s=>s.id));
-  for(const id of Object.keys(S.st)) if(!knownIds.has(id)&&previousIds.has(id)) delete S.st[id];
+  const stale=Object.keys(S.st).filter(id=>!knownIds.has(id));
+  for(const id of stale) delete S.st[id];
   S.hist=S.hist.filter(id=>knownIds.has(id));
-  if (S.routeV!==ROUTE.length) {
+  if (S.routeV!==ROUTE.length || stale.length) {
+    const had=Object.keys(S.st).length+stale.length>0;
     for(const s of ROUTE) if(S.st[s.id]) S.st[s.id]=grabOf(s).some(m=>!S.got[m.i]&&!S.skip[m.i])?'l':'d';
+    // The route was rebuilt. Stops that are new but whose things are all ticked are done; and you carry on where
+    // you were (the end of the stretch you have walked; a few stops the rebuild moved far ahead do not count),
+    // not at the first stop the rebuild added. New stops behind you wait under Jump to > Unfinished.
+    if (had) {
+      for(const s of ROUTE) if(!S.st[s.id]) { const g=grabOf(s); if(g.length && g.every(m=>S.got[m.i]||S.skip[m.i])) S.st[s.id]='d'; }
+      if (!ROUTE.some(s=>s.id===S.cursor)) { let last=-1, seen=0; ROUTE.forEach((s,k)=>{ if(!S.st[s.id]) return; seen++; if(seen>=0.85*(k+1)) last=k; }); const next=ROUTE.find((s,k)=>k>last && !S.st[s.id]); if(next) S.cursor=next.id; }
+    }
     S.routeV=ROUTE.length; save();
   }
 
@@ -393,7 +403,7 @@
         <div class="steprow"><span class="over gold">Step ${pos} of ${total}${s.journey===2?' · NG+':''}</span><span style="display:flex;align-items:center">${openAll ? `<button class="chip" id="openb">${openAll} open</button>` : ''}<span class="meta">${Math.round(dn / total * 100)}%</span></span></div>
         <div class="bar"><i style="width:${dn / total * 100}%"></i></div>
         <h1 class="title">${esc(s.title)}</h1>
-        ${s.region ? `<div class="reg">${esc(s.region)}</div>` : ''}
+        ${s.region ? `<div class="reg">${esc(s.region)}${s.area && s.area!==s.title && s.area!==s.region ? ' &middot; '+esc(s.area) : ''}</div>` : ''}
         </div><div class="body">
         ${s.advice ? `<aside><strong>${s.journey===2?'Journey 2':'Route note'}</strong>${esc(s.advice)}</aside>` : ''}
         ${s.id==='rm:w49-6'||s.id==='rm:d20-64'||s.id==='rm:w15-72'?'<button class="link wide" id="hold">Roundtable checklist ›</button>':''}
@@ -402,6 +412,7 @@
         <div class="dir">${shot(s.imgs[0], 'lead')}${s.card != null && cardOf(M[s.card]) && cardOf(M[s.card]).img ? `<img class="shot lead cardlead${cardOf(M[s.card]).boss ? '' : ' item'}" data-card="${s.card}" loading="lazy" src="cards/${esc(cardOf(M[s.card]).img)}?v=${CARDS.v || 1}" alt="">` : ''}${para.map(p => p.startsWith('## ') ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join('')}${s.imgs.length > 1 ? `<div class="strip">${s.imgs.slice(1).map(f => shot(f, 'thumb')).join('')}</div>` : ''}</div>
         ${s.place && (s.place.walk.length || s.place.notes.length || s.place.img) ? `<div class="over sechead">${esc(s.place.title)} in detail</div><div class="dir">${shot(s.place.img, 'lead')}${s.place.walk.map(p => p.startsWith('## ') ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join('')}${s.place.notes.length ? `<h3>Notes</h3><ul>${s.place.notes.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div>` : ''}
         ${(s.guide || []).map(g => `<details class="guide"><summary>Wiki walkthrough: ${esc(g.title)}</summary><div class="dir">${g.text.map(p => `<p>${esc(p)}</p>`).join('')}</div></details>`).join('')}
+        ${(s.tips || []).length ? `<details class="guide"><summary>Completion sheet notes &middot; ${s.tips.length}</summary><div class="dir">${s.tips.map(g => `<h3>${esc(g.title)}</h3>${g.text.map(p => `<p>${esc(p)}</p>`).join('')}`).join('')}</div></details>` : ''}
         ${(s.links || []).length ? `<div class="steplinks">${s.links.map(l => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.t)} &rsaquo;</a>`).join('')}</div>` : ''}
         ${s.miss ? `<div class="miss"><b>Missable:</b> ${esc(s.miss)}</div>` : ''}
         ${grab.length ? `<div class="sechead" id="todo"><span class="over">Here &middot; ${got(here)} of ${due(here)}</span>${grab.length > 1 ? `<button class="link" id="allb">${open ? 'Tick all' : 'Untick all'}</button>` : ''}</div>

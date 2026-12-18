@@ -382,9 +382,9 @@ for (const l of meet.values()) { const u = [...new Set(l)]; if (u.length > 1) u.
 
 for (const s of steps) delete s.lines;
 const ids = new Set(); for (const s of steps) { while (ids.has(s.id)) s.id += '+'; ids.add(s.id); s.x = +s.x.toFixed(5); s.y = +s.y.toFixed(5); }
-fs.writeFileSync('app/data/route.json', JSON.stringify(steps));
+fs.writeFileSync('data/route-redmaw.json', JSON.stringify(steps));   // the sheet's order; tools/build-journey.mjs turns it into app/data/route.json
 MK.cats['Sites of Grace'].kind = 'g';   // the app lists every site of grace to be ticked
-fs.writeFileSync('app/data/markers.json', JSON.stringify(MK));
+fs.writeFileSync('app/data/markers.json', JSON.stringify(MK)); fs.writeFileSync('data/markers-base.json', JSON.stringify(MK));   // run node tools/build-journey.mjs next
 console.log('things from the complete lists:', listOnly, '| given a step by a line of the walkthrough:', fromLists, '| sold by a merchant met in a step:', sold, '| sold by a merchant without a step:', soldNoStep, '| still without a place:', L.filter(m => m[0] < 0).length);
 console.log('objectives added from the sheet (no marker on the wiki map):', added, '| sites of grace named by a step:', steps.reduce((n, st) => n + st.m.filter(i => L[i][3] === 'Sites of Grace').length, 0), 'of', L.filter(m => m[3] === 'Sites of Grace').length);
 

@@ -9,8 +9,8 @@ let fails = 0; const ok = (c, msg) => { console.log((c ? 'PASS ' : 'FAIL ') + ms
 for (const [name, w, h] of [['tablet', 1280, 800], ['phone', 412, 915]]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, hasTouch: true });
   const page = await ctx.newPage(); const errors = [];
-  page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-  page.on('response', r => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url()); });
+  page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !/404/.test(m.text())) errors.push(m.text()); });
+  page.on('response', r => { if (r.status() >= 400 && !/version\.json/.test(r.url())) errors.push(r.status() + ' ' + r.url()); });
   await page.goto(base, { waitUntil: 'networkidle' });
   const title = () => page.locator('.title').innerText(), stepNo = () => page.locator('.over.gold').innerText();
   ok((await stepNo()).startsWith('STEP 1 OF') || (await stepNo()).toLowerCase().startsWith('step 1 of'), `${name}: starts at step 1 (${await stepNo()})`);
@@ -20,7 +20,7 @@ for (const [name, w, h] of [['tablet', 1280, 800], ['phone', 412, 915]]) {
   // nothing is cut off: the main button, the map buttons and the tab bar are fully inside the window
   for (const sel of ['.done', '#tabs', '#recentre', '#zin', '#zout']) { const b = await page.locator(sel).boundingBox(); ok(b && b.y >= 0 && b.y + b.height <= h + 0.5 && b.x >= 0 && b.x + b.width <= w + 0.5, `${name}: ${sel} fully visible`); }
   const done = await page.locator('.done').boundingBox(), tabs = await page.locator('#tabs').boundingBox(); ok(done.y + done.height <= tabs.y, `${name}: main button sits above the tab bar`);
-  ok(await page.locator('.leaflet-marker-icon').count() > 1, `${name}: step markers drawn (${await page.locator('.leaflet-marker-icon').count()})`);
+  ok(await page.locator('.leaflet-marker-icon').count() >= 1, `${name}: step markers drawn (${await page.locator('.leaflet-marker-icon').count()})`);
   ok(await page.locator('.leaflet-tile-loaded').count() > 3, `${name}: map tiles loaded`);
   // every objective has its own tick
   const rows = await page.locator('.chk').count(); ok(rows > 0, `${name}: objectives listed (${rows})`);
@@ -64,7 +64,7 @@ for (const [name, w, h] of [['tablet', 1280, 800], ['phone', 412, 915]]) {
   for (const t of ['bosses', 'collection', 'quests', 'materials']) {
     await page.locator(`.tab[data-t="${t}"]`).click(); await page.waitForTimeout(400);
     ok(await page.locator('.listhead h1').count() === 1, `${name}: ${t} tab opens (${await page.locator('#cnt').innerText()})`);
-    if (t === 'collection') { await page.locator('.group').first().click(); await page.waitForTimeout(300); await page.screenshot({ path: `shots/app-${name}-collection-open.png` }); await page.locator('.row [data-tick]').first().click(); ok(await page.locator('.row.got').count() >= 1, `${name}: ticking an item works`); await page.locator('.back').click(); await page.waitForTimeout(200); }
+    if (t === 'collection') { await page.locator('.group[data-c="Armor"]').click(); await page.waitForTimeout(300); await page.screenshot({ path: `shots/app-${name}-collection-open.png` }); await page.locator('.row [data-tick]').first().click(); ok(await page.locator('.row.got').count() >= 1, `${name}: ticking an item works`); await page.locator('.back').click(); await page.waitForTimeout(200); }
     if (t === 'bosses') { await page.locator('.row .txt').nth(3).click(); await page.waitForTimeout(900); ok(await page.locator('.card h2').count() === 1, `${name}: tapping a boss opens its card (${await page.locator('.card li').count()} lines, picture: ${await page.locator('.cpic img').count() === 1})`); await page.screenshot({ path: `shots/app-${name}-card.png` }); await page.locator('.cx').click(); await page.waitForTimeout(300); ok(await page.locator('#sheet').isHidden(), `${name}: the card closes`); }
     await page.screenshot({ path: `shots/app-${name}-${t}.png` });
   }

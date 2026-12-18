@@ -306,6 +306,12 @@ function localize(steps, MK, references) {
   // Prefer the same chapter. Create an explicit stop if no local match exists.
   const insertions = new Map();
   const stops = [...steps];
+  // Reachability: the sheet's own order is the only evidence that a thing can be reached at a point of the route.
+  // A thing may move to another stop of its own chapter, or to a later stop, never to an earlier chapter that
+  // merely lies close on the map (Moonlight Altar is not reachable from South Liurnia).
+  const order = new Map(steps.map((x,k)=>[x,k])), hostOf = new Map();
+  const rank = t => order.get(hostOf.get(t) || t);
+  const allowed = (t,s) => t.region===s.region || rank(t)>=rank(s);
   for (const {i,s,key} of remote) {
     const a = rows[i];
     if (key==='m') {
@@ -318,7 +324,7 @@ function localize(steps, MK, references) {
     let best=Infinity, nearby=Infinity;
     let closest, local;
     for (const t of stops) {
-      if ((t.journey||1)!==(s.journey||1)) continue;
+      if ((t.journey||1)!==(s.journey||1) || !allowed(t,s)) continue;
       const d=distance(t,i), score=d+(t.region===s.region?0:32);
       if (!t.local && score<best) { closest=t; best=score; }
       if (d<=radius && score<nearby) { local=t; nearby=score; }
@@ -338,6 +344,7 @@ function localize(steps, MK, references) {
     }
     if (!insertions.has(parent)) insertions.set(parent,[]);
     insertions.get(parent).push(t);
+    hostOf.set(t, hostOf.get(parent) || parent);
     stops.push(t);
   }
   for (const [parent,children] of [...insertions].reverse()) {
