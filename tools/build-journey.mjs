@@ -24,6 +24,11 @@ const L = MK.list, before = L.map(a => a.slice(0, 3).join('_'));
 const report = [];
 
 const refs = planJourney(steps, MK);
+// what the map's own line calls a chance drop is something to farm, not a pickup (found by tools/reconcile.mjs)
+{ let n = 0; for (const s of steps) { if (s.journey) continue; for (const k of ['m', 'n']) for (const i of [...s[k]]) if (MK.cats[L[i][3]].kind === 'g' && /\b(chance to drop|may drop this|chance of dropping)\b/i.test(L[i][5] || '') && !/boss|invader/i.test(L[i][5])) { s[k] = s[k].filter(j => j !== i); (s.farm ??= []).push(i); n++; }
+    if (!s.m.length && s.n.some(i => MK.cats[L[i][3]].kind === 'g')) { const g = s.n.find(i => MK.cats[L[i][3]].kind === 'g'); s.m = [g]; s.n = s.n.filter(i => i !== g); }
+    if (s.card != null && !s.m.includes(s.card)) { if (s.m.length) s.card = s.m[0]; else delete s.card; } }
+  report.push(n + ' chance drops listed as pickups are now things to farm'); }
 
 // ---------- 2. Fextralife-led chapters ----------
 // PILOT: which chapters of the sheet are replaced, by which sections of the wiki walkthrough, and where they go.
@@ -230,6 +235,26 @@ for (const P of PILOT) {
   steps.length = 0; steps.push(...rest.slice(0, at), ...chapter, ...rest.slice(at));
   report.unshift(`${P.name}: ${whole.length} sheet steps -> ${out.length} wiki-led stops + ${left.size} kept sheet steps + ${hand.length} hand-placed${split ? `, ${split} oversized stops split` : ''}; ${from.size} things, ${[...from.keys()].filter(i => kindOf(i) === 'g').length} objectives`);
 }
+
+// ---------- 2b. a boss's reward never comes before the boss ----------
+// data/gates-auto.json (tools/reconcile.mjs) holds every "after defeating <boss>" the wiki states for a thing. Where the
+// route had the thing a few stops before that boss, it goes into the boss's stop if it lies there, otherwise into a
+// stop of its own right behind the boss. Far apart (another chapter) only when the thing's own map line names a boss there is one of; the rest stays in the reconcile report.
+if (fs.existsSync('data/gates-auto.json')) { let moved = 0; const holds = (s, i) => KEYS.find(k => (s[k] || []).includes(i));
+  for (const g of read('data/gates-auto.json')) { if (/\bor\b/.test(g.source)) continue;
+    const s = steps.find(s => holds(s, g.marker)), b = steps.find(s => holds(s, g.afterMarker)); if (!s || !b) continue;
+    const si = steps.indexOf(s), bi = steps.indexOf(b); if (si >= bi || bi - si > 40 && !(g.certain && g.own) || s.journey || b.journey || s.game !== b.game) continue;
+    const i = g.marker, key = holds(s, i); s[key] = s[key].filter(j => j !== i);
+    if (!s.m.length && s.n.some(j => kindOf(j) === 'g')) { const h = s.n.find(j => kindOf(j) === 'g'); s.m = [h]; s.n = s.n.filter(j => j !== h); }
+    if (s.card === i) { if (s.m.length) s.card = s.m[0]; else delete s.card; }
+    const empty = !KEYS.some(k => (s[k] || []).some(j => kindOf(j) === 'g')) && /^fx:/.test(s.id);
+    if (MK.maps[L[i][0]] === b.map && px(L[i][1], L[i][2], b.x, b.y) <= radius) { (key === 'm' ? b.n : b[key] ??= []).push(i); if (empty) b.was = [...new Set([...(b.was || []), ...(s.was || [s.id])])]; }
+    else { let at = bi + 1; while (steps[at] && /^after:/.test(steps[at].id) && steps[at].after === b.id) at++;
+      steps.splice(at, 0, { id: 'after:' + L[i].slice(0, 5).join('|'), game: b.game, region: b.region, area: b.area, title: base(L[i][4]), map: MK.maps[L[i][0]], x: L[i][1], y: L[i][2], text: L[i][5] ? [L[i][5]] : [], miss: null, boss: false, m: [i], n: [], imgs: [], place: null, card: i, was: s.was || [s.id], after: b.id }); }
+    if (empty) { for (const k of KEYS) for (const j of s[k] || []) refs.push(j); steps.splice(steps.indexOf(s), 1); }
+    moved++; }
+  for (const s of steps) delete s.after;
+  report.push(`${moved} rewards moved behind the boss the wiki says they come after`); }
 
 // nearest grace for a stop far from the one before (the same rule journey.cjs uses, for the rebuilt chapters)
 const graces = L.flatMap((a, i) => a[3] === 'Sites of Grace' ? [i] : []);

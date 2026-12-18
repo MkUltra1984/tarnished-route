@@ -1,0 +1,732 @@
+[
+ {
+  "thing": "Banished Knight Engvall Ashes",
+  "cat": "Spirit Ashes",
+  "marker": 2463,
+  "after": "Grave Warden Duelist (Limgrave)",
+  "afterMarker": 2474,
+  "certain": false,
+  "own": false,
+  "source": "after defeating the Grave Warden Duelist"
+ },
+ {
+  "thing": "Deathroot - Summonwater Village",
+  "cat": "Key Items",
+  "marker": 2319,
+  "after": "Tibia Mariner (Limgrave)",
+  "afterMarker": 2336,
+  "certain": false,
+  "own": true,
+  "source": "upon defeating the Tibia Mariner "
+ },
+ {
+  "thing": "Viridian Amber Medallion",
+  "cat": "Talismans",
+  "marker": 3000,
+  "after": "Miranda the Blighted Bloom",
+  "afterMarker": 3009,
+  "certain": false,
+  "own": false,
+  "source": "after defeating the boss, Miranda the Blighted Bloom"
+ },
+ {
+  "thing": "Prince of Death's Pustule",
+  "cat": "Talismans",
+  "marker": 2458,
+  "after": "Ulcerated Tree Spirit - Stormveil Castle",
+  "afterMarker": 2446,
+  "certain": false,
+  "own": true,
+  "source": "after defeating the Ulcerated Tree Spirit "
+ },
+ {
+  "thing": "Rogier's Rapier",
+  "cat": "Weapons",
+  "marker": 5148,
+  "after": "Godrick the Grafted",
+  "afterMarker": 2282,
+  "certain": true,
+  "own": false,
+  "source": "after defeating Godrick the Grafted"
+ },
+ {
+  "thing": "Ash of War: Glintblade Phalanx",
+  "cat": "Ashes of War",
+  "marker": 5761,
+  "after": "Godrick the Grafted",
+  "afterMarker": 2282,
+  "certain": true,
+  "own": false,
+  "source": "After defeating Godrick the Grafted in Stormveil Castle, Rogier can be found in Roundtable Hold,"
+ },
+ {
+  "thing": "Cerulean Amber Medallion",
+  "cat": "Talismans",
+  "marker": 2033,
+  "after": "Bloodhound Knight",
+  "afterMarker": 2024,
+  "certain": true,
+  "own": false,
+  "source": "After defeating the Bloodhound Knight"
+ },
+ {
+  "thing": "Haligtree Secret Medallion (Right)",
+  "cat": "Key Items",
+  "marker": 1975,
+  "after": "Commander Niall",
+  "afterMarker": 95,
+  "certain": true,
+  "own": false,
+  "source": "after defeating Commander Niall"
+ },
+ {
+  "thing": "Memory Stone - Raya Lucaria Academy",
+  "cat": "Key Items",
+  "marker": 1743,
+  "after": "Red Wolf of Radagon",
+  "afterMarker": 1751,
+  "certain": true,
+  "own": true,
+  "source": "upon defeating Red Wolf of Radagon "
+ },
+ {
+  "thing": "Moonveil",
+  "cat": "Weapons",
+  "marker": 2301,
+  "after": "Magma Wyrm (Gael Tunnel)",
+  "afterMarker": 2316,
+  "certain": false,
+  "own": false,
+  "source": "upon defeating the Magma Wyrm located in Gael Tunnel - Caelid"
+ },
+ {
+  "thing": "Ruins Greatsword",
+  "cat": "Weapons",
+  "marker": 2783,
+  "after": "Starscourge Radahn",
+  "afterMarker": 2622,
+  "certain": true,
+  "own": false,
+  "source": "after defeating Starscourge Radahn and exhausting Witch-Hunter Jerren's subsequent dialogue"
+ },
+ {
+  "thing": "Mending Rune of the Death-Prince",
+  "cat": "Key Items",
+  "marker": 3142,
+  "after": "Lichdragon Fortissax",
+  "afterMarker": 3145,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Lichdragon Fortissax"
+ },
+ {
+  "thing": "Remembrance of the Lichdragon",
+  "cat": "Key Items",
+  "marker": 3143,
+  "after": "Lichdragon Fortissax",
+  "afterMarker": 3145,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Lichdragon Fortissax"
+ },
+ {
+  "thing": "Radiant Baldachin's Blessing",
+  "cat": "Key Items",
+  "marker": 5886,
+  "after": "Fia's Champions",
+  "afterMarker": 3144,
+  "certain": true,
+  "own": false,
+  "source": "after defeating Fia's champions"
+ },
+ {
+  "thing": "Alabaster Lord's Sword",
+  "cat": "Weapons",
+  "marker": 3352,
+  "after": "Alabaster Lord",
+  "afterMarker": 1230,
+  "certain": true,
+  "own": false,
+  "source": "upon killing Alabaster Lord in the Lake of Rot"
+ },
+ {
+  "thing": "Ritual Sword Talisman",
+  "cat": "Talismans",
+  "marker": 991,
+  "after": "Demi-Human Queen Gilika",
+  "afterMarker": 972,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Demi-Human Queen Gilika"
+ },
+ {
+  "thing": "Serpent's Amnion",
+  "cat": "Key Items",
+  "marker": 742,
+  "after": "Godskin Noble(Volcano Manor)",
+  "afterMarker": 716,
+  "certain": false,
+  "own": true,
+  "source": "after defeating the Godskin Noble Boss in Volcano Manor "
+ },
+ {
+  "thing": "Viridian Amber Medallion +1",
+  "cat": "Talismans",
+  "marker": 789,
+  "after": "Miranda the Blighted Bloom (Perfumer's Grotto)",
+  "afterMarker": 995,
+  "certain": false,
+  "own": false,
+  "source": "after defeating the boss, Miranda the Blighted Bloom"
+ },
+ {
+  "thing": "Bolt of Gransax",
+  "cat": "Weapons",
+  "marker": 1163,
+  "after": "Godfrey, First Elden Lord (Golden Shade)",
+  "afterMarker": 1256,
+  "certain": false,
+  "own": true,
+  "source": "after beating Godfrey, First Elden Lord"
+ },
+ {
+  "thing": "Talisman Pouch (Godfrey)",
+  "cat": "Key Items",
+  "marker": 1251,
+  "after": "Morgott, The Omen King",
+  "afterMarker": 1262,
+  "certain": true,
+  "own": false,
+  "source": "Upon defeating Margit, The Fell Omen in Stormhill  Video Locationor Morgott, the Omen King in L"
+ },
+ {
+  "thing": "Talisman Pouch (Godfrey)",
+  "cat": "Key Items",
+  "marker": 1251,
+  "after": "Godfrey, First Elden Lord (Golden Shade)",
+  "afterMarker": 1256,
+  "certain": false,
+  "own": false,
+  "source": "Upon defeating Godfrey, First Elden Lord "
+ },
+ {
+  "thing": "Rold Medallion",
+  "cat": "Key Items",
+  "marker": 1242,
+  "after": "Morgott, The Omen King",
+  "afterMarker": 1262,
+  "certain": true,
+  "own": true,
+  "source": "once you defeat Morgott, The Omen King "
+ },
+ {
+  "thing": "Note: Miquella's Needle",
+  "cat": "Key Items",
+  "marker": 5830,
+  "after": "Mohg, the Omen",
+  "afterMarker": 1037,
+  "certain": true,
+  "own": false,
+  "source": "after defeating Mohg, the Omen, attack the altar at the front of the boss room"
+ },
+ {
+  "thing": "Consort's Set",
+  "cat": "Armor",
+  "marker": 592,
+  "after": "Rykard, Lord of Blasphemy",
+  "afterMarker": 597,
+  "certain": true,
+  "own": true,
+  "source": "After defeating Rykard, Lord of Blasphemy , speak with Tanith then go back to Rykard's body"
+ },
+ {
+  "thing": "Dancer's Castanets",
+  "cat": "Key Items",
+  "marker": 353,
+  "after": "Rykard, Lord of Blasphemy",
+  "afterMarker": 597,
+  "certain": true,
+  "own": true,
+  "source": "after killing Rykard, Lord of Blasphemy and talking to him in Volcano Manor "
+ },
+ {
+  "thing": "Eye Surcoat",
+  "cat": "Armor",
+  "marker": 605,
+  "after": "Rykard, Lord of Blasphemy",
+  "afterMarker": 597,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Rykard, Lord of Blasphemy "
+ },
+ {
+  "thing": "Aspect of the Crucible: Breath",
+  "cat": "Spells",
+  "marker": 582,
+  "after": "Rykard, Lord of Blasphemy",
+  "afterMarker": 597,
+  "certain": true,
+  "own": true,
+  "source": "After defeating Rykard, Lord of Blasphemy , speak with Tanith then go back to Rykard's body"
+ },
+ {
+  "thing": "Deathroot - Giants' Mountaintop Catacombs",
+  "cat": "Key Items",
+  "marker": 571,
+  "after": "Ulcerated Tree Spirit (Giants' Mountaintop Catacombs)",
+  "afterMarker": 536,
+  "certain": false,
+  "own": true,
+  "source": "after defeating the Ulcerated Tree Spirit Boss inside the Giants' Mountaintop Catacombs "
+ },
+ {
+  "thing": "Haligtree Secret Medallion (Left)",
+  "cat": "Key Items",
+  "marker": 88,
+  "after": "Commander Niall",
+  "afterMarker": 95,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Commander Niall "
+ },
+ {
+  "thing": "Deathroot - Hidden Path to the Haligtree",
+  "cat": "Key Items",
+  "marker": 442,
+  "after": "Stray Mimic Tear",
+  "afterMarker": 459,
+  "certain": true,
+  "own": true,
+  "source": "after defeating the Stray Mimic Tear "
+ },
+ {
+  "thing": "Watchful Spirit - Belurat Tower Settlement",
+  "cat": "Spells",
+  "marker": 4641,
+  "after": "Divine Beast Dancing Lion - Belurat Tower Settlement",
+  "afterMarker": 4408,
+  "certain": false,
+  "own": false,
+  "source": "after defeating the Divine Beast Dancing Lion"
+ },
+ {
+  "thing": "Crimson Amber Medallion +3 - Fog Rift Catacombs",
+  "cat": "Talismans",
+  "marker": 4122,
+  "after": "Death Knight - Fog Rift Catacombs",
+  "afterMarker": 4108,
+  "certain": false,
+  "own": true,
+  "source": "upon defeating the Death Knight boss located at the Fog Rift Catacombs "
+ },
+ {
+  "thing": "Dragon Heart - Dragon's Pit",
+  "cat": "Key Items",
+  "marker": 4788,
+  "after": "Magma Wyrm - Dragon's Pit",
+  "afterMarker": 4789,
+  "certain": false,
+  "own": true,
+  "source": "upon defeating the Lesser Magma Wyrm enemy in the Dragon's Pit location"
+ },
+ {
+  "thing": "Immunizing Horn Charm +2 - Belurat Tower Settlement",
+  "cat": "Talismans",
+  "marker": 4665,
+  "after": "Lesser Ulcerated Tree Spirit",
+  "afterMarker": 4619,
+  "certain": true,
+  "own": false,
+  "source": "upon defeating the Lesser Ulcerated Tree Spirit in the sewers section of Belurat Tower Settlement"
+ },
+ {
+  "thing": "Multilayered Ring of Light - Stone Coffin Fissure",
+  "cat": "Spells",
+  "marker": 5070,
+  "after": "Misbegotten Crusader - Stone Coffin Fissure",
+  "afterMarker": 5071,
+  "certain": false,
+  "own": false,
+  "source": "upon defeating the Spirit Misbegotten Crusader in the Stone Coffin Fissure"
+ },
+ {
+  "thing": "St. Trina Disciple's Cookbook [3] - Stone Coffin Fissure",
+  "cat": "Key Items",
+  "marker": 5088,
+  "after": "Putrescent Knight - Stone Coffin Fissure",
+  "afterMarker": 5083,
+  "certain": true,
+  "own": false,
+  "source": "after defeating the Putrescent Knight"
+ },
+ {
+  "thing": "Dancer's Set",
+  "cat": "Armor",
+  "marker": 5053,
+  "after": "Dancer of Ranah",
+  "afterMarker": 5049,
+  "certain": true,
+  "own": true,
+  "source": "after defeating the Dancer of Ranah found inside Southern Nameless Mausoleum "
+ },
+ {
+  "thing": "Magma Breath",
+  "cat": "Spells",
+  "marker": 5729,
+  "after": "Magma Wyrm - Dragon's Pit",
+  "afterMarker": 4789,
+  "certain": false,
+  "own": true,
+  "source": "after slaying the Magma Wyrm in Mt"
+ },
+ {
+  "thing": "Remembrance of the Twin Moon Knight",
+  "cat": "Remembrances",
+  "marker": 4347,
+  "after": "Rellana, Twin Moon Knight",
+  "afterMarker": 4351,
+  "certain": true,
+  "own": true,
+  "source": "upon defeating the boss, Rellana, Twin Moon Knight "
+ },
+ {
+  "thing": "Pelt of Ralva",
+  "cat": "Armor",
+  "marker": 4140,
+  "after": "Ralva the Great Red Bear",
+  "afterMarker": 4137,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Ralva the Great Red Bear "
+ },
+ {
+  "thing": "New Cross Map",
+  "cat": "Maps",
+  "marker": 4257,
+  "after": "Rellana, Twin Moon Knight",
+  "afterMarker": 4351,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Rellana, Twin Moon Knight "
+ },
+ {
+  "thing": "Black Steel Greatshield",
+  "cat": "Shields",
+  "marker": 4273,
+  "after": "Black Knight Garrew",
+  "afterMarker": 4258,
+  "certain": true,
+  "own": true,
+  "source": "upon defeating the boss Black Knight Garrew "
+ },
+ {
+  "thing": "Dryleaf Arts",
+  "cat": "Weapons",
+  "marker": 4290,
+  "after": "Dryleaf Dane (Boss)",
+  "afterMarker": 4271,
+  "certain": true,
+  "own": true,
+  "source": "upon defeating Dryleaf Dane"
+ },
+ {
+  "thing": "Dane's Hat",
+  "cat": "Armor",
+  "marker": 4289,
+  "after": "Dryleaf Dane (Boss)",
+  "afterMarker": 4271,
+  "certain": true,
+  "own": true,
+  "source": "upon defeating Dryleaf Dane"
+ },
+ {
+  "thing": "Battlefield Priest's Cookbook [2]",
+  "cat": "Key Items",
+  "marker": 4707,
+  "after": "Black Knight Edreed",
+  "afterMarker": 4695,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Black Knight Edreed"
+ },
+ {
+  "thing": "Iron Rivet Set",
+  "cat": "Armor",
+  "marker": 4188,
+  "after": "Red Bear",
+  "afterMarker": 4187,
+  "certain": true,
+  "own": true,
+  "source": "upon defeating the Red Bear located at the Northern Nameless Mausoleum "
+ },
+ {
+  "thing": "Red Bear's Claw",
+  "cat": "Weapons",
+  "marker": 4195,
+  "after": "Red Bear",
+  "afterMarker": 4187,
+  "certain": true,
+  "own": true,
+  "source": "upon defeating the Red Bear located at the Northern Nameless Mausoleum "
+ },
+ {
+  "thing": "Fang Helm",
+  "cat": "Armor",
+  "marker": 4185,
+  "after": "Red Bear",
+  "afterMarker": 4187,
+  "certain": true,
+  "own": true,
+  "source": "upon defeating the Red Bear located at the Northern Nameless Mausoleum "
+ },
+ {
+  "thing": "Cerulean Amber Medallion +3 - Scorpion River Catacombs",
+  "cat": "Talismans",
+  "marker": 4121,
+  "after": "Death Knight - Scorpion River Catacombs",
+  "afterMarker": 4131,
+  "certain": false,
+  "own": true,
+  "source": "after defeating the Death Knight "
+ },
+ {
+  "thing": "Domain of Dragons Painting",
+  "cat": "Key Items",
+  "marker": 3921,
+  "after": "Golden Hippopotamus",
+  "afterMarker": 3908,
+  "certain": false,
+  "own": true,
+  "source": "Upon defeating the Golden Hippopotamus, proceed to the western wing of the Shadow Keep"
+ },
+ {
+  "thing": "Scadutree Fragment - Golden Hippopotamus Boss",
+  "cat": "Scadutree Fragments",
+  "marker": 3917,
+  "after": "Golden Hippopotamus",
+  "afterMarker": 3908,
+  "certain": false,
+  "own": true,
+  "source": "after defeating the Golden Hippopotamus found in Shadow Keep "
+ },
+ {
+  "thing": "Aspects of the Crucible: Thorns",
+  "cat": "Spells",
+  "marker": 3907,
+  "after": "Golden Hippopotamus",
+  "afterMarker": 3908,
+  "certain": false,
+  "own": true,
+  "source": "after defeating the Golden Hippopotamus found in Shadow Keep "
+ },
+ {
+  "thing": "Rakshasa Set",
+  "cat": "Armor",
+  "marker": 4321,
+  "after": "Rakshasa",
+  "afterMarker": 4300,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Rakshasa found inside Eastern Nameless Mausoleum "
+ },
+ {
+  "thing": "Remembrance of the Impaler",
+  "cat": "Remembrances",
+  "marker": 3675,
+  "after": "Messmer the Impaler",
+  "afterMarker": 3676,
+  "certain": true,
+  "own": false,
+  "source": "upon defeating Messmer the Impaler [Elden Ring Shadow of the Erdtree ]"
+ },
+ {
+  "thing": "Message from Leda",
+  "cat": "Key Items",
+  "marker": 4278,
+  "after": "Messmer the Impaler",
+  "afterMarker": 3676,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Messmer the Impaler"
+ },
+ {
+  "thing": "Message from Leda",
+  "cat": "Key Items",
+  "marker": 3953,
+  "after": "Messmer the Impaler",
+  "afterMarker": 3676,
+  "certain": true,
+  "own": false,
+  "source": "after defeating Messmer the Impaler"
+ },
+ {
+  "thing": "High Priest Set",
+  "cat": "Armor",
+  "marker": 4179,
+  "after": "Count Ymir, Mother of Fingers",
+  "afterMarker": 4184,
+  "certain": true,
+  "own": true,
+  "source": "after defeating the Count Ymir, Mother of Fingers found inside Cathedral of Manus Metyr "
+ },
+ {
+  "thing": "Igon's Furled Finger",
+  "cat": "Key Items",
+  "marker": 4947,
+  "after": "Jagged Peak Drake - Foot of the Jagged Peak",
+  "afterMarker": 4931,
+  "certain": false,
+  "own": true,
+  "source": "after defeating the Jagged Peak Drake in the area"
+ },
+ {
+  "thing": "Flowerstone Gavel",
+  "cat": "Weapons",
+  "marker": 5016,
+  "after": "Bayle the Dread",
+  "afterMarker": 4989,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Bayle The Dread"
+ },
+ {
+  "thing": "Igon's Greatbow",
+  "cat": "Weapons",
+  "marker": 4963,
+  "after": "Bayle the Dread",
+  "afterMarker": 4989,
+  "certain": true,
+  "own": true,
+  "source": "After defeating Bayle the Dread while Igon is summoned, Igon will drop this item at his last loc"
+ },
+ {
+  "thing": "Igon's Set",
+  "cat": "Armor",
+  "marker": 4960,
+  "after": "Bayle the Dread",
+  "afterMarker": 4989,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Bayle The Dread "
+ },
+ {
+  "thing": "Igon's Bell Bearing",
+  "cat": "Key Items",
+  "marker": 4951,
+  "after": "Bayle the Dread",
+  "afterMarker": 4989,
+  "certain": true,
+  "own": true,
+  "source": "After defeating Bayle the Dread while Igon is summoned, Igon will drop this item at his last loc"
+ },
+ {
+  "thing": "Igon's Helm",
+  "cat": "Armor",
+  "marker": 5329,
+  "after": "Bayle the Dread",
+  "afterMarker": 4989,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Bayle The Dread"
+ },
+ {
+  "thing": "Igon's Armor",
+  "cat": "Armor",
+  "marker": 5425,
+  "after": "Bayle the Dread",
+  "afterMarker": 4989,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Bayle The Dread"
+ },
+ {
+  "thing": "Igon's Gauntlets",
+  "cat": "Armor",
+  "marker": 5500,
+  "after": "Bayle the Dread",
+  "afterMarker": 4989,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Bayle The Dread"
+ },
+ {
+  "thing": "Igon's Loincloth",
+  "cat": "Armor",
+  "marker": 5581,
+  "after": "Bayle the Dread",
+  "afterMarker": 4989,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Bayle The Dread"
+ },
+ {
+  "thing": "Revered Spirit Ash - Belurat Tower Settlement",
+  "cat": "Spirit Ashes",
+  "marker": 4461,
+  "after": "Divine Beast Dancing Lion - Belurat Tower Settlement",
+  "afterMarker": 4408,
+  "certain": false,
+  "own": true,
+  "source": "After defeating the Divine Beast Dancing Lion, head to the right side of the arena to find a lift"
+ },
+ {
+  "thing": "Remembrance of a God and a Lord - Enir-Ilim",
+  "cat": "Remembrances",
+  "marker": 4322,
+  "after": "Radahn, Consort of Miquella - Enir-Ilim",
+  "afterMarker": 4318,
+  "certain": true,
+  "own": false,
+  "source": "upon defeating Promised Consort Radahn / Radahn, Consort of Miquella in Enir-Ilim See Shadow of"
+ },
+ {
+  "thing": "Law of Causality",
+  "cat": "Spells",
+  "marker": 5698,
+  "after": "Mohg, Lord of Blood",
+  "afterMarker": 3480,
+  "certain": true,
+  "own": false,
+  "source": "after beating Mohg, Lord of Blood and asking about the cocoon in the boss arena"
+ },
+ {
+  "thing": "Stone Club",
+  "cat": "Weapons",
+  "marker": 5183,
+  "after": "Loretta, Knight of the Haligtree",
+  "afterMarker": 73,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Loretta, Knight of the Haligtree "
+ },
+ {
+  "thing": "Lord's Divine Fortification",
+  "cat": "Spells",
+  "marker": 5685,
+  "after": "Malenia, Blade of Miquella",
+  "afterMarker": 30,
+  "certain": true,
+  "own": false,
+  "source": "After defeating Malenia, Blade of Miquella, talk to Gideon Ofnir about the Haligtree roots"
+ },
+ {
+  "thing": "All-Knowing Set",
+  "cat": "Armor",
+  "marker": 3629,
+  "after": "Sir Gideon Ofnir, The All-Knowing",
+  "afterMarker": 3627,
+  "certain": true,
+  "own": true,
+  "source": "upon defeating Sir Gideon Ofnir, the All-Knowing in Leyndell, Ashen Capital "
+ },
+ {
+  "thing": "Scepter of the All-Knowing",
+  "cat": "Weapons",
+  "marker": 3630,
+  "after": "Sir Gideon Ofnir, The All-Knowing",
+  "afterMarker": 3627,
+  "certain": true,
+  "own": true,
+  "source": "upon defeating Sir Gideon Ofnir, the All-Knowing in Leyndell, Ashen Capital "
+ }
+]

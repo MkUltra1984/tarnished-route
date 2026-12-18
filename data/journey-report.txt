@@ -58,6 +58,7 @@ Rauh Base: 28 sheet steps -> 25 wiki-led stops + 5 kept sheet steps + 0 hand-pla
 Scadu Altus: 65 sheet steps -> 50 wiki-led stops + 4 kept sheet steps + 1 hand-placed, 2 oversized stops split; 227 things, 118 objectives
 Castle Ensis: 11 sheet steps -> 8 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 45 things, 18 objectives
 Gravesite Plain: 78 sheet steps -> 49 wiki-led stops + 3 kept sheet steps + 2 hand-placed; 247 things, 109 objectives
+4 chance drops listed as pickups are now things to farm
 wiki section without anything of this chapter, left out: Boss: Furnace Golem
 wiki section without anything of this chapter, left out: Talk to Ghost
 wiki section without anything of this chapter, left out: Talk to Ghost
@@ -214,3 +215,4 @@ wiki paragraph with materials only, kept as map references: Complete Elphael, Br
 wiki paragraph with materials only, kept as map references: Miquella's Haligtree Town
 wiki paragraph with materials only, kept as map references: Complete Elphael, Brace of the Haligtree
 kept from the sheet (no wiki stop within 160 px): Pearldrake Talisman [Pearldrake Talisman] -> after "Forge of the Giants"
+19 rewards moved behind the boss the wiki says they come after
