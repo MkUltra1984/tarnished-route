@@ -66,7 +66,7 @@
     revise('rm:w49-46',"Warrior Jar Shard","Kill Alexander in Limgrave only after securing Shard of Alexander and completing Jar-Bairn’s quest in Journey 1.");
     step('rm:w48-13').text = [...step('rm:w48-13').text.slice(0,8).filter(p=>!p.startsWith('D:')), "Without restoring saves, each journey grants one ending. Three ending achievements take three journeys. Decline the next journey prompt.", ...step('rm:w48-13').text.slice(10,14)];
     step('rm:w48-13').title = "Choose an ending";
-    advise('rm:w48-13',"For Age of the Stars, use Ranni’s blue sign before taking the Frenzied Flame. If already marked, use Miquella’s Needle in Placidusax’s arena first. Collect Hyetta’s seal after the ending if still available.");
+    advise('rm:w48-13',"Meeting the Three Fingers locks out every other ending unless Miquella’s Needle is used in Dragonlord Placidusax’s arena. So take your ending first (for Age of the Stars: Ranni’s blue sign instead of Marika). The charred door and Hyetta’s Frenzied Flame Seal below come after it, before you start the next journey.");
     revise('rm:w49-6',"Final sweep & Patches","Finish Patches’ encounters and gestures before killing him at Murkwater Cave for his leather armor. Check the open list and the NG+ checklist in Collection.",
       "Spend remembrances and use all seven mausoleums and three DLC coffins. Prioritize three-choice bosses like the final DLC boss. Track remaining rewards before starting Journey 2 at Roundtable Hold.",
       "Keep this save in the app. Continue to the alternate rewards without resetting your collection.");

@@ -417,3 +417,15 @@ Not done: nobody has started the game with it yet. The Gauntlet tab in the app s
   resume in West Liurnia / The Shaded Castle as before.
 - Still open: Astra's quest advice in journey.cjs is not checked against the wiki; titles come from thing names
   ("Dozing Cross-Legged · Gesture"); 16 stops hold only things to buy or farm; 479 material spots are map references.
+
+## UPDATE 23 (2026-12-18): Astra's quest notes checked against the wiki
+- tools/fetch-npcs.mjs saves the wiki pages of the people and items the hand-written notes in tools/journey.cjs speak
+  of (raw/npc/, 40 pages; text in data/npc-text.json). Checked and in line with the wiki: Leda / Hornsent / Ansbach
+  (the wiki's own "How to Optimize Rewards" two-playthrough plan is the one in the route), Freyja's letter before the
+  scroll, Thiollier's Concoction and Moore's Black Syrup before the charm breaks, the Dragon Communion Priestess,
+  Igon, Jolán and the two Irises, Seluvis's Potion (Dung Eater puppet now, Nepheli puppet and the Mending Rune of the
+  Fell Curse next journey; puppet costs 5 Starlight Shards; do it before the Fingerslayer Blade), Boggart, Warrior Jar
+  Shard (only if Alexander is fought before Farum Azula), Millicent's two endings, Mohg's Nihil.
+- Reworded: the note on the Endings step (it read as if Ranni's sign came before the Three Fingers).
+- Not found on the saved pages, left as written: "invade Varré before killing Mohg" (harmless order), Gideon's
+  dialogue after the expansion, "exhaust Millicent's dialogue without landing on her".
