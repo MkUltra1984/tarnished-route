@@ -441,3 +441,30 @@ Not done: nobody has started the game with it yet. The Gauntlet tab in the app s
   "The way here · n paragraphs" above and "More from the wiki · n paragraphs" below (details.guide.wfold). 125 stops.
 - Checked: the built text equals an unlimited build paragraph for paragraph; npm test, five browser tests, all 1,423
   steps opened without a page error; both folds looked at open and closed on a phone-sized screen.
+
+## UPDATE 25 (2026-12-19): phases 1-3 of PLAN.md closed out; first parts of 5 and 6
+- Owner: "go finish the phases", then "can't you work on a few phases in parallel?" Two forks ran beside the main
+  session (validator; app features). Nothing is live: branch rework/2.0 only.
+- Titles (build-journey.mjs, make): place first, then the thing: "Fort Faroth · Radagon's Soreseal +1". The place is
+  the map's named location at the spot if the wiki section speaks of it, else the stop's grace, else the wiki heading
+  (a heading that is a sentence stays in the line below the title). Buy/farm-only stops say "Farm: ..." / "Buy: ...".
+- Expansion: Belurat (up to the Dancing Lion) and the Enir-Ilim climb (up to Leda's fight) are wiki-led now (PILOT
+  option "until"). Tried and reverted, with the reason in the file: Jagged Peak, Ellac River.
+- Side entries (bosses/people the wiki lists without walkthrough text) follow the stop that names them, only ever later.
+- Carian Study Hall is in SKIP (Ranni's quest order); the Carian Inverted Statue has its own stop rm:w23-45:statue.
+- Phase 2, tools/reconcile.mjs -> data/reconcile-report.txt, data/gates-auto.json: every objective against the wiki's
+  acquisition text (marker line, cards.json "where"): method, "after defeating / dropped by <boss>" orders, conditions.
+- Phase 3, tools/validate-route.mjs (+ tools/test-validate.cjs, in npm test) -> data/validation-report.txt; hand table
+  data/gates.json (40 rows, each with its wiki sentence). 0 hard failures.
+- build-journey.mjs 2b reads both gate tables and moves a thing behind its gate (first later stop it lies at, else an
+  own stop "after:..."): 85 things. Order of a full rebuild: ..., build-journey, reconcile, build-journey (converges
+  after one round; check with md5 of route.json).
+- build-journey.mjs 2c: "closes" on 11 points of no return (Godrick, Radahn, Ranni's blade, Morgott, Rykard, Rold lift,
+  Mohg, Messmer, Leda's fight, Forge of the Giants, Maliketh), read from the sheet's missable notes. The app shows a
+  red "Point of no return · x of y secured" panel on that step with jump rows.
+- App (fork): Settings text size + OLED black; map full screen, legend, own pins; note per step; "Later" return
+  visits. Legend opens below the map on a phone (owner: it covered the map). New suite tools/test-ui2.mjs.
+- Checked: npm test, six browser suites, sweep of all 1,412 steps (0 mismatches, 0 page errors), old saves 300/700.
+- Open in the reports: 12 wiki orders across chapters not auto-moved (reconcile C), 19 "there and straight back",
+  30 chapters with long jumps, 21 same-name pairs, 35 drops with an ambiguous boss. Not started: journey optimizer
+  (phase 4), profiles, collection filters, farming assistant, walking paths, clustering, floor maps.

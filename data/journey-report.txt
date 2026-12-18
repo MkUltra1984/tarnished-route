@@ -212,3 +212,4 @@ wiki paragraph with materials only, kept as map references: Miquella's Haligtree
 wiki paragraph with materials only, kept as map references: Complete Elphael, Brace of the Haligtree
 kept from the sheet (no wiki stop within 160 px): Pearldrake Talisman [Pearldrake Talisman] -> after "Forge of the Giants"
 85 things moved behind the boss, key or quest step the wiki says they come after
+11 points of no return carry the 78 stops that close there

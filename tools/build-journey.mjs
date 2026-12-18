@@ -278,8 +278,32 @@ steps.forEach((s, k) => { const p = steps[k - 1]; delete s.travel; if (!p || (s.
   const near = graces.filter(i => MK.maps[L[i][0]] === s.map).reduce((a, b) => a == null || px(s.x, s.y, L[b][1], L[b][2]) < px(s.x, s.y, L[a][1], L[a][2]) ? b : a, null);
   if (near != null && px(s.x, s.y, L[near][1], L[near][2]) < 410) s.travel = L[near][4]; });
 
+// ---------- 2c. points of no return ----------
+// The sheet says of 150 steps what closes them ("... before killing Maliketh"). Each such moment that is a step of the
+// route gets "closes": the ids of the earlier stops whose note names it. The app warns there and counts what is still open.
+{ const all = s => KEYS.flatMap(k => s[k] || []), has = (cat, re) => steps.find(s => !s.journey && all(s).some(i => L[i][3] === cat && re.test(L[i][4])));
+  const POINTS = [
+    [/kill(ing|ed)? maliketh/i, has('Bosses', /Maliketh, The Black Blade/i)],
+    [/kill(ing|ed)? rykard|rykard's death/i, has('Bosses', /^Rykard, Lord of Blasphemy/)],
+    [/kill(ing|ed)? godrick/i, has('Bosses', /^Godrick the Grafted/)],
+    [/kill(ing|ed)? radahn|radahn festival/i, has('Bosses', /^Starscourge Radahn/)],
+    [/morgott is killed|kill(ing|ed)? morgott/i, has('Bosses', /^Morgott, The Omen King/i)],
+    [/kill(ing|ed)? mohg/i, has('Bosses', /^Mohg, Lord of Blood/)],
+    [/burning the erdtree/i, has('Sites of Grace', /^Forge of the Giants/)],
+    [/grand lift of rold/i, has('Sites of Grace', /^Grand Lift of Rold/)],
+    [/giving ranni the fingerslayer blade/i, steps.find(s => s.id === 'rm:w23-45:statue')],
+    [/messmer's chamber|kill(ing|ed)? messmer/i, has('Bosses', /^Messmer the Impaler/)],
+    [/leda and her allies/i, steps.find(s => s.id === 'rm:d20-46')],
+  ];
+  let n = 0; for (const [re, point] of POINTS) { if (!point) { report.push('point of no return not found in the route: ' + re); continue; }
+    const at = steps.indexOf(point), ids = steps.slice(0, at).filter(s => s.miss && re.test(s.miss)).map(s => s.id);
+    if (ids.length) { point.closes = [...new Set([...(point.closes || []), ...ids])]; n += ids.length; } }
+  report.push(`${steps.filter(s => s.closes).length} points of no return carry the ${n} stops that close there`); }
+
 // ---------- 3. write ----------
 for (const s of steps) delete s.hand;
+// a stop made of several sheet steps does not say the same warning once per step
+for (const s of steps) if (s.miss) s.miss = [...new Set(s.miss.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g).map(x => x.trim()).filter(Boolean))].join(' ');
 const ids = new Set(); for (const s of steps) { if (ids.has(s.id)) throw Error('step id twice: ' + s.id); ids.add(s.id); }
 MK.key = {}; L.forEach((a, i) => { if (a.slice(0, 3).join('_') !== before[i]) MK.key[i] = before[i]; });
 MK.refs = refs; MK.radius = radius;

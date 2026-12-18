@@ -393,3 +393,45 @@ aside strong,#atlas h3{display:block;text-transform:uppercase;letter-spacing:.12
 @media(max-width:360px){.tab span{font-size:9px}.tools #read,.tools #browse{padding:0 5px}}
 #atlas article .result{line-height:1.3}
 .guide.wfold{margin:0 0 12px}.guide.wfold[open]{padding-bottom:4px}
+
+/* map tools: full screen, legend, your own pins */
+.mapbtn[aria-pressed=true]{border-color:var(--gold);background:var(--gold-dim)}.mapbtn[aria-pressed=true] svg{stroke:var(--gold)}
+.mapbtn svg{stroke-linejoin:round}
+#layer{max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app.mapfull{grid-template-columns:1fr!important;grid-template-rows:1fr!important;grid-template-areas:"map"!important}
+#app.mapfull>#pane,#app.mapfull>#tabs{display:none}
+#legend{position:absolute;z-index:490;width:214px;overflow:auto;background:#0E0D0A;box-shadow:0 8px 24px rgba(0,0,0,.6);border:1px solid var(--outline);border-radius:8px;padding:6px 12px 8px;font-size:13px;line-height:18px;font-weight:600;color:var(--text);scrollbar-width:thin;scrollbar-color:#72654b transparent}
+#legend[hidden],#maphint[hidden]{display:none}
+#legend h3{font-size:11px;line-height:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:6px 0 2px}
+#legend div{display:flex;align-items:center;gap:8px;min-height:28px}
+#legend img,#legend svg{width:22px;height:22px;flex:none}
+#legend span{flex:1;min-width:0}#legend b{color:var(--text-3);font-variant-numeric:tabular-nums}
+#maphint{position:absolute;z-index:490;background:rgba(14,13,10,.95);border:1px solid var(--gold);border-radius:6px;padding:7px 11px;font-size:13px;line-height:18px;font-weight:600;color:var(--text);pointer-events:none}
+#map.adding,#map.adding .leaflet-interactive{cursor:crosshair}
+.flag{width:30px;height:40px;display:block}
+.tip .leaflet-popup-content .unpin{display:block;padding:8px 0 0;min-height:36px}
+#atlas.small{height:fit-content}
+#pinform{display:flex;flex-direction:column;gap:10px}#pinform .credit{margin:0}
+/* Later beside the step button; your note on the step */
+.go{display:flex;gap:8px;align-items:stretch}.go .done{flex:1;width:auto;min-width:0}
+.later{flex:none;padding:0 14px;border-radius:8px;border:1px solid var(--outline);background:var(--surface-2);color:var(--text-2);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-align:center;white-space:nowrap}
+.later:active{background:var(--divider)}
+.later[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+.note textarea{display:block;width:100%;min-height:76px;margin:4px 0 8px;background:var(--bg);color:var(--text);border:1px solid var(--divider);border-radius:7px;padding:10px 12px;font:inherit;font-size:15px;line-height:22px;resize:vertical;outline-color:var(--gold)}
+.resume+.resume{margin-top:6px}
+/* reading size (Settings): the texts you read, not the controls */
+html[data-text=s] :is(.dir,.lead,.card p:not(.credit),.card li,.chk.ql .cn){font-size:14px;line-height:21px}
+html[data-text=s] :is(.info,aside,.miss,.note textarea,#atlas article){font-size:13px;line-height:19px}
+html[data-text=s] .cn{font-size:15px;line-height:20px}
+html[data-text=l] :is(.dir,.lead,.card p:not(.credit),.card li,.chk.ql .cn){font-size:19px;line-height:28px}
+html[data-text=l] :is(.info,aside,.miss,.note textarea,#atlas article){font-size:17px;line-height:25px}
+html[data-text=l] .cn{font-size:19px;line-height:25px}
+html[data-text=l] .dir h3{font-size:18px;line-height:25px}
+/* black background for OLED screens (Settings) */
+html.oled{--bg:#000;--surface:#000;--surface-2:#151515;--divider:#2e2e2a;--scrim:#000;background:#000}
+html.oled body{background:#000}
+html.oled :is(.head,.tools,.foot){background:#000}
+html.oled #pane{box-shadow:none}
+html.oled .tab.on{background:none}
+.guide.noreturn{border:1px solid var(--danger);border-radius:8px;padding:0 12px;margin:0 0 12px;background:var(--danger-bg)}.guide.noreturn summary{color:var(--danger)}.guide.noreturn[open]{padding-bottom:8px}
+.nr{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:48px;padding:8px 0;border-top:1px solid var(--divider);text-align:left;color:var(--text)}.nr em{flex:none;min-width:36px;font-style:normal;font-weight:700;color:var(--text-3);font-variant-numeric:tabular-nums}.nr span{flex:1;font-weight:600}.nr small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:400;font-size:13px;line-height:18px;color:var(--text-2)}.nr b{flex:none;color:var(--gold)}
