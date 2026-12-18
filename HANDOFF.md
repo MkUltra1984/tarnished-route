@@ -367,3 +367,15 @@ Not done: nobody has started the game with it yet. The Gauntlet tab in the app s
 - Still Astra's and not yet reviewed line by line: the Journey 1 / Journey 2 quest advice texts in journey.cjs. They
   were written by a model, not read from the wiki. Check them against the wiki pages before trusting them.
 - Not decided by the owner: Astra replaced the painted tab icons with line icons.
+
+## UPDATE 20 (2026-12-18): the wiki-led rebuild covers most of the expansion
+- PILOT in tools/build-journey.mjs now has ten entries: Gravesite Plain, Castle Ensis, Scadu Altus, Rauh Base, Cerulean
+  Coast, Charo's Hidden Grave, Scaduview/Hinterlands, Shadow Keep (Church District, Depths, Main), Abyss, Ancient Ruins
+  of Rauh. Each keeps the sheet's place in the journey; inside, the wiki walkthrough's order. 322 expansion steps.
+  Not rebuilt: Belurat, Ellac River (no wiki chapter of their own), Jagged Peak (one wiki section), Enir-Ilim (the end
+  of the quests is ordered by hand).
+- Steps that journey.cjs moves or rewrites by hand are marked and stay whole; they follow the stop that took the
+  things of the sheet step before them. data/journey-report.txt lists, per chapter, the sheet steps that were kept
+  because no wiki stop lies within 160 px, the wiki sections left out, and the paragraphs that only had materials.
+- Checked: npm test, the five browser tests, and every expansion step opened once in the headless browser.
+  Not checked: whether the wiki's order inside each chapter is playable (keys, quest states). Base game not rebuilt yet.

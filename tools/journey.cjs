@@ -6,9 +6,9 @@
       const s = step(id);
       steps.splice(steps.indexOf(s), 1);
       steps.splice(steps.indexOf(step(after)) + 1, 0, s);
-      delete s.travel;
+      delete s.travel; s.hand = true;   // placed by hand: build-journey.mjs keeps such a step whole
     };
-    const revise = (id, title, ...text) => Object.assign(step(id), {title, text});
+    const revise = (id, title, ...text) => Object.assign(step(id), {title, text, hand: true});
     const advise = (id, note) => step(id).advice = note;
     const transfer = (from, to, ...markers) => {
       const s = step(from);

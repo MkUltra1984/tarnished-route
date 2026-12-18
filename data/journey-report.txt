@@ -1,4 +1,13 @@
-Gravesite Plain: 78 sheet steps -> 50 wiki-led stops + 0 kept sheet steps; 250 things, 112 objectives
+Ancient Ruins of Rauh: 25 sheet steps -> 21 wiki-led stops + 1 kept sheet steps + 1 hand-placed; 82 things, 37 objectives
+Abyss: 15 sheet steps -> 9 wiki-led stops + 3 kept sheet steps + 0 hand-placed; 41 things, 25 objectives
+Shadow Keep: 63 sheet steps -> 49 wiki-led stops + 2 kept sheet steps + 1 hand-placed; 286 things, 125 objectives
+Scaduview: 16 sheet steps -> 13 wiki-led stops + 1 kept sheet steps + 0 hand-placed; 43 things, 29 objectives
+Charo's Hidden Grave: 19 sheet steps -> 10 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 65 things, 35 objectives
+Cerulean Coast: 22 sheet steps -> 18 wiki-led stops + 2 kept sheet steps + 1 hand-placed; 77 things, 36 objectives
+Rauh Base: 28 sheet steps -> 17 wiki-led stops + 5 kept sheet steps + 0 hand-placed; 139 things, 54 objectives
+Scadu Altus: 65 sheet steps -> 37 wiki-led stops + 4 kept sheet steps + 1 hand-placed; 227 things, 118 objectives
+Castle Ensis: 11 sheet steps -> 6 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 45 things, 18 objectives
+Gravesite Plain: 78 sheet steps -> 48 wiki-led stops + 0 kept sheet steps + 2 hand-placed; 247 things, 109 objectives
 wiki section without anything of this chapter, left out: Boss: Furnace Golem
 wiki section without anything of this chapter, left out: Talk to Ghost
 wiki section without anything of this chapter, left out: Talk to Ghost
@@ -10,3 +19,41 @@ wiki paragraph with materials only, kept as map references: Gravesite Plain
 wiki paragraph with materials only, kept as map references: Church of Consolation
 wiki paragraph with materials only, kept as map references: Abandoned Ailing Village
 wiki paragraph with materials only, kept as map references: Church of Benediction
+wiki section without anything of this chapter, left out: Boss: Furnace Golem
+wiki section without anything of this chapter, left out: Boss: Fallingstar Beast
+kept from the sheet (no wiki stop within 160 px): Verdigris Discus [Verdigris Discus, Effigy of the Martyr - Ancient Ruins of Rauh, Redflesh Mushroom] -> after "Scadutree Fragment · Ancient Ruins of Rauh (Hippo Enemy Drop)"
+kept from the sheet (no wiki stop within 160 px): Scadutree Fragment [Scadutree Fragment - Church District, Shadow Keep, Stormhawk Feather x3] -> after "Larval Tear · West of Rabbath's Rise"
+kept from the sheet (no wiki stop within 160 px): Forager Brood Cookbook [Forager Brood Cookbook (7)] -> after "Fog Rift Fort"
+kept from the sheet (no wiki stop within 160 px): Crimson Seed Talisman +1 [Crimson Seed Talisman +1, Finger Ruins of Rhia] -> after "Scadutree Fragment, Miquella's Cross"
+wiki paragraph with materials only, kept as map references: Temple Town Ruins
+kept from the sheet (no wiki stop within 160 px): Scadutree Fragment [Scadutree Fragment - Recluses' River Upstream] -> after "Taylew's Ruined Forge"
+kept from the sheet (no wiki stop within 160 px): Heal from Afar [Heal from Afar, Shadow Realm Rune [3], Shadow Sunflower, Leather Crown, Leather Leg Wraps, Highland Attire, Leather Arm Wraps, Effigy of the Martyr - Altus, Bear Woods] -> after "Pearl Shield Talisman"
+kept from the sheet (no wiki stop within 160 px): Forager Brood Cookbook [Forager Brood Cookbook (6), Effigy of the Martyr - Church District, Dewgem x3, Grave Glovewort [6]] -> after "Taylew's Ruined Forge"
+kept from the sheet (no wiki stop within 160 px): Gravebird Anklets [Gravebird Anklets, Furnace Visage, Forager Brood Cookbook (5), Pearlescent Scale] -> after "Taylew's Ruined Forge"
+kept from the sheet (no wiki stop within 160 px): Fire Spritestone, Antiquity Scholar's Cookbook [1] +1 [Fire Spritestone, Antiquity Scholar's Cookbook (2), Spiritspring, Rauh Burrow x5] -> after "Ravine North"
+wiki section without anything of this chapter, left out: Talk to St. Trina
+kept from the sheet (no wiki stop within 160 px): Boss: Demi-Human Queen Marigga [Demi-Human Queen Marigga, Star-Lined Sword, Great Grave Glovewort] -> after "Scadutree Fragment, Hefty Cracked Pot"
+kept from the sheet (no wiki stop within 160 px): Finger-Weaver's Cookbook [1] [Finger-Weaver's Cookbook [1], Dragon Communion Harpoon, Grave Glovewort [8], Dragon Communion Harpoon, Finger-Weaver's Hovel] -> after "Cerulean Coast/Southern Shore"
+wiki section without anything of this chapter, left out: Finger Ruins of Rhia
+wiki section without anything of this chapter, left out: Finger-Weaver's Hovel
+wiki section without anything of this chapter, left out: Dragon's Pit Path to Charo's Hidden Grave
+wiki section without anything of this chapter, left out: Boss: Magma Wyrm
+wiki section without anything of this chapter, left out: Invader: Ancient Dragon-Man
+wiki section without anything of this chapter, left out: Scaduview
+wiki section without anything of this chapter, left out: Scadutree Chalice
+wiki section without anything of this chapter, left out: Albinauric's Shack
+wiki section without anything of this chapter, left out: Invader: Greater Potentate
+wiki section without anything of this chapter, left out: Invader: Greater Potentate
+kept from the sheet (no wiki stop within 160 px): Boss: Fallingstar Beast [Fingerstone Hill, Gravitational Missile, Fallingstar Beast] -> after "The Two Fingers · Gesture"
+wiki section without anything of this chapter, left out: Boss: Ralva the Great Red Bear
+wiki section without anything of this chapter, left out: Boss: Furnace Golem
+wiki section without anything of this chapter, left out: Talk to Sir Ansbach
+wiki paragraph with materials only, kept as map references: Talk to Hornsent
+kept from the sheet (no wiki stop within 160 px): Message from Leda [Message from Leda, Beast Horn x2, Dewgem x4, Fire Spritestone x3, Flight Pinion x2, Grave Glovewort [2], Antiquity Scholar's Cookbook [1]] -> after "Black Steel Twinblade"
+kept from the sheet (no wiki stop within 160 px): Scadutree Fragment - Moorth Ruins Encampment [Scadutree Fragment - Moorth Ruins Encampment] -> after "Boss: Furnace Golem, Ash of War: Rolling Sparks +2"
+kept from the sheet (no wiki stop within 160 px): Scadutree Fragment [Scadutree Fragment - Abyssal Woods] -> after "Woodland Trail"
+kept from the sheet (no wiki stop within 160 px): Abyssal Woods [Abyssal Woods] -> after "Woodland Trail"
+kept from the sheet (no wiki stop within 160 px): Mad Craftsman's Cookbook [1] [Divided Falls, Mad Craftsman's Cookbook [1]] -> after "Mad Craftsman's Cookbook [2]"
+wiki section without anything of this chapter, left out: Boss: Golden Hippopotamus
+wiki paragraph with materials only, kept as map references: Exploring the Southern Area
+kept from the sheet (no wiki stop within 160 px): Scadutree Fragment - Messmer's Army Encampment [Scadutree Fragment - Messmer's Army Encampment] -> after "Crossing the Bridge from Shadow Keep"

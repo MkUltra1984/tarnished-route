@@ -33,7 +33,20 @@ const PILOT = [{
   keep: ['arrival:shadow'],                       // steps that stay exactly as they are, in front
   // the wiki walks Belurat between the western and the eastern plain; the sheet's Belurat chapter moves there
   between: { after: 'Gravesite Plain (Western)', sheet: /^Belurat, Tower Settlement/ },
-}];
+},
+// The other chapters of the expansion keep the sheet's place in the journey; inside, the wiki's order.
+// Not rebuilt: Belurat and Ellac River (no wiki chapter of their own), Jagged Peak (one wiki section),
+// Enir-Ilim (the end of the quests is ordered by hand in journey.cjs).
+{ name: 'Castle Ensis', sheet: /^Castle Ensis/, wiki: /^Castle Ensis/ },
+{ name: 'Scadu Altus', sheet: /^(West|East) Scadu Altus/, wiki: /^Scadu Altus/ },
+{ name: 'Rauh Base', sheet: /^Rauh Base/, wiki: /^Rauh Base/ },
+{ name: 'Cerulean Coast', sheet: /^(Cerulean Coast|Stone Coffin Fissure)/, wiki: /^Cerulean Coast/ },
+{ name: "Charo's Hidden Grave", sheet: /^Charo's Hidden Grave/, wiki: /^(Dragon's Pit Path|Finger Ruins of Rhia)/ },
+{ name: 'Scaduview', sheet: /^Scaduview/, wiki: /^(Scaduview|Hinterlands)/ },
+{ name: 'Shadow Keep', sheet: /^(Shadow Keep|Church District|Recluses' River)/, wiki: /^Shadow Keep/ },
+{ name: 'Abyss', sheet: /^(Abyssal Woods|Midra's Manse)/, wiki: /^Abyss/ },
+{ name: 'Ancient Ruins of Rauh', sheet: /^Ancient Ruins of Rauh/, wiki: /^Ancient Ruins of Rauh/ },
+];
 const px = (ax, ay, bx, by) => 8192 * Math.hypot(ax - bx, ay - by);
 const kindOf = i => MK.cats[L[i][3]].kind;
 const base = t => t.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+-\s+.*$/, '').trim();
@@ -42,8 +55,10 @@ const REACH = 160;   // an objective the wiki text does not place joins a stop o
 
 for (const P of PILOT) {
   const chapterOf = s => s.region.split(' · meeting')[0];
-  const mine = s => !s.journey && s.game === 'dlc' && P.sheet.test(s.region) && !P.keep.includes(s.id);
-  const pool = steps.filter(mine), first = steps.findIndex(mine);
+  const mine = s => !s.journey && s.game === 'dlc' && P.sheet.test(s.region) && !(P.keep || []).includes(s.id);
+  // steps ordered or rewritten by hand (journey.cjs) stay whole; the others give their things to the wiki's stops
+  const whole = steps.filter(mine), hand = whole.filter(s => s.hand), pool = whole.filter(s => !s.hand), first = steps.findIndex(mine);
+  if (!pool.length) { report.push(P.name + ': nothing to rebuild'); continue; }
   const from = new Map();   // marker -> [the sheet's step, which list it was in]
   for (const s of pool) for (const k of KEYS) for (const i of s[k] || []) from.set(i, [s, k]);
 
@@ -126,19 +141,23 @@ for (const P of PILOT) {
     for (const k of KEYS) if (s[k]) s[k] = s[k].filter(i => ids.includes(i));
     if (!s.m.length && s.n.some(i => kindOf(i) === 'g')) { const g = s.n.find(i => kindOf(i) === 'g'); s.m = [g]; s.n = s.n.filter(i => i !== g); }
     if (!s.m.includes(s.card)) { if (s.m.length) s.card = s.m[0]; else delete s.card; }
-    if (s.m.length) Object.assign(s, { x: L[s.m[0]][1], y: L[s.m[0]][2] });
     const host = out.filter(t => t.map === s.map).reduce((a, b) => !a || px(s.x, s.y, b.x, b.y) < px(s.x, s.y, a.x, a.y) ? b : a, null) || out.at(-1);
     s.region = host.region; if (!tail.has(host)) tail.set(host, []); tail.get(host).push(s);
     report.push(`kept from the sheet (no wiki stop within ${REACH} px): ${s.title} [${ids.map(i => L[i][4]).join(', ')}] -> after "${host.title}"`);
   }
-  for (const id of P.keep) { const s = steps.find(s => s.id === id); if (s && out.length) s.region = out[0].region; }
-  const chapter = []; for (const s of out) { chapter.push(s); chapter.push(...(tail.get(s) || [])); }
+  for (const id of P.keep || []) { const s = steps.find(s => s.id === id); if (s && out.length) s.region = out[0].region; }
+  // a step kept whole follows the stop that took the things of the sheet step before it
+  const home = new Map(); out.forEach(s => KEYS.forEach(k => (s[k] || []).forEach(i => home.set(i, s)))); const head = [];
+  for (const h of hand) { let host = null;
+    for (let k = whole.indexOf(h) - 1; k >= 0 && !host; k--) { const p = whole[k]; if (p.hand) continue; const n = new Map(); for (const [i, [s]] of from) if (s === p && home.has(i)) n.set(home.get(i), (n.get(home.get(i)) || 0) + 1); host = [...n].sort((a, b) => b[1] - a[1])[0]?.[0] || null; }
+    h.region = (host || out[0]).region; if (!host) head.push(h); else { if (!tail.has(host)) tail.set(host, []); tail.get(host).push(h); } }
+  const chapter = [...head]; for (const s of out) { chapter.push(s); chapter.push(...(tail.get(s) || [])); }
   // put it in place of the sheet's chapters; the chapter the wiki walks in between moves with it
-  const gone = new Set(pool); let rest = steps.filter(s => !gone.has(s));
+  const gone = new Set(whole); let rest = steps.filter(s => !gone.has(s));
   if (P.between) { const mid = rest.filter(s => !s.journey && P.between.sheet.test(s.region)); rest = rest.filter(s => !mid.includes(s)); const at = chapter.findLastIndex(s => s.region === P.between.after); chapter.splice(at + 1, 0, ...mid); }
   const at = rest.indexOf(steps.slice(0, first).reverse().find(s => rest.includes(s))) + 1;
   steps.length = 0; steps.push(...rest.slice(0, at), ...chapter, ...rest.slice(at));
-  report.unshift(`${P.name}: ${pool.length} sheet steps -> ${out.length} wiki-led stops + ${left.size} kept sheet steps; ${from.size} things, ${[...from.keys()].filter(i => kindOf(i) === 'g').length} objectives`);
+  report.unshift(`${P.name}: ${whole.length} sheet steps -> ${out.length} wiki-led stops + ${left.size} kept sheet steps + ${hand.length} hand-placed; ${from.size} things, ${[...from.keys()].filter(i => kindOf(i) === 'g').length} objectives`);
 }
 
 // nearest grace for a stop far from the one before (the same rule journey.cjs uses, for the rebuilt chapters)
@@ -148,6 +167,7 @@ steps.forEach((s, k) => { const p = steps[k - 1]; delete s.travel; if (!p || (s.
   if (near != null && px(s.x, s.y, L[near][1], L[near][2]) < 410) s.travel = L[near][4]; });
 
 // ---------- 3. write ----------
+for (const s of steps) delete s.hand;
 const ids = new Set(); for (const s of steps) { if (ids.has(s.id)) throw Error('step id twice: ' + s.id); ids.add(s.id); }
 MK.key = {}; L.forEach((a, i) => { if (a.slice(0, 3).join('_') !== before[i]) MK.key[i] = before[i]; });
 MK.refs = refs; MK.radius = radius;

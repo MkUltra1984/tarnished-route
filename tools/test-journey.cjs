@@ -35,8 +35,8 @@ assert(route[at('rm:w45-44')].journey !== 2);
 
 // ---- regressions ----
 const stepWith = i => route[stepOf(i)];
-assert(/Scorched Ruins/.test(stepWith(4796).area), 'the Shadowpot fragment belongs to Scorched Ruins');
-assert.equal(stepWith(3688).id, 'rm:d13-50', 'the Back Gate fragment belongs to Shadow Keep');
+assert(/Scorched Ruins/.test(stepWith(4796).area + ' ' + stepWith(4796).title), 'the Shadowpot fragment belongs to Scorched Ruins');
+assert(/Shadow Keep/.test(stepWith(3688).region), 'the Back Gate fragment belongs to Shadow Keep');
 assert(/Three-Path Cross/.test(stepWith(4732).area + stepWith(4732).title), 'Three-Path Cross keeps its own cross');
 assert.notEqual(stepOf(4250), stepOf(4732), 'the Moorth Ruins cross stays out of Three-Path Cross');
 // reachable: a thing is never listed before the step that opens the way to it
