@@ -47,11 +47,18 @@ const PILOT = [{
 { name: 'Shadow Keep', sheet: /^(Shadow Keep|Church District|Recluses' River)/, wiki: /^Shadow Keep/ },
 { name: 'Abyss', sheet: /^(Abyssal Woods|Midra's Manse)/, wiki: /^Abyss/ },
 { name: 'Ancient Ruins of Rauh', sheet: /^Ancient Ruins of Rauh/, wiki: /^Ancient Ruins of Rauh/ },
+// Belurat: from the Dancing Lion on (the boss, what lies behind it, the Grandam's reward) the sheet's order stays. Enir-Ilim: only the climb; from the fight with Leda's
+// company on, the order is the quests' (journey.cjs) and stays.
+{ name: 'Belurat', sheet: /^Belurat, Tower Settlement/, wiki: /^Belurat Tower Settlement/, region: 'Belurat, Tower Settlement', until: 'rm:d3-50' },
+{ name: 'Enir-Ilim', sheet: /^Enir-Ilim/, wiki: /^Enir-Ilim/, until: 'rm:d20-46' },
 ];
+// Tried and left in the sheet's order: Jagged Peak (the wiki's one section names Bayle in its first lines, so the
+// boss came before the climb) and Ellac River (no wiki chapter; its things are named in passing in other chapters).
 const px = (ax, ay, bx, by) => 8192 * Math.hypot(ax - bx, ay - by);
 const kindOf = i => MK.cats[L[i][3]].kind;
 const base = t => t.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+-\s+.*$/, '').trim();
 const KEYS = ['m', 'n', 'sell', 'farm'];
+const LOCS = L.flatMap((a, i) => a[3] === 'Locations' && !/Duplication Coffin/.test(a[4]) ? [i] : []);
 const CAP = 6;       // a stop with more objectives than this gives those the wiki text does not name back to the sheet's own steps
 const WALKAT = fs.existsSync('data/walk-image-places.json') ? read('data/walk-image-places.json') : {};   // tools/walk-image-places.mjs
 const nrm = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '');
@@ -67,7 +74,8 @@ const SKIP = /^(Starting Out|Endings|New Game Plus Preparation|Seluvis · Leynde
   const seen = {}; for (const r of runs) { const n = seen[r.name] = (seen[r.name] || 0) + 1; if (!SKIP.test(r.name)) PILOT.push({ name: r.name + (n > 1 ? ' (' + n + ')' : ''), game: 'base', region: r.name, steps: r.steps, key: r.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + (n > 1 ? n : '') }); } }
 
 for (const P of PILOT) {
-  const mine = s => P.steps ? P.steps.includes(s) : !s.journey && s.game === 'dlc' && P.sheet.test(s.region) && !(P.keep || []).includes(s.id);
+  const stop = P.until ? steps.findIndex(s => s.id === P.until) : -1;
+  const mine = s => P.steps ? P.steps.includes(s) : !s.journey && s.game === 'dlc' && P.sheet.test(s.region) && !(P.keep || []).includes(s.id) && (stop < 0 || steps.indexOf(s) < stop);
   const regionOf = f => P.region || chapterOf(f), GAME = P.game || 'dlc';
   // steps ordered or rewritten by hand (journey.cjs) stay whole; the others give their things to the wiki's stops
   // In the base game so do the steps that carry a route note (they are the points where something closes), and the
@@ -116,6 +124,14 @@ for (const P of PILOT) {
   }
 
   if (!stops.length) { report.push(P.name + ': no wiki section speaks of this chapter, left as it is'); continue; }
+  // a boss, invader or person the wiki lists on the side (no walkthrough text of its own) was placed by the map alone:
+  // it follows the stop whose text names it (of several, the nearest on the map), so a dungeon's boss does not come
+  // before its gate. Only ever later: an early mention ("the boss of this castle is ...") must not pull it forward.
+  { const side = s => /(^|:)side:/.test(s.f.id), moved = [];
+    for (const s of stops.filter(side)) { const names = s.ids.filter(goal).map(i => base(L[i][4]).toLowerCase()).filter(n => n.length > 5); if (!names.length) continue;
+      const host = stops.filter(t => !side(t) && names.some(n => t.text.join(' ').toLowerCase().includes(n))).reduce((a, b) => !a || px(...b.spot, ...s.spot) <= px(...a.spot, ...s.spot) ? b : a, null);
+      if (host && stops.indexOf(host) > stops.indexOf(s)) { stops.splice(stops.indexOf(s), 1); let at = stops.indexOf(host) + 1; while (moved.includes(stops[at])) at++; stops.splice(at, 0, s); moved.push(s); } }
+    if (moved.length) report.push(`${P.name}: ${moved.length} side entries moved behind the stop that names them: ${moved.map(s => s.f.title).join(', ')}`); }
   // what the wiki sections did not claim: the nearest stop if it is really close, otherwise the sheet's own step stays
   const taken = new Set(stops.flatMap(s => s.ids)), left = new Map();
   const dist = (i, s) => Math.min(px(L[i][1], L[i][2], ...s.spot), ...s.ids.filter(j => L[j][0] === L[i][0]).map(j => px(L[i][1], L[i][2], L[j][1], L[j][2])));
@@ -133,7 +149,17 @@ for (const P of PILOT) {
     const names = [...new Set([...own.filter(i => L[i][3] === 'Bosses'), ...own.filter(i => L[i][3] !== 'Bosses' && L[i][3] !== 'Sites of Grace')].map(i => (L[i][3] === 'Bosses' ? 'Boss: ' : L[i][3] === 'NPCs' ? 'Talk to ' : '') + base(L[i][4])))];
     const place = i => { const m = L[i][4].match(/\s+-\s+(.*)$/) || L[i][4].match(/\(([^)]*)\)\s*$/); return m ? m[1] : null; };
     const one = names.length === 1 && own.filter(i => L[i][3] !== 'Sites of Grace').length === 1 ? own.find(i => L[i][3] !== 'Sites of Grace') : null;
-    const named = one != null && place(one) ? names[0] + ' · ' + place(one) : names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '') : own.length ? base(L[own[0]][4]) : ids.length ? base(L[ids[0]][4]) : null;
+    // the title says where you go first, then what for: the named location on the map at this spot, else the grace
+    // of the stop, else the wiki's heading
+    const said = nrm(st.f.title + ' ' + st.f.text.join(' '));   // a location only if the wiki speaks of it here: maps lie on top of each other
+    const loc = LOCS.filter(i => L[i][0] === L[lead][0] && d2(i, lead) <= radius && said.includes(nrm(base(L[i][4])))).reduce((a, b) => a == null || d2(b, lead) < d2(a, lead) ? b : a, null);
+    const grace = own.find(i => L[i][3] === 'Sites of Grace');
+    const where = loc != null ? base(L[loc][4]) : grace != null ? base(L[grace][4]) : title1(st.f.title);
+    // a stop with nothing but things an enemy drops or a merchant sells says so
+    const trade = names.length ? [] : ids.filter(i => goal(i) && ['sell', 'farm'].includes(keyOf(i)));
+    const what = names.length ? names[0] + (names.length > 1 ? ' +' + (names.length - 1) : '') : trade.length ? (keyOf(trade[0]) === 'farm' ? 'Farm: ' : 'Buy: ') + base(L[trade[0]][4]) + (trade.length > 1 ? ' +' + (trade.length - 1) : '') : null;
+    // a long heading that is a sentence, not a place ("Patches, a Crystal Tear, a Church, and More Items!") stays in the line below the title
+    const named = what ? (nrm(what).includes(nrm(where)) || loc == null && grace == null && where.length > 32 ? what : where + ' · ' + what) : own.length ? base(L[own[0]][4]) : ids.length ? base(L[ids[0]][4]) : null;
     const src = [...new Set(ids.map(i => from.get(i)[0]))].filter(s => /^rm:|^altar:/.test(s.id));
     const whole = !sub && st.of === 1;
     const s = { id: 'fx:' + (P.steps ? P.key + '/' + st.f.id.replace(/^base:/, '') : st.f.id.replace(/^dlc:/, '').replace(/:shadow:\d+$/, '')) + (sub ? ':' + sub : st.of > 1 ? ':' + (st.k + 1) : ''), game: GAME, region: regionOf(st.f), area: title1(st.f.title),

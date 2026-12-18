@@ -46,6 +46,8 @@ North Limgrave: 26 sheet steps -> 25 wiki-led stops + 0 kept sheet steps + 0 han
 West Limgrave: 32 sheet steps -> 39 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 149 things, 93 objectives
 Early Liurnia and Caelid: 35 sheet steps -> 31 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 120 things, 89 objectives
 First steps in Limgrave: 57 sheet steps -> 50 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 240 things, 136 objectives
+Enir-Ilim: 13 sheet steps -> 10 wiki-led stops + 1 kept sheet steps + 0 hand-placed; 53 things, 26 objectives
+Belurat: 13 sheet steps -> 12 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 72 things, 23 objectives
 Ancient Ruins of Rauh: 25 sheet steps -> 21 wiki-led stops + 1 kept sheet steps + 1 hand-placed; 82 things, 37 objectives
 Abyss: 15 sheet steps -> 12 wiki-led stops + 3 kept sheet steps + 0 hand-placed; 41 things, 25 objectives
 Shadow Keep: 63 sheet steps -> 59 wiki-led stops + 2 kept sheet steps + 1 hand-placed, 2 oversized stops split; 286 things, 125 objectives
@@ -62,6 +64,7 @@ wiki section without anything of this chapter, left out: Talk to Ghost
 wiki section without anything of this chapter, left out: Boss: Demi-Human Queen Marigga
 wiki section without anything of this chapter, left out: Boss: Furnace Golem
 wiki section without anything of this chapter, left out: The Third Path: Crossing the Greatbridge
+Gravesite Plain: 1 side entries moved behind the stop that names them: Boss: Demi-Human Swordmaster Onze
 wiki paragraph with materials only, kept as map references: Gravesite Plain
 wiki paragraph with materials only, kept as map references: Church of Consolation
 wiki paragraph with materials only, kept as map references: Abandoned Ailing Village
@@ -76,19 +79,19 @@ wiki section without anything of this chapter, left out: Boss: Furnace Golem
 wiki section without anything of this chapter, left out: Boss: Fallingstar Beast
 wiki paragraph with materials only, kept as map references: Bonny Gaol
 wiki paragraph with materials only, kept as map references: Path to Fort of Reprimand
-kept from the sheet (no wiki stop within 160 px): Verdigris Discus [Verdigris Discus, Effigy of the Martyr - Ancient Ruins of Rauh, Redflesh Mushroom] -> after "Scadutree Fragment · Ancient Ruins of Rauh (Hippo Enemy Drop)"
-kept from the sheet (no wiki stop within 160 px): Scadutree Fragment [Scadutree Fragment - Church District, Shadow Keep, Stormhawk Feather x3] -> after "Larval Tear · West of Rabbath's Rise"
-kept from the sheet (no wiki stop within 160 px): Forager Brood Cookbook [Forager Brood Cookbook (7)] -> after "Arrow's Soaring Sting Talisman"
-kept from the sheet (no wiki stop within 160 px): Crimson Seed Talisman +1 [Crimson Seed Talisman +1, Finger Ruins of Rhia] -> after "Flamedrake Talisman +3"
+kept from the sheet (no wiki stop within 160 px): Verdigris Discus [Verdigris Discus, Effigy of the Martyr - Ancient Ruins of Rauh, Redflesh Mushroom] -> after "Church of the Crusade · Scadutree Fragment"
+kept from the sheet (no wiki stop within 160 px): Scadutree Fragment [Scadutree Fragment - Church District, Shadow Keep, Stormhawk Feather x3] -> after "Larval Tear"
+kept from the sheet (no wiki stop within 160 px): Forager Brood Cookbook [Forager Brood Cookbook (7)] -> after "Fog Rift Fort · Arrow's Soaring Sting Talisman"
+kept from the sheet (no wiki stop within 160 px): Crimson Seed Talisman +1 [Crimson Seed Talisman +1, Finger Ruins of Rhia] -> after "Fort of Reprimand · Flamedrake Talisman +3"
 wiki paragraph with materials only, kept as map references: Temple Town Ruins
 kept from the sheet (no wiki stop within 160 px): Scadutree Fragment [Scadutree Fragment - Recluses' River Upstream] -> after "Ancient Ruins Base"
 kept from the sheet (no wiki stop within 160 px): Heal from Afar [Heal from Afar, Shadow Realm Rune [3], Shadow Sunflower, Leather Crown, Leather Leg Wraps, Highland Attire, Leather Arm Wraps, Effigy of the Martyr - Altus, Bear Woods] -> after "Ancient Ruins Base"
-kept from the sheet (no wiki stop within 160 px): Forager Brood Cookbook [Forager Brood Cookbook (6), Effigy of the Martyr - Church District, Dewgem x3, Grave Glovewort [6]] -> after "Smithscript Shield · Taylew's Ruined Forge"
+kept from the sheet (no wiki stop within 160 px): Forager Brood Cookbook [Forager Brood Cookbook (6), Effigy of the Martyr - Church District, Dewgem x3, Grave Glovewort [6]] -> after "Taylew's Ruined Forge · Smithscript Shield"
 kept from the sheet (no wiki stop within 160 px): Gravebird Anklets [Gravebird Anklets, Furnace Visage, Forager Brood Cookbook (5), Pearlescent Scale] -> after "Ancient Ruins Base"
-kept from the sheet (no wiki stop within 160 px): Fire Spritestone, Antiquity Scholar's Cookbook [1] +1 [Fire Spritestone, Antiquity Scholar's Cookbook (2), Spiritspring, Rauh Burrow x5] -> after "Ash of War The Poison Flower Blooms Twice"
+kept from the sheet (no wiki stop within 160 px): Fire Spritestone, Antiquity Scholar's Cookbook [1] +1 [Fire Spritestone, Antiquity Scholar's Cookbook (2), Spiritspring, Rauh Burrow x5] -> after "Ravine North · Ash of War The Poison Flower Blooms Twice"
 wiki section without anything of this chapter, left out: Talk to St. Trina
-kept from the sheet (no wiki stop within 160 px): Boss: Demi-Human Queen Marigga [Demi-Human Queen Marigga, Star-Lined Sword, Great Grave Glovewort] -> after "Hefty Cracked Pot · Lamenter's Gaol"
-kept from the sheet (no wiki stop within 160 px): Finger-Weaver's Cookbook [1] [Finger-Weaver's Cookbook [1], Dragon Communion Harpoon, Grave Glovewort [8], Dragon Communion Harpoon, Finger-Weaver's Hovel] -> after "St. Trina Disciple's Cookbook [1]"
+kept from the sheet (no wiki stop within 160 px): Boss: Demi-Human Queen Marigga [Demi-Human Queen Marigga, Star-Lined Sword, Great Grave Glovewort] -> after "Cerulean Coast/Southern Shore · Hefty Cracked Pot"
+kept from the sheet (no wiki stop within 160 px): Finger-Weaver's Cookbook [1] [Finger-Weaver's Cookbook [1], Dragon Communion Harpoon, Grave Glovewort [8], Dragon Communion Harpoon, Finger-Weaver's Hovel] -> after "Cerulean Coast/Southern Shore · St. Trina Disciple's Cookbook [1]"
 wiki section without anything of this chapter, left out: Finger Ruins of Rhia
 wiki section without anything of this chapter, left out: Finger-Weaver's Hovel
 wiki section without anything of this chapter, left out: Dragon's Pit Path to Charo's Hidden Grave
@@ -99,20 +102,36 @@ wiki section without anything of this chapter, left out: Scadutree Chalice
 wiki section without anything of this chapter, left out: Albinauric's Shack
 wiki section without anything of this chapter, left out: Invader: Greater Potentate
 wiki section without anything of this chapter, left out: Invader: Greater Potentate
-kept from the sheet (no wiki stop within 160 px): Boss: Fallingstar Beast [Fingerstone Hill, Gravitational Missile, Fallingstar Beast] -> after "The Two Fingers · Gesture"
+kept from the sheet (no wiki stop within 160 px): Boss: Fallingstar Beast [Fingerstone Hill, Gravitational Missile, Fallingstar Beast] -> after "Finger Ruins of Dheo · The Two Fingers"
 wiki section without anything of this chapter, left out: Boss: Ralva the Great Red Bear
 wiki section without anything of this chapter, left out: Boss: Furnace Golem
 wiki section without anything of this chapter, left out: Talk to Sir Ansbach
+Shadow Keep: 2 side entries moved behind the stop that names them: Boss: Ulcerated Tree Spirit, Boss: Furnace Golem
 wiki paragraph with materials only, kept as map references: THE FLOODED CHURCH DISTRICT: DRAINING THE FLOOD
 wiki paragraph with materials only, kept as map references: Talk to Hornsent
 kept from the sheet (no wiki stop within 160 px): Message from Leda [Message from Leda, Beast Horn x2, Dewgem x4, Fire Spritestone x3, Flight Pinion x2, Grave Glovewort [2], Antiquity Scholar's Cookbook [1]] -> after "Black Steel Twinblade"
-kept from the sheet (no wiki stop within 160 px): Scadutree Fragment - Moorth Ruins Encampment [Scadutree Fragment - Moorth Ruins Encampment] -> after "Boss: Furnace Golem, Ash of War: Rolling Sparks +2"
+kept from the sheet (no wiki stop within 160 px): Scadutree Fragment - Moorth Ruins Encampment [Scadutree Fragment - Moorth Ruins Encampment] -> after "Boss: Furnace Golem +3"
 kept from the sheet (no wiki stop within 160 px): Scadutree Fragment [Scadutree Fragment - Abyssal Woods] -> after "Woodland Trail"
 kept from the sheet (no wiki stop within 160 px): Abyssal Woods [Abyssal Woods] -> after "Woodland Trail"
-kept from the sheet (no wiki stop within 160 px): Mad Craftsman's Cookbook [1] [Divided Falls, Mad Craftsman's Cookbook [1]] -> after "Mad Craftsman's Cookbook [2]"
+kept from the sheet (no wiki stop within 160 px): Mad Craftsman's Cookbook [1] [Divided Falls, Mad Craftsman's Cookbook [1]] -> after "Midra's Manse · Mad Craftsman's Cookbook [2]"
 wiki section without anything of this chapter, left out: Boss: Golden Hippopotamus
 wiki paragraph with materials only, kept as map references: Exploring the Southern Area
 kept from the sheet (no wiki stop within 160 px): Scadutree Fragment - Messmer's Army Encampment [Scadutree Fragment - Messmer's Army Encampment] -> after "Crossing the Bridge from Shadow Keep"
+wiki section without anything of this chapter, left out: Talk to Hornsent Grandam
+wiki section without anything of this chapter, left out: Boss: Divine Beast Dancing Lion
+wiki section without anything of this chapter, left out: Talk to Sir Ansbach
+wiki section without anything of this chapter, left out: Talk to Moore
+wiki section without anything of this chapter, left out: Small Private Altar Site of Grace
+wiki section without anything of this chapter, left out: Ellac Greatbridge
+wiki section without anything of this chapter, left out: Belurat Tower Settlement Section
+Belurat: 1 side entries moved behind the stop that names them: Boss: Ulcerated Tree Spirit
+wiki section without anything of this chapter, left out: Invader: Redmane Freyja
+wiki section without anything of this chapter, left out: Invader: Moore
+wiki section without anything of this chapter, left out: Loot Detour
+wiki section without anything of this chapter, left out: Boss: Promised Consort Radahn
+wiki section without anything of this chapter, left out: Invader: Dryleaf Dane
+wiki section without anything of this chapter, left out: Invader: Needle Knight Leda
+kept from the sheet (no wiki stop within 160 px): Spiraltree Seal [Spiraltree Seal, Sanguine Amaryllis, Sliver of Meat x3, The Sacred Tower Painting Solution, Sacred Bloody Flesh, Silver Horn Tender] -> after "Heading up the Spiral Rise · Revered Spirit Ash"
 wiki paragraph with materials only, kept as map references: Waypoint Ruins
 wiki paragraph with materials only, kept as map references: Forlorn Hound Evergaol
 wiki paragraph with materials only, kept as map references: Dragon-Burnt Ruins
@@ -121,6 +140,7 @@ wiki paragraph with materials only, kept as map references: The Smoldering Churc
 wiki paragraph with materials only, kept as map references: Shack of the Rotting
 wiki paragraph with materials only, kept as map references: Ainsel River Main
 wiki paragraph with materials only, kept as map references: Sellia Crystal Tunnel
+West Limgrave: 1 side entries moved behind the stop that names them: Talk to Kenneth Haight
 wiki paragraph with materials only, kept as map references: Clear out the Coastal Cave
 wiki paragraph with materials only, kept as map references: Forlorn Hound Evergaol
 wiki paragraph with materials only, kept as map references: Murkwater Catacombs
@@ -140,6 +160,7 @@ wiki paragraph with materials only, kept as map references: Deep Ainsel Well
 wiki paragraph with materials only, kept as map references: Academy Graveyard
 wiki paragraph with materials only, kept as map references: Where to Use the Academy Glintstone Key
 wiki paragraph with materials only, kept as map references: Cuckoo's Evergaol
+Academy of Raya Lucaria: 1 side entries moved behind the stop that names them: Boss: Rennala, Queen of the Full Moon
 wiki paragraph with materials only, kept as map references: Academy Graveyard
 wiki paragraph with materials only, kept as map references: Malefactor's Evergaol
 wiki paragraph with materials only, kept as map references: Academy Gate Town
@@ -170,20 +191,24 @@ wiki paragraph with materials only, kept as map references: Altus Tunnel
 wiki paragraph with materials only, kept as map references: Seethwater Cave
 wiki paragraph with materials only, kept as map references: The Volcano Manor
 wiki paragraph with materials only, kept as map references: Facing Rykard, Lord of Blasphemy
+Volcano Manor: 3 side entries moved behind the stop that names them: Invader: Old Knight Istvan, Talk to Bernahl, Invader: Rileigh the Idle
 wiki paragraph with materials only, kept as map references: Warmaster's Shack
 wiki paragraph with materials only, kept as map references: Mirage Rise
 wiki paragraph with materials only, kept as map references: Second Church of Marika
 wiki paragraph with materials only, kept as map references: Albinauric Rise
+Capital Outskirts: 1 side entries moved behind the stop that names them: Boss: Tree Sentinel
 wiki paragraph with materials only, kept as map references: Auriza Hero's Grave
 wiki paragraph with materials only, kept as map references: East Capital Rampart Site
 kept from the sheet (no wiki stop within 160 px): Bloodsoaked Set [Bloodsoaked Set] -> after "Avenue Balcony Site"
 wiki paragraph with materials only, kept as map references: Grand Lift of Rold
+West Mountaintops: 1 side entries moved behind the stop that names them: Boss: Tibia Mariner
 wiki paragraph with materials only, kept as map references: Giant-Conquering Hero's Grave
-kept from the sheet (no wiki stop within 160 px): Fancy Spin [Fancy Spin (Gesture)] -> after "Remembrance of the Blasphemous, Rykard's Great Rune +1"
+kept from the sheet (no wiki stop within 160 px): Fancy Spin [Fancy Spin (Gesture)] -> after "Facing Rykard, Lord of Blasphemy · Remembrance of the Blasphemous +2"
 wiki paragraph with materials only, kept as map references: Spiritcaller Cave
 wiki paragraph with materials only, kept as map references: Minor Erdtree - Caelid
 wiki paragraph with materials only, kept as map references: Sellia Evergaol
 Mohgwyn Palace (2): nothing to rebuild
+Miquella's Haligtree: 1 side entries moved behind the stop that names them: Talk to Millicent
 wiki paragraph with materials only, kept as map references: Explore Miquella's Haligtree
 wiki paragraph with materials only, kept as map references: Complete Elphael, Brace of the Haligtree
 wiki paragraph with materials only, kept as map references: Miquella's Haligtree Town
