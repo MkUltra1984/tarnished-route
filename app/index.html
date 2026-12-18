@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#16150F">
 <meta name="robots" content="noindex, nofollow">
 <title>Tarnished Route</title>
@@ -14,6 +14,7 @@
 <body>
 <div id="app">
   <div id="map" aria-label="Map"></div>
+  <button id="layer" aria-label="Map layers">Map layers</button>
   <button id="zin" class="mapbtn" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button id="zout" class="mapbtn" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
   <button id="recentre" class="mapbtn" aria-label="Re-centre the map"><img src="icons/tab-recentre.png" alt=""></button>
@@ -22,6 +23,7 @@
 </div>
 <div id="sheet" hidden></div>
 <script src="vendor/leaflet.js"></script>
+<script src="journey.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

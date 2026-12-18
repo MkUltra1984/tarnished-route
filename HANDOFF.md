@@ -1,5 +1,7 @@
 # Handoff: Elden Ring route companion
 
+> **Current handoff** — Read [PLAN.md](PLAN.md) for the 2.0 roadmap and [ROUTE-REVIEW.md](ROUTE-REVIEW.md) for the implemented features and audit results. [README.md](README.md) covers setup and testing. The notes below describe an earlier version.
+
 Written 2026-11-27 for a new Claude Code session on a different PC. Read this fully before doing anything.
 
 ## What is being built

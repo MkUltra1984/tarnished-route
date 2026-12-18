@@ -6,20 +6,43 @@
   const json = (u, fallback) => fetch(u).then(r => r.ok ? r.json() : Promise.reject()).catch(() => fallback);
 
   const [ROUTE, MK, TILES, CARDS, EXTRA] = await Promise.all([json('data/route.json'), json('data/markers.json'), json('tiles/meta.json', {}), json('data/cards.json', { by: {}, pages: {} }), json('data/extra.json', { quests: [], achievements: [], ngplus: [], reference: [] })]);
+  if (!ROUTE || !MK) {
+    $('#pane').innerHTML='<p>Route data unavailable. Reconnect and reload.</p>';
+    return;
+  }
+  const savePositions=MK.list.map(a=>a.slice(0,3));
+  const previousIds=new Set(ROUTE.map(s=>s.id));
+  planJourney(ROUTE,MK);
   const MAPNAME = { overland: 'The Lands Between', underground: 'Underground', ashen: 'Leyndell, Ashen Capital', shadow: 'Realm of Shadow' };
   const TABS = [['route', 'Route'], ['bosses', 'Bosses'], ['collection', 'Collection'], ['quests', 'Quests'], ['materials', 'Materials'], ['settings', 'Settings']];
-  const M = MK.list.map((a, i) => ({ i, src: a[7], map: MK.maps[a[0]], x: a[1], y: a[2], cat: a[3], title: a[4], desc: a[5], f: MK.cats[a[3]].f, label: MK.cats[a[3]].label, kind: MK.cats[a[3]].kind }));
+  const M = MK.list.map((a, i) => ({ i, src: a[7], map: MK.hold.includes(i)?null:MK.maps[a[0]], x: a[1], y: a[2], cat: a[3], title: a[4], desc: a[5], f: MK.cats[a[3]].f, label: MK.cats[a[3]].label, kind: MK.cats[a[3]].kind }));
+  for (const [alias,canonical] of Object.entries(MK.alias)) M[alias].alias=canonical;
   const BOSSES = M.filter(m => m.cat === 'Bosses');
   // a boss's own drops are not objectives of their own: they are ticked together with the boss
   const DROPS = MK.drops || {}, dropOf = new Map(); for (const b in DROPS) for (const i of DROPS[b]) dropOf.set(i, +b);
-  const syncDrops = () => { for (const b in DROPS) for (const i of DROPS[b]) { if (S.got[b]) S.got[i] = 1; else delete S.got[i]; } };
+  // Resolve a set part to the owning boss even when it has an intermediate parent.
+  const owner = i => { while(dropOf.has(i)) i=dropOf.get(i); return i; };
+  const syncDrops = () => {
+    for (const i of dropOf.keys()) {
+      if (S.got[owner(i)]) S.got[i]=1;
+      else delete S.got[i];
+    }
+  };
+  function toggle(m) {
+    const t=owner(m.i);
+    if (S.got[t]) delete S.got[t];
+    else { S.got[t]=1; delete S.skip[t]; }
+    settle(t); save();
+    markerOf.get(t)?.setIcon(symIcon(M[t]));
+  }
 
   // ---------- saved progress ----------
   const KEY = 'tarnished-route-v2';   // v2: steps are saved by their stable id, so rebuilding the route keeps your progress
   const S = Object.assign({ st: {}, got: {}, hist: [], size: 18, extras: false, all: false, tab: 'route' }, JSON.parse(localStorage.getItem(KEY) || '{}'));
   // Ticks are saved under a name that does not move when the marker list is rebuilt: map, position, kind and name.
   // (gotV 3. gotV 2 had map and position only, which two things at one spot shared; without gotV: by number.)
-  const tickKey = a => a[0] + '_' + a[1] + '_' + a[2] + '_' + a[3] + '_' + a[4], spotKey = a => a[0] + '_' + a[1] + '_' + a[2];
+  const originalSpot = new Map(MK.list.map((a,i)=>[a,savePositions[i].join('_')]));
+  const spotKey = a=>originalSpot.get(a), tickKey = a=>spotKey(a)+'_'+a[3]+'_'+a[4];
   const giveStart = () => { M.forEach(m => { if (m.src === 'start') S.got[m.i] = 1; }); S.startGiven = 1; };
   S.skip = S.skip || {}; S.chk = S.chk || {};   // chk: ticks of the checklists that are not on the map (questlines, achievements, New Game Plus), by the sheet's own line id
   if (S.gotV === 3) { const at = new Map(MK.list.map((a, i) => [tickKey(a), i])); for (const f of ['got', 'skip']) { const g = {}; for (const k in S[f]) { const i = at.get(k); if (i != null) g[i] = 1; } S[f] = g; } }
@@ -27,6 +50,7 @@
   const stored = () => { const g = {}, k = {}; for (const i in S.got) if (S.got[i] && MK.list[i]) g[tickKey(MK.list[i])] = 1; for (const i in S.skip) if (S.skip[i] && MK.list[i]) k[tickKey(MK.list[i])] = 1; return { ...S, got: g, skip: k, gotV: 3, tab: keptTab == null ? S.tab : keptTab }; };
   let keptTab = null;   // the tab to remember while a tab from the address (?tab=) is only being looked at
   const save = () => { syncDrops(); localStorage.setItem(KEY, JSON.stringify(stored())); };
+  for (const [old,i] of Object.entries(MK.alias)) if (S.got[old]) { S.got[i]=1; delete S.got[old]; }
   if (!S.startGiven) giveStart();
   syncDrops();
   const q = new URLSearchParams(location.search);
@@ -36,6 +60,8 @@
 
   function currentStep() {
     if (peek != null && ROUTE[peek]) return ROUTE[peek];
+    const selected = ROUTE.find(x=>x.id===S.cursor);
+    if (selected) return selected;
     let s = ROUTE.find(x => !S.st[x.id]);
     if (!s) { // end of the list: bring back "Later" steps first, then skipped ones
       for (const kind of ['l', 's']) { const ids = Object.keys(S.st).filter(k => S.st[k] === kind); if (ids.length) { ids.forEach(k => delete S.st[k]); S.hist = S.hist.filter(id => S.st[id]); S.again = 1; save(); return currentStep(); } }
@@ -46,16 +72,14 @@
   const doneCount = () => ROUTE.filter(x => S.st[x.id] === 'd').length;
   const grabOf = s => [...new Set([...s.m, ...s.n])].map(i => M[i]).filter(m => m.kind === 'g' && !dropOf.has(m.i));
   const extraOf = s => [...new Set([...s.m, ...s.n])].map(i => M[i]).filter(m => m.kind === 'x');
-  // The route was rebuilt (new steps, new ids): the saved step position cannot be carried over, the ticks can.
-  // Steps whose objectives are all ticked count as done, up to the last such step; steps on the way with something
-  // still open count as "left open", so they come back.
-  (function carryOver() {
-    const known = new Set(ROUTE.map(s => s.id)), old = Object.keys(S.st).filter(k => !known.has(k)); if (!old.length && S.routeV === ROUTE.length) return;
-    if (old.length) { S.st = {}; S.hist = [];
-      const state = ROUTE.map(s => { const g = grabOf(s); return !g.length ? 0 : g.every(m => S.got[m.i] || S.skip[m.i]) ? 2 : g.some(m => S.got[m.i]) ? 1 : -1; });
-      const last = state.lastIndexOf(2); for (let k = 0; k <= last; k++) S.st[ROUTE[k].id] = state[k] === 2 || state[k] === 0 ? 'd' : 'l'; }
-    S.routeV = ROUTE.length; save();
-  })();
+  // Retiring automatically generated sightings must never infer completion from later ticks.
+  const knownIds=new Set(ROUTE.map(s=>s.id));
+  for(const id of Object.keys(S.st)) if(!knownIds.has(id)&&previousIds.has(id)) delete S.st[id];
+  S.hist=S.hist.filter(id=>knownIds.has(id));
+  if (S.routeV!==ROUTE.length) {
+    for(const s of ROUTE) if(S.st[s.id]) S.st[s.id]=grabOf(s).some(m=>!S.got[m.i]&&!S.skip[m.i])?'l':'d';
+    S.routeV=ROUTE.length; save();
+  }
 
   // ---------- map ----------
   const SIZE = Math.min(innerWidth, innerHeight) < 600 ? 30 : 40, MAXZOOM = 7, FITZOOM = 5;   // symbols have one fixed size; each step zooms in until its objectives are spread out
@@ -67,6 +91,7 @@
   let tileLayer = null, mapName = null;
   function setMap(name) {
     if (name === mapName) return;
+    $('#layer').textContent=MAPNAME[name]+'  ▾';
     mapName = name; if (tileLayer) tileLayer.remove();
     const native = (TILES[name] && TILES[name].maxZoom) || 5, hi = window.devicePixelRatio > 1.4;
     // on dense screens ask for the next sharper level and draw it at half size
@@ -79,18 +104,20 @@
   const tipHTML = m => `<b>${esc(m.title)}</b><i>${esc(m.label)}</i>${m.desc ? `<span>${esc(m.desc)}</span>` : ''}`;
   const explain = mk => mk.bindTooltip(esc(mk.options.title), { direction: 'top', offset: [0, -SIZE / 2], className: 'tt' }).bindPopup(tipHTML(mk.options.m), { className: 'tip', closeButton: false, offset: [0, -SIZE / 2 + 4], maxWidth: 280, autoPanPadding: [16, 16] });
   function drawStep(s, fit) {
-    setMap(s.map); stepLayer.clearLayers(); markerOf.clear(); spot.clearLayers();
+    map.closePopup(); setMap(s.map); stepLayer.clearLayers(); markerOf.clear(); spot.clearLayers();
     const show = [...new Set([...s.m, ...s.n])].map(i => M[i]).filter(m => !dropOf.has(m.i) && (s.m.includes(m.i) ? true : m.kind === 'g' || (m.kind === 'x' && S.extras)));
     for (const m of show) { const mk = L.marker(ll(m.x, m.y), { icon: symIcon(m), zIndexOffset: m.kind === 'g' ? 200 : 0, title: m.title, m }).addTo(stepLayer); explain(mk); mk.on('click', () => focusRow(m.i)); markerOf.set(m.i, mk); }
     for (const m of nearbyLeft(s)) { if (markerOf.has(m.i)) continue; const mk = L.marker(ll(m.x, m.y), { icon: symIcon(m), zIndexOffset: 150, title: m.title, m }).addTo(stepLayer); explain(mk); mk.on('click', () => focusRow(m.i)); markerOf.set(m.i, mk); }
-    L.marker(ll(s.x, s.y), { icon: pinIcon, zIndexOffset: 1000, interactive: false }).addTo(stepLayer);
+    // The anchor often coincides with the pickup. Keep the icon and its hit area clear.
+    if (!show.some(m=>Math.hypot(m.x-s.x,m.y-s.y)<0.0015))
+      L.marker(ll(s.x, s.y), { icon: pinIcon, zIndexOffset: 1000, interactive: false }).addTo(stepLayer);
     if (fit) fitStep(s);
     drawAll();
   }
   function fitStep(s) {
     // everything this step shows must be on screen, as large as the pane allows
-    const near5 = grabOf(s).filter(m => Math.hypot(m.x - s.x, m.y - s.y) < 0.05).map(m => ll(m.x, m.y));   // everything on the to-do list that is close by
-    const pts = [ll(s.x, s.y), ...s.m.map(i => ll(M[i].x, M[i].y)), ...near5];   // the step's own objectives; nearby extras show if they fall inside
+
+    const pts = [ll(s.x,s.y), ...Array.from(markerOf.values(),mk=>mk.getLatLng())];   // the step's own objectives; nearby extras show if they fall inside
     map.invalidateSize();
     const sz = map.getSize(), px = Math.round(Math.min(SIZE + 70, sz.x * 0.12)), py = Math.round(Math.min(SIZE + 70, sz.y * 0.14));
     // objectives that sit almost on top of each other need a deeper zoom, as far as the whole step still fits
@@ -100,8 +127,10 @@
     map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [px, py + 20], paddingBottomRight: [px + 40, py], maxZoom: want, animate: false });
   }
   function drawAll() {
+    if(mapName) $('#layer').textContent=(S.all?(S.layer||'All markers'):MAPNAME[mapName])+'  ▾';
     allLayer.clearLayers(); if (!S.all || !mapName) return;
-    const b = map.getBounds().pad(0.1), list = M.filter(m => m.map === mapName && !markerOf.has(m.i) && b.contains(ll(m.x, m.y)));
+    const b = map.getBounds().pad(0.1), list = M.filter(m =>
+      (!S.layer || m.cat===S.layer) && (!S.hideFound || !S.got[m.i]) && m.alias==null && m.map === mapName && !markerOf.has(m.i) && b.contains(ll(m.x, m.y)));
     list.sort((a, c) => (a.kind === 'g' ? 0 : 1) - (c.kind === 'g' ? 0 : 1));
     for (const m of list.slice(0, 350)) explain(L.marker(ll(m.x, m.y), { icon: symIcon(m, true), title: m.title, m, zIndexOffset: -500 }).addTo(allLayer));
   }
@@ -109,11 +138,32 @@
   function pulse(mk) { const el = mk && mk.getElement(); if (!el) return; el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
   function showSpot(m, pan) { // locate any marker from a list, even when it is not part of the current step
     if (!m.map) return;   // bought, dropped or handed over: it has no place on the map
-    setMap(m.map); let mk = markerOf.get(m.i);
+    if (m.map!==mapName) {
+      stepLayer.clearLayers(); markerOf.clear(); spot.clearLayers(); map.closePopup();
+      setMap(m.map); drawAll();
+    }
+    let mk = markerOf.get(m.i);
     if (!mk) { spot.clearLayers(); mk = explain(L.marker(ll(m.x, m.y), { icon: symIcon(m), zIndexOffset: 900, title: m.title, m }).addTo(spot)); }
     if (pan) map.setView(ll(m.x, m.y), Math.max(map.getZoom(), 5), { animate: true });
     setTimeout(() => pulse(mk), 300);
   }
+  $('#layer').onclick=()=>{
+    dialog.innerHTML='<header><h2>Map layers</h2><button id="close" aria-label="Close">×</button></header>'+
+      '<div id="results"><p>Keep this step on the map and show additional markers nearby.</p>'+
+      '<label><input type="checkbox" id="hideFound"> Hide collected extras</label>'+
+      [['off','This step only'],['','All nearby markers'],...Object.keys(MK.cats).sort().map(c=>[c,c])].map(([v,label])=>
+      '<button class="result" data-layer="'+esc(v)+'"><span>'+esc(label)+'</span><b>'+((S.all?S.layer||'':'off')===v?'✓':'')+'</b></button>').join('')+'</div>';
+    dialog.onclick=null;
+    $('#close').onclick=()=>dialog.close();
+    $('#hideFound').checked=!!S.hideFound;
+    $('#hideFound').onchange=e=>{S.hideFound=e.target.checked;save();drawAll();};
+    dialog.querySelectorAll('[data-layer]').forEach(b=>b.onclick=()=>{
+      S.all=b.dataset.layer!=='off'; S.layer=S.all?b.dataset.layer:'';
+      save(); drawAll(); dialog.close();
+      if(S.tab==='settings')renderSettings();
+    });
+    dialog.showModal();
+  };
   $('#recentre').onclick = () => { const s = currentStep(); if (s) { if (S.tab !== 'route') { S.tab = 'route'; render(); } else drawStep(s, true); } };
   $('#zin').onclick = () => map.zoomIn(1); $('#zout').onclick = () => map.zoomOut(1);
   function placeMapButton() { const r = $('#map').getBoundingClientRect(); ['#recentre', '#zout', '#zin'].forEach((id, k) => { const b = $(id); b.style.left = (r.right - 48) + 'px'; b.style.top = (r.bottom - 48 - k * 44) + 'px'; }); }
@@ -122,13 +172,13 @@
   // ---------- rows ----------
   const artOf = m => { const c = CARDS.pages[CARDS.by[m.title]]; return c && c.img; };
   function rowHTML(m, sub, name) {
-    const art = artOf(m);
-    return `<button class="row${S.got[m.i] ? ' got' : ''}" data-i="${m.i}"><span class="tile" data-tick="${m.i}"><img ${art ? `class="art${/jpg$/.test(art) ? ' ph' : ''}" src="cards/${esc(art)}?v=${CARDS.v || 1}" loading="lazy"` : `src="icons/${m.f}.png"`} alt=""><span class="tick">&#10003;</span></span><span class="txt"><span class="name">${esc(name || m.title)}</span><span class="cat">${esc(sub || m.label)}</span></span></button>`;
+    const art = artOf(m), reference=m.cat==='NPCs';
+    return `<button class="row${!reference && S.got[m.i] ? ' got' : ''}" data-i="${m.i}"><span class="tile" ${reference?'':'data-tick="'+m.i+'"'}><img ${art ? `class="art${/jpg$/.test(art) ? ' ph' : ''}" src="cards/${esc(art)}?v=${CARDS.v || 1}" loading="lazy"` : `src="icons/${m.f}.png"`} alt=""><span class="tick">&#10003;</span></span><span class="txt"><span class="name">${esc(name || m.title)}</span><span class="cat">${esc(sub || m.label)}</span></span></button>`;
   }
   function wireRows(root) {
     root.querySelectorAll('.row').forEach(r => r.onclick = e => {
       const m = M[+r.dataset.i];
-      if (e.target.closest('[data-tick]')) { const t = dropOf.has(m.i) ? dropOf.get(m.i) : m.i; if (S.got[t]) delete S.got[t]; else S.got[t] = 1; settle(t); save(); root.querySelectorAll('.row').forEach(x => x.classList.toggle('got', !!S.got[+x.dataset.i])); const mk = markerOf.get(m.i); if (mk) mk.setIcon(symIcon(m)); refreshCounts(); return; }
+      if (e.target.closest('[data-tick]')) { toggle(m); root.querySelectorAll('.row').forEach(x => x.classList.toggle('got', M[+x.dataset.i].cat!=='NPCs' && !!S.got[+x.dataset.i])); const mk = markerOf.get(m.i); if (mk) mk.setIcon(symIcon(m)); refreshCounts(); return; }
       showSpot(m, true); openCard(m);
     });
   }
@@ -137,22 +187,37 @@
   // ---------- cards: the wiki's picture and notes for a boss or an item ----------
   const cardOf = m => CARDS.pages[CARDS.by[m.title]] || null;
   function openCard(m) {
-    const c = cardOf(m); if (!c) return false;
+    const c = cardOf(m) || {intro:[],where:[],boss:m.cat==='Bosses'};
     const sh = $('#sheet'), para = a => a.map(p => p.startsWith('## ') ? `<h4>${esc(p.slice(3))}</h4>` : `<li>${esc(p)}</li>`).join('');
     const sec = (title, a) => a && a.length ? `<h3>${title}</h3><ul>${para(a)}</ul>` : '';
     const drops = DROPS[m.i] ? `<h3>Drops</h3><ul>${DROPS[m.i].map(i => `<li>${esc(M[i].title)}</li>`).join('')}</ul>` : '';
     sh.hidden = false;
     sh.innerHTML = `<div class="panel card"><button class="cx" aria-label="Close">&times;</button>
       ${c.img ? `<div class="cpic${c.boss ? ' boss' : ''}"><img src="cards/${esc(c.img)}?v=${CARDS.v || 1}" alt=""></div>` : ''}
-      <h2>${esc(m.title)}</h2><div class="over">${esc(m.label)} &middot; ${esc(MAPNAME[m.map] || 'not on the map')}</div>
+      <h2>${esc(m.title)}</h2><div class="over">${esc(m.label)} &middot; ${esc(MAPNAME[m.map] || (MK.hold.includes(m.i)?'Roundtable Hold':'Starting inventory'))}</div>
       ${m.desc ? `<p class="cnote">${esc(m.desc)}</p>` : ''}
       ${c.intro.length ? c.intro.map(p => `<p>${esc(p)}</p>`).join('') : ''}
       ${c.boss ? sec('Key facts', c.facts) + drops + sec('Strategy', c.strat) : sec('Where to find', c.where)}
       <div class="seg cbtn">${m.map ? '<button class="btn" id="cmap">Show on map</button>' : ''}<button class="btn${S.got[m.i] ? ' on' : ''}" id="ctick">${S.got[m.i] ? '&#10003; ' : ''}${c.boss ? 'Defeated' : 'Collected'}</button></div>
-      <p class="credit">Picture and text from the <a href="https://eldenring.wiki.fextralife.com/${encodeURIComponent(c.list || CARDS.by[m.title]).replace(/%20/g, '+')}" target="_blank" rel="noopener">Fextralife Elden Ring Wiki</a>.</p></div>`;
+      <p class="credit">Picture and text from the <a href="https://eldenring.wiki.fextralife.com/${encodeURIComponent(c.list || CARDS.by[m.title] || m.title).replace(/%20/g, '+')}" target="_blank" rel="noopener">Fextralife Elden Ring Wiki</a>.</p></div>`;
     const close = () => { sh.hidden = true; sh.innerHTML = ''; sh.onclick = null; };
     sh.onclick = e => { if (e.target === sh) close(); }; $('.cx', sh).onclick = close; if ($('#cmap')) $('#cmap').onclick = () => { close(); showSpot(m, true); };
-    $('#ctick').onclick = () => { const t = dropOf.has(m.i) ? dropOf.get(m.i) : m.i; if (S.got[t]) delete S.got[t]; else S.got[t] = 1; settle(t); save(); close(); if (S.tab === 'route') { renderRoute(); const mk = markerOf.get(m.i); if (mk) mk.setIcon(symIcon(m)); } else { document.querySelectorAll('.row').forEach(x => x.classList.toggle('got', !!S.got[+x.dataset.i])); refreshCounts(); } };
+    const dest=stepOf.get(owner(m.i));
+    if (owner(m.i)!==m.i) {
+      const hint=document.createElement('p');
+      hint.className='credit';
+      hint.textContent='Ticking this also marks '+M[owner(m.i)].title+' and its linked rewards.';
+      $('.cbtn',sh).before(hint);
+    }
+    if (dest!=null) {
+      const jump=document.createElement('button');
+      jump.className='link wide';
+      jump.textContent='Go to step '+(dest+1)+' · '+ROUTE[dest].title;
+      jump.onclick=()=>{close();go(dest);};
+      $('.cbtn',sh).after(jump);
+    }
+    if (m.cat==='NPCs') { $('#ctick').remove(); return true; }
+    $('#ctick').onclick = () => { toggle(m); close(); if (S.tab === 'route') { renderRoute(); const mk = markerOf.get(m.i); if (mk) mk.setIcon(symIcon(m)); } else { document.querySelectorAll('.row').forEach(x => x.classList.toggle('got', M[+x.dataset.i].cat!=='NPCs' && !!S.got[+x.dataset.i])); refreshCounts(); } };
     return true;
   }
 
@@ -163,12 +228,12 @@
   // close to it ("Left open nearby", also drawn on the map), it is always reachable through the "open" counter in the
   // header, and whatever is still open at the very end comes back as its own steps.
   let openInfo = null, showOpen = false;   // openInfo: the objective whose wiki note is unfolded
-  const NEAR = 0.04;                        // about 330 px on the 8192 px map: "you are passing by"
+  const NEAR = radius / 8192;                        // about 330 px on the 8192 px map: "you are passing by"
   const isOpen = m => !S.got[m.i] && !S.skip[m.i];
-  const leftOpen = () => M.filter(m => m.kind === 'g' && !dropOf.has(m.i) && isOpen(m) && stepOf.has(m.i) && S.st[ROUTE[stepOf.get(m.i)].id]);
+  const leftOpen = () => ROUTE.flatMap(s=>S.st[s.id]==='l'?grabOf(s).filter(isOpen):[]);
   function nearbyLeft(s) {
-    const mine = new Set([...s.m, ...s.n]), pts = [[s.x, s.y], ...s.m.map(i => [M[i].x, M[i].y])];
-    return leftOpen().filter(m => m.map === s.map && !mine.has(m.i) && pts.some(p => Math.hypot(p[0] - m.x, p[1] - m.y) < NEAR));
+    const mine = new Set([...s.m, ...s.n]);
+    return leftOpen().filter(m => m.map === s.map && !mine.has(m.i) && Math.hypot(s.x-m.x,s.y-m.y) <= NEAR);
   }
   function settle(i) { // a passed step is done exactly when nothing in it is open any more
     const st = stepOf.has(i) ? ROUTE[stepOf.get(i)] : null; if (!st || !S.st[st.id]) return;
@@ -188,11 +253,135 @@
   }
   const shot = (f, cls) => f ? `<img class="shot ${cls || ''}" loading="lazy" src="walk/${esc(f)}" alt="">` : '';
   function zoomPicture(src) { const sh = $('#sheet'); sh.hidden = false; sh.innerHTML = `<img class="bigshot" src="${src}" alt="">`; sh.onclick = () => { sh.hidden = true; sh.innerHTML = ''; }; }
+  const chapter = s => s.region.split(' · meeting')[0];
+  const phase = s => s.journey===2 ? 'Journey 2' : s.game==='dlc' ? 'Shadow of the Erdtree' : 'Lands Between';
+  const normalize = t => t.normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').toLowerCase();
+  const markers = s => [...s.m,...s.n,...(s.sell||[]),...(s.farm||[])];
+  const index = ROUTE.map(s=>normalize([s.title,chapter(s),s.place?.title,...markers(s).map(i=>M[i].title)].join(' ')));
+  const chapters = [];
+  ROUTE.forEach((s,i)=>{
+    const label=chapter(s);
+    if (chapters.at(-1)?.label!==label) chapters.push({label,start:i,phase:phase(s)});
+    chapters.at(-1).end=i;
+  });
+  const glyph = path => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
+  const symbols = {
+    route:'M5 21l4-7 6 4 4-9 M4 6a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M7 9v4 M16 4h5v5',
+    bosses:'M3 3l4 1 13 16M4 7l-1-4m1 4 10 10m-2 1 6-6m-2-4 4-5 1 4-4 4M8 14l-5 6m3-8 6 6',
+    collection:'M3 9V6l9-4 9 4v12l-9 4-9-4V9l9 4 9-4M12 13v9M4 6l8 4 8-4',
+    quests:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+    materials:'M12 2l7 7-3 10-4 3-5-5-2-8zM12 2l-2 9 2 11m-7-13 5 2 9-2',
+    settings:'M3 6h8m4 0h6M3 12h3m4 0h11M3 18h11m4 0h3M11 4h4v4h-4zM6 10h4v4H6zM14 16h4v4h-4z',
+    list:'M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1',
+    star:'M6 3h12v18l-6-5-6 5z'
+  };
+  const dialog = document.createElement('dialog');
+  dialog.id='atlas';
+  document.body.append(dialog);
+  S.marks ||= {};
+  function go(i) {
+    if (!ROUTE[i]) return;
+    dialog.close();
+    S.cursor=ROUTE[i].id;
+    S.tab='route'; keptTab=null; showOpen=false; openInfo=null; peek=null;
+    const url=new URL(location.href);
+    url.searchParams.delete('step'); url.searchParams.delete('tab');
+    history.replaceState(null,'',url);
+    save(); render();
+    $('#pane').scrollTop=0;
+    $('.body').scrollTop=0;
+  }
+  function toolbar(s) {
+    const i=ROUTE.indexOf(s);
+    return '<div class="tools"><button id="browse">'+glyph(symbols.list)+'Jump to</button><button id="read">'+glyph(symbols.quests)+'Guides</button>'+
+      (s?'<button id="mark" aria-label="Bookmark step" aria-pressed="'+!!S.marks[s.id]+'">'+glyph(symbols.star)+'</button><button id="prev" aria-label="Previous step" '+(i?'':'disabled')+'>‹</button><button id="forward" aria-label="Next without completing" '+(i===ROUTE.length-1?'disabled':'')+'>›</button>':'')+'</div>';
+  }
+  function wireTools(s) {
+    $('#browse').onclick=()=>atlas();
+    $('#read').onclick=()=>atlas('Walkthrough');
+    if (!s) return;
+    $('#mark').onclick=e=>{
+      if (S.marks[s.id]) delete S.marks[s.id]; else S.marks[s.id]=true;
+      e.currentTarget.setAttribute('aria-pressed',!!S.marks[s.id]); save();
+    };
+    $('#prev').onclick=()=>go(ROUTE.indexOf(s)-1);
+    $('#forward').onclick=()=>go(ROUTE.indexOf(s)+1);
+  }
+  let library;
+  async function atlas(mode='Chapters') {
+    const reading=['Progress','Walkthrough','Places'].includes(mode);
+    const modes=reading?['Progress','Walkthrough','Places']:['Chapters','Steps','Unfinished','Saved'];
+    dialog.innerHTML='<header><h2>'+(reading?'Fextralife guides':'Route index')+'</h2><button aria-label="Close" id="close">×</button></header><div class="modes">'+modes.map(t=>'<button data-mode="'+t+'">'+t+'</button>').join('')+'</div><input type="search" aria-label="Search" placeholder="'+(reading?'Find an area, dungeon or item':'Step number, chapter, boss or item')+'"><div id="results"></div>';
+    if (!dialog.open) dialog.showModal();
+    $('#close').onclick=()=>dialog.close();
+    const results=$('#results'), input=$('input',dialog);
+    const current=ROUTE.indexOf(currentStep());
+    const row=(i,s)=>'<button class="result" data-go="'+i+'"><em>'+(i+1)+'</em><span>'+esc(s.title)+'<small>'+esc(chapter(s))+'</small></span><b>'+(S.st[s.id]==='d'?'✓':S.marks[s.id]?'◆':i===current?'●':'›')+'</b></button>';
+    const group=()=>library.map((p,i)=>p.group===mode?i:-1).filter(i=>i>=0);
+    function display(){
+      const query=normalize(input.value.trim());
+      const terms=query.split(/\s+/);
+      dialog.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+      let html='';
+      if (reading) {
+        if (!library) return;
+        if (S.page!=null && library[S.page]?.group===mode && !query) html='<button class="resume" data-page="'+S.page+'">Continue · '+esc(library[S.page].title)+'</button>';
+        for(const i of group()){
+          const p=library[i];
+          if (query && !terms.every(t=>(p.search??=normalize([p.title,p.region,...p.body].join(' '))).includes(t))) continue;
+          html+='<button class="result" data-page="'+i+'"><span>'+esc(p.title)+'<small>'+esc(p.region||p.group)+'</small></span><b>›</b></button>';
+        }
+      } else if(mode==='Chapters' && !query) {
+        const first=ROUTE.findIndex(s=>S.st[s.id]!=='d');
+        if(first>=0) html='<button class="resume" data-go="'+first+'">First unfinished · '+(first+1)+' · '+esc(ROUTE[first].title)+'</button>';
+        let prev='';
+        for (const c of chapters) {
+          if (prev!==c.phase) html+='<h3>'+esc(prev=c.phase)+'</h3>';
+          const list=ROUTE.slice(c.start,c.end+1);
+          html+='<button class="result" data-go="'+c.start+'"><em>'+(c.start+1)+'</em><span>'+esc(c.label)+'<small>'+list.filter(s=>S.st[s.id]==='d').length+' / '+list.length+' complete</small></span><b>›</b></button>';
+        }
+      } else ROUTE.forEach((s,i)=>{
+        if(mode==='Unfinished' && S.st[s.id]==='d' || mode==='Saved' && !S.marks[s.id]) return;
+        if (/^#?\d+$/.test(query)? i+1===Number(query.replace('#','')) : terms.every(t=>index[i].includes(t))) html+=row(i,s);
+      });
+      results.innerHTML=html||'<p>No matches. Try another search or tab.</p>';
+      results.scrollTop=0;
+    }
+    function article(i) {
+      const p=library[i], pages=group(), at=pages.indexOf(i);
+      S.page=i; save();
+      const title=normalize(p.title).replace(/^the /,'');
+      const matches=ROUTE.flatMap((s,k)=>index[k].includes(title)||s.guide?.some(g=>g.title===p.title)?[k]:[]);
+      results.innerHTML='<article><button class="link" data-back>‹ All sections</button><h2>'+esc(p.title)+'</h2>'+
+        (matches.length?'<details><summary>Related route steps ('+matches.length+')</summary>'+matches.map(k=>row(k,ROUTE[k])).join('')+'</details>':'')+
+        p.body.map(t=>t.startsWith('## ')?'<h3>'+esc(t.slice(3))+'</h3>':'<p>'+esc(t)+'</p>').join('')+
+        '<a target="_blank" rel="noopener" href="https://eldenring.wiki.fextralife.com'+esc(p.href)+'">Fextralife ↗</a></article><div class="modes">'+
+        (at?'<button data-page="'+pages[at-1]+'">‹ Previous</button>':'')+(at+1<pages.length?'<button data-page="'+pages[at+1]+'">Next section ›</button>':'')+'</div>';
+      results.scrollTop=0;
+    }
+    dialog.onclick=e=>{
+      const b=e.target.closest('button'); if (!b) return;
+      if (b.dataset.mode){mode=b.dataset.mode;input.value='';display();}
+      if (b.hasAttribute('data-back')) display();
+      if (b.hasAttribute('data-go')) go(+b.dataset.go);
+      if (b.hasAttribute('data-page')) article(+b.dataset.page);
+    };
+    input.oninput=display;
+    input.onkeydown=e=>{if(e.key==='Enter') $('.result',results)?.click();};
+    if (reading && !library) {
+      results.textContent='Loading guides…';
+      library=await json('data/guides.json',null);
+      if(!results.isConnected)return;
+      if(!library){results.textContent='Guides unavailable. Reconnect and try again.';return;}
+    }
+    display();
+  }
+
   function renderRoute() {
     if (showOpen) return renderOpen();
     const pane = $('#pane'), s = currentStep(), total = ROUTE.length, dn = doneCount();
-    if (!s) { pane.innerHTML = `<div class="listhead"><h1>Route complete</h1></div><div class="list"><p class="lead">Every step is done.</p>${S.hist.length ? '<button class="link wide" id="undo">&#8630; Undo the last step</button>' : ''}</div>`;
-      const u = $('#undo', pane); if (u) u.onclick = () => { const id = S.hist.pop(); delete S.st[id]; save(); renderRoute(); const c = currentStep(); if (c) drawStep(c, true); }; return; }
+    if (!s) { stepLayer.clearLayers(); markerOf.clear(); spot.clearLayers(); pane.innerHTML = `${toolbar(null)}<div class="listhead"><h1>Route complete</h1></div><div class="list"><p class="lead">Every step is done.</p>${S.hist.length ? '<button class="link wide" id="undo">&#8630; Undo the last step</button>' : ''}</div>`;
+      wireTools(null); const u = $('#undo', pane); if (u) u.onclick = () => { const id = S.hist.pop(); delete S.st[id]; save(); renderRoute(); const c = currentStep(); if (c) drawStep(c, true); }; return; }
     const keep = $('.body', pane) ? $('.body', pane).scrollTop : 0;
     const pos = ROUTE.indexOf(s) + 1, grab = grabOf(s), extra = extraOf(s), nx = nextAfter(s), open = grab.filter(isOpen).length;
     // what the step is about, and what merely lies close to its path
@@ -200,23 +389,24 @@
     const para = s.text.length ? s.text : ['Explore this place and pick up everything listed below.'];
     const back = nearbyLeft(s), openAll = leftOpen().length;
     pane.innerHTML = `
-      <div class="head">
-        <div class="steprow"><span class="over gold">Step ${pos} of ${total}${S.again ? ' &middot; left open earlier' : ''}</span><span style="display:flex;align-items:center">${openAll ? `<button class="chip" id="openb">${openAll} open</button>` : ''}<span class="meta">${Math.round(dn / total * 100)}%</span></span></div>
+      ${toolbar(s)}<div class="head">
+        <div class="steprow"><span class="over gold">Step ${pos} of ${total}${s.journey===2?' · NG+':''}</span><span style="display:flex;align-items:center">${openAll ? `<button class="chip" id="openb">${openAll} open</button>` : ''}<span class="meta">${Math.round(dn / total * 100)}%</span></span></div>
         <div class="bar"><i style="width:${dn / total * 100}%"></i></div>
         <h1 class="title">${esc(s.title)}</h1>
         ${s.region ? `<div class="reg">${esc(s.region)}</div>` : ''}
-        ${s.travel ? `<div class="travel">Far from the last step. Nearest site of grace: <b>${esc(s.travel)}</b></div>` : ''}
-      </div>
-      <div class="body">
+        </div><div class="body">
+        ${s.advice ? `<aside><strong>${s.journey===2?'Journey 2':'Route note'}</strong>${esc(s.advice)}</aside>` : ''}
+        ${s.id==='rm:w49-6'||s.id==='rm:d20-64'||s.id==='rm:w15-72'?'<button class="link wide" id="hold">Roundtable checklist ›</button>':''}
+        ${s.travel ? `<div class="travel">Nearest grace · <b>${esc(s.travel)}</b></div>` : ''}
         <div class="sechead"><span class="over">Walkthrough</span>${grab.length ? `<button class="link" id="jump">To do &middot; ${grab.length - open} of ${grab.length} &darr;</button>` : ''}</div>
         <div class="dir">${shot(s.imgs[0], 'lead')}${s.card != null && cardOf(M[s.card]) && cardOf(M[s.card]).img ? `<img class="shot lead cardlead${cardOf(M[s.card]).boss ? '' : ' item'}" data-card="${s.card}" loading="lazy" src="cards/${esc(cardOf(M[s.card]).img)}?v=${CARDS.v || 1}" alt="">` : ''}${para.map(p => p.startsWith('## ') ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join('')}${s.imgs.length > 1 ? `<div class="strip">${s.imgs.slice(1).map(f => shot(f, 'thumb')).join('')}</div>` : ''}</div>
         ${s.place && (s.place.walk.length || s.place.notes.length || s.place.img) ? `<div class="over sechead">${esc(s.place.title)} in detail</div><div class="dir">${shot(s.place.img, 'lead')}${s.place.walk.map(p => p.startsWith('## ') ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join('')}${s.place.notes.length ? `<h3>Notes</h3><ul>${s.place.notes.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div>` : ''}
         ${(s.guide || []).map(g => `<details class="guide"><summary>Wiki walkthrough: ${esc(g.title)}</summary><div class="dir">${g.text.map(p => `<p>${esc(p)}</p>`).join('')}</div></details>`).join('')}
         ${(s.links || []).length ? `<div class="steplinks">${s.links.map(l => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.t)} &rsaquo;</a>`).join('')}</div>` : ''}
         ${s.miss ? `<div class="miss"><b>Missable:</b> ${esc(s.miss)}</div>` : ''}
-        <div class="sechead" id="todo"><span class="over">To do here &middot; ${got(here)} of ${due(here)}</span>${grab.length > 1 ? `<button class="link" id="allb">${open ? 'Tick all' : 'Untick all'}</button>` : ''}</div>
-        ${here.map(checkHTML).join('') || '<div class="none">Nothing to pick up here.</div>'}
-        ${onway.length ? `<div class="sechead"><span class="over">Nearby, on the way &middot; ${got(onway)} of ${due(onway)}</span></div>${onway.map(checkHTML).join('')}` : ''}
+        ${grab.length ? `<div class="sechead" id="todo"><span class="over">Here &middot; ${got(here)} of ${due(here)}</span>${grab.length > 1 ? `<button class="link" id="allb">${open ? 'Tick all' : 'Untick all'}</button>` : ''}</div>
+        ${here.map(checkHTML).join('')}` : ''}
+        ${onway.length ? `<div class="sechead"><span class="over">Nearby &middot; ${got(onway)} of ${due(onway)}</span></div>${onway.map(checkHTML).join('')}` : ''}
         ${(s.sell || []).length ? `<details class="guide sold"${S.soldOpen ? ' open' : ''}><summary>Sold here &middot; ${s.sell.filter(i => S.got[i]).length} of ${s.sell.length} bought</summary><p class="soldnote">Buy these when you can afford them. They do not hold the step open.</p>${s.sell.map(i => checkHTML(M[i], M[i].desc.replace(/^Sold by .*? for /, '').replace(/.$/, ''))).join('')}</details>` : ''}
 ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : ''}><summary>Found or farmed around here &middot; ${s.farm.filter(i => S.got[i]).length} of ${s.farm.length}</summary><p class="soldnote">Mostly drops from ordinary enemies and class starting gear. They do not hold the step open.</p>${s.farm.map(i => checkHTML(M[i], M[i].desc.length > 70 ? M[i].desc.slice(0, 68).replace(/\s+\S*$/, '') + ' ...' : M[i].desc)).join('')}</details>` : ''}
         ${back.length ? `<div class="sechead"><span class="over warn">Left open nearby &middot; ${back.length}</span></div>${back.map(m => checkHTML(m, 'from ' + ROUTE[stepOf.get(m.i)].title)).join('')}` : ''}
@@ -226,11 +416,12 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
         <button class="done">${open && grab.length ? `Next step<small>${open} left open</small>` : 'Done'}</button>
         <div class="undo"><span class="next">${nx ? `Next: <b>${esc(nx.title)}</b>${nx.boss ? '<em>Boss</em>' : ''}` : Object.values(S.st).some(v => v === 'l' || v === 's') ? 'Next: what you left open' : 'Last step'}</span>${S.hist.length ? '<button id="undo">&#8630; Undo</button>' : ''}</div>
       </div>`;
-    $('.body', pane).scrollTop = keep;
+    if ($('#hold')) $('#hold').onclick=()=>{S.tab='collection';openCat='@hold';save();render();};
+    wireTools(s); $('.body', pane).scrollTop = keep;
     pane.querySelectorAll('.chk').forEach(r => r.onclick = e => {
       const m = M[+r.dataset.i];
       if (!e.target.closest('[data-tick]')) { openInfo = openInfo === m.i ? null : m.i; renderRoute(); if (openInfo != null) showSpot(m, true); return; }   // the row explains it and finds it on the map
-      if (S.got[m.i]) delete S.got[m.i]; else { S.got[m.i] = 1; delete S.skip[m.i]; } settle(m.i); save();   // the box ticks it
+      toggle(m);   // the box ticks it
       const mk = markerOf.get(m.i); if (mk) mk.setIcon(symIcon(m));
       renderRoute();
     });
@@ -244,11 +435,13 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
     const jump = $('#jump', pane); if (jump) jump.onclick = () => $('#todo', pane).scrollIntoView({ behavior: 'smooth', block: 'start' });
     pane.querySelectorAll('.shot:not(.cardlead)').forEach(im => im.onclick = () => zoomPicture(im.src));
     $('.done', pane).onclick = () => finish(s, open && grab.length ? 'l' : 'd');
-    const u = $('#undo', pane); if (u) u.onclick = () => { const id = S.hist.pop(); delete S.st[id]; peek = null; openInfo = null; save(); renderRoute(); drawStep(currentStep(), true); };
+    const u = $('#undo', pane); if (u) u.onclick = () => { const id = S.hist.pop(); delete S.st[id]; S.cursor=id; peek = null; openInfo = null; save(); renderRoute(); drawStep(currentStep(), true); };
   }
   function finish(s, how) {
     $('#pane').scrollTop = 0;
-    if (peek != null) { peek = Math.min(ROUTE.length - 1, peek + 1); openInfo = null; showOpen = false; renderRoute(); drawStep(currentStep(), true); return; }
+    if (peek != null) { history.replaceState(null,'',location.pathname); keptTab=null; }
+    S.cursor = nextAfter(s)?.id;
+    S.hist = S.hist.filter(id=>id!==s.id);
     peek = null;
     showOpen = false; S.st[s.id] = how; if (S.hist[S.hist.length - 1] !== s.id) S.hist.push(s.id); if (S.hist.length > 200) S.hist.shift();
     save(); openInfo = null; const b = $('.body'); if (b) b.scrollTop = 0; renderRoute(); const n = currentStep(); if (n) drawStep(n, true);
@@ -258,10 +451,46 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
   // ---------- list tabs ----------
   function listPage(title, sub, inner) { $('#pane').innerHTML = `<div class="listhead"><h1>${esc(title)}</h1><div class="meta" id="cnt">${sub}</div></div><div class="list">${inner}</div>`; wireRows($('#pane')); }
   const count = list => `${list.filter(m => S.got[m.i]).length} of ${list.length}`;
-  function renderBosses() {
-    const html = MK.maps.map(mp => { const l = BOSSES.filter(b => b.map === mp).sort((a, b) => a.title.localeCompare(b.title)); return l.length ? `<div class="over sec">${esc(MAPNAME[mp])} &middot; ${l.length}</div>` + l.map(m => rowHTML(m, m.desc || 'Boss')).join('') : ''; }).join('');
-    listPage('Bosses', count(BOSSES) + ' defeated', html); refreshCounts = () => $('#cnt').textContent = count(BOSSES) + ' defeated';
+  // Searching uses the same acquisition step as the route, including linked drops.
+  function catalogue(title, list, back) {
+    const categories=[...new Set(list.map(m=>m.cat))];
+    listPage(title,count(list),'');
+    const head=$('.listhead');
+    head.insertAdjacentHTML('beforeend',`<div class="filters">
+      <input type="search" aria-label="Search by name" placeholder="Find by name or chapter">
+      <select aria-label="Status"><option value="all">All</option><option value="missing">Missing</option><option value="done">Done</option></select></div>
+      <div class="filters">${categories.length>1?'<select id="category" aria-label="Type"><option value="">All types</option>'+categories.map(c=>'<option>'+esc(c)+'</option>').join('')+'</select>':''}
+      <select id="world" aria-label="Map"><option value="">All maps</option>${MK.maps.map(k=>'<option value="'+k+'">'+esc(MAPNAME[k])+'</option>').join('')}</select>
+      <select id="order" aria-label="Order"><option value="route">Route order</option><option value="name">A–Z</option></select></div>`);
+    const results=$('.list');
+    const locationOf=m=>stepOf.get(owner(m.i));
+    function paint(reset) {
+      const term=normalize($('input',head).value);
+      const status=$('select',head).value, world=$('#world').value, category=$('#category')?.value;
+      const visible=list.filter(m=>{
+        const s=ROUTE[locationOf(m)];
+        return (!world||world===m.map) && (!category||category===m.cat)
+          && (status==='all'||(status==='done')===!!S.got[m.i])
+          && normalize(m.title+' '+(s?.region||'')).includes(term);
+      });
+      if ($('#order').value==='name') visible.sort((a,b)=>a.title.localeCompare(b.title));
+      else visible.sort((a,b)=>(locationOf(a)??1e6)-(locationOf(b)??1e6));
+      $('#cnt').textContent=count(list)+' complete · '+visible.length+' shown';
+      const y=reset?0:results.scrollTop;
+      results.innerHTML=(back?'<button class="back">‹ All categories</button>':'')+(visible.map(m=>{
+        const k=locationOf(m), s=ROUTE[k];
+        const info=s?'Step '+(k+1)+' · '+chapter(s):MAPNAME[m.map]||(MK.hold.includes(m.i)?'Roundtable Hold':'Starting inventory');
+        return rowHTML(m,info+(m.src==='farm'?' · Farm':m.src==='sold'?' · Shop':''));
+      }).join('')||'<p>No matches for these filters.</p>');
+      if(back) $('.back').onclick=back;
+      wireRows(results);
+      results.scrollTop=y;
+    }
+    head.oninput=()=>paint(true);
+    refreshCounts=()=>paint(false);
+    paint(true);
   }
+  function renderBosses() { catalogue('Bosses',BOSSES); }
   // ---------- checklists that are not on the map (from Redmaw's sheets: questlines, achievements, New Game Plus) ----------
   const lineHTML = l => `<button class="chk ql${S.chk[l.id] ? ' got' : ''}" data-q="${esc(l.id)}" style="padding-left:${(l.d || 0) * 18}px"><span class="cn">${l.opt ? '<em class="tag">Optional</em> ' : ''}${l.name ? `<b>${esc(l.name)}</b>: ` : ''}${esc(l.text)}${l.miss ? `<small class="qmiss">Missable${l.miss === 'Missable' ? '' : ': ' + esc(l.miss)}</small>` : ''}</span><span class="box" aria-hidden="true"></span></button>`;
   const doneOf = sec => sec.lines.filter(l => S.chk[l.id]).length, doneAll = list => list.reduce((n, s) => n + doneOf(s), 0), sizeAll = list => list.reduce((n, s) => n + s.lines.length, 0);
@@ -271,23 +500,58 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
     wireChecks($('#pane'), () => { checklistPage(title, list, back, lead); $('.back').onclick = goBack; }); }
   let goBack = () => {};
   let openCat = null;
+  function roundtable() {
+    const stock=MK.hold.map(i=>M[i]), exchanges=new Map();
+    const other=[];
+    for (const m of stock){
+      if(!/remembrance/i.test(m.desc)) {other.push(m);continue;}
+      const key=m.desc.split('Hold. ').at(-1).replace(/^MISSABLE /,'').replace(/:SOTE|\.$/g,'');
+      if (!exchanges.has(key)) exchanges.set(key,[]);
+      exchanges.get(key).push(m);
+    }
+    // Two non-bell mausoleums, five bell mausoleums, three DLC coffins.
+    const copies=new Map([[5149,1],[5706,1],[5164,1],[5187,1],[5179,1],[5135,1],[5150,1],[5197,1],[5141,2]]);
+    const groups=[...exchanges.entries()].sort((a,b)=>Number(copies.has(b[1][0].i))-Number(copies.has(a[1][0].i)));
+    const remaining=groups.reduce((n,[,items])=>n+items.filter(m=>!S.got[m.i]).length,0);
+    const body=groups.map(([name,items])=>{
+      const copy=copies.get(items[0].i)||0;
+      return `<div class="over sec qh"><span>${esc(name)}</span><span>${count(items)}</span></div>
+        <p class="credit">${copy?'Journey 1 · Duplicate '+(copy===2?'twice':'once'):'One reward per journey'}</p>`+
+        items.map((m,i)=>rowHTML(m,copy?'Journey 1':'Journey '+(i+1))).join('');
+    }).join('');
+    listPage('Roundtable Hold',remaining+' of 51 remembrance rewards missing',
+      '<button class="back">‹ Collection</button><details class="guide"><summary>How to spend ten duplications</summary>'+
+      '<p>Take one reward from each boss. Use the two bell-less mausoleums in Liurnia for Placidusax and Fortissax. Use the five with bells for Malenia, the Elden Beast, the Putrescent Knight, Midra and Gaius. Save the three DLC coffins for the Scadutree Avatar and two copies of the final DLC remembrance.</p>'+
+      '<p>That gives 35 rewards in Journey 1. In Journey 2, earn the other 16 from the remaining bosses. If you already chose the second reward, take the first instead. This plan assumes all ten duplications are available.</p></details>'+
+      '<details class="guide" id="stock"><summary>Shops & other rewards · '+count(other)+'</summary>'+other.map(m=>rowHTML(m,m.desc)).join('')+'</details>'+body);
+    $('.back').onclick=()=>{openCat=null;renderCollection();};
+    refreshCounts=()=>{
+      const y=$('.list').scrollTop, opened=[...document.querySelectorAll('.list details')].map(d=>d.open);
+      roundtable();
+      document.querySelectorAll('.list details').forEach((d,i)=>d.open=opened[i]);
+      $('.list').scrollTop=y;
+    };
+  }
   function renderCollection() {
     const cats = Object.keys(MK.cats).filter(c => MK.cats[c].kind === 'g' && !['Bosses', 'NPCs', 'NPC Invaders'].includes(c));
-    const all = M.filter(m => cats.includes(m.cat));
+    const all = M.filter(m => m.alias==null && cats.includes(m.cat));
+    if(openCat==='@hold') return roundtable();
     if (openCat) {
       if (openCat === '@achievements' || openCat === '@ngplus') { const ach = openCat === '@achievements'; goBack = () => { openCat = null; renderCollection(); };
         checklistPage(ach ? 'Achievements' : 'New Game Plus', ach ? EXTRA.achievements : EXTRA.ngplus, 'All categories', ach ? 'Every achievement and how to earn it.' : 'What is worth doing again in a later cycle, for the things one playthrough gives only once.'); $('.back').onclick = goBack; refreshCounts = () => {}; return; }
-      const l = M.filter(m => m.cat === openCat).sort((a, b) => a.title.localeCompare(b.title));
-      listPage(openCat, count(l) + ' collected', `<button class="back">&lsaquo; All categories</button>` + l.map(m => rowHTML(m, m.src && m.desc ? m.desc : MAPNAME[m.map] || 'Not on the map: bought, dropped or handed over')).join(''));
-      $('.back').onclick = () => { openCat = null; renderCollection(); }; refreshCounts = () => $('#cnt').textContent = count(l) + ' collected'; return;
+      const search=openCat==='@search';
+      return catalogue(search?'Find gear & items':openCat,search?all:all.filter(m=>m.cat===openCat),()=>{openCat=null; renderCollection();});
     }
-    listPage('Collection', count(all) + ' collected', cats.map(c => { const l = M.filter(m => m.cat === c); return `<button class="group" data-c="${esc(c)}"><span><img src="icons/${MK.cats[c].f}.png" alt="">${esc(c)}</span><span class="meta">${count(l)}</span></button>`; }).join('') +
+    listPage('Collection', count(all) + ' collected',
+      '<button class="group" data-c="@hold"><span>Roundtable Hold</span><span class="meta">Remembrances ›</span></button>'+
+      '<button class="group" data-c="@search"><span>Search all items</span><span class="meta">Missing · By area ›</span></button>'+
+cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="group" data-c="${esc(c)}"><span><img src="icons/${MK.cats[c].f}.png" alt="">${esc(c)}</span><span class="meta">${count(l)}</span></button>`; }).join('') +
       (EXTRA.achievements.length ? `<button class="group" data-c="@achievements"><span><img src="icons/trophy.png" alt="">Achievements</span><span class="meta">${doneAll(EXTRA.achievements)} of ${sizeAll(EXTRA.achievements)}</span></button>` : '') +
       (EXTRA.ngplus.length ? `<button class="group" data-c="@ngplus"><span><img src="icons/cycle.png" alt="">New Game Plus</span><span class="meta">${doneAll(EXTRA.ngplus)} of ${sizeAll(EXTRA.ngplus)}</span></button>` : ''));
     document.querySelectorAll('.group').forEach(g => g.onclick = () => { openCat = g.dataset.c; renderCollection(); }); refreshCounts = () => {};
   }
   const baseName = s => s.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+-\s+.*$/, '').trim();
-  const stepOf = new Map(); ROUTE.forEach((s, k) => [...s.m, ...s.n].forEach(i => { if (!stepOf.has(i)) stepOf.set(i, k); }));
+  const stepOf = new Map(); ROUTE.forEach((s, k) => markers(s).forEach(i => { if (!stepOf.has(i)) stepOf.set(i, k); }));
   const routeOrder = (a, b) => (stepOf.get(a.i) ?? 1e9) - (stepOf.get(b.i) ?? 1e9);
   let openQuest = null;
   function renderQuests() {
@@ -295,10 +559,10 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
     const people = M.filter(m => m.cat === 'NPCs' || m.cat === 'NPC Invaders'), groups = new Map();
     for (const m of people) { const k = baseName(m.title); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(m); }
     const names = [...groups.keys()].sort((a, b) => a.localeCompare(b));
-    const html = names.map(k => { const l = groups.get(k).sort(routeOrder), met = l.filter(m => S.got[m.i]).length;
-      return `<div class="over sec qh"><span>${esc(k)}</span><span>${met} of ${l.length}</span></div>` + l.map((m, j) => { const where = (m.title.match(/\(([^)]*)\)\s*$/) || [])[1], st = stepOf.has(m.i) ? ROUTE[stepOf.get(m.i)] : null; return rowHTML(m, m.desc || m.label, (l.length > 1 ? (j + 1) + '. ' : '') + (where || (st ? st.title : MAPNAME[m.map]))); }).join(''); }).join('');
+    const html = names.map(k => { const l = groups.get(k).sort(routeOrder), met = l.filter(m => m.cat==='NPCs').length;
+      return `<div class="over sec qh"><span>${esc(k)}</span><span>${met ? l.length+' locations' : count(l)}</span></div>` + l.map((m, j) => { const where = (m.title.match(/\(([^)]*)\)\s*$/) || [])[1], st = stepOf.has(m.i) ? ROUTE[stepOf.get(m.i)] : null; return rowHTML(m, m.desc || m.label, (l.length > 1 ? (j + 1) + '. ' : '') + (where || (st ? st.title : MAPNAME[m.map]))); }).join(''); }).join('');
     const lines = EXTRA.quests.map(q => `<details class="guide qline"${openQuest === q.name ? ' open' : ''} data-n="${esc(q.name)}"><summary>${esc(q.name)} &middot; ${doneOf(q)} of ${q.lines.length}</summary>${q.lines.map(lineHTML).join('')}</details>`).join('');
-    listPage('Quests', `${EXTRA.quests.length} questlines &middot; ${doneAll(EXTRA.quests)} of ${sizeAll(EXTRA.quests)} steps`, (lines ? `<p class="lead">Each person's quest, step by step. Open one and tick as you go.</p>${lines}<div class="over sec qh" style="margin-top:24px"><span>Where they stand on the map</span><span>${count(people)}</span></div><p class="lead">Every place a person appears, in the order the route reaches them. Tap a row to find the spot.</p>` : '') + html);
+    listPage('Quests', `${EXTRA.quests.length} questlines &middot; ${doneAll(EXTRA.quests)} of ${sizeAll(EXTRA.quests)} steps`, (lines ? `<p class="lead">Each person's quest, step by step. Open one and tick as you go.</p>${lines}<div class="over sec qh" style="margin-top:24px"><span>Where they stand on the map</span><span>${count(people)}</span></div><p class="lead">NPC locations are map references. Track conversations above. Invaders can be marked defeated.</p>` : '') + html);
     document.querySelectorAll('.qline').forEach(d => d.ontoggle = () => { if (d.open) openQuest = d.dataset.n; else if (openQuest === d.dataset.n) openQuest = null; });
     wireChecks($('#pane'), renderQuests);
     refreshCounts = () => { if (S.tab === 'quests') { const y = $('.list').scrollTop; renderQuests(); $('.list').scrollTop = y; } };
@@ -331,18 +595,44 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
   function renderSettings() {
     const seg = (id, opts, cur) => `<div class="seg" id="${id}">${opts.map(o => `<button class="btn${o[0] === cur ? ' on' : ''}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`;
     $('#pane').innerHTML = `<div class="listhead"><h1>Settings</h1></div><div class="list set">
+      <div class="opt">Progress backup</div><div class="modes"><button id="export">Download save</button><button id="import">Restore save</button></div><input type="file" accept=".json" id="file" hidden><p class="credit" id="notice">Includes step position, collection, checklists and bookmarks.</p>
       <button class="btn danger" id="reset">Start new playthrough</button>
       <p class="credit" style="margin-top:8px">Clears every tick and puts the route back to step 1.</p>
       <div class="opt">Markers on the map</div>${seg('al', [[0, 'This step only'], [1, 'Everything']], S.all ? 1 : 0)}
-      <p class="credit">The order of the route follows <a href="https://eldenring.redmaw.dev/" target="_blank" rel="noopener">Redmaw's Elden Ring Completion Sheets</a>, and where the wiki has no note the step shows Redmaw's own line. Map images, marker positions and descriptions come from the <a href="https://eldenring.wiki.fextralife.com/" target="_blank" rel="noopener">Fextralife Elden Ring Wiki</a>. Elden Ring is a trademark of its owners; this is a personal fan tool.</p></div>`;
-    document.querySelectorAll('#al .btn').forEach(b => b.onclick = () => { S.all = !!+b.dataset.v; save(); drawAll(); renderSettings(); });
-    let armed = false; $('#reset').onclick = e => { if (!armed) { armed = true; e.target.textContent = 'Tap again to erase all progress'; return; } S.st = {}; S.got = {}; S.skip = {}; S.chk = {}; S.hist = []; S.again = 0; giveStart(); S.tab = 'route'; keptTab = null; save(); peek = null; openInfo = null; showOpen = false; render(); };
+      <p class="credit">The route adapts <a href="https://eldenring.redmaw.dev/" target="_blank" rel="noopener">Redmaw's Elden Ring Completion Sheets</a>, with a custom DLC and NG+ sequence. Guides include Fextralife’s Walkthrough, Game Progress Route and individual location pages. Map images, marker positions and descriptions come from the <a href="https://eldenring.wiki.fextralife.com/" target="_blank" rel="noopener">Fextralife Elden Ring Wiki</a>. Elden Ring is a trademark of its owners; this is a personal fan tool.</p></div>`;
+    document.querySelectorAll('#al .btn').forEach(b => b.onclick = () => { S.all = !!+b.dataset.v; S.layer=""; save(); drawAll(); renderSettings(); });
+    $('#export').onclick=()=>{
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,state:stored()})],{type:'application/json'}));
+      a.download='tarnished-route-save.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    };
+    $('#import').onclick=()=>$('#file').click();
+    $('#file').onchange=async e=>{
+      try {
+        const file=e.target.files[0]; if(!file)return;
+        const {app,state}=JSON.parse(await file.text());
+        if(app!==KEY || state.gotV!==3 || !Array.isArray(state.hist) ||
+          !['st','got','skip','chk','marks'].every(k=>state[k] && typeof state[k]==='object' && !Array.isArray(state[k]))) throw Error();
+        if(confirm('Replace progress on this device with the selected backup?')){
+          localStorage.setItem(KEY,JSON.stringify(state)); location.replace(location.pathname);
+        }
+      }catch { $('#notice').textContent='Could not restore this file. Choose a Tarnished Route backup.'; }
+    };
+    let armed = false; $('#reset').onclick = e => { if (!armed) { armed = true; e.target.textContent = 'Tap again to erase all progress'; return; } S.cursor=null; S.marks={}; S.page=null; S.st = {}; S.got = {}; S.skip = {}; S.chk = {}; S.hist = []; S.again = 0; giveStart(); history.replaceState(null,'',location.pathname); S.tab = 'route'; keptTab = null; save(); peek = null; openInfo = null; showOpen = false; render(); };
   }
 
 
   // ---------- shell ----------
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && !$('#sheet').hidden) { $('#sheet').hidden=true; return; }
+    if(dialog.open || !$('#sheet').hidden || e.target.matches('input,textarea,select') || e.altKey || e.metaKey || e.ctrlKey) return;
+    if(e.key==='/'){e.preventDefault();atlas('Steps');$('input',dialog).focus();}
+    if(S.tab!=='route'||showOpen||e.target.closest('#map')) return;
+    if(e.key==='ArrowLeft') $('#prev')?.click();
+    if(e.key==='ArrowRight') $('#forward')?.click();
+  });
   function render() {
-    $('#tabs').innerHTML = TABS.map(t => `<button class="tab${S.tab === t[0] ? ' on' : ''}" data-t="${t[0]}"><span><img src="icons/tab-${t[0]}.png" alt="">${t[1]}</span></button>`).join('');
+    $('#tabs').innerHTML = TABS.map(t => `<button class="tab${S.tab === t[0] ? ' on' : ''}" data-t="${t[0]}"><span>${glyph(symbols[t[0]])}${t[1]}</span></button>`).join('');
     document.querySelectorAll('.tab').forEach(b => b.onclick = () => { S.tab = b.dataset.t; keptTab = null; save(); render(); $('#pane').scrollTop = 0; });
     refreshCounts = () => {};
     ({ route: renderRoute, bosses: renderBosses, collection: renderCollection, quests: renderQuests, materials: renderMaterials, settings: renderSettings }[S.tab] || renderRoute)();
