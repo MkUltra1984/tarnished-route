@@ -435,3 +435,26 @@ html.oled #pane{box-shadow:none}
 html.oled .tab.on{background:none}
 .guide.noreturn{border:1px solid var(--danger);border-radius:8px;padding:0 12px;margin:0 0 12px;background:var(--danger-bg)}.guide.noreturn summary{color:var(--danger)}.guide.noreturn[open]{padding-bottom:8px}
 .nr{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:48px;padding:8px 0;border-top:1px solid var(--divider);text-align:left;color:var(--text)}.nr em{flex:none;min-width:36px;font-style:normal;font-weight:700;color:var(--text-3);font-variant-numeric:tabular-nums}.nr span{flex:1;font-weight:600}.nr small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:400;font-size:13px;line-height:18px;color:var(--text-2)}.nr b{flex:none;color:var(--gold)}
+
+/* map: the way between stops, numbered things of the step, bubbles for crowded markers */
+.numsym{position:relative}.numsym .num,.lgnum{display:grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--gold);border:1.5px solid #0E0D0A;color:#1A1405;font-size:12px;line-height:1;font-weight:800;font-style:normal;font-variant-numeric:tabular-nums}
+.numsym .num{position:absolute;top:-7px;right:-7px}
+.lgnum{flex:none!important;width:22px;min-width:22px;height:22px;border-radius:11px;padding:0}.lgnum.cl{background:#0E0D0A;border:2px solid var(--gold);color:var(--gold)}
+.numbered #todo{counter-reset:here}.numbered #todo~.chk{position:relative;counter-increment:here}
+.numbered #todo~.chk::before{content:counter(here);position:absolute;left:-4px;top:3px;z-index:1;display:grid;place-items:center;min-width:17px;height:17px;padding:0 3px;border-radius:9px;background:var(--gold);border:1.5px solid #0E0D0A;color:#1A1405;font-size:11px;line-height:1;font-weight:800}
+.numbered #todo~.sechead~.chk{counter-increment:none}.numbered #todo~.sechead~.chk::before{content:none}
+.stopmk svg,.warpmk svg{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
+.cluster{display:grid!important;place-items:center;border-radius:50%;background:rgba(14,13,10,.9);border:2px solid var(--gold);box-shadow:0 0 0 3px rgba(227,194,122,.25),0 1px 4px rgba(0,0,0,.6)}
+.cluster b{color:var(--gold);font-size:14px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.tip .leaflet-popup-content .cl{display:flex;align-items:center;gap:8px;margin-top:4px;color:var(--text)}.tip .leaflet-popup-content .cl img{width:22px;height:22px;flex:none}
+
+/* completion profiles and collection filters */
+.fchips{display:flex;gap:6px;margin-top:7px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}.fchips::-webkit-scrollbar{display:none}
+.fchip{flex:none;min-height:32px;padding:0 12px;border:1px solid var(--divider);border-radius:16px;background:var(--bg);color:var(--text-2);font:600 13px Inter,sans-serif;white-space:nowrap}
+.fchip[aria-pressed=true]{background:var(--gold-dim);border-color:var(--gold);color:var(--gold)}
+.pcats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pcats .fchip{min-height:36px}
+.profs{display:grid;gap:8px}.profs .btn{display:block;width:100%;height:auto;min-height:48px;padding:8px 12px;text-align:left;line-height:20px}.profs .btn b{display:block;font-weight:700}.profs .btn small{display:block;font-weight:400;font-size:13px;line-height:18px;color:var(--text-2);white-space:normal}
+.profs .btn.on{background:var(--gold-dim);border-color:var(--gold)}.profs .btn.on b{color:var(--gold)}
+.ptag{display:inline-block;margin-top:6px;padding:2px 10px;border:1px solid var(--gold);border-radius:12px;color:var(--gold);font:600 12px/18px Inter,sans-serif;letter-spacing:.02em}.ptag.out{border-color:var(--outline);color:var(--text-3)}
+.chk.nodue{opacity:.55}.result.outp{opacity:.5}
+@media(max-height:479px){.fchips{margin-top:4px}.fchip{min-height:28px}}

@@ -6,6 +6,7 @@
   const json = (u, fallback) => fetch(u).then(r => r.ok ? r.json() : Promise.reject()).catch(() => fallback);
 
   const [ROUTE, MK, TILES, CARDS, EXTRA] = await Promise.all([json('data/route.json'), json('data/markers.json'), json('tiles/meta.json', {}), json('data/cards.json', { by: {}, pages: {} }), json('data/extra.json', { quests: [], achievements: [], ngplus: [], reference: [] })]);
+  const PROF = await json('data/profiles.json', {}) || {};   // completion profiles: tools/build-profiles.mjs
   if (!ROUTE || !MK) {
     $('#pane').innerHTML='<p>Route data unavailable. Reconnect and reload.</p>';
     return;
@@ -67,16 +68,45 @@
     if (peek != null && ROUTE[peek]) return ROUTE[peek];
     const selected = ROUTE.find(x=>x.id===S.cursor);
     if (selected) return selected;
-    let s = ROUTE.find(x => !S.st[x.id]);
+    let s = ROUTE.find(x => !S.st[x.id] && inP(x));
     if (!s) { // end of the list: bring back "Later" steps first, then skipped ones
       for (const kind of ['l', 's']) { const ids = Object.keys(S.st).filter(k => S.st[k] === kind); if (ids.length) { ids.forEach(k => delete S.st[k]); S.hist = S.hist.filter(id => S.st[id]); S.again = 1; save(); return currentStep(); } }
     }
     return s || null;
   }
-  const nextAfter = s => { const at = ROUTE.indexOf(s); return ROUTE.find((x, i) => i > at && !S.st[x.id]) || ROUTE.find(x => x !== s && !S.st[x.id]); };
-  const doneCount = () => ROUTE.filter(x => S.st[x.id] === 'd').length;
+  const nextAfter = s => { const at = ROUTE.indexOf(s); return ROUTE.find((x, i) => i > at && !S.st[x.id] && inP(x)) || ROUTE.find(x => x !== s && !S.st[x.id] && inP(x)); };
+  const doneCount = () => ROUTE.filter(x => S.st[x.id] === 'd' && inP(x)).length;
   const grabOf = s => [...new Set([...s.m, ...s.n])].map(i => M[i]).filter(m => m.kind === 'g' && !dropOf.has(m.i));
   const extraOf = s => [...new Set([...s.m, ...s.n])].map(i => M[i]).filter(m => m.kind === 'x');
+  // ---------- completion profiles ----------
+  // A profile only decides which stops the route walks and which things hold a stop open. It never touches a tick,
+  // a note or the history: step states ('d' done, 'l' left open) are worked out again from the ticks on every switch.
+  const STORY = new Set(PROF.story || []), ACH = new Set((PROF.ach || []).filter(i => M[i]).map(i => owner(i)));
+  const GCATS = Object.keys(MK.cats).filter(c => MK.cats[c].kind === 'g');
+  const PROFILES = [['story', 'Story', 'Only the stops the main progression needs.'], ['ach', 'Achievements', 'The story plus every boss and legendary item the achievements ask for.'],
+    ['comp', 'Completionist', 'Every stop and every objective. Shops and farm drops are optional.'], ['abs', 'Absolute 100%', 'Everything, and what is sold or farmed at a stop holds it open too.'],
+    ['custom', 'Custom', 'Only the kinds of things you pick below.']].filter(p => (p[0] !== 'story' || STORY.size) && (p[0] !== 'ach' || STORY.size && ACH.size));
+  if (!PROFILES.some(p => p[0] === S.profile)) S.profile = 'comp';
+  if (!Array.isArray(S.pcats)) S.pcats = GCATS.slice(); if (!S.pcur || typeof S.pcur !== 'object') S.pcur = {};
+  const profName = () => PROFILES.find(p => p[0] === S.profile)[1];
+  const tradeOf = s => [...new Set([...(s.sell || []), ...(s.farm || [])])].map(i => M[i]).filter(m => m.kind === 'g' && !dropOf.has(m.i) && m.alias == null);
+  const dueOf = s => { const g = grabOf(s), p = S.profile; if (p === 'comp') return g;
+    if (p === 'abs') return [...g, ...tradeOf(s).filter(m => !g.includes(m))];
+    if (p === 'ach') return g.filter(m => ACH.has(m.i));
+    if (p === 'story') { const own = new Set(s.m); return g.filter(m => own.has(m.i)); }
+    return g.filter(m => S.pcats.includes(m.cat)); };
+  const pin = new Map();   // step id -> is it part of the profile (cleared on every switch)
+  const inP = s => { const p = S.profile; if (p === 'comp' || p === 'abs') return true; let v = pin.get(s.id);
+    if (v == null) pin.set(s.id, v = p === 'story' ? STORY.has(s.id) : p === 'ach' ? STORY.has(s.id) || dueOf(s).length > 0 : dueOf(s).length > 0); return v; };
+  const profTotal = () => ROUTE.filter(inP).length;
+  function setProfile(p, cats) {
+    if (p !== S.profile) S.pcur[S.profile] = S.cursor || null;
+    const was = S.profile; S.profile = p; if (cats) S.pcats = cats; pin.clear();
+    for (const s of ROUTE) if (S.st[s.id] === 'd' || S.st[s.id] === 'l') S.st[s.id] = dueOf(s).some(m => !S.got[m.i] && !S.skip[m.i]) ? 'l' : 'd';
+    if (p !== was) { const back = ROUTE.find(s => s.id === S.pcur[p]), cur = ROUTE.find(s => s.id === S.cursor);
+      S.cursor = back ? back.id : cur && inP(cur) ? cur.id : cur ? (ROUTE.find((x, i) => i > ROUTE.indexOf(cur) && inP(x) && !S.st[x.id]) || {}).id || null : null; }
+    peek = null; save();
+  }
   // Retiring automatically generated sightings must never infer completion from later ticks.
   const knownIds=new Set(ROUTE.map(s=>s.id));
   const stale=Object.keys(S.st).filter(id=>!knownIds.has(id));
@@ -91,7 +121,7 @@
   S.hist=S.hist.filter(id=>knownIds.has(id));
   if (S.routeV!==ROUTE.length || stale.length) {
     const had=Object.keys(S.st).length+stale.length>0;
-    for(const s of ROUTE) if(S.st[s.id]) S.st[s.id]=grabOf(s).some(m=>!S.got[m.i]&&!S.skip[m.i])?'l':'d';
+    for(const s of ROUTE) if(S.st[s.id]) S.st[s.id]=dueOf(s).some(m=>!S.got[m.i]&&!S.skip[m.i])?'l':'d';
     // The route was rebuilt. Stops that are new but whose things are all ticked are done; and you carry on where
     // you were (the end of the stretch you have walked; a few stops the rebuild moved far ahead do not count),
     // not at the first stop the rebuild added. New stops behind you wait under Jump to > Unfinished.
@@ -108,7 +138,7 @@
      minZoom: 1, maxZoom: MAXZOOM, maxBoundsViscosity: 0.8, inertia: true });
   const ll = (x, y) => map.unproject([x * 8192, y * 8192], 5);
   map.setMaxBounds(L.latLngBounds(ll(-0.1, -0.1), ll(1.1, 1.1)));
-  const stepLayer = L.layerGroup().addTo(map), allLayer = L.layerGroup().addTo(map), spot = L.layerGroup().addTo(map), pinLayer = L.layerGroup().addTo(map);
+  const stepLayer = L.layerGroup().addTo(map), allLayer = L.layerGroup().addTo(map), spot = L.layerGroup().addTo(map), pinLayer = L.layerGroup().addTo(map), pathLayer = L.layerGroup().addTo(map);
   let tileLayer = null, mapName = null;
   function setMap(name) {
     if (name === mapName) return;
@@ -148,31 +178,61 @@
   let legendOpen = false;
   function drawLegend() {
     const lg = $('#legend'); lg.hidden = !legendOpen; $('#legendb').setAttribute('aria-pressed', legendOpen); if (!legendOpen) return;
-    const cats = new Map(), add = l => l.eachLayer(k => { const m = k.options.m; if (m) cats.set(m.cat, (cats.get(m.cat) || 0) + 1); }); add(stepLayer); add(allLayer); add(spot);
+    const cats = new Map(), add = l => l.eachLayer(k => { for (const m of k.options.ms || (k.options.m ? [k.options.m] : [])) cats.set(m.cat, (cats.get(m.cat) || 0) + 1); }); add(stepLayer); add(allLayer); add(spot);
     const mine = S.pins.filter(p => p.map === mapName).length;
     lg.innerHTML = '<h3>On the map now</h3>' + ([...cats].sort((a, b) => a[0].localeCompare(b[0])).map(([c, n]) => `<div><img src="icons/${MK.cats[c].f}.png" alt=""><span>${esc(c)}</span><b>${n}</b></div>`).join('') || '<div><span>No markers in view.</span></div>') +
       '<h3>Symbols</h3><div><svg viewBox="0 0 30 40"><path d="M15 38.5C15 38.5 2 24.6 2 14.6a13 13 0 0 1 26 0c0 10-13 23.9-13 23.9z" fill="#E3C27A" stroke="#0E0D0A" stroke-width="2.5"/><circle cx="15" cy="14.5" r="5.5" fill="#0E0D0A"/></svg><span>This step</span></div>' +
-      '<div>' + FLAG + '<span>Your pin</span><b>' + mine + '</b></div><div><img class="sym got" src="icons/' + MK.cats['Weapons'].f + '.png" alt=""><span>Faded: collected</span></div><div><img class="sym far" src="icons/' + MK.cats['Weapons'].f + '.png" alt=""><span>Dimmed: not in this step</span></div>';
+      '<div>' + FLAG + '<span>Your pin</span><b>' + mine + '</b></div><div><img class="sym got" src="icons/' + MK.cats['Weapons'].f + '.png" alt=""><span>Faded: collected</span></div><div><img class="sym far" src="icons/' + MK.cats['Weapons'].f + '.png" alt=""><span>Dimmed: not in this step</span></div>' +
+      '<div><span class="lgnum">2</span><span>Number: its row in this step&rsquo;s list</span></div>' +
+      '<div>' + stopIcon('prev').options.html + '<span>Previous stop</span></div><div>' + stopIcon('next').options.html + '<span>Next stop</span></div>' +
+      '<div><svg viewBox="0 0 24 24"><path d="M2 12h20" stroke="#E3C27A" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 7"/></svg><span>The way on foot. No line: travel</span></div>' +
+      '<div>' + WARP + '<span>You travel to this stop</span></div>' +
+      '<div><span class="lgnum cl">5</span><span>Several markers: tap or zoom in</span></div>';
   }
   $('#legendb').onclick = () => { legendOpen = !legendOpen; drawLegend(); };
   // ---------- the map on the whole screen ----------
   const FULL = '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>', UNFULL = '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M20 15h-5v5M4 15h5v5"/></svg>';
   function setFull(on) { const c = map.getCenter(); $('#app').classList.toggle('mapfull', on); const b = $('#full'); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Leave full screen map' : 'Full screen map'); b.innerHTML = on ? UNFULL : FULL; placeMapButton(); map.invalidateSize(); map.setView(c, map.getZoom(), { animate: false }); }
   $('#full').onclick = () => setFull(!$('#app').classList.contains('mapfull'));
-  const symIcon = (m, far) => L.icon({ iconUrl: `icons/${m.f}.png`, iconSize: [SIZE, SIZE], className: 'sym' + (S.got[m.i] ? ' got' : '') + (far ? ' far' : '') });
+  const numOf = new Map();   // the things of the open step's own list -> the number of their row
+  const symIcon = (m, far) => !far && numOf.has(m.i) ? numIcon(m, numOf.get(m.i)) : L.icon({ iconUrl: `icons/${m.f}.png`, iconSize: [SIZE, SIZE], className: 'sym' + (S.got[m.i] ? ' got' : '') + (far ? ' far' : '') });
   const pinIcon = L.divIcon({ className: '', iconSize: [30, 40], iconAnchor: [15, 39], html: '<svg class="pin" viewBox="0 0 30 40"><path d="M15 38.5C15 38.5 2 24.6 2 14.6a13 13 0 0 1 26 0c0 10-13 23.9-13 23.9z" fill="#E3C27A" stroke="#0E0D0A" stroke-width="2.5"/><circle cx="15" cy="14.5" r="5.5" fill="#0E0D0A"/></svg>' });
+  // a thing of the step's own list carries the number of its row in that list
+  const numIcon = (m, n) => L.divIcon({ className: 'numsym', iconSize: [SIZE, SIZE], html: `<img class="sym${S.got[m.i] ? ' got' : ''}" src="icons/${m.f}.png" alt=""><b class="num">${n}</b>` });
   const markerOf = new Map();
+  // ---------- the way: previous stop -> this stop -> next stop ----------
+  // A line only where the way is plain: same map, no fast travel, not far. Otherwise no line, and a travel symbol at the stop.
+  const JUMP = 320, WARP = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#0E0D0A" stroke="#8FB7E8" stroke-width="1.5"/><path d="M12 6.2a5.8 5.8 0 1 0 5.8 5.8" fill="none" stroke="#8FB7E8" stroke-width="2" stroke-linecap="round"/><path d="M12 3.2l3.4 3-3.4 3z" fill="#8FB7E8"/></svg>';
+  const walkable = (a, b) => a && b && a.map === b.map && !b.travel && 8192 * Math.hypot(a.x - b.x, a.y - b.y) <= JUMP;
+  const stopIcon = kind => L.divIcon({ className: 'stopmk to' + kind, iconSize: [24, 24], iconAnchor: [12, 12], html: kind === 'next' ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#E3C27A" stroke="#0E0D0A" stroke-width="2"/><path d="M10 7l5 5-5 5" fill="none" stroke="#0E0D0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#0E0D0A" stroke="#C9C1AE" stroke-width="2"/><path d="M14 7l-5 5 5 5" fill="none" stroke="#C9C1AE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' });
+  function drawPath(s) {
+    pathLayer.clearLayers(); const at = ROUTE.indexOf(s), prev = ROUTE[at - 1], next = ROUTE[at + 1];
+    const tip = { className: 'tip', closeButton: false, offset: [0, -8], maxWidth: 260, autoPanPaddingTopLeft: [12, 60], autoPanPaddingBottomRight: [60, 12] };
+    const stop = (t, k, kind, label) => L.marker(ll(t.x, t.y), { icon: stopIcon(kind), zIndexOffset: 600, title: label + ': ' + t.title, stop: kind }).addTo(pathLayer)
+      .bindPopup(`<b>${esc(t.title)}</b><i>${label} &middot; step ${k + 1}</i><button class="link unpin" data-goto="${k}">Go to this step</button>`, tip);
+    const line = (a, b, cls) => L.polyline([ll(a.x, a.y), ll(b.x, b.y)], { className: 'way ' + cls, color: '#E3C27A', weight: 4, opacity: cls === 'to' ? 0.95 : 0.55, dashArray: cls === 'to' ? '2 9' : '1 10', lineCap: 'round', interactive: false }).addTo(pathLayer);
+    const apart = (a, b) => 8192 * Math.hypot(a.x - b.x, a.y - b.y) > 14;   // a stop at the same spot needs no marker of its own
+    if (prev && prev.map === s.map && apart(prev, s)) { if (walkable(prev, s)) line(prev, s, 'from'); stop(prev, at - 1, 'prev', 'Previous stop'); }
+    if (next && next.map === s.map && apart(s, next)) { if (walkable(s, next)) line(s, next, 'to'); stop(next, at + 1, 'next', 'Next stop'); }
+    // you do not walk here from the stop before: travel
+    if (prev && !walkable(prev, s)) L.marker(ll(s.x, s.y), { icon: L.divIcon({ className: 'warpmk', iconSize: [22, 22], iconAnchor: [-8, 46], html: WARP }), zIndexOffset: 1100, title: 'Travel here', stop: 'warp' }).addTo(pathLayer)
+      .bindPopup(`<b>Travel here</b><i>${prev.map !== s.map ? 'Another map than the stop before' : 'Far from the stop before'}</i>${s.travel ? `<span>Nearest grace: ${esc(s.travel)}</span>` : ''}`, { ...tip, offset: [19, -52] });
+  }
+  map.on('popupopen', e => { const b = e.popup.getElement()?.querySelector('[data-goto]'); if (b) b.onclick = () => { map.closePopup(); go(+b.dataset.goto); }; });
   // hovering shows the name; tapping opens the wiki note that says what to do there
   const tipHTML = m => `<b>${esc(m.title)}</b><i>${esc(m.label)}</i>${m.desc ? `<span>${esc(m.desc)}</span>` : ''}`;
   const explain = mk => mk.bindTooltip(esc(mk.options.title), { direction: 'top', offset: [0, -SIZE / 2], className: 'tt' }).bindPopup(tipHTML(mk.options.m), { className: 'tip', closeButton: false, offset: [0, -SIZE / 2 + 4], maxWidth: 280, autoPanPaddingTopLeft: [12, 60], autoPanPaddingBottomRight: [60, 12] });   // clear of the layer chip and the map buttons
   function drawStep(s, fit) {
     map.closePopup(); setMap(s.map); stepLayer.clearLayers(); markerOf.clear(); spot.clearLayers();
     const show = [...new Set([...s.m, ...s.n])].map(i => M[i]).filter(m => !dropOf.has(m.i) && (s.m.includes(m.i) ? true : m.kind === 'g' || (m.kind === 'x' && S.extras)));
+    const order = grabOf(s).filter(m => s.m.includes(m.i)).map(m => m.i), numbered = order.length > 1; $('#app').classList.toggle('numbered', numbered);
+    numOf.clear(); if (numbered) order.forEach((i, k) => numOf.set(i, k + 1));
     for (const m of show) { const mk = L.marker(ll(m.x, m.y), { icon: symIcon(m), zIndexOffset: m.kind === 'g' ? 200 : 0, title: m.title, m }).addTo(stepLayer); explain(mk); mk.on('click', () => focusRow(m.i)); markerOf.set(m.i, mk); }
     for (const m of nearbyLeft(s)) { if (markerOf.has(m.i)) continue; const mk = L.marker(ll(m.x, m.y), { icon: symIcon(m), zIndexOffset: 150, title: m.title, m }).addTo(stepLayer); explain(mk); mk.on('click', () => focusRow(m.i)); markerOf.set(m.i, mk); }
     // The anchor often coincides with the pickup. Keep the icon and its hit area clear.
     if (!show.some(m=>Math.hypot(m.x-s.x,m.y-s.y)<0.0015))
       L.marker(ll(s.x, s.y), { icon: pinIcon, zIndexOffset: 1000, interactive: false }).addTo(stepLayer);
+    drawPath(s);
     if (fit) fitStep(s);
     drawAll();
   }
@@ -194,7 +254,20 @@
     const b = map.getBounds().pad(0.1), list = M.filter(m =>
       (!S.layer || m.cat===S.layer) && (!S.hideFound || !S.got[m.i]) && m.alias==null && m.map === mapName && !markerOf.has(m.i) && b.contains(ll(m.x, m.y)));
     list.sort((a, c) => (a.kind === 'g' ? 0 : 1) - (c.kind === 'g' ? 0 : 1));
-    for (const m of list.slice(0, 350)) explain(L.marker(ll(m.x, m.y), { icon: symIcon(m, true), title: m.title, m, zIndexOffset: -500 }).addTo(allLayer));
+    // markers that would lie on top of each other at this zoom become one bubble with their number; the step's own never do
+    const reach = SIZE, groups = [], grid = new Map(), cell = p => Math.floor(p.x / reach) + ':' + Math.floor(p.y / reach);
+    for (const m of list) { const p = map.latLngToContainerPoint(ll(m.x, m.y)), cx = Math.floor(p.x / reach), cy = Math.floor(p.y / reach); let g = null;
+      for (let dx = -1; dx <= 1 && !g; dx++) for (let dy = -1; dy <= 1 && !g; dy++) g = (grid.get((cx + dx) + ':' + (cy + dy)) || []).find(c => Math.hypot(c.p.x - p.x, c.p.y - p.y) < reach) || null;
+      if (g) g.ms.push(m); else { g = { p, ms: [m] }; groups.push(g); const k = cell(p); if (!grid.has(k)) grid.set(k, []); grid.get(k).push(g); } }
+    for (const g of groups.slice(0, 350)) { const m = g.ms[0];
+      if (g.ms.length === 1) { explain(L.marker(ll(m.x, m.y), { icon: symIcon(m, true), title: m.title, m, zIndexOffset: -500 }).addTo(allLayer)); continue; }
+      const at = L.latLngBounds(g.ms.map(m => ll(m.x, m.y))), n = g.ms.length;
+      L.marker(map.containerPointToLatLng(g.p), { icon: L.divIcon({ className: 'cluster', iconSize: [SIZE, SIZE], html: `<b>${n}</b>` }), title: n + ' markers', ms: g.ms, zIndexOffset: -400 }).addTo(allLayer)
+        .on('click', e => { // zoom in until they come apart; at the deepest zoom, or when they share one spot, list them
+          const z = map.getBoundsZoom(at.pad(0.5), false), tight = map.project(at.getNorthEast(), MAXZOOM).distanceTo(map.project(at.getSouthWest(), MAXZOOM)) < reach;
+          if (map.getZoom() < MAXZOOM && !tight) return map.setView(at.getCenter(), Math.min(MAXZOOM, Math.max(map.getZoom() + 1, z)), { animate: true });
+          L.popup({ className: 'tip', closeButton: false, offset: [0, -SIZE / 2 + 4], maxWidth: 280, autoPanPaddingTopLeft: [12, 60], autoPanPaddingBottomRight: [60, 12] }).setLatLng(e.latlng)
+            .setContent(`<b>${n} here</b>` + g.ms.slice(0, 12).map(m => `<span class="cl"><img src="icons/${m.f}.png" alt="">${esc(m.title)}</span>`).join('') + (n > 12 ? `<i>and ${n - 12} more</i>` : '')).openOn(map); }); }
     drawLegend();
   }
   map.on('moveend', drawAll);
@@ -202,7 +275,7 @@
   function showSpot(m, pan) { // locate any marker from a list, even when it is not part of the current step
     if (!m.map) return;   // bought, dropped or handed over: it has no place on the map
     if (m.map!==mapName) {
-      stepLayer.clearLayers(); markerOf.clear(); spot.clearLayers(); map.closePopup();
+      stepLayer.clearLayers(); pathLayer.clearLayers(); markerOf.clear(); spot.clearLayers(); map.closePopup();
       setMap(m.map); drawAll();
     }
     let mk = markerOf.get(m.i);
@@ -301,14 +374,14 @@
   let openInfo = null, showOpen = false;   // openInfo: the objective whose wiki note is unfolded
   const NEAR = radius / 8192;                        // about 330 px on the 8192 px map: "you are passing by"
   const isOpen = m => !S.got[m.i] && !S.skip[m.i];
-  const leftOpen = () => ROUTE.flatMap(s=>S.st[s.id]==='l'?grabOf(s).filter(isOpen):[]);
+  const leftOpen = () => ROUTE.flatMap(s=>S.st[s.id]==='l'?dueOf(s).filter(isOpen):[]);
   function nearbyLeft(s) {
     const mine = new Set([...s.m, ...s.n]);
     return leftOpen().filter(m => m.map === s.map && !mine.has(m.i) && Math.hypot(s.x-m.x,s.y-m.y) <= NEAR);
   }
   function settle(i) { // a passed step is done exactly when nothing in it is open any more
     const st = stepOf.has(i) ? ROUTE[stepOf.get(i)] : null; if (!st || !S.st[st.id]) return;
-    S.st[st.id] = grabOf(st).some(isOpen) ? 'l' : 'd';
+    S.st[st.id] = dueOf(st).some(isOpen) ? 'l' : 'd';
   }
   function renderOpen() {
     const all = leftOpen(), by = new Map(); for (const m of all) { const k = stepOf.get(m.i); if (!by.has(k)) by.set(k, []); by.get(k).push(m); }
@@ -388,7 +461,7 @@
     $('#close').onclick=()=>dialog.close();
     const results=$('#results'), input=$('input',dialog);
     const current=ROUTE.indexOf(currentStep());
-    const row=(i,s)=>'<button class="result" data-go="'+i+'"><em>'+(i+1)+'</em><span>'+esc(s.title)+'<small>'+esc(chapter(s))+(S.notes[s.id]?' · ✎ '+esc(S.notes[s.id].replace(/\s+/g,' ').slice(0,60)):'')+'</small></span><b>'+(S.later[s.id]?'↺':S.st[s.id]==='d'?'✓':S.marks[s.id]?'◆':i===current?'●':'›')+'</b></button>';
+    const row=(i,s)=>'<button class="result'+(inP(s)?'':' outp')+'" data-go="'+i+'"><em>'+(i+1)+'</em><span>'+esc(s.title)+'<small>'+(inP(s)?'':'Outside '+esc(profName())+' · ')+esc(chapter(s))+(S.notes[s.id]?' · ✎ '+esc(S.notes[s.id].replace(/\s+/g,' ').slice(0,60)):'')+'</small></span><b>'+(S.later[s.id]?'↺':S.st[s.id]==='d'?'✓':S.marks[s.id]?'◆':i===current?'●':'›')+'</b></button>';
     const group=()=>library.map((p,i)=>p.group===mode?i:-1).filter(i=>i>=0);
     function display(){
       const query=normalize(input.value.trim());
@@ -404,7 +477,7 @@
           html+='<button class="result" data-page="'+i+'"><span>'+esc(p.title)+'<small>'+esc(p.region||p.group)+'</small></span><b>›</b></button>';
         }
       } else if(mode==='Chapters' && !query) {
-        const first=ROUTE.findIndex(s=>S.st[s.id]!=='d');
+        const first=ROUTE.findIndex(s=>S.st[s.id]!=='d'&&inP(s));
         if(first>=0) html='<button class="resume" data-go="'+first+'">First unfinished · '+(first+1)+' · '+esc(ROUTE[first].title)+'</button>';
         const back=ROUTE.filter(s=>S.later[s.id]).length;
         if(back) html+='<button class="resume" data-mode="Later">Return visits · '+back+'</button>';
@@ -412,10 +485,11 @@
         for (const c of chapters) {
           if (prev!==c.phase) html+='<h3>'+esc(prev=c.phase)+'</h3>';
           const list=ROUTE.slice(c.start,c.end+1);
-          html+='<button class="result" data-go="'+c.start+'"><em>'+(c.start+1)+'</em><span>'+esc(c.label)+'<small>'+list.filter(s=>S.st[s.id]==='d').length+' / '+list.length+' complete</small></span><b>›</b></button>';
+          const plist=list.filter(inP);
+          html+='<button class="result'+(plist.length?'':' outp')+'" data-go="'+(plist.length?ROUTE.indexOf(plist[0]):c.start)+'"><em>'+(c.start+1)+'</em><span>'+esc(c.label)+'<small>'+(plist.length?plist.filter(s=>S.st[s.id]==='d').length+' / '+plist.length+' complete'+(plist.length<list.length?' · '+(list.length-plist.length)+' outside '+esc(profName()):''):'Outside '+esc(profName())+' · '+list.length+' stops')+'</small></span><b>›</b></button>';
         }
       } else ROUTE.forEach((s,i)=>{
-        if(mode==='Unfinished' && S.st[s.id]==='d' || mode==='Saved' && !S.marks[s.id] || mode==='Later' && !S.later[s.id]) return;
+        if(mode==='Unfinished' && (S.st[s.id]==='d' || !inP(s)) || mode==='Saved' && !S.marks[s.id] || mode==='Later' && !S.later[s.id]) return;
         const hay=S.notes[s.id]?index[i]+' '+normalize(S.notes[s.id]):index[i];   // your own notes are searched too
         if (/^#?\d+$/.test(query)? i+1===Number(query.replace('#','')) : terms.every(t=>hay.includes(t))) html+=row(i,s);
       });
@@ -454,11 +528,11 @@
 
   function renderRoute() {
     if (showOpen) return renderOpen();
-    const pane = $('#pane'), s = currentStep(), total = ROUTE.length, dn = doneCount();
-    if (!s) { stepLayer.clearLayers(); markerOf.clear(); spot.clearLayers(); pane.innerHTML = `${toolbar(null)}<div class="listhead"><h1>Route complete</h1></div><div class="list"><p class="lead">Every step is done.</p>${S.hist.length ? '<button class="link wide" id="undo">&#8630; Undo the last step</button>' : ''}</div>`;
+    const pane = $('#pane'), s = currentStep(), total = ROUTE.length, dn = doneCount(), ptotal = profTotal() || 1;
+    if (!s) { stepLayer.clearLayers(); pathLayer.clearLayers(); markerOf.clear(); spot.clearLayers(); pane.innerHTML = `${toolbar(null)}<div class="listhead"><h1>Route complete</h1></div><div class="list"><p class="lead">Every step is done.</p>${S.hist.length ? '<button class="link wide" id="undo">&#8630; Undo the last step</button>' : ''}</div>`;
       wireTools(null); const u = $('#undo', pane); if (u) u.onclick = () => { const id = S.hist.pop(); delete S.st[id]; save(); renderRoute(); const c = currentStep(); if (c) drawStep(c, true); }; return; }
     const keep = $('.body', pane) ? $('.body', pane).scrollTop : 0;
-    const pos = ROUTE.indexOf(s) + 1, grab = grabOf(s), extra = extraOf(s), nx = nextAfter(s), open = grab.filter(isOpen).length;
+    const pos = ROUTE.indexOf(s) + 1, grab = grabOf(s), extra = extraOf(s), nx = nextAfter(s), open = grab.filter(isOpen).length, dueP = dueOf(s), openP = dueP.filter(isOpen).length;
     // what the step is about, and what merely lies close to its path
     const own = new Set(s.m), here = grab.filter(m => own.has(m.i)), onway = grab.filter(m => !own.has(m.i)), got = l => l.filter(m => S.got[m.i]).length, due = l => l.filter(m => !S.skip[m.i] || S.got[m.i]).length;
     const para = s.text.length ? s.text : ['Explore this place and pick up everything listed below.'];
@@ -471,10 +545,11 @@
     const noReturn = closing.length ? `<details class="guide noreturn"${unsafe.length ? ' open' : ''}><summary>Point of no return &middot; ${closing.length - unsafe.length} of ${closing.length} secured</summary><p class="soldnote">${unsafe.length ? 'These stops close once you do this step. Finish them first, or go on knowingly.' : 'Every stop that closes here is done.'}</p>${unsafe.map(i => `<button class="nr" data-nr="${i}"><em>${i + 1}</em><span>${esc(ROUTE[i].title)}<small>${esc(ROUTE[i].miss || '')}</small></span><b>&rsaquo;</b></button>`).join('')}</details>` : '';
     pane.innerHTML = `
       ${toolbar(s)}<div class="head">
-        <div class="steprow"><span class="over gold">Step ${pos} of ${total}${s.journey===2?' · NG+':''}</span><span style="display:flex;align-items:center">${openAll ? `<button class="chip" id="openb">${openAll} open</button>` : ''}<span class="meta">${Math.round(dn / total * 100)}%</span></span></div>
-        <div class="bar"><i style="width:${dn / total * 100}%"></i></div>
+        <div class="steprow"><span class="over gold">Step ${pos} of ${total}${s.journey===2?' · NG+':''}</span><span style="display:flex;align-items:center">${openAll ? `<button class="chip" id="openb">${openAll} open</button>` : ''}<span class="meta">${Math.round(dn / ptotal * 100)}%</span></span></div>
+        <div class="bar"><i style="width:${dn / ptotal * 100}%"></i></div>
         <h1 class="title">${esc(s.title)}</h1>
         ${s.region ? `<div class="reg">${esc(s.region)}${s.area && s.area!==s.title && s.area!==s.region ? ' &middot; '+esc(s.area) : ''}</div>` : ''}
+        ${S.profile === 'comp' ? '' : `<button class="ptag${inP(s) ? '' : ' out'}" id="ptag">${esc(profName())} &middot; ${inP(s) ? dn + ' of ' + profTotal() + ' stops' : 'this stop is outside the profile'}</button>`}
         </div><div class="body">
         ${s.advice ? `<aside><strong>${s.journey===2?'Journey 2':'Route note'}</strong>${esc(s.advice)}</aside>` : ''}
         ${noReturn}
@@ -497,7 +572,7 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
         <details class="guide note" id="noted"${noteFor === s.id || S.notes[s.id] ? ' open' : ''}><summary>Your note${S.notes[s.id] ? ' &middot; saved' : ''}</summary><textarea id="note" rows="3" maxlength="2000" aria-label="Your note for this step" placeholder="Anything to remember about this stop">${esc(S.notes[s.id] || '')}</textarea></details>
       </div>
       <div class="foot">
-        <div class="go"><button class="later" id="later" aria-pressed="${!!S.later[s.id]}" aria-label="${S.later[s.id] ? 'Marked as a return visit. Tap to unmark' : 'Come back later'}">${S.later[s.id] ? '&#8634; Later' : 'Later'}</button><button class="done">${open && grab.length ? `Next step<small>${open} left open</small>` : 'Done'}</button></div>
+        <div class="go"><button class="later" id="later" aria-pressed="${!!S.later[s.id]}" aria-label="${S.later[s.id] ? 'Marked as a return visit. Tap to unmark' : 'Come back later'}">${S.later[s.id] ? '&#8634; Later' : 'Later'}</button><button class="done">${openP ? `Next step<small>${openP} left open</small>` : 'Done'}</button></div>
         <div class="undo"><span class="next">${nx ? `Next: <b>${esc(nx.title)}</b>${nx.boss ? '<em>Boss</em>' : ''}` : Object.values(S.st).some(v => v === 'l' || v === 's') ? 'Next: what you left open' : 'Last step'}</span>${S.hist.length ? '<button id="undo">&#8630; Undo</button>' : ''}</div>
       </div>`;
     if ($('#hold')) $('#hold').onclick=()=>{S.tab='collection';openCat='@hold';save();render();};
@@ -519,7 +594,11 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
     const ob = $('#openb', pane); if (ob) ob.onclick = () => { showOpen = true; renderRoute(); };
     const jump = $('#jump', pane); if (jump) jump.onclick = () => $('#todo', pane).scrollIntoView({ behavior: 'smooth', block: 'start' });
     pane.querySelectorAll('.shot:not(.cardlead)').forEach(im => im.onclick = () => zoomPicture(im.src));
-    $('.done', pane).onclick = () => finish(s, open && grab.length ? 'l' : 'd');
+    $('.done', pane).onclick = () => finish(s, openP ? 'l' : 'd');
+    // what the profile does not ask for is shown, only quieter; in Absolute 100% the shop and farm lists count
+    if (S.profile !== 'comp') { const dueSet = new Set(dueP.map(m => m.i)); pane.querySelectorAll('#todo ~ .chk, .body > .chk').forEach(r => { if (!r.closest('details') && !dueSet.has(+r.dataset.i) && M[+r.dataset.i].kind === 'g') r.classList.add('nodue'); });
+      if (S.profile === 'abs') pane.querySelectorAll('.soldnote').forEach(p => p.textContent = p.textContent.replace('They do not hold the step open.', 'In Absolute 100% they hold the step open.')); }
+    const pt = $('#ptag', pane); if (pt) pt.onclick = () => { S.tab = 'settings'; save(); render(); };
     // "Later": a return visit. Nothing is ticked or completed; the step waits under Jump to > Later.
     $('#later', pane).onclick = () => { if (S.later[s.id]) { delete S.later[s.id]; save(); renderRoute(); return; } S.later[s.id] = 1; const i = ROUTE.indexOf(s); if (ROUTE[i + 1]) go(i + 1); else { save(); renderRoute(); } };
     const nt = $('#note', pane), nd = $('#noted', pane);
@@ -544,6 +623,19 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
   function listPage(title, sub, inner) { $('#pane').innerHTML = `<div class="listhead"><h1>${esc(title)}</h1><div class="meta" id="cnt">${sub}</div></div><div class="list">${inner}</div>`; wireRows($('#pane')); }
   const count = list => `${list.filter(m => S.got[m.i]).length} of ${list.length}`;
   // Searching uses the same acquisition step as the route, including linked drops.
+  // ---------- collection filters ----------
+  const FILTERS = [['miss', 'Missable'], ['farm', 'Farmable'], ['buy', 'Purchasable'], ['boss', 'Boss reward'], ['quest', 'Quest reward'], ['base', 'Base game'], ['dlc', 'Shadow of the Erdtree'], ['j2', 'Second journey']];
+  if (!S.cf || typeof S.cf !== 'object') S.cf = {}; if (!['all', 'missing', 'done'].includes(S.cfs)) S.cfs = 'all';
+  let facts = null;   // worked out once, on first use: one set of marker numbers per filter
+  function factsOf() { if (facts) return facts; const f = facts = { miss: new Set(), farm: new Set(), buy: new Set(), boss: new Set(), quest: new Set(), dlc: new Set(), j2: new Set() };
+    for (const s of ROUTE) { for (const i of markers(s)) { if (s.miss) f.miss.add(i); if (s.game === 'dlc') f.dlc.add(i); if (s.journey === 2) f.j2.add(i); } for (const i of s.farm || []) f.farm.add(i); for (const i of s.sell || []) f.buy.add(i); }
+    for (const m of M) { if (m.src === 'farm') f.farm.add(m.i); if (m.src === 'sold') f.buy.add(m.i);
+      if (dropOf.has(m.i) && M[owner(m.i)].cat === 'Bosses') { f.boss.add(m.i); for (const k of ['miss', 'dlc', 'j2']) if (f[k].has(owner(m.i))) f[k].add(m.i); }
+      if (/\b(given by|gift from|reward(ed)? (from|by|for)|received? from|gives you)\b/i.test(m.desc || '')) f.quest.add(m.i);
+      if (!stepOf.has(owner(m.i)) && (m.map === 'shadow' || /SOTE/.test(m.desc || ''))) f.dlc.add(m.i); }
+    for (const i of holdSecond()) f.j2.add(i);   // remembrance rewards the Roundtable plan leaves for the second journey
+    return f; }
+  const passes = m => { const f = factsOf(); for (const k in S.cf) if (S.cf[k] && !(k === 'base' ? !f.dlc.has(m.i) : f[k].has(m.i))) return false; return true; };
   function catalogue(title, list, back) {
     const categories=[...new Set(list.map(m=>m.cat))];
     listPage(title,count(list),'');
@@ -553,7 +645,10 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
       <select aria-label="Status"><option value="all">All</option><option value="missing">Missing</option><option value="done">Done</option></select></div>
       <div class="filters">${categories.length>1?'<select id="category" aria-label="Type"><option value="">All types</option>'+categories.map(c=>'<option>'+esc(c)+'</option>').join('')+'</select>':''}
       <select id="world" aria-label="Map"><option value="">All maps</option>${MK.maps.map(k=>'<option value="'+k+'">'+esc(MAPNAME[k])+'</option>').join('')}</select>
-      <select id="order" aria-label="Order"><option value="route">Route order</option><option value="name">A–Z</option></select></div>`);
+      <select id="order" aria-label="Order"><option value="route">Route order</option><option value="name">A–Z</option></select></div>
+      ${back ? `<div class="fchips" id="fchips">${FILTERS.map(f => `<button class="fchip" data-f="${f[0]}" aria-pressed="${!!S.cf[f[0]]}">${f[1]}</button>`).join('')}</div>` : ''}`);
+    if (back) { $('select', head).value = S.cfs; head.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { const k = b.dataset.f; if (S.cf[k]) delete S.cf[k]; else { S.cf[k] = 1; if (k === 'base') delete S.cf.dlc; if (k === 'dlc') delete S.cf.base; }
+      head.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', !!S.cf[x.dataset.f])); save(); paint(true); }); }
     const results=$('.list');
     const locationOf=m=>stepOf.get(owner(m.i));
     function paint(reset) {
@@ -561,7 +656,7 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
       const status=$('select',head).value, world=$('#world').value, category=$('#category')?.value;
       const visible=list.filter(m=>{
         const s=ROUTE[locationOf(m)];
-        return (!world||world===m.map) && (!category||category===m.cat)
+        return (!world||world===m.map) && (!category||category===m.cat) && (!back||passes(m))
           && (status==='all'||(status==='done')===!!S.got[m.i])
           && normalize(m.title+' '+(s?.region||'')).includes(term);
       });
@@ -578,7 +673,7 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
       wireRows(results);
       results.scrollTop=y;
     }
-    head.oninput=()=>paint(true);
+    head.oninput=()=>{ if (back && S.cfs!==$('select',head).value) { S.cfs=$('select',head).value; save(); } paint(true); };
     refreshCounts=()=>paint(false);
     paint(true);
   }
@@ -592,6 +687,10 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
     wireChecks($('#pane'), () => { checklistPage(title, list, back, lead); $('.back').onclick = goBack; }); }
   let goBack = () => {};
   let openCat = null;
+  const HOLDCOPIES = new Map([[5149,1],[5706,1],[5164,1],[5187,1],[5179,1],[5135,1],[5150,1],[5197,1],[5141,2]]);
+  // of a remembrance with two rewards and no duplication, the second reward waits for the second journey
+  function holdSecond() { const ex = new Map(), out = []; for (const i of MK.hold) { const m = M[i]; if (!/remembrance/i.test(m.desc)) continue; const key = m.desc.split('Hold. ').at(-1).replace(/^MISSABLE /, '').replace(/:SOTE|\.$/g, ''); if (!ex.has(key)) ex.set(key, []); ex.get(key).push(m); }
+    for (const items of ex.values()) if (!HOLDCOPIES.has(items[0].i)) items.slice(1).forEach(m => out.push(m.i)); return out; }
   function roundtable() {
     const stock=MK.hold.map(i=>M[i]), exchanges=new Map();
     const other=[];
@@ -602,7 +701,7 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
       exchanges.get(key).push(m);
     }
     // Two non-bell mausoleums, five bell mausoleums, three DLC coffins.
-    const copies=new Map([[5149,1],[5706,1],[5164,1],[5187,1],[5179,1],[5135,1],[5150,1],[5197,1],[5141,2]]);
+    const copies=HOLDCOPIES;
     const groups=[...exchanges.entries()].sort((a,b)=>Number(copies.has(b[1][0].i))-Number(copies.has(a[1][0].i)));
     const remaining=groups.reduce((n,[,items])=>n+items.filter(m=>!S.got[m.i]).length,0);
     const body=groups.map(([name,items])=>{
@@ -690,10 +789,15 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
       <div class="opt">Progress backup</div><div class="modes"><button id="export">Download save</button><button id="import">Restore save</button></div><input type="file" accept=".json" id="file" hidden><p class="credit" id="notice">Includes step position, collection, checklists, bookmarks, notes, pins and return visits.</p>
       <button class="btn danger" id="reset">Start new playthrough</button>
       <p class="credit" style="margin-top:8px">Clears every tick, note, pin and return visit and puts the route back to step 1.</p>
+      <div class="opt">Completion profile</div><div class="profs" id="pf">${PROFILES.map(p => `<button class="btn${p[0] === S.profile ? ' on' : ''}" data-v="${p[0]}"><b>${p[1]}</b><small>${p[2]}</small></button>`).join('')}</div>
+      ${S.profile === 'custom' ? `<div class="pcats" id="pc">${GCATS.map(c => `<button class="fchip" data-c="${esc(c)}" aria-pressed="${S.pcats.includes(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
+      <p class="credit" id="pfnote">${doneCount()} of ${profTotal()} stops done in this profile. Switching keeps every tick, note and bookmark; stops outside the profile are skipped, not removed.</p>
       <div class="opt">Text size</div>${seg('ts', [['s', 'Small'], ['m', 'Normal'], ['l', 'Large']], S.text)}
       <div class="opt">Background</div>${seg('ol', [[0, 'Charcoal'], [1, 'Black (OLED)']], S.oled ? 1 : 0)}
       <div class="opt">Markers on the map</div>${seg('al', [[0, 'This step only'], [1, 'Everything']], S.all ? 1 : 0)}
       <p class="credit">The route adapts <a href="https://eldenring.redmaw.dev/" target="_blank" rel="noopener">Redmaw's Elden Ring Completion Sheets</a>, with a custom DLC and NG+ sequence. Guides include Fextralife’s Walkthrough, Game Progress Route and individual location pages. Map images, marker positions and descriptions come from the <a href="https://eldenring.wiki.fextralife.com/" target="_blank" rel="noopener">Fextralife Elden Ring Wiki</a>. Elden Ring is a trademark of its owners; this is a personal fan tool.</p></div>`;
+    document.querySelectorAll('#pf .btn').forEach(b => b.onclick = () => { setProfile(b.dataset.v); renderSettings(); const c = currentStep(); if (c) drawStep(c, true); });
+    document.querySelectorAll('#pc .fchip').forEach(b => b.onclick = () => { const c = b.dataset.c, l = S.pcats.includes(c) ? S.pcats.filter(x => x !== c) : [...S.pcats, c]; const y = $('.list').scrollTop; setProfile('custom', l); renderSettings(); $('.list').scrollTop = y; });
     document.querySelectorAll('#ts .btn').forEach(b => b.onclick = () => { S.text = b.dataset.v; applyLook(); save(); renderSettings(); });
     document.querySelectorAll('#ol .btn').forEach(b => b.onclick = () => { S.oled = !!+b.dataset.v; applyLook(); save(); renderSettings(); });
     document.querySelectorAll('#al .btn').forEach(b => b.onclick = () => { S.all = !!+b.dataset.v; S.layer=""; save(); drawAll(); renderSettings(); });
@@ -714,7 +818,7 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
         }
       }catch { $('#notice').textContent='Could not restore this file. Choose a Tarnished Route backup.'; }
     };
-    let armed = false; $('#reset').onclick = e => { if (!armed) { armed = true; e.target.textContent = 'Tap again to erase all progress'; return; } S.cursor=null; S.marks={}; S.notes={}; S.later={}; S.pins=[]; drawPins(); S.page=null; S.st = {}; S.got = {}; S.skip = {}; S.chk = {}; S.hist = []; S.again = 0; giveStart(); history.replaceState(null,'',location.pathname); S.tab = 'route'; keptTab = null; save(); peek = null; openInfo = null; showOpen = false; render(); };
+    let armed = false; $('#reset').onclick = e => { if (!armed) { armed = true; e.target.textContent = 'Tap again to erase all progress'; return; } S.cursor=null; S.pcur={}; S.marks={}; S.notes={}; S.later={}; S.pins=[]; drawPins(); S.page=null; S.st = {}; S.got = {}; S.skip = {}; S.chk = {}; S.hist = []; S.again = 0; giveStart(); history.replaceState(null,'',location.pathname); S.tab = 'route'; keptTab = null; save(); peek = null; openInfo = null; showOpen = false; render(); };
   }
 
 

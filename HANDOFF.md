@@ -468,3 +468,25 @@ Not done: nobody has started the game with it yet. The Gauntlet tab in the app s
 - Open in the reports: 12 wiki orders across chapters not auto-moved (reconcile C), 19 "there and straight back",
   30 chapters with long jumps, 21 same-name pairs, 35 drops with an ambiguous boss. Not started: journey optimizer
   (phase 4), profiles, collection filters, farming assistant, walking paths, clustering, floor maps.
+
+## UPDATE 26 (2026-12-19): profiles, collection filters, map route line / numbers / clustering
+- Owner: "go, do the profiles, filters and map work in parallel". Two forks on app/app.js at once (exact-string
+  replacement only, own regions), merged and verified in the main session. Branch rework/2.0 only; nothing live.
+- tools/build-profiles.mjs -> app/data/profiles.json { story: [step ids], ach: [marker indices], note }. Run it after
+  build-journey. Achievements: the 67 bosses and legendary things on the sheet's achievements page (all matched).
+  Story: steps holding a boss the wiki's Game Progress Route names (first name counts: "Fight Margit"; of a name the
+  map uses more than twice, the first the route meets), Starting Out, Endings, the points of no return, and the
+  expansion's remembrance bosses: 77 steps. Weak spot: the wiki's route is broad, so Story includes field bosses it
+  names (Night's Cavalry, Erdtree Avatar) and lacks Gideon, whom it does not name.
+- App: Settings -> Completion profile (Story, Achievements, Completionist = default and old behaviour, Absolute 100%,
+  Custom by category). Switching keeps every tick, note and history; position is remembered per profile (S.prof,
+  S.pcur). Out-of-profile stops are skipped by Next and dimmed in Jump to.
+- Collection: chips Missable, Farmable, Purchasable, Boss reward, Quest reward, Base game, Shadow of the Erdtree,
+  Second journey (S.cf, S.cfs), combinable with the existing selects.
+- Map: dotted line previous -> this -> next stop when you walk it (same map, no travel, <= 320 px), a travel symbol
+  otherwise; number badges on a step's things matching the list; count bubbles in the "show everything" layer.
+- sw.js: cache tarnished-shell-v7, data/profiles.json in the shell.
+- Known gaps: the "N open" chip and "To do x of y" still count all objectives under any profile; Custom does not add
+  story stops; the route line is straight between stop anchors.
+- Checked: npm test, eight browser suites (test-app, -fixes, -drops, -forget, -extra, -ui2, -map2, -profiles), sweep of
+  all 1,412 steps, old saves 300/700.
