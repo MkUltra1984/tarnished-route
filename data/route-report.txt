@@ -1,16 +1,17 @@
-367 steps: 215 from walkthrough sections, 63 places with their own page, 89 places the walkthrough never mentions
-5111 markers: 2050 named by a step, 3061 attached to the nearest step, 0 without a step
-map locations: 313; 235 have their own step, 25 are named inside another step, 53 only attached to the nearest step
+400 steps: 248 from walkthrough sections, 65 places with their own page, 87 places the walkthrough never mentions
+5111 markers: 2145 named by a step, 2966 attached to the nearest step, 0 without a step
+map locations: 313; 236 have their own step, 25 are named inside another step, 52 only attached to the nearest step
 place pages: 296; used 282; with a walkthrough but unused: none
-moved behind the point where their region opens: 22 places, 7 objectives
+moved behind the point where their region opens: 21 places, 7 objectives
 steps without text: none
-titles used twice: none
-steps with no objective: 16; largest step: 41 objectives
-jumps over 1500 px between consecutive steps: 9
+titles used twice: Belurat Tower Settlement Section
+steps with no objective: 18; largest step: 25 objectives
+jumps over 1500 px between consecutive steps: 10
   1763 px: Renna's Rise -> Divine Tower of Liurnia
   2326 px: Ringleader's Evergaol -> Altus Plateau
   1598 px: Returning to the Inhabitants of the Volcano Manor -> Leyndell, Royal Capital
-  1718 px: West Capital Rampart -> Isolated Divine Tower
+  1665 px: West Capital Rampart -> Isolated Divine Tower
+  1543 px: Isolated Divine Tower -> Upper Leyndell
   1826 px: Malenia, Blade of Miquella -> Forge of the Giants
   1877 px: Forge of the Giants -> Crumbling Farum Azula
   2028 px: STOREHOUSE, LOFT -> Cerulean Coast/Southern Shore
@@ -37,7 +38,7 @@ jumps over 1500 px between consecutive steps: 9
 17. [place] Entering Limgrave / Murkwater Cave (overland, 10 objectives)
 18. [place] Entering Limgrave / Murkwater Catacombs (overland, 4 objectives)
 19. [walk] Stormhill / The Woman in the Red Hood (overland, 1 objectives)
-20. [map] Stormhill / Stormhill Evergaol (overland, 3 objectives)
+20. [map] Stormhill / Stormhill Evergaol (overland, 2 objectives)
 21. [map] Stormhill / Highroad Cave (overland, 5 objectives)
 22. [map] Stormhill / Forlorn Hound Evergaol (overland, 3 objectives)
 23. [place] Stormhill / Stormhill Shack (overland, 5 objectives)
@@ -71,320 +72,353 @@ jumps over 1500 px between consecutive steps: 9
 51. [map] Stormhill / Ailing Village (overland, 3 objectives)
 52. [walk] Stormhill / Liberate Castle Morne (overland, 17 objectives)
 53. [place] Limgrave / Fringefolk Hero's Grave (overland, 7 objectives)
-54. [walk] Stormhill / Stormveil Castle (overland, 34 objectives)
-55. [walk] Stormhill / Wine Cellar - Top Level (overland, 1 objectives)
-56. [walk] Stormhill / The Grafted Scion (overland, 7 objectives)
-57. [walk] Stormhill / Mini-Boss: Lion Guardian (overland, 4 objectives)
-58. [walk] Stormhill / Exploring the Castle's Underground Crypt (overland, 4 objectives)
-59. [walk] Stormhill / After Godrick (overland, 7 objectives)
-60. [map] Stormhill / Divine Tower of Limgrave (overland, 0 objectives)
-61. [walk] Liurnia of the Lakes: South / The Student of Raya Lucaria Academy (overland, 4 objectives)
-62. [map] Liurnia of the Lakes: South / Church of Irith (overland, 5 objectives)
-63. [walk] Liurnia of the Lakes: South / Malefactor's Evergaol (overland, 5 objectives)
-64. [place] Liurnia of the Lakes: South / Stillwater Cave (overland, 3 objectives)
-65. [walk] Liurnia of the Lakes: South / Finding Important Items in the Field (overland, 3 objectives)
-66. [walk] Liurnia of the Lakes: South / Patches, a Crystal Tear, a Church, and More Items! (overland, 4 objectives)
-67. [place] Liurnia of the Lakes: South / Rose Church (overland, 6 objectives)
-68. [place] Liurnia of the Lakes: South / Boilprawn Shack (overland, 7 objectives)
-69. [place] Liurnia of the Lakes: South / Temple Quarter (overland, 1 objectives)
-70. [walk] Liurnia of the Lakes: South / Find the Academy Glintstone Key (overland, 6 objectives)
-71. [walk] Liurnia of the Lakes: South / Lakeside Crystal Cave (overland, 5 objectives)
-72. [map] Liurnia of the Lakes: South / Laskyar Ruins (overland, 2 objectives)
-73. [map] Liurnia of the Lakes: South / Slumbering Wolfs Shack (overland, 1 objectives)
-74. [walk] Raya Lucaria Academy / Raya Lucaria Academy (overland, 14 objectives)
-75. [walk] Raya Lucaria Academy / Academy Gate Town (overland, 7 objectives)
-76. [walk] Raya Lucaria Academy / Academy Graveyard (overland, 4 objectives)
-77. [walk] Raya Lucaria Academy / The Great Hall (overland, 10 objectives)
-78. [walk] Raya Lucaria Academy / Courtyard (overland, 3 objectives)
-79. [walk] Raya Lucaria Academy / Academy Rooftops (overland, 6 objectives)
-80. [map] Raya Lucaria Academy / Academy Crystal Cave (overland, 8 objectives)
-81. [walk] Raya Lucaria Academy / Grand Library Outskirts (overland, 5 objectives)
-82. [walk] Raya Lucaria Academy / Facing Rennala, Queen of the Full Moon (overland, 7 objectives)
-83. [walk] Liurnia of the Lakes: East / Cliffbottom Catacombs in Liurnia (overland, 6 objectives)
-84. [place] Liurnia of the Lakes: East / Purified Ruins (overland, 3 objectives)
-85. [walk] Liurnia of the Lakes: East / Highway Lookout Tower (overland, 8 objectives)
-86. [map] Liurnia of the Lakes: East / Jarburg (overland, 16 objectives)
-87. [walk] Liurnia of the Lakes: East / Travel to the Church of Vows (overland, 6 objectives)
-88. [place] Liurnia of the Lakes: East / Ainsel River Well (overland, 5 objectives)
-89. [walk] Liurnia of the Lakes: East / More Smithing Stones for You! (overland, 3 objectives)
-90. [map] Liurnia of the Lakes: East / Frenzy-Flaming Tower (overland, 0 objectives)
-91. [place] Liurnia of the Lakes: East / Raya Lucaria Crystal Tunnel (overland, 8 objectives)
-92. [place] Liurnia of the Lakes: East / Converted Fringe Tower (overland, 2 objectives)
-93. [map] Liurnia of the Lakes: East / Black Knife Catacombs (overland, 7 objectives)
-94. [place] Liurnia of the Lakes: East / Church of Inhibition (overland, 9 objectives)
-95. [map] Liurnia of the Lakes: East / Bellum Church (overland, 9 objectives)
-96. [place] Liurnia of the Lakes: East / Frenzied Flame Village (overland, 4 objectives)
-97. [walk] Liurnia of the Lakes: East / Investigate Ainsel River (Underground) (underground, 2 objectives)
-98. [walk] Uhl Palace Ruins / Uhl Palace Ruins (underground, 5 objectives)
-99. [walk] Liurnia of the Lakes: West / Seek the Converted Tower (overland, 1 objectives)
-100. [place] Liurnia of the Lakes: West / Village of the Albinaurics (overland, 9 objectives)
-101. [walk] Liurnia of the Lakes: West / Minor Erdtree & Road's End Catacombs (overland, 8 objectives)
-102. [walk] Liurnia of the Lakes: West / Revenger's Shack - Edgar, the Revenger (overland, 4 objectives)
-103. [walk] Liurnia of the Lakes: West / Cuckoo's Evergaol (overland, 2 objectives)
-104. [walk] Liurnia of the Lakes: West / The Four Belfries (overland, 8 objectives)
-105. [walk] Liurnia of the Lakes: West / Kingsrealm Ruins (overland, 4 objectives)
-106. [map] Liurnia of the Lakes: West / Testu's Rise (overland, 2 objectives)
-107. [walk] Liurnia of the Lakes: West / Meet Smithing Master Iji (overland, 2 objectives)
-108. [walk] Liurnia of the Lakes: West / Complete Caria Manor of Liurnia (overland, 15 objectives)
-109. [place] Liurnia of the Lakes: West / Seluvis's Rise (overland, 13 objectives)
-110. [map] Liurnia of the Lakes: West / Ranni's Rise (overland, 6 objectives)
-111. [walk] Liurnia of the Lakes: West / Explore Siofra River (Underground) (underground, 24 objectives)
-112. [place] Liurnia of the Lakes: West / Hallowhorn Grounds (underground, 5 objectives)
-113. [walk] Caelid / The Smoldering Church (overland, 5 objectives)
-114. [walk] Gael Tunnel / Gael Tunnel (overland, 5 objectives)
-115. [walk] Gael Tunnel / Minor Erdtree - Caelid (overland, 8 objectives)
-116. [place] Gael Tunnel / Minor Erdtree Catacombs (overland, 5 objectives)
-117. [map] Gael Tunnel / Isolated Merchant's Shack (Weeping Peninsula) (overland, 3 objectives)
-118. [place] Gael Tunnel / Shack of the Rotting (overland, 0 objectives)
-119. [map] Gael Tunnel / Forsaken Ruins (overland, 1 objectives)
-120. [place] Gael Tunnel / Caelem Ruins (overland, 3 objectives)
-121. [place] Gael Tunnel / Abandoned Cave (overland, 4 objectives)
-122. [map] Gael Tunnel / Sellia Evergaol (overland, 3 objectives)
-123. [map] Gael Tunnel / Street of Sages Ruins (overland, 7 objectives)
-124. [walk] Gael Tunnel / Clear out Fort Gael (overland, 4 objectives)
-125. [map] Gael Tunnel / Gaol Cave (overland, 7 objectives)
-126. [map] Gael Tunnel / Caelid Waypoint Ruins (overland, 1 objectives)
-127. [walk] Gael Tunnel / Sellia Crystal Tunnel (overland, 6 objectives)
-128. [map] Gael Tunnel / Bestial Sanctum (overland, 13 objectives)
-129. [map] Gael Tunnel / Divine Tower of Caelid (overland, 4 objectives)
-130. [map] Gael Tunnel / Deep Siofra Well (overland, 2 objectives)
-131. [walk] Gael Tunnel / Travel to Sellia, Town of Sorcery (overland, 18 objectives)
-132. [place] Gael Tunnel / Church of the Plague (overland, 3 objectives)
-133. [map] Gael Tunnel / Lenne's Rise (overland, 3 objectives)
-134. [map] Gael Tunnel / Dragonbarrow Cave (overland, 8 objectives)
-135. [map] Gael Tunnel / Fort Faroth (overland, 3 objectives)
-136. [map] Gael Tunnel / Sellia Hideaway (overland, 8 objectives)
-137. [place] Gael Tunnel / Sellia Gateway (overland, 2 objectives)
-138. [map] Gael Tunnel / Gowry's Shack (overland, 0 objectives)
-139. [map] Gael Tunnel / Swamp Lookout Tower (overland, 3 objectives)
-140. [map] Gael Tunnel / Cathedral of Dragon Communion (overland, 5 objectives)
-141. [map] Gael Tunnel / Caelid Catacombs (overland, 6 objectives)
-142. [walk] Gael Tunnel / The Radahn Festival in Redmane Castle (overland, 15 objectives)
-143. [map] Gael Tunnel / The War-Dead Catacombs (overland, 5 objectives)
-144. [walk] Gael Tunnel / Nokron, Eternal City and Ranni's Quest (underground, 9 objectives)
-145. [map] Gael Tunnel / Siofra Aqueduct (underground, 13 objectives)
-146. [map] Gael Tunnel / Renna's Rise (overland, 2 objectives)
-147. [map] Gael Tunnel / Divine Tower of Liurnia (overland, 4 objectives)
-148. [walk] Nosktella, Eternal City & Lake of Rot / Ainsel River Main (underground, 25 objectives)
-149. [walk] Nosktella, Eternal City & Lake of Rot / Nokstella, Eternal City (underground, 14 objectives)
-150. [walk] Nosktella, Eternal City & Lake of Rot / Lake of Rot and the Grand Cloister (underground, 10 objectives)
-151. [map] Nosktella, Eternal City & Lake of Rot / Cathedral of Manus Celes (overland, 5 objectives)
-152. [place] Nosktella, Eternal City & Lake of Rot / Moonfolk Ruins (overland, 0 objectives)
-153. [map] Nosktella, Eternal City & Lake of Rot / Deep Ainsel Well (overland, 0 objectives)
-154. [place] Nosktella, Eternal City & Lake of Rot / Lunar Estate Ruins (overland, 2 objectives)
-155. [place] Nosktella, Eternal City & Lake of Rot / Chelona's Rise (overland, 2 objectives)
-156. [map] Nosktella, Eternal City & Lake of Rot / Ringleader's Evergaol (overland, 3 objectives)
-157. [walk] Altus Plateau / Altus Plateau (overland, 2 objectives)
-158. [walk] Altus Plateau / Exploring Altus Plateau (overland, 13 objectives)
-159. [map] Altus Plateau / Royal Grave Evergaol (overland, 6 objectives)
-160. [place] Altus Plateau / Ruin-Strewn Precipice (overland, 4 objectives)
-161. [map] Altus Plateau / Grand Lift of Dectus (overland, 1 objectives)
-162. [map] Altus Plateau / Golden Lineage Evergaol (overland, 6 objectives)
-163. [place] Altus Plateau / Perfumer's Ruins (overland, 4 objectives)
-164. [map] Altus Plateau / Unsightly Catacombs (overland, 5 objectives)
-165. [place] Altus Plateau / Lux Ruins (overland, 4 objectives)
-166. [walk] The Old Altus Tunnel / The Old Altus Tunnel (overland, 4 objectives)
-167. [walk] The Shaded Castle / The Shaded Castle (overland, 10 objectives)
-168. [map] The Shaded Castle / West Windmill Pasture (overland, 1 objectives)
-169. [walk] The Shaded Castle / Other Points of Interest in Altus Plateau (overland, 13 objectives)
-170. [map] The Shaded Castle / East Windmill Pasture (overland, 1 objectives)
-171. [map] The Shaded Castle / Village Windmill Pasture (overland, 0 objectives)
-172. [map] The Shaded Castle / Writheblood Ruins (overland, 3 objectives)
-173. [place] The Shaded Castle / Mirage Rise (overland, 3 objectives)
-174. [place] The Shaded Castle / Woodfolk Ruins (overland, 6 objectives)
-175. [map] The Shaded Castle / Windmill Village (overland, 8 objectives)
-176. [place] The Shaded Castle / Sainted Hero's Grave (overland, 10 objectives)
-177. [map] The Shaded Castle / Altus Tunnel (overland, 7 objectives)
-178. [place] The Shaded Castle / Stormcaller Church (overland, 6 objectives)
-179. [map] The Shaded Castle / Perfumer's Grotto (overland, 9 objectives)
-180. [walk] Mt. Gelmir / The Wyndham Ruins & Catacombs (overland, 4 objectives)
-181. [place] Mt. Gelmir / Second Church of Marika (overland, 9 objectives)
-182. [map] Mt. Gelmir / Sage's Cave (overland, 9 objectives)
-183. [place] Mt. Gelmir / Wyndham Catacombs (overland, 5 objectives)
-184. [map] Mt. Gelmir / Hermit Village (overland, 8 objectives)
-185. [walk] Mt. Gelmir / Seethwater Cave (overland, 8 objectives)
-186. [map] Mt. Gelmir / Volcano Cave (overland, 3 objectives)
-187. [map] Mt. Gelmir / Corpse-Stench Shack (overland, 9 objectives)
-188. [walk] Mt. Gelmir / Fort Laiedd (overland, 10 objectives)
-189. [place] Mt. Gelmir / Hermit's Shack (overland, 1 objectives)
-190. [place] Mt. Gelmir / Craftsman's Shack (overland, 1 objectives)
-191. [place] Mt. Gelmir / Gelmir Hero's Grave (overland, 9 objectives)
-192. [walk] The Volcano Manor / The Volcano Manor (overland, 20 objectives)
-193. [walk] The Volcano Manor / How to get to Volcano Manor (overland, 4 objectives)
-194. [walk] The Volcano Manor / Volcano Manor Assassination Quests (overland, 2 objectives)
-195. [walk] The Volcano Manor / Going through Volcano Manor's Illusory Wall (overland, 4 objectives)
-196. [walk] The Volcano Manor / Prison Town Church (overland, 3 objectives)
-197. [walk] The Volcano Manor / Taking a Detour for Items (overland, 4 objectives)
-198. [walk] The Volcano Manor / Miniboss: Godskin Noble (overland, 3 objectives)
-199. [walk] The Volcano Manor / Completing the rest of the Dungeon (overland, 13 objectives)
-200. [walk] The Volcano Manor / Facing Rykard, Lord of Blasphemy (overland, 4 objectives)
-201. [walk] The Volcano Manor / Returning to the Inhabitants of the Volcano Manor (overland, 1 objectives)
-202. [walk] Leyndell, Royal Capital / Leyndell, Royal Capital (overland, 1 objectives)
-203. [place] Leyndell, Royal Capital / Hermit Merchant's Shack (overland, 6 objectives)
-204. [walk] Leyndell, Royal Capital / Sealed Tunnel (overland, 8 objectives)
-205. [map] Leyndell, Royal Capital / Minor Erdtree Church (overland, 2 objectives)
-206. [walk] Leyndell, Royal Capital / Divine Tower of West Altus (overland, 0 objectives)
-207. [walk] Leyndell, Royal Capital / Exploring the Capital (overland, 14 objectives)
-208. [walk] Leyndell, Royal Capital / Auriza Hero's Grave (overland, 12 objectives)
-209. [walk] Auriza Side Tomb / Auriza Side Tomb (overland, 7 objectives)
-210. [walk] Completing Leyndell, Royal Capital / Completing Leyndell, Royal Capital (overland, 3 objectives)
-211. [walk] Completing Leyndell, Royal Capital / Avenue Balcony Site (overland, 25 objectives)
-212. [map] Completing Leyndell, Royal Capital / Leyndell Catacombs (overland, 4 objectives)
-213. [walk] Completing Leyndell, Royal Capital / West Capital Rampart (overland, 11 objectives)
-214. [map] Completing Leyndell, Royal Capital / Isolated Divine Tower (overland, 0 objectives)
-215. [walk] Completing Leyndell, Royal Capital / Upper Leyndell (overland, 4 objectives)
-216. [walk] Completing Leyndell, Royal Capital / Beyond the Barrier (overland, 5 objectives)
-217. [walk] Completing Leyndell, Royal Capital / After Morgott's Fight (overland, 2 objectives)
-218. [walk] Mountaintops of the Giants / Explore the Forbidden Lands (overland, 6 objectives)
-219. [place] Mountaintops of the Giants / Shack of the Lofty (overland, 6 objectives)
-220. [walk] Mountaintops of the Giants / The Mountaintop of Giants (overland, 8 objectives)
-221. [map] Mountaintops of the Giants / Stargazers' Ruins (overland, 1 objectives)
-222. [map] Mountaintops of the Giants / Guardians' Garrison (overland, 5 objectives)
-223. [place] Mountaintops of the Giants / Zamor Ruins (overland, 4 objectives)
-224. [walk] Mountaintops of the Giants / Heretical Rise (overland, 1 objectives)
-225. [map] Mountaintops of the Giants / Spiritcaller Cave (overland, 5 objectives)
-226. [map] Mountaintops of the Giants / First Church of Marika (overland, 3 objectives)
-227. [walk] Mountaintops of the Giants / Continuing through the Mountaintop of Giants (overland, 4 objectives)
-228. [place] Mountaintops of the Giants / Giant-Conquering Hero's Grave (overland, 5 objectives)
-229. [walk] Mountaintops of the Giants / Giants' Mountaintop Catacombs (overland, 7 objectives)
-230. [map] Mountaintops of the Giants / Flame Peak (overland, 3 objectives)
-231. [place] Mountaintops of the Giants / Church of Repose (overland, 2 objectives)
-232. [walk] Castle Sol / Castle Sol (overland, 12 objectives)
-233. [map] Castle Sol / Grand Lift of Rold (overland, 1 objectives)
-234. [walk] Consecrated Snowfield / Consecrated Snowfield (overland, 3 objectives)
-235. [map] Consecrated Snowfield / Apostate Derelict (overland, 2 objectives)
-236. [place] Consecrated Snowfield / Hidden Path to the Haligtree (overland, 8 objectives)
-237. [walk] Consecrated Snowfield / Exploring the Consecrated Snowfield (overland, 1 objectives)
-238. [map] Consecrated Snowfield / Lord Contender's Evergaol (overland, 3 objectives)
-239. [walk] Consecrated Snowfield Catacombs / Consecrated Snowfield Catacombs (overland, 11 objectives)
-240. [walk] Yelough Anix Tunnel / Yelough Anix Tunnel (overland, 7 objectives)
-241. [place] Yelough Anix Tunnel / Yelough Anix Ruins (overland, 3 objectives)
-242. [walk] Yelough Anix Tunnel / Cave of the Forlorn (overland, 9 objectives)
-243. [map] Yelough Anix Tunnel / Albinauric Rise (overland, 3 objectives)
-244. [map] Yelough Anix Tunnel / Mohgwyn Dynasty Mausoleum (underground, 17 objectives)
-245. [walk] Miquella's Haligtree / Miquella's Haligtree (overland, 8 objectives)
-246. [walk] Miquella's Haligtree / Explore Miquella's Haligtree (overland, 0 objectives)
-247. [walk] Miquella's Haligtree / Miniboss: Loretta, Knight of the Haligtree (overland, 3 objectives)
-248. [walk] Miquella's Haligtree / Complete Elphael, Brace of the Haligtree (overland, 10 objectives)
-249. [walk] Miquella's Haligtree / Malenia, Blade of Miquella (overland, 9 objectives)
-250. [map] Miquella's Haligtree / Forge of the Giants (overland, 0 objectives)
-251. [walk] Crumbling Farum Azula / Crumbling Farum Azula (overland, 11 objectives)
-252. [walk] Crumbling Farum Azula / Crumbling Beast Grave (overland, 5 objectives)
-253. [walk] Crumbling Farum Azula / Dragon Temple (overland, 1 objectives)
-254. [walk] Crumbling Farum Azula / Miniboss: Godskin Duo (overland, 3 objectives)
-255. [walk] Crumbling Farum Azula / Completing the dungeon (overland, 10 objectives)
-256. [walk] Crumbling Farum Azula / Dragonlord Placidusax (overland, 2 objectives)
-257. [walk] Leyndell, Ashen Capital / Leyndell, Ashen Capital (ashen, 18 objectives)
-258. [walk] Leyndell, Ashen Capital / Subterranean Shunning-Grounds (overland, 18 objectives)
-259. [walk] Leyndell, Ashen Capital / The Remains of the Royal City (overland, 12 objectives)
-260. [walk] Leyndell, Ashen Capital / Unveiling Shadow of the Erdtree (underground, 1 objectives)
-261. [walk] Leyndell, Ashen Capital / Starscourge Radahn (overland, 1 objectives)
-262. [walk] Gravesite Plain (Central) / Gravesite Plain (Central) (shadow, 6 objectives)
-263. [walk] Gravesite Plain (Central) / Gravesite Plain (shadow, 0 objectives)
-264. [walk] Gravesite Plain (Central) / Church of Consolation: First Scadutree Fragment (shadow, 4 objectives)
-265. [map] Gravesite Plain (Central) / Church of Consolation (shadow, 0 objectives)
-266. [walk] Gravesite Plain (Central) / To Scorched Ruins and Defeating a Side Boss (shadow, 11 objectives)
-267. [place] Gravesite Plain (Central) / Western Nameless Mausoleum (shadow, 3 objectives)
-268. [walk] Gravesite Plain (Central) / Miquella's Followers at the Three-Path Cross (shadow, 20 objectives)
-269. [map] Gravesite Plain (Central) / Abandoned Ailing Village (shadow, 0 objectives)
-270. [place] Gravesite Plain (Central) / Run-Down Traveler's Rest (shadow, 2 objectives)
-271. [map] Gravesite Plain (Central) / Ellac Greatbridge (shadow, 4 objectives)
-272. [walk] Gravesite Plain (Central) / Clearing Belurat Gaol (shadow, 2 objectives)
-273. [walk] Gravesite Plain (Central) / DESCENDING THE GAOL (shadow, 6 objectives)
-274. [walk] Gravesite Plain (Western) / Gravesite Plain (Western) (shadow, 1 objectives)
-275. [map] Gravesite Plain (Western) / Prospect Town (shadow, 3 objectives)
-276. [walk] Gravesite Plain (Western) / Exploring Cliffroad Terminus (shadow, 4 objectives)
-277. [walk] Gravesite Plain (Western) / The Artist's Shack and Church of Benediction (shadow, 9 objectives)
-278. [map] Gravesite Plain (Western) / Church of Benediction (shadow, 0 objectives)
-279. [walk] Belurat Tower Settlement / Belurat Tower Settlement (shadow, 23 objectives)
-280. [walk] Belurat Tower Settlement / Small Private Altar Site of Grace (shadow, 2 objectives)
-281. [walk] Gravesite Plain (Eastern) / Gravesite Plain (Eastern) (shadow, 4 objectives)
-282. [walk] Gravesite Plain (Eastern) / The Third Path: Crossing the Greatbridge (shadow, 1 objectives)
-283. [map] Gravesite Plain (Eastern) / Elder's Hovel (shadow, 1 objectives)
-284. [walk] Gravesite Plain (Eastern) / Clear Fog Rift Catacombs (shadow, 6 objectives)
-285. [walk] Gravesite Plain (Eastern) / Clearing the Ruined Forge Lava Intake (shadow, 8 objectives)
-286. [walk] Gravesite Plain (Eastern) / Heading to Dragon's Pit (shadow, 5 objectives)
-287. [walk] Gravesite Plain (Eastern) / Suppressing Pillar (shadow, 1 objectives)
-288. [walk] Castle Ensis / Castle Ensis (shadow, 10 objectives)
-289. [walk] Castle Ensis / Castle Ensis Entrance (shadow, 6 objectives)
-290. [walk] Castle Ensis / Opening the Closed Gate (shadow, 3 objectives)
-291. [walk] Scadu Altus / Scadu Altus (shadow, 10 objectives)
-292. [walk] Scadu Altus / Church of the Crusade (shadow, 6 objectives)
-293. [walk] Scadu Altus / Fog Rift Fort (shadow, 5 objectives)
-294. [walk] Scadu Altus / To Moorth Ruins (shadow, 14 objectives)
-295. [walk] Scadu Altus / Bonny Village (shadow, 5 objectives)
-296. [walk] Scadu Altus / Bonny Gaol (shadow, 8 objectives)
-297. [walk] Scadu Altus / Path to Fort of Reprimand (shadow, 11 objectives)
-298. [walk] Scadu Altus / Ruined Forge of Starfall Past (shadow, 8 objectives)
-299. [place] Scadu Altus / Whipping Hut (shadow, 5 objectives)
-300. [walk] Scadu Altus / Cathedral of Manus Metyr and Rabbath's Rise (shadow, 12 objectives)
-301. [walk] Rauh Base / Rauh Base (shadow, 4 objectives)
-302. [walk] Rauh Base / How to Reach Rauh Base from Moorth Ruins (shadow, 3 objectives)
-303. [walk] Rauh Base / Northern Nameless Mausoleum (shadow, 5 objectives)
-304. [walk] Rauh Base / Temple Town Ruins (shadow, 3 objectives)
-305. [walk] Rauh Base / Rivermouth Cave Exploration (shadow, 6 objectives)
-306. [walk] Rauh Base / Path to Scorpion River Catacombs (shadow, 9 objectives)
-307. [walk] Rauh Base / Taylew's Ruined Forge (shadow, 6 objectives)
-308. [walk] Shadow Keep (Church District and Scadutree Base) / Shadow Keep (Church District and Scadutree Base) (shadow, 3 objectives)
-309. [walk] Shadow Keep (Church District and Scadutree Base) / THE PRAYER ROOM: FIRE KNIGHT QUEELIGN (shadow, 5 objectives)
-310. [walk] Shadow Keep (Church District and Scadutree Base) / THE FLOODED CHURCH DISTRICT: DRAINING THE FLOOD (shadow, 2 objectives)
-311. [walk] Shadow Keep (Church District and Scadutree Base) / EXPLORING THE SUNKEN CHAPEL (shadow, 2 objectives)
-312. [walk] Shadow Keep (Church District and Scadutree Base) / SCADUTREE AVATAR (shadow, 5 objectives)
-313. [walk] Shadow Keep (Church District and Scadutree Base) / STOREHOUSE, LOFT (shadow, 5 objectives)
-314. [walk] Cerulean Coast/Southern Shore / Cerulean Coast/Southern Shore (shadow, 4 objectives)
-315. [walk] Cerulean Coast/Southern Shore / Exploring Cerulean Coast (shadow, 3 objectives)
-316. [walk] Cerulean Coast/Southern Shore / Exploring Stone Coffin Fissure (shadow, 1 objectives)
-317. [walk] Cerulean Coast/Southern Shore / Fissure Cross - Site of Grace (shadow, 6 objectives)
-318. [walk] Cerulean Coast/Southern Shore / Fight the Spirit Form of Misbegotten Crusader (shadow, 7 objectives)
-319. [walk] Cerulean Coast/Southern Shore / Southern Nameless Mausoleum (shadow, 6 objectives)
-320. [walk] Finger Ruins of Rhia / Finger Ruins of Rhia (shadow, 1 objectives)
-321. [place] Finger Ruins of Rhia / Finger-Weaver's Hovel (shadow, 1 objectives)
-322. [map] Finger Ruins of Rhia / Grand Altar of Dragon Communion (shadow, 2 objectives)
-323. [walk] Dragon's Pit Path to Charo's Hidden Grave / Dragon's Pit Path to Charo's Hidden Grave (shadow, 3 objectives)
-324. [walk] Dragon's Pit Path to Charo's Hidden Grave / Into the Dragon Area (shadow, 3 objectives)
-325. [walk] Dragon's Pit Path to Charo's Hidden Grave / Charo's Hidden Grave (shadow, 12 objectives)
-326. [walk] Dragon's Pit Path to Charo's Hidden Grave / Lamenter's Gaol (shadow, 8 objectives)
-327. [walk] Scaduview / Scaduview (shadow, 1 objectives)
-328. [place] Scaduview / Scadutree Chalice (shadow, 5 objectives)
-329. [walk] Scaduview / Albinauric's Shack (shadow, 2 objectives)
-330. [walk] Hinterlands / Hinterlands (shadow, 1 objectives)
-331. [walk] Hinterlands / How to Access Hinterlands (shadow, 3 objectives)
-332. [walk] Hinterlands / Finger Ruins of Dheo (shadow, 2 objectives)
-333. [walk] Hinterlands / Return to the Cathedral of Manus Metyr (shadow, 7 objectives)
-334. [walk] Hinterlands / Finger Ruins of Miyr under the Cathedral (shadow, 15 objectives)
-335. [walk] Jagged Peak / Jagged Peak (shadow, 16 objectives)
-336. [walk] Shadow Keep Depths (Main Gate to Recluse River) / Shadow Keep Depths (Main Gate to Recluse River) (shadow, 2 objectives)
-337. [walk] Shadow Keep Depths (Main Gate to Recluse River) / Shadow Keep (Entering through the Main Gate) (shadow, 8 objectives)
-338. [walk] Shadow Keep Depths (Main Gate to Recluse River) / The Main Plaza and Boss Fight (shadow, 3 objectives)
-339. [walk] Shadow Keep Depths (Main Gate to Recluse River) / Exploring the Plaza (shadow, 1 objectives)
-340. [walk] Shadow Keep Depths (Main Gate to Recluse River) / Path to Ruins of Unte and Eastern Scadu Altus Dungeons (shadow, 13 objectives)
-341. [map] Shadow Keep Depths (Main Gate to Recluse River) / Eastern Nameless Mausoleum (shadow, 7 objectives)
-342. [walk] Shadow Keep Depths (Main Gate to Recluse River) / Village of Flies (shadow, 4 objectives)
-343. [walk] Shadow Keep Depths (Main Gate to Recluse River) / Darklight Catacombs (shadow, 5 objectives)
-344. [walk] Abyss / Abyss (shadow, 4 objectives)
-345. [walk] Abyss / Abandoned Church (shadow, 3 objectives)
-346. [walk] Abyss / Midra's Manse (shadow, 2 objectives)
-347. [walk] Abyss / Midra's Library (shadow, 4 objectives)
-348. [walk] Abyss / Midra, Lord of Frenzied Flame (shadow, 3 objectives)
-349. [walk] Shadow Keep (Main) / Shadow Keep (Main) (shadow, 1 objectives)
-350. [walk] Shadow Keep (Main) / STOREHOUSE, FIRST FLOOR (DETOUR) (shadow, 3 objectives)
-351. [walk] Shadow Keep (Main) / SPECIMEN STOREHOUSE, SECOND FLOOR (shadow, 1 objectives)
-352. [walk] Shadow Keep (Main) / SPECIMEN STOREHOUSE, THIRD FLOOR (shadow, 1 objectives)
-353. [walk] Shadow Keep (Main) / SPECIMEN STOREHOUSE, FOURTH FLOOR (shadow, 3 objectives)
-354. [walk] Shadow Keep (Main) / ANSBACH AND FREYJA (shadow, 1 objectives)
-355. [walk] Shadow Keep (Main) / SHADOW KEEP EXPLORATION (shadow, 1 objectives)
-356. [walk] Shadow Keep (Main) / OBTAINING THE PEARLDRAKE TALISMAN (shadow, 1 objectives)
-357. [walk] Shadow Keep (Main) / HEADING DEEPER INTO THE SHADOW KEEP (shadow, 2 objectives)
-358. [walk] Shadow Keep (Main) / OBTAINING THE IMPENETRABLE THORNS (shadow, 2 objectives)
-359. [walk] Shadow Keep (Main) / THE DARK CHAMBER (shadow, 6 objectives)
-360. [walk] Ancient Ruins of Rauh / Ancient Ruins of Rauh (shadow, 4 objectives)
-361. [walk] Ancient Ruins of Rauh / Crossing the Bridge from Shadow Keep (shadow, 3 objectives)
-362. [walk] Ancient Ruins of Rauh / Exploring the Southern Area (shadow, 2 objectives)
-363. [walk] Ancient Ruins of Rauh / Eastern Section (shadow, 13 objectives)
-364. [walk] Ancient Ruins of Rauh / The Western Section Part 1 (shadow, 3 objectives)
-365. [walk] Ancient Ruins of Rauh / The Grand Stairway Section (shadow, 4 objectives)
-366. [walk] Ancient Ruins of Rauh / The Western Section Part 2 (shadow, 18 objectives)
-367. [walk] Enir-Ilim / Enir-Ilim (shadow, 41 objectives)
+54. [walk] Stormhill / Stormveil Castle (overland, 3 objectives)
+55. [walk] Stormhill / The Castle's Entrance (overland, 2 objectives)
+56. [walk] Stormhill / The Wine Cellar (overland, 1 objectives)
+57. [walk] Stormhill / The Banished Knight (overland, 2 objectives)
+58. [walk] Stormhill / Wine Cellar - Top Level (overland, 1 objectives)
+59. [walk] Stormhill / Castle Rooftops (overland, 3 objectives)
+60. [walk] Stormhill / The Grafted Scion (overland, 10 objectives)
+61. [walk] Stormhill / Courtyard Stock Room (overland, 7 objectives)
+62. [walk] Stormhill / Stormveil Castle - Courtyard (overland, 6 objectives)
+63. [walk] Stormhill / Clearing the Castle (overland, 4 objectives)
+64. [walk] Stormhill / Mini-Boss: Lion Guardian (overland, 6 objectives)
+65. [walk] Stormhill / Where to find the Claw Talisman (overland, 1 objectives)
+66. [walk] Stormhill / Facing Godrick the Grafted (overland, 8 objectives)
+67. [place] Stormhill / Divine Tower of Limgrave (overland, 0 objectives)
+68. [walk] Stormhill / Exploring the Castle's Underground Crypt (overland, 4 objectives)
+69. [walk] Stormhill / Where to find the Crucible Knight (overland, 4 objectives)
+70. [walk] Liurnia of the Lakes: South / The Student of Raya Lucaria Academy (overland, 4 objectives)
+71. [map] Liurnia of the Lakes: South / Church of Irith (overland, 4 objectives)
+72. [walk] Liurnia of the Lakes: South / Malefactor's Evergaol (overland, 5 objectives)
+73. [place] Liurnia of the Lakes: South / Stillwater Cave (overland, 3 objectives)
+74. [walk] Liurnia of the Lakes: South / Finding Important Items in the Field (overland, 0 objectives)
+75. [map] Liurnia of the Lakes: South / Laskyar Ruins (overland, 2 objectives)
+76. [walk] Liurnia of the Lakes: South / Patches, a Crystal Tear, a Church, and More Items! (overland, 5 objectives)
+77. [place] Liurnia of the Lakes: South / Rose Church (overland, 5 objectives)
+78. [place] Liurnia of the Lakes: South / Boilprawn Shack (overland, 7 objectives)
+79. [place] Liurnia of the Lakes: South / Temple Quarter (overland, 1 objectives)
+80. [walk] Liurnia of the Lakes: South / Find the Academy Glintstone Key (overland, 6 objectives)
+81. [walk] Liurnia of the Lakes: South / Lakeside Crystal Cave (overland, 5 objectives)
+82. [map] Liurnia of the Lakes: South / Slumbering Wolfs Shack (overland, 1 objectives)
+83. [walk] Raya Lucaria Academy / Raya Lucaria Academy (overland, 3 objectives)
+84. [walk] Raya Lucaria Academy / Academy Gate Town (overland, 7 objectives)
+85. [walk] Raya Lucaria Academy / Academy Graveyard (overland, 5 objectives)
+86. [walk] Raya Lucaria Academy / The Great Hall (overland, 10 objectives)
+87. [walk] Raya Lucaria Academy / Greater Enemy: Red Wolf of Radagon (overland, 3 objectives)
+88. [walk] Raya Lucaria Academy / Courtyard (overland, 6 objectives)
+89. [walk] Raya Lucaria Academy / Academy Rooftops (overland, 7 objectives)
+90. [map] Raya Lucaria Academy / Academy Crystal Cave (overland, 5 objectives)
+91. [walk] Raya Lucaria Academy / The Metal Ball Trap (overland, 2 objectives)
+92. [walk] Raya Lucaria Academy / Grand Library Outskirts (overland, 5 objectives)
+93. [walk] Raya Lucaria Academy / Facing Rennala, Queen of the Full Moon (overland, 6 objectives)
+94. [walk] Raya Lucaria Academy / Where to Use the Academy Glintstone Key (overland, 5 objectives)
+95. [walk] Liurnia of the Lakes: East / Cliffbottom Catacombs in Liurnia (overland, 6 objectives)
+96. [place] Liurnia of the Lakes: East / Purified Ruins (overland, 3 objectives)
+97. [walk] Liurnia of the Lakes: East / Highway Lookout Tower (overland, 8 objectives)
+98. [map] Liurnia of the Lakes: East / Jarburg (overland, 16 objectives)
+99. [walk] Liurnia of the Lakes: East / Travel to the Church of Vows (overland, 6 objectives)
+100. [place] Liurnia of the Lakes: East / Ainsel River Well (overland, 5 objectives)
+101. [walk] Liurnia of the Lakes: East / More Smithing Stones for You! (overland, 3 objectives)
+102. [map] Liurnia of the Lakes: East / Frenzy-Flaming Tower (overland, 0 objectives)
+103. [place] Liurnia of the Lakes: East / Raya Lucaria Crystal Tunnel (overland, 8 objectives)
+104. [place] Liurnia of the Lakes: East / Converted Fringe Tower (overland, 2 objectives)
+105. [map] Liurnia of the Lakes: East / Black Knife Catacombs (overland, 7 objectives)
+106. [place] Liurnia of the Lakes: East / Church of Inhibition (overland, 9 objectives)
+107. [map] Liurnia of the Lakes: East / Bellum Church (overland, 9 objectives)
+108. [place] Liurnia of the Lakes: East / Frenzied Flame Village (overland, 4 objectives)
+109. [walk] Liurnia of the Lakes: East / Investigate Ainsel River (Underground) (underground, 2 objectives)
+110. [walk] Uhl Palace Ruins / Uhl Palace Ruins (underground, 5 objectives)
+111. [walk] Liurnia of the Lakes: West / Seek the Converted Tower (overland, 1 objectives)
+112. [place] Liurnia of the Lakes: West / Village of the Albinaurics (overland, 9 objectives)
+113. [walk] Liurnia of the Lakes: West / Minor Erdtree & Road's End Catacombs (overland, 8 objectives)
+114. [walk] Liurnia of the Lakes: West / Revenger's Shack - Edgar, the Revenger (overland, 4 objectives)
+115. [walk] Liurnia of the Lakes: West / Cuckoo's Evergaol (overland, 2 objectives)
+116. [walk] Liurnia of the Lakes: West / The Four Belfries (overland, 8 objectives)
+117. [walk] Liurnia of the Lakes: West / Kingsrealm Ruins (overland, 4 objectives)
+118. [map] Liurnia of the Lakes: West / Testu's Rise (overland, 2 objectives)
+119. [walk] Liurnia of the Lakes: West / Meet Smithing Master Iji (overland, 2 objectives)
+120. [walk] Liurnia of the Lakes: West / Complete Caria Manor of Liurnia (overland, 15 objectives)
+121. [place] Liurnia of the Lakes: West / Seluvis's Rise (overland, 13 objectives)
+122. [map] Liurnia of the Lakes: West / Ranni's Rise (overland, 6 objectives)
+123. [walk] Liurnia of the Lakes: West / Explore Siofra River (Underground) (underground, 24 objectives)
+124. [place] Liurnia of the Lakes: West / Hallowhorn Grounds (underground, 5 objectives)
+125. [walk] Caelid / The Smoldering Church (overland, 5 objectives)
+126. [walk] Gael Tunnel / Gael Tunnel (overland, 5 objectives)
+127. [walk] Gael Tunnel / Minor Erdtree - Caelid (overland, 8 objectives)
+128. [place] Gael Tunnel / Minor Erdtree Catacombs (overland, 5 objectives)
+129. [map] Gael Tunnel / Isolated Merchant's Shack (Weeping Peninsula) (overland, 3 objectives)
+130. [place] Gael Tunnel / Shack of the Rotting (overland, 0 objectives)
+131. [map] Gael Tunnel / Forsaken Ruins (overland, 1 objectives)
+132. [place] Gael Tunnel / Caelem Ruins (overland, 3 objectives)
+133. [place] Gael Tunnel / Abandoned Cave (overland, 4 objectives)
+134. [map] Gael Tunnel / Sellia Evergaol (overland, 3 objectives)
+135. [map] Gael Tunnel / Street of Sages Ruins (overland, 7 objectives)
+136. [walk] Gael Tunnel / Clear out Fort Gael (overland, 4 objectives)
+137. [map] Gael Tunnel / Gaol Cave (overland, 7 objectives)
+138. [map] Gael Tunnel / Caelid Waypoint Ruins (overland, 1 objectives)
+139. [walk] Gael Tunnel / Sellia Crystal Tunnel (overland, 6 objectives)
+140. [map] Gael Tunnel / Bestial Sanctum (overland, 13 objectives)
+141. [map] Gael Tunnel / Divine Tower of Caelid (overland, 4 objectives)
+142. [map] Gael Tunnel / Deep Siofra Well (overland, 2 objectives)
+143. [walk] Gael Tunnel / Travel to Sellia, Town of Sorcery (overland, 18 objectives)
+144. [place] Gael Tunnel / Church of the Plague (overland, 3 objectives)
+145. [map] Gael Tunnel / Lenne's Rise (overland, 3 objectives)
+146. [map] Gael Tunnel / Dragonbarrow Cave (overland, 8 objectives)
+147. [map] Gael Tunnel / Fort Faroth (overland, 3 objectives)
+148. [map] Gael Tunnel / Sellia Hideaway (overland, 8 objectives)
+149. [place] Gael Tunnel / Sellia Gateway (overland, 2 objectives)
+150. [map] Gael Tunnel / Gowry's Shack (overland, 0 objectives)
+151. [map] Gael Tunnel / Swamp Lookout Tower (overland, 3 objectives)
+152. [map] Gael Tunnel / Cathedral of Dragon Communion (overland, 5 objectives)
+153. [map] Gael Tunnel / Caelid Catacombs (overland, 6 objectives)
+154. [walk] Gael Tunnel / The Radahn Festival in Redmane Castle (overland, 15 objectives)
+155. [map] Gael Tunnel / The War-Dead Catacombs (overland, 5 objectives)
+156. [walk] Gael Tunnel / Nokron, Eternal City and Ranni's Quest (underground, 9 objectives)
+157. [map] Gael Tunnel / Siofra Aqueduct (underground, 13 objectives)
+158. [map] Gael Tunnel / Renna's Rise (overland, 2 objectives)
+159. [map] Gael Tunnel / Divine Tower of Liurnia (overland, 4 objectives)
+160. [walk] Nosktella, Eternal City & Lake of Rot / Ainsel River Main (underground, 25 objectives)
+161. [walk] Nosktella, Eternal City & Lake of Rot / Nokstella, Eternal City (underground, 14 objectives)
+162. [walk] Nosktella, Eternal City & Lake of Rot / Lake of Rot and the Grand Cloister (underground, 10 objectives)
+163. [map] Nosktella, Eternal City & Lake of Rot / Cathedral of Manus Celes (overland, 5 objectives)
+164. [place] Nosktella, Eternal City & Lake of Rot / Moonfolk Ruins (overland, 0 objectives)
+165. [map] Nosktella, Eternal City & Lake of Rot / Deep Ainsel Well (overland, 0 objectives)
+166. [place] Nosktella, Eternal City & Lake of Rot / Lunar Estate Ruins (overland, 2 objectives)
+167. [place] Nosktella, Eternal City & Lake of Rot / Chelona's Rise (overland, 2 objectives)
+168. [map] Nosktella, Eternal City & Lake of Rot / Ringleader's Evergaol (overland, 3 objectives)
+169. [walk] Altus Plateau / Altus Plateau (overland, 1 objectives)
+170. [walk] Altus Plateau / Exploring Altus Plateau (overland, 12 objectives)
+171. [map] Altus Plateau / Royal Grave Evergaol (overland, 6 objectives)
+172. [place] Altus Plateau / Ruin-Strewn Precipice (overland, 4 objectives)
+173. [map] Altus Plateau / Grand Lift of Dectus (overland, 1 objectives)
+174. [map] Altus Plateau / Golden Lineage Evergaol (overland, 6 objectives)
+175. [place] Altus Plateau / Perfumer's Ruins (overland, 4 objectives)
+176. [map] Altus Plateau / Unsightly Catacombs (overland, 5 objectives)
+177. [place] Altus Plateau / Lux Ruins (overland, 4 objectives)
+178. [walk] The Old Altus Tunnel / The Old Altus Tunnel (overland, 4 objectives)
+179. [walk] The Shaded Castle / The Shaded Castle (overland, 10 objectives)
+180. [map] The Shaded Castle / West Windmill Pasture (overland, 1 objectives)
+181. [walk] The Shaded Castle / Other Points of Interest in Altus Plateau (overland, 13 objectives)
+182. [map] The Shaded Castle / East Windmill Pasture (overland, 1 objectives)
+183. [map] The Shaded Castle / Village Windmill Pasture (overland, 0 objectives)
+184. [map] The Shaded Castle / Writheblood Ruins (overland, 3 objectives)
+185. [place] The Shaded Castle / Mirage Rise (overland, 2 objectives)
+186. [place] The Shaded Castle / Woodfolk Ruins (overland, 6 objectives)
+187. [map] The Shaded Castle / Windmill Village (overland, 8 objectives)
+188. [place] The Shaded Castle / Sainted Hero's Grave (overland, 10 objectives)
+189. [map] The Shaded Castle / Altus Tunnel (overland, 7 objectives)
+190. [place] The Shaded Castle / Stormcaller Church (overland, 6 objectives)
+191. [map] The Shaded Castle / Perfumer's Grotto (overland, 9 objectives)
+192. [walk] Mt. Gelmir / The Wyndham Ruins & Catacombs (overland, 4 objectives)
+193. [place] Mt. Gelmir / Second Church of Marika (overland, 9 objectives)
+194. [map] Mt. Gelmir / Sage's Cave (overland, 9 objectives)
+195. [place] Mt. Gelmir / Wyndham Catacombs (overland, 5 objectives)
+196. [walk] Mt. Gelmir / Seethwater Cave (overland, 8 objectives)
+197. [map] Mt. Gelmir / Volcano Cave (overland, 3 objectives)
+198. [map] Mt. Gelmir / Corpse-Stench Shack (overland, 8 objectives)
+199. [walk] Mt. Gelmir / Fort Laiedd (overland, 11 objectives)
+200. [place] Mt. Gelmir / Hermit's Shack (overland, 1 objectives)
+201. [place] Mt. Gelmir / Craftsman's Shack (overland, 1 objectives)
+202. [place] Mt. Gelmir / Gelmir Hero's Grave (overland, 10 objectives)
+203. [walk] The Volcano Manor / The Volcano Manor (overland, 7 objectives)
+204. [walk] The Volcano Manor / How to get to Volcano Manor (overland, 4 objectives)
+205. [map] The Volcano Manor / Hermit Village (overland, 7 objectives)
+206. [walk] The Volcano Manor / Volcano Manor Assassination Quests (overland, 17 objectives)
+207. [walk] The Volcano Manor / Going through Volcano Manor's Illusory Wall (overland, 5 objectives)
+208. [walk] The Volcano Manor / Prison Town Church (overland, 4 objectives)
+209. [walk] The Volcano Manor / Taking a Detour for Items (overland, 5 objectives)
+210. [walk] The Volcano Manor / Miniboss: Godskin Noble (overland, 3 objectives)
+211. [walk] The Volcano Manor / Completing the rest of the Dungeon (overland, 11 objectives)
+212. [walk] The Volcano Manor / Facing Rykard, Lord of Blasphemy (overland, 4 objectives)
+213. [walk] The Volcano Manor / Returning to the Inhabitants of the Volcano Manor (overland, 1 objectives)
+214. [walk] Leyndell, Royal Capital / Leyndell, Royal Capital (overland, 1 objectives)
+215. [place] Leyndell, Royal Capital / Hermit Merchant's Shack (overland, 6 objectives)
+216. [walk] Leyndell, Royal Capital / Sealed Tunnel (overland, 8 objectives)
+217. [map] Leyndell, Royal Capital / Minor Erdtree Church (overland, 2 objectives)
+218. [walk] Leyndell, Royal Capital / Divine Tower of West Altus (overland, 0 objectives)
+219. [walk] Leyndell, Royal Capital / Exploring the Capital (overland, 14 objectives)
+220. [walk] Leyndell, Royal Capital / Auriza Hero's Grave (overland, 12 objectives)
+221. [walk] Auriza Side Tomb / Auriza Side Tomb (overland, 7 objectives)
+222. [walk] Completing Leyndell, Royal Capital / Completing Leyndell, Royal Capital (overland, 1 objectives)
+223. [walk] Completing Leyndell, Royal Capital / East Capital Rampart Site (overland, 4 objectives)
+224. [walk] Completing Leyndell, Royal Capital / Avenue Balcony Site (overland, 21 objectives)
+225. [map] Completing Leyndell, Royal Capital / Leyndell Catacombs (overland, 4 objectives)
+226. [walk] Completing Leyndell, Royal Capital / West Capital Rampart (overland, 21 objectives)
+227. [map] Completing Leyndell, Royal Capital / Isolated Divine Tower (overland, 0 objectives)
+228. [walk] Completing Leyndell, Royal Capital / Upper Leyndell (overland, 9 objectives)
+229. [walk] Completing Leyndell, Royal Capital / Beyond the Barrier (overland, 4 objectives)
+230. [walk] Completing Leyndell, Royal Capital / After Morgott's Fight (overland, 3 objectives)
+231. [walk] Mountaintops of the Giants / Explore the Forbidden Lands (overland, 6 objectives)
+232. [place] Mountaintops of the Giants / Shack of the Lofty (overland, 6 objectives)
+233. [walk] Mountaintops of the Giants / The Mountaintop of Giants (overland, 8 objectives)
+234. [map] Mountaintops of the Giants / Stargazers' Ruins (overland, 1 objectives)
+235. [map] Mountaintops of the Giants / Guardians' Garrison (overland, 5 objectives)
+236. [place] Mountaintops of the Giants / Zamor Ruins (overland, 4 objectives)
+237. [walk] Mountaintops of the Giants / Heretical Rise (overland, 1 objectives)
+238. [map] Mountaintops of the Giants / Spiritcaller Cave (overland, 5 objectives)
+239. [map] Mountaintops of the Giants / First Church of Marika (overland, 3 objectives)
+240. [walk] Mountaintops of the Giants / Continuing through the Mountaintop of Giants (overland, 4 objectives)
+241. [place] Mountaintops of the Giants / Giant-Conquering Hero's Grave (overland, 5 objectives)
+242. [walk] Mountaintops of the Giants / Giants' Mountaintop Catacombs (overland, 7 objectives)
+243. [map] Mountaintops of the Giants / Flame Peak (overland, 3 objectives)
+244. [place] Mountaintops of the Giants / Church of Repose (overland, 2 objectives)
+245. [walk] Castle Sol / Castle Sol (overland, 12 objectives)
+246. [map] Castle Sol / Grand Lift of Rold (overland, 1 objectives)
+247. [walk] Consecrated Snowfield / Consecrated Snowfield (overland, 3 objectives)
+248. [map] Consecrated Snowfield / Apostate Derelict (overland, 2 objectives)
+249. [place] Consecrated Snowfield / Hidden Path to the Haligtree (overland, 8 objectives)
+250. [walk] Consecrated Snowfield / Exploring the Consecrated Snowfield (overland, 1 objectives)
+251. [map] Consecrated Snowfield / Lord Contender's Evergaol (overland, 3 objectives)
+252. [walk] Consecrated Snowfield Catacombs / Consecrated Snowfield Catacombs (overland, 11 objectives)
+253. [walk] Yelough Anix Tunnel / Yelough Anix Tunnel (overland, 7 objectives)
+254. [place] Yelough Anix Tunnel / Yelough Anix Ruins (overland, 3 objectives)
+255. [walk] Yelough Anix Tunnel / Cave of the Forlorn (overland, 9 objectives)
+256. [map] Yelough Anix Tunnel / Albinauric Rise (overland, 3 objectives)
+257. [map] Yelough Anix Tunnel / Mohgwyn Dynasty Mausoleum (underground, 17 objectives)
+258. [walk] Miquella's Haligtree / Miquella's Haligtree (overland, 2 objectives)
+259. [walk] Miquella's Haligtree / Explore Miquella's Haligtree (overland, 0 objectives)
+260. [walk] Miquella's Haligtree / Miquella's Haligtree Canopy (overland, 5 objectives)
+261. [walk] Miquella's Haligtree / Miquella's Haligtree Town (overland, 1 objectives)
+262. [walk] Miquella's Haligtree / Miniboss: Loretta, Knight of the Haligtree (overland, 3 objectives)
+263. [walk] Miquella's Haligtree / Getting to Elphael, Brace of the Haligtree (overland, 1 objectives)
+264. [walk] Miquella's Haligtree / Complete Elphael, Brace of the Haligtree (overland, 0 objectives)
+265. [walk] Miquella's Haligtree / Navigating Elphael's Outer Wall (overland, 5 objectives)
+266. [walk] Miquella's Haligtree / Taking a detour for more loot (overland, 4 objectives)
+267. [walk] Miquella's Haligtree / Elphael Inner Wall (overland, 5 objectives)
+268. [walk] Miquella's Haligtree / Malenia, Blade of Miquella (overland, 4 objectives)
+269. [place] Miquella's Haligtree / Forge of the Giants (overland, 0 objectives)
+270. [walk] Crumbling Farum Azula / Crumbling Farum Azula (overland, 2 objectives)
+271. [walk] Crumbling Farum Azula / Crumbling Beast Grave (overland, 5 objectives)
+272. [walk] Crumbling Farum Azula / Dragon Temple (overland, 3 objectives)
+273. [walk] Crumbling Farum Azula / Miniboss: Godskin Duo (overland, 3 objectives)
+274. [walk] Crumbling Farum Azula / Completing the dungeon (overland, 17 objectives)
+275. [walk] Crumbling Farum Azula / Dragonlord Placidusax (overland, 2 objectives)
+276. [walk] Leyndell, Ashen Capital / Leyndell, Ashen Capital (ashen, 18 objectives)
+277. [walk] Leyndell, Ashen Capital / Subterranean Shunning-Grounds (overland, 15 objectives)
+278. [walk] Leyndell, Ashen Capital / The Remains of the Royal City (overland, 2 objectives)
+279. [walk] Leyndell, Ashen Capital / Unveiling Shadow of the Erdtree (underground, 1 objectives)
+280. [walk] Leyndell, Ashen Capital / Starscourge Radahn (overland, 1 objectives)
+281. [walk] Gravesite Plain (Central) / Gravesite Plain (Central) (shadow, 6 objectives)
+282. [walk] Gravesite Plain (Central) / Gravesite Plain (shadow, 0 objectives)
+283. [walk] Gravesite Plain (Central) / Church of Consolation: First Scadutree Fragment (shadow, 4 objectives)
+284. [map] Gravesite Plain (Central) / Church of Consolation (shadow, 0 objectives)
+285. [walk] Gravesite Plain (Central) / To Scorched Ruins and Defeating a Side Boss (shadow, 10 objectives)
+286. [place] Gravesite Plain (Central) / Western Nameless Mausoleum (shadow, 3 objectives)
+287. [walk] Gravesite Plain (Central) / Miquella's Followers at the Three-Path Cross (shadow, 16 objectives)
+288. [map] Gravesite Plain (Central) / Abandoned Ailing Village (shadow, 0 objectives)
+289. [place] Gravesite Plain (Central) / Run-Down Traveler's Rest (shadow, 2 objectives)
+290. [walk] Gravesite Plain (Central) / Clearing Belurat Gaol (shadow, 2 objectives)
+291. [walk] Gravesite Plain (Central) / DESCENDING THE GAOL (shadow, 5 objectives)
+292. [walk] Gravesite Plain (Western) / Gravesite Plain (Western) (shadow, 1 objectives)
+293. [map] Gravesite Plain (Western) / Prospect Town (shadow, 3 objectives)
+294. [walk] Gravesite Plain (Western) / Exploring Cliffroad Terminus (shadow, 4 objectives)
+295. [walk] Gravesite Plain (Western) / The Artist's Shack and Church of Benediction (shadow, 9 objectives)
+296. [map] Gravesite Plain (Western) / Church of Benediction (shadow, 0 objectives)
+297. [walk] Belurat Tower Settlement / Belurat Tower Settlement (shadow, 8 objectives)
+298. [walk] Belurat Tower Settlement / The Tower's Main Gate (shadow, 7 objectives)
+299. [walk] Belurat Tower Settlement / Small Private Altar Site of Grace (shadow, 2 objectives)
+300. [walk] Belurat Tower Settlement / The Toxic Depths (shadow, 5 objectives)
+301. [map] Belurat Tower Settlement / Ellac Greatbridge (shadow, 1 objectives)
+302. [walk] Belurat Tower Settlement / Belurat Tower Settlement: Stagefront (shadow, 7 objectives)
+303. [walk] Belurat Tower Settlement / Belurat Tower Settlement Section (shadow, 2 objectives)
+304. [walk] Gravesite Plain (Eastern) / Gravesite Plain (Eastern) (shadow, 4 objectives)
+305. [walk] Gravesite Plain (Eastern) / The Third Path: Crossing the Greatbridge (shadow, 1 objectives)
+306. [map] Gravesite Plain (Eastern) / Elder's Hovel (shadow, 1 objectives)
+307. [walk] Gravesite Plain (Eastern) / Clear Fog Rift Catacombs (shadow, 6 objectives)
+308. [walk] Gravesite Plain (Eastern) / Clearing the Ruined Forge Lava Intake (shadow, 8 objectives)
+309. [walk] Gravesite Plain (Eastern) / Heading to Dragon's Pit (shadow, 5 objectives)
+310. [walk] Gravesite Plain (Eastern) / Suppressing Pillar (shadow, 1 objectives)
+311. [walk] Castle Ensis / Castle Ensis (shadow, 2 objectives)
+312. [walk] Castle Ensis / The Entrance to Castle Ensis (shadow, 2 objectives)
+313. [walk] Castle Ensis / Find the Castle Ensis Checkpoint Site of Grace (shadow, 4 objectives)
+314. [walk] Castle Ensis / Dealing with Moonrithyll, Carian Knight (shadow, 3 objectives)
+315. [walk] Castle Ensis / Finding More Loot (shadow, 5 objectives)
+316. [walk] Castle Ensis / Fighting Rellana, Twin Moon Knight and finishing up (shadow, 2 objectives)
+317. [walk] Castle Ensis / Loot Behind Castle Ensis (shadow, 1 objectives)
+318. [walk] Scadu Altus / Scadu Altus (shadow, 13 objectives)
+319. [walk] Scadu Altus / Church of the Crusade (shadow, 6 objectives)
+320. [walk] Scadu Altus / Fog Rift Fort (shadow, 5 objectives)
+321. [walk] Scadu Altus / To Moorth Ruins (shadow, 13 objectives)
+322. [walk] Scadu Altus / Bonny Village (shadow, 5 objectives)
+323. [walk] Scadu Altus / Bonny Gaol (shadow, 8 objectives)
+324. [walk] Scadu Altus / Path to Fort of Reprimand (shadow, 11 objectives)
+325. [walk] Scadu Altus / Ruined Forge of Starfall Past (shadow, 8 objectives)
+326. [place] Scadu Altus / Whipping Hut (shadow, 5 objectives)
+327. [walk] Scadu Altus / Cathedral of Manus Metyr and Rabbath's Rise (shadow, 12 objectives)
+328. [walk] Rauh Base / Rauh Base (shadow, 4 objectives)
+329. [walk] Rauh Base / How to Reach Rauh Base from Moorth Ruins (shadow, 3 objectives)
+330. [walk] Rauh Base / Northern Nameless Mausoleum (shadow, 5 objectives)
+331. [walk] Rauh Base / Temple Town Ruins (shadow, 3 objectives)
+332. [walk] Rauh Base / Rivermouth Cave Exploration (shadow, 6 objectives)
+333. [walk] Rauh Base / Path to Scorpion River Catacombs (shadow, 9 objectives)
+334. [walk] Rauh Base / Taylew's Ruined Forge (shadow, 6 objectives)
+335. [walk] Shadow Keep (Church District and Scadutree Base) / Shadow Keep (Church District and Scadutree Base) (shadow, 3 objectives)
+336. [walk] Shadow Keep (Church District and Scadutree Base) / THE PRAYER ROOM: FIRE KNIGHT QUEELIGN (shadow, 5 objectives)
+337. [walk] Shadow Keep (Church District and Scadutree Base) / THE FLOODED CHURCH DISTRICT: DRAINING THE FLOOD (shadow, 2 objectives)
+338. [walk] Shadow Keep (Church District and Scadutree Base) / EXPLORING THE SUNKEN CHAPEL (shadow, 2 objectives)
+339. [walk] Shadow Keep (Church District and Scadutree Base) / SCADUTREE AVATAR (shadow, 5 objectives)
+340. [walk] Shadow Keep (Church District and Scadutree Base) / STOREHOUSE, LOFT (shadow, 5 objectives)
+341. [walk] Cerulean Coast/Southern Shore / Cerulean Coast/Southern Shore (shadow, 4 objectives)
+342. [walk] Cerulean Coast/Southern Shore / Exploring Cerulean Coast (shadow, 3 objectives)
+343. [walk] Cerulean Coast/Southern Shore / Exploring Stone Coffin Fissure (shadow, 1 objectives)
+344. [walk] Cerulean Coast/Southern Shore / Fissure Cross - Site of Grace (shadow, 6 objectives)
+345. [walk] Cerulean Coast/Southern Shore / Fight the Spirit Form of Misbegotten Crusader (shadow, 7 objectives)
+346. [walk] Cerulean Coast/Southern Shore / Southern Nameless Mausoleum (shadow, 6 objectives)
+347. [walk] Finger Ruins of Rhia / Finger Ruins of Rhia (shadow, 1 objectives)
+348. [place] Finger Ruins of Rhia / Finger-Weaver's Hovel (shadow, 1 objectives)
+349. [map] Finger Ruins of Rhia / Grand Altar of Dragon Communion (shadow, 2 objectives)
+350. [walk] Dragon's Pit Path to Charo's Hidden Grave / Dragon's Pit Path to Charo's Hidden Grave (shadow, 3 objectives)
+351. [walk] Dragon's Pit Path to Charo's Hidden Grave / Into the Dragon Area (shadow, 3 objectives)
+352. [walk] Dragon's Pit Path to Charo's Hidden Grave / Charo's Hidden Grave (shadow, 12 objectives)
+353. [walk] Dragon's Pit Path to Charo's Hidden Grave / Lamenter's Gaol (shadow, 8 objectives)
+354. [walk] Scaduview / Scaduview (shadow, 1 objectives)
+355. [place] Scaduview / Scadutree Chalice (shadow, 5 objectives)
+356. [walk] Scaduview / Albinauric's Shack (shadow, 2 objectives)
+357. [walk] Hinterlands / Hinterlands (shadow, 1 objectives)
+358. [walk] Hinterlands / How to Access Hinterlands (shadow, 3 objectives)
+359. [walk] Hinterlands / Finger Ruins of Dheo (shadow, 2 objectives)
+360. [walk] Hinterlands / Return to the Cathedral of Manus Metyr (shadow, 7 objectives)
+361. [walk] Hinterlands / Finger Ruins of Miyr under the Cathedral (shadow, 15 objectives)
+362. [walk] Jagged Peak / Jagged Peak (shadow, 16 objectives)
+363. [walk] Shadow Keep Depths (Main Gate to Recluse River) / Shadow Keep Depths (Main Gate to Recluse River) (shadow, 2 objectives)
+364. [walk] Shadow Keep Depths (Main Gate to Recluse River) / Shadow Keep (Entering through the Main Gate) (shadow, 8 objectives)
+365. [walk] Shadow Keep Depths (Main Gate to Recluse River) / The Main Plaza and Boss Fight (shadow, 3 objectives)
+366. [walk] Shadow Keep Depths (Main Gate to Recluse River) / Exploring the Plaza (shadow, 1 objectives)
+367. [walk] Shadow Keep Depths (Main Gate to Recluse River) / Path to Ruins of Unte and Eastern Scadu Altus Dungeons (shadow, 9 objectives)
+368. [map] Shadow Keep Depths (Main Gate to Recluse River) / Eastern Nameless Mausoleum (shadow, 7 objectives)
+369. [walk] Shadow Keep Depths (Main Gate to Recluse River) / Village of Flies (shadow, 4 objectives)
+370. [walk] Shadow Keep Depths (Main Gate to Recluse River) / Darklight Catacombs (shadow, 5 objectives)
+371. [walk] Abyss / Abyss (shadow, 4 objectives)
+372. [walk] Abyss / Abandoned Church (shadow, 3 objectives)
+373. [walk] Abyss / Midra's Manse (shadow, 2 objectives)
+374. [walk] Abyss / Midra's Library (shadow, 4 objectives)
+375. [walk] Abyss / Midra, Lord of Frenzied Flame (shadow, 3 objectives)
+376. [walk] Shadow Keep (Main) / Shadow Keep (Main) (shadow, 1 objectives)
+377. [walk] Shadow Keep (Main) / STOREHOUSE, FIRST FLOOR (DETOUR) (shadow, 3 objectives)
+378. [walk] Shadow Keep (Main) / SPECIMEN STOREHOUSE, SECOND FLOOR (shadow, 1 objectives)
+379. [walk] Shadow Keep (Main) / SPECIMEN STOREHOUSE, THIRD FLOOR (shadow, 1 objectives)
+380. [walk] Shadow Keep (Main) / SPECIMEN STOREHOUSE, FOURTH FLOOR (shadow, 3 objectives)
+381. [walk] Shadow Keep (Main) / ANSBACH AND FREYJA (shadow, 1 objectives)
+382. [walk] Shadow Keep (Main) / SHADOW KEEP EXPLORATION (shadow, 1 objectives)
+383. [walk] Shadow Keep (Main) / OBTAINING THE PEARLDRAKE TALISMAN (shadow, 1 objectives)
+384. [walk] Shadow Keep (Main) / HEADING DEEPER INTO THE SHADOW KEEP (shadow, 2 objectives)
+385. [walk] Shadow Keep (Main) / OBTAINING THE IMPENETRABLE THORNS (shadow, 2 objectives)
+386. [walk] Shadow Keep (Main) / THE DARK CHAMBER (shadow, 6 objectives)
+387. [walk] Ancient Ruins of Rauh / Ancient Ruins of Rauh (shadow, 4 objectives)
+388. [walk] Ancient Ruins of Rauh / Crossing the Bridge from Shadow Keep (shadow, 3 objectives)
+389. [walk] Ancient Ruins of Rauh / Exploring the Southern Area (shadow, 2 objectives)
+390. [walk] Ancient Ruins of Rauh / Eastern Section (shadow, 13 objectives)
+391. [walk] Ancient Ruins of Rauh / The Western Section Part 1 (shadow, 3 objectives)
+392. [walk] Ancient Ruins of Rauh / The Grand Stairway Section (shadow, 4 objectives)
+393. [walk] Ancient Ruins of Rauh / The Western Section Part 2 (shadow, 18 objectives)
+394. [walk] Enir-Ilim / Enir-Ilim (shadow, 4 objectives)
+395. [walk] Enir-Ilim / Heading Deeper into Enir-Ilim (shadow, 3 objectives)
+396. [walk] Enir-Ilim / Loot Detour (shadow, 1 objectives)
+397. [walk] Enir-Ilim / Spiral Rise Site of Grace (shadow, 5 objectives)
+398. [walk] Enir-Ilim / Belurat Tower Settlement Section (shadow, 7 objectives)
+399. [walk] Enir-Ilim / Heading up the Spiral Rise (shadow, 5 objectives)
+400. [walk] Enir-Ilim / Cleansing Chamber Anteroom Site of Grace (shadow, 21 objectives)
 
 --- sections not turned into steps ---
 kept for the next step: Elden Ring Walkthrough - Entering Limgrave
@@ -395,12 +429,10 @@ folded into "Stormhill Shack": A Knight at Arms
 folded into "Warmaster's Shack": Potboy Needs Help!
 folded into "Liberate Fort Haight": Fight Against the First of Many Dragons
 folded into "Liberate Castle Morne": An Invitation to the Roundtable Hold
-folded into "Stormveil Castle": The Castle's Entrance
-folded into "Stormveil Castle": The Wine Cellar
-folded into "Stormveil Castle": The Banished Knight
-folded into "The Grafted Scion": Stormveil Castle - Courtyard
-folded into "The Grafted Scion": Clearing the Castle
-folded into "Mini-Boss: Lion Guardian": Facing Godrick the Grafted
+folded into "Stormveil Castle": Full Stormveil Castle Walkthrough
+folded into "Courtyard Stock Room": An Extra Stonesword Key
+folded into "Facing Godrick the Grafted": Godrick the Grafted's Throne Room
+folded into "Facing Godrick the Grafted": Using Godrick's Great Rune
 dropped: Stormveil Bosses
 dropped: Stormveil All Items
 dropped: Enemies
@@ -409,13 +441,15 @@ dropped (speed run): Entry to Cliffside
 dropped (speed run): Cliffside to Rampart Tower
 dropped (speed run): Rampart Towers to Liftside Chamber
 dropped (speed run): Liftside Chamber to the Courtyard and Godrick
+folded into "Where to find the Crucible Knight": After Godrick
 kept for the next step: Elden Ring Walkthrough - Liurnia of the Lakes: South
 kept for the next step: Speak to Boc the Seamster
 kept for the next step: The Wandering Maiden
 folded into "Malefactor's Evergaol": Exploring the South Section
 folded into "Find the Academy Glintstone Key": The Magical Dragon
+folded into "Raya Lucaria Academy": Full Academy of Raya Lucaria Walkthrough
+folded into "Raya Lucaria Academy": How to Unlock the Academy of Raya Lucaria
 folded into "Academy Gate Town": Entering the Academy of Raya Lucaria
-folded into "The Great Hall": Greater Enemy: Red Wolf of Radagon
 dropped: Raya Lucaria Academy Bosses
 dropped: All Items in Raya Lucaria
 dropped: Creatures & Enemies
@@ -429,13 +463,13 @@ folded into "Complete Caria Manor of Liurnia": Meeting Renna and her Allies
 kept for the next step: Elden Ring Walkthrough - Caelid
 kept for the next step: Elden Ring Walkthrough - Nosktella, Eternal City & Lake of Rot
 kept for the next step: Elden Ring Walkthrough - Mt. Gelmir
+folded into "The Volcano Manor": Full Volcano Manor Walkthrough
 folded into "Prison Town Church": Guest Hall
 dropped: Volcano Manor Bosses
 dropped: All Items in Volcano Manor
 dropped: Enemies
 dropped: Notes
 dropped: Speed Run Walkthrough
-folded into "Completing Leyndell, Royal Capital": East Capital Rampart Site
 dropped: General Information for Leyndell, Royal Capital (Legacy Dungeon)
 dropped: Items found within Leyndell, Royal Capital (Legacy Dungeon)
 folded into "Beyond the Barrier": Notes for Leyndell, Royal Capital (Legacy Dungeon)
@@ -446,15 +480,16 @@ dropped (speed run): West Capital Rampart to Spectral Godfrey
 dropped (speed run): Erdtree Sanctuary to Morgott
 kept for the next step: Elden Ring Walkthrough - Mountaintops of the Giants
 folded into "Cave of the Forlorn": Exploring Ordina Liturgical Town
-folded into "Explore Miquella's Haligtree": Miquella's Haligtree Canopy
-folded into "Explore Miquella's Haligtree": Miquella's Haligtree Town
+folded into "Explore Miquella's Haligtree": Full Miquella's Haligtree Walkthrough
+folded into "Explore Miquella's Haligtree": How to get to Miquella's Haligtree
 dropped: Speed Run Walkthrough
 dropped: General Information
 dropped: Bosses
 dropped: Items
 dropped: Enemies
 dropped: Notes
-folded into "Complete Elphael, Brace of the Haligtree": Navigating Elphael's Outer Wall
+folded into "Complete Elphael, Brace of the Haligtree": Full Elphael, Brace of the Haligtree Walkthrough
+folded into "Complete Elphael, Brace of the Haligtree": How to get to Elphael, Brace of the Haligtree
 dropped: Speed Run Walkthrough
 dropped: General Information
 dropped: Bosses
@@ -462,6 +497,9 @@ dropped: Items
 dropped: Enemies
 dropped: Notes
 folded into "Crumbling Farum Azula": Nearing the End - Crumbling Farum Azula
+folded into "Crumbling Farum Azula": Full Crumbling Farum Azula Walkthrough
+folded into "Crumbling Farum Azula": Getting to Crumbling Farum Azula
+folded into "Completing the dungeon": Beast Clergyman/Maliketh, the Black Blade
 dropped: Speed Run Walkthrough
 dropped: General Information
 dropped: Bosses
@@ -474,16 +512,28 @@ folded into "Unveiling Shadow of the Erdtree": How to Enter the Shadow Realm
 folded into "Starscourge Radahn": Mohg, Lord of Blood
 folded into "Clearing Belurat Gaol": BELURAT GAOL UPPER AREA
 folded into "DESCENDING THE GAOL": BELURAT GAOL BOSS: DEMI-HUMAN SWORDMASTER ONZE
-folded into "Small Private Altar Site of Grace": The Toxic Depths
-folded into "Small Private Altar Site of Grace": Belurat Tower Settlement: Stagefront
-folded into "Small Private Altar Site of Grace": Down, Down, Down
-folded into "Small Private Altar Site of Grace": Belurat Tower Settlement Section
+folded into "Belurat Tower Settlement": Full Belurat Tower Settlement Walkthrough
+folded into "The Tower's Main Gate": Belurat Tower Settlement Site of Grace
+folded into "Belurat Tower Settlement: Stagefront": Boss: Divine Beast Dancing Lion
+folded into "Belurat Tower Settlement: Stagefront": Return to Hornsent Grandam
+folded into "Belurat Tower Settlement: Stagefront": How to Get the Euporia Weapon
+folded into "Belurat Tower Settlement: Stagefront": Down, Down, Down
 dropped: Speed Run Walkthrough
 dropped: General Information
 dropped: Bosses
 dropped: Items
 dropped: Enemies
 dropped: Notes
+folded into "Castle Ensis": Full Castle Ensis Walkthrough
+folded into "The Entrance to Castle Ensis": Loot Detour
+folded into "Find the Castle Ensis Checkpoint Site of Grace": Finding A Way Inside
+folded into "Loot Behind Castle Ensis": Castle Ensis Entrance
+folded into "Loot Behind Castle Ensis": Opening the Closed Gate
+folded into "Loot Behind Castle Ensis": Loot Detour
+folded into "Loot Behind Castle Ensis": Castle Ensis Progress
+folded into "Loot Behind Castle Ensis": Castle-Lord's Chamber
+folded into "Loot Behind Castle Ensis": Rellana, Twin Moon Knight
+folded into "Loot Behind Castle Ensis": Another Loot Detour
 dropped: General Information
 dropped: Bosses
 dropped: Items
@@ -505,11 +555,20 @@ folded into "SPECIMEN STOREHOUSE, FOURTH FLOOR": SPECIMEN STOREHOUSE, FIFTH FLOO
 folded into "SPECIMEN STOREHOUSE, FOURTH FLOOR": SPECIMEN STOREHOUSE, SIXTH FLOOR
 folded into "SPECIMEN STOREHOUSE, FOURTH FLOOR": SPECIMEN STOREHOUSE, SEVENTH FLOOR
 folded into "The Western Section Part 2": Fight Romina in the Church of the Bud
-folded into "Enir-Ilim": How to Get the Euporia Weapon in Elden Ring
-folded into "Enir-Ilim": Belurat Tower Settlement Section
-folded into "Enir-Ilim": Promised Consort Radahn
-folded into "Enir-Ilim": First Rise
-folded into "Enir-Ilim": Spiral Rise
+folded into "Enir-Ilim": Full Enir-Ilim Walkthrough
+folded into "Enir-Ilim": Gaining Access to Enir-Ilim
+folded into "Enir-Ilim": Arrival in Enir-Ilim
+folded into "Enir-Ilim": Exploring Around First Rise
+folded into "Spiral Rise Site of Grace": How to Get the Euporia Weapon in Elden Ring
+folded into "Heading up the Spiral Rise": Another Loot Detour
+folded into "Heading up the Spiral Rise": Going Up Enir-Ilim
+folded into "Cleansing Chamber Anteroom Site of Grace": Encounter with Needle Knight Leda
+folded into "Cleansing Chamber Anteroom Site of Grace": Promised Consort Radahn
+dropped: Speed Run Walkthrough
+dropped: First Rise
+dropped: Spiral Rise
+dropped: Cleansing Room Antechamber
+dropped: Promised Consort Radahn
 dropped: General Information
 dropped: Bosses
 dropped: Items
@@ -517,7 +576,6 @@ dropped: Enemies
 dropped: Notes
 dropped: Follow us on socials
 folded into "Ainsel River Well" (was pinned 3019 px away): Minor Erdtree Northeast Liurnia
-folded into "Completing the dungeon" (was pinned 3365 px away): Beast Clergyman/Maliketh, the Black Blade
 moved behind "Malefactor's Evergaol" (the walkthrough describes it there): Stillwater Cave
 moved behind "Seek the Converted Tower" (the walkthrough describes it there): Village of the Albinaurics
 moved behind "Castle Sol" (the walkthrough describes it there): Grand Lift of Rold
@@ -540,7 +598,6 @@ moved behind "Nokron, Eternal City and Ranni's Quest" (Nokron, Eternal City is n
 moved behind "The Radahn Festival in Redmane Castle" (Wailing Dunes is not open before it): The War-Dead Catacombs
 moved behind "The Wyndham Ruins & Catacombs" (Mt. Gelmir is not open before it): Second Church of Marika
 moved behind "Explore the Forbidden Lands" (Mountaintops of the Giants is not open before it): Shack of the Lofty
-moved after "After Godrick" (the walkthrough says so): Divine Tower of Limgrave
 moved after "Nokron, Eternal City and Ranni's Quest" (the walkthrough says so): Renna's Rise
 moved after "Nokron, Eternal City and Ranni's Quest" (the walkthrough says so): Divine Tower of Liurnia
 moved after "Cave of the Forlorn" (the walkthrough says so): Mohgwyn Dynasty Mausoleum

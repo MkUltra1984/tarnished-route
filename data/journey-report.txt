@@ -1,65 +1,64 @@
-Leyndell, Ashen Capital: 16 sheet steps -> 17 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 54 things, 39 objectives
-Crumbling Farum Azula: 27 sheet steps -> 17 wiki-led stops + 1 kept sheet steps + 1 hand-placed; 121 things, 44 objectives
-Elphael, Brace of the Haligtree: 17 sheet steps -> 6 wiki-led stops + 0 kept sheet steps + 2 hand-placed; 66 things, 34 objectives
-Miquella's Haligtree: 11 sheet steps -> 5 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 38 things, 20 objectives
-Mohgwyn Palace: 13 sheet steps -> 5 wiki-led stops + 0 kept sheet steps + 2 hand-placed; 40 things, 18 objectives
-Consecrated Snowfield: 28 sheet steps -> 24 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 114 things, 51 objectives
-Greyoll's Dragonbarrow: 18 sheet steps -> 14 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 64 things, 36 objectives
-East Mountaintops: 25 sheet steps -> 18 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 80 things, 49 objectives
-Castle Sol: 8 sheet steps -> 3 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 27 things, 12 objectives
-West Mountaintops: 29 sheet steps -> 24 wiki-led stops + 1 kept sheet steps + 0 hand-placed; 98 things, 59 objectives
+Leyndell, Ashen Capital: 16 sheet steps -> 20 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 54 things, 39 objectives
+Crumbling Farum Azula: 27 sheet steps -> 19 wiki-led stops + 1 kept sheet steps + 1 hand-placed; 121 things, 44 objectives
+Elphael, Brace of the Haligtree: 17 sheet steps -> 14 wiki-led stops + 0 kept sheet steps + 2 hand-placed; 66 things, 34 objectives
+Miquella's Haligtree: 11 sheet steps -> 9 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 38 things, 20 objectives
+Mohgwyn Palace: 13 sheet steps -> 11 wiki-led stops + 0 kept sheet steps + 2 hand-placed, 1 oversized stops split; 40 things, 18 objectives
+Consecrated Snowfield: 28 sheet steps -> 30 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 114 things, 51 objectives
+Greyoll's Dragonbarrow: 18 sheet steps -> 19 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 64 things, 36 objectives
+East Mountaintops: 25 sheet steps -> 27 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 80 things, 49 objectives
+Castle Sol: 8 sheet steps -> 5 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 27 things, 12 objectives
+West Mountaintops: 29 sheet steps -> 26 wiki-led stops + 1 kept sheet steps + 0 hand-placed; 98 things, 59 objectives
 Forbidden Lands: 10 sheet steps -> 11 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 26 things, 19 objectives
-Subterranean Shunning-Grounds: 17 sheet steps -> 11 wiki-led stops + 1 kept sheet steps + 0 hand-placed; 39 things, 27 objectives
+Subterranean Shunning-Grounds: 17 sheet steps -> 17 wiki-led stops + 1 kept sheet steps + 0 hand-placed, 1 oversized stops split; 39 things, 27 objectives
 Leyndell, Royal Capital (2): 1 sheet steps -> 1 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 2 things, 2 objectives
-Leyndell, Royal Capital: 49 sheet steps -> 22 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 140 things, 87 objectives
-Capital Outskirts: 35 sheet steps -> 30 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 108 things, 66 objectives
-Volcano Manor: 39 sheet steps -> 22 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 89 things, 59 objectives
-Mt. Gelmir: 45 sheet steps -> 29 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 194 things, 80 objectives
-East Altus: 25 sheet steps -> 15 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 58 things, 33 objectives
-Central Altus: 23 sheet steps -> 18 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 84 things, 47 objectives
-The Shaded Castle: 7 sheet steps -> 4 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 38 things, 15 objectives
-West Altus: 36 sheet steps -> 27 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 113 things, 63 objectives
-Moonlight Altar: 10 sheet steps -> 10 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 31 things, 18 objectives
+Leyndell, Royal Capital: 49 sheet steps -> 27 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 140 things, 87 objectives
+Capital Outskirts: 35 sheet steps -> 34 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 108 things, 66 objectives
+Volcano Manor: 39 sheet steps -> 27 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 89 things, 59 objectives
+Mt. Gelmir: 45 sheet steps -> 33 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 194 things, 80 objectives
+East Altus: 25 sheet steps -> 19 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 58 things, 33 objectives
+Central Altus: 23 sheet steps -> 23 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 84 things, 47 objectives
+The Shaded Castle: 7 sheet steps -> 7 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 38 things, 15 objectives
+West Altus: 36 sheet steps -> 32 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 113 things, 63 objectives
+Moonlight Altar: 10 sheet steps -> 11 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 31 things, 18 objectives
 Lake of Rot: 9 sheet steps -> 6 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 44 things, 11 objectives
-Nokstella: 17 sheet steps -> 15 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 82 things, 30 objectives
-Deeproot Depths: 16 sheet steps -> 12 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 77 things, 30 objectives
+Nokstella: 17 sheet steps -> 16 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 82 things, 30 objectives
+Deeproot Depths: 16 sheet steps -> 17 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 77 things, 30 objectives
 Carian Study Hall (2): 12 sheet steps -> 7 wiki-led stops + 1 kept sheet steps + 0 hand-placed; 27 things, 19 objectives
-Carian Study Hall: 15 sheet steps -> 13 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 47 things, 27 objectives
-Nokron: 24 sheet steps -> 16 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 91 things, 44 objectives
-Redmane Castle: 16 sheet steps -> 6 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 46 things, 27 objectives
-Sellia: 24 sheet steps -> 13 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 80 things, 43 objectives
-Caelid: 41 sheet steps -> 29 wiki-led stops + 0 kept sheet steps + 2 hand-placed; 154 things, 89 objectives
+Carian Study Hall: 15 sheet steps -> 14 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 47 things, 27 objectives
+Nokron: 24 sheet steps -> 22 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 2 oversized stops split; 91 things, 44 objectives
+Redmane Castle: 16 sheet steps -> 15 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 46 things, 27 objectives
+Sellia: 24 sheet steps -> 24 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 80 things, 43 objectives
+Caelid: 41 sheet steps -> 34 wiki-led stops + 0 kept sheet steps + 2 hand-placed, 1 oversized stops split; 154 things, 89 objectives
 Siofra River: 17 sheet steps -> 14 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 80 things, 25 objectives
 Ainsel River: 6 sheet steps -> 5 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 45 things, 10 objectives
 Ruin-Strewn Precipice: 5 sheet steps -> 5 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 15 things, 7 objectives
-Caria Manor: 23 sheet steps -> 14 wiki-led stops + 3 kept sheet steps + 1 hand-placed; 87 things, 52 objectives
-East Liurnia: 36 sheet steps -> 26 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 142 things, 74 objectives
-Academy of Raya Lucaria: 34 sheet steps -> 17 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 104 things, 59 objectives
-Central Liurnia: 26 sheet steps -> 26 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 101 things, 59 objectives
-West Liurnia: 25 sheet steps -> 20 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 94 things, 54 objectives
-South Liurnia: 25 sheet steps -> 20 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 93 things, 49 objectives
-Fringefolk Hero's Grave: 16 sheet steps -> 5 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 31 things, 21 objectives
-Stormveil Castle: 40 sheet steps -> 20 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 139 things, 83 objectives
-Castle Morne: 7 sheet steps -> 3 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 30 things, 13 objectives
-Weeping Peninsula: 28 sheet steps -> 24 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 125 things, 58 objectives
-North Limgrave: 26 sheet steps -> 22 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 90 things, 50 objectives
-West Limgrave: 32 sheet steps -> 34 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 149 things, 93 objectives
-Early Liurnia and Caelid: 35 sheet steps -> 29 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 120 things, 89 objectives
-First steps in Limgrave: 57 sheet steps -> 49 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 240 things, 136 objectives
+Caria Manor: 23 sheet steps -> 21 wiki-led stops + 3 kept sheet steps + 1 hand-placed, 1 oversized stops split; 87 things, 52 objectives
+East Liurnia: 36 sheet steps -> 37 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 2 oversized stops split; 142 things, 74 objectives
+Academy of Raya Lucaria: 34 sheet steps -> 32 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 104 things, 59 objectives
+Central Liurnia: 26 sheet steps -> 28 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 101 things, 59 objectives
+West Liurnia: 25 sheet steps -> 21 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 94 things, 54 objectives
+South Liurnia: 25 sheet steps -> 25 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 93 things, 49 objectives
+Fringefolk Hero's Grave: 16 sheet steps -> 15 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 31 things, 21 objectives
+Stormveil Castle: 40 sheet steps -> 34 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 139 things, 83 objectives
+Castle Morne: 7 sheet steps -> 6 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 30 things, 13 objectives
+Weeping Peninsula: 28 sheet steps -> 32 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 125 things, 58 objectives
+North Limgrave: 26 sheet steps -> 25 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 90 things, 50 objectives
+West Limgrave: 32 sheet steps -> 39 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 149 things, 93 objectives
+Early Liurnia and Caelid: 35 sheet steps -> 31 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 120 things, 89 objectives
+First steps in Limgrave: 57 sheet steps -> 50 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 240 things, 136 objectives
 Ancient Ruins of Rauh: 25 sheet steps -> 21 wiki-led stops + 1 kept sheet steps + 1 hand-placed; 82 things, 37 objectives
-Abyss: 15 sheet steps -> 9 wiki-led stops + 3 kept sheet steps + 0 hand-placed; 41 things, 25 objectives
-Shadow Keep: 63 sheet steps -> 49 wiki-led stops + 2 kept sheet steps + 1 hand-placed; 286 things, 125 objectives
-Scaduview: 16 sheet steps -> 13 wiki-led stops + 1 kept sheet steps + 0 hand-placed; 43 things, 29 objectives
-Charo's Hidden Grave: 19 sheet steps -> 10 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 65 things, 35 objectives
-Cerulean Coast: 22 sheet steps -> 18 wiki-led stops + 2 kept sheet steps + 1 hand-placed; 77 things, 36 objectives
-Rauh Base: 28 sheet steps -> 17 wiki-led stops + 5 kept sheet steps + 0 hand-placed; 139 things, 54 objectives
-Scadu Altus: 65 sheet steps -> 37 wiki-led stops + 4 kept sheet steps + 1 hand-placed; 227 things, 118 objectives
-Castle Ensis: 11 sheet steps -> 6 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 45 things, 18 objectives
-Gravesite Plain: 78 sheet steps -> 48 wiki-led stops + 0 kept sheet steps + 2 hand-placed; 247 things, 109 objectives
+Abyss: 15 sheet steps -> 12 wiki-led stops + 3 kept sheet steps + 0 hand-placed; 41 things, 25 objectives
+Shadow Keep: 63 sheet steps -> 59 wiki-led stops + 2 kept sheet steps + 1 hand-placed, 2 oversized stops split; 286 things, 125 objectives
+Scaduview: 16 sheet steps -> 16 wiki-led stops + 1 kept sheet steps + 0 hand-placed, 1 oversized stops split; 43 things, 29 objectives
+Charo's Hidden Grave: 19 sheet steps -> 15 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 65 things, 35 objectives
+Cerulean Coast: 22 sheet steps -> 23 wiki-led stops + 2 kept sheet steps + 1 hand-placed, 2 oversized stops split; 77 things, 36 objectives
+Rauh Base: 28 sheet steps -> 25 wiki-led stops + 5 kept sheet steps + 0 hand-placed, 1 oversized stops split; 139 things, 54 objectives
+Scadu Altus: 65 sheet steps -> 50 wiki-led stops + 4 kept sheet steps + 1 hand-placed, 2 oversized stops split; 227 things, 118 objectives
+Castle Ensis: 11 sheet steps -> 8 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 45 things, 18 objectives
+Gravesite Plain: 78 sheet steps -> 49 wiki-led stops + 3 kept sheet steps + 2 hand-placed; 247 things, 109 objectives
 wiki section without anything of this chapter, left out: Boss: Furnace Golem
 wiki section without anything of this chapter, left out: Talk to Ghost
 wiki section without anything of this chapter, left out: Talk to Ghost
-wiki section without anything of this chapter, left out: Boss: Lesser Ulcerated Tree Spirit
 wiki section without anything of this chapter, left out: Boss: Demi-Human Queen Marigga
 wiki section without anything of this chapter, left out: Boss: Furnace Golem
 wiki section without anything of this chapter, left out: The Third Path: Crossing the Greatbridge
@@ -67,21 +66,29 @@ wiki paragraph with materials only, kept as map references: Gravesite Plain
 wiki paragraph with materials only, kept as map references: Church of Consolation
 wiki paragraph with materials only, kept as map references: Abandoned Ailing Village
 wiki paragraph with materials only, kept as map references: Church of Benediction
+kept from the sheet (no wiki stop within 160 px): Scadutree Fragment [Main Gate Cross, Scadutree Fragment - Main Gate Cross] -> after "Ash of War: Savage Lion's Claw"
+kept from the sheet (no wiki stop within 160 px): Talk to Sir Ansbach (Belurat Tower Settlement) [Sir Ansbach - Belurat Tower Settlement] -> after "Ash of War: Savage Lion's Claw"
+kept from the sheet (no wiki stop within 160 px): Talk to Moore (Belurat Tower Settlement) [Moore - Belurat Tower Settlement, Miquella's Cross, Note: Sealed Spiritsprings] -> after "Ash of War: Savage Lion's Claw"
+wiki section without anything of this chapter, left out: Talk to Needle Knight Leda
+wiki section without anything of this chapter, left out: Loot Behind Castle Ensis
+wiki paragraph with materials only, kept as map references: The Entrance to Castle Ensis
 wiki section without anything of this chapter, left out: Boss: Furnace Golem
 wiki section without anything of this chapter, left out: Boss: Fallingstar Beast
+wiki paragraph with materials only, kept as map references: Bonny Gaol
+wiki paragraph with materials only, kept as map references: Path to Fort of Reprimand
 kept from the sheet (no wiki stop within 160 px): Verdigris Discus [Verdigris Discus, Effigy of the Martyr - Ancient Ruins of Rauh, Redflesh Mushroom] -> after "Scadutree Fragment · Ancient Ruins of Rauh (Hippo Enemy Drop)"
 kept from the sheet (no wiki stop within 160 px): Scadutree Fragment [Scadutree Fragment - Church District, Shadow Keep, Stormhawk Feather x3] -> after "Larval Tear · West of Rabbath's Rise"
-kept from the sheet (no wiki stop within 160 px): Forager Brood Cookbook [Forager Brood Cookbook (7)] -> after "Fog Rift Fort"
-kept from the sheet (no wiki stop within 160 px): Crimson Seed Talisman +1 [Crimson Seed Talisman +1, Finger Ruins of Rhia] -> after "Scadutree Fragment, Miquella's Cross"
+kept from the sheet (no wiki stop within 160 px): Forager Brood Cookbook [Forager Brood Cookbook (7)] -> after "Arrow's Soaring Sting Talisman"
+kept from the sheet (no wiki stop within 160 px): Crimson Seed Talisman +1 [Crimson Seed Talisman +1, Finger Ruins of Rhia] -> after "Flamedrake Talisman +3"
 wiki paragraph with materials only, kept as map references: Temple Town Ruins
-kept from the sheet (no wiki stop within 160 px): Scadutree Fragment [Scadutree Fragment - Recluses' River Upstream] -> after "Taylew's Ruined Forge"
-kept from the sheet (no wiki stop within 160 px): Heal from Afar [Heal from Afar, Shadow Realm Rune [3], Shadow Sunflower, Leather Crown, Leather Leg Wraps, Highland Attire, Leather Arm Wraps, Effigy of the Martyr - Altus, Bear Woods] -> after "Pearl Shield Talisman"
-kept from the sheet (no wiki stop within 160 px): Forager Brood Cookbook [Forager Brood Cookbook (6), Effigy of the Martyr - Church District, Dewgem x3, Grave Glovewort [6]] -> after "Taylew's Ruined Forge"
-kept from the sheet (no wiki stop within 160 px): Gravebird Anklets [Gravebird Anklets, Furnace Visage, Forager Brood Cookbook (5), Pearlescent Scale] -> after "Taylew's Ruined Forge"
-kept from the sheet (no wiki stop within 160 px): Fire Spritestone, Antiquity Scholar's Cookbook [1] +1 [Fire Spritestone, Antiquity Scholar's Cookbook (2), Spiritspring, Rauh Burrow x5] -> after "Ravine North"
+kept from the sheet (no wiki stop within 160 px): Scadutree Fragment [Scadutree Fragment - Recluses' River Upstream] -> after "Ancient Ruins Base"
+kept from the sheet (no wiki stop within 160 px): Heal from Afar [Heal from Afar, Shadow Realm Rune [3], Shadow Sunflower, Leather Crown, Leather Leg Wraps, Highland Attire, Leather Arm Wraps, Effigy of the Martyr - Altus, Bear Woods] -> after "Ancient Ruins Base"
+kept from the sheet (no wiki stop within 160 px): Forager Brood Cookbook [Forager Brood Cookbook (6), Effigy of the Martyr - Church District, Dewgem x3, Grave Glovewort [6]] -> after "Smithscript Shield · Taylew's Ruined Forge"
+kept from the sheet (no wiki stop within 160 px): Gravebird Anklets [Gravebird Anklets, Furnace Visage, Forager Brood Cookbook (5), Pearlescent Scale] -> after "Ancient Ruins Base"
+kept from the sheet (no wiki stop within 160 px): Fire Spritestone, Antiquity Scholar's Cookbook [1] +1 [Fire Spritestone, Antiquity Scholar's Cookbook (2), Spiritspring, Rauh Burrow x5] -> after "Ash of War The Poison Flower Blooms Twice"
 wiki section without anything of this chapter, left out: Talk to St. Trina
-kept from the sheet (no wiki stop within 160 px): Boss: Demi-Human Queen Marigga [Demi-Human Queen Marigga, Star-Lined Sword, Great Grave Glovewort] -> after "Scadutree Fragment, Hefty Cracked Pot"
-kept from the sheet (no wiki stop within 160 px): Finger-Weaver's Cookbook [1] [Finger-Weaver's Cookbook [1], Dragon Communion Harpoon, Grave Glovewort [8], Dragon Communion Harpoon, Finger-Weaver's Hovel] -> after "Cerulean Coast/Southern Shore"
+kept from the sheet (no wiki stop within 160 px): Boss: Demi-Human Queen Marigga [Demi-Human Queen Marigga, Star-Lined Sword, Great Grave Glovewort] -> after "Hefty Cracked Pot · Lamenter's Gaol"
+kept from the sheet (no wiki stop within 160 px): Finger-Weaver's Cookbook [1] [Finger-Weaver's Cookbook [1], Dragon Communion Harpoon, Grave Glovewort [8], Dragon Communion Harpoon, Finger-Weaver's Hovel] -> after "St. Trina Disciple's Cookbook [1]"
 wiki section without anything of this chapter, left out: Finger Ruins of Rhia
 wiki section without anything of this chapter, left out: Finger-Weaver's Hovel
 wiki section without anything of this chapter, left out: Dragon's Pit Path to Charo's Hidden Grave
@@ -96,6 +103,7 @@ kept from the sheet (no wiki stop within 160 px): Boss: Fallingstar Beast [Finge
 wiki section without anything of this chapter, left out: Boss: Ralva the Great Red Bear
 wiki section without anything of this chapter, left out: Boss: Furnace Golem
 wiki section without anything of this chapter, left out: Talk to Sir Ansbach
+wiki paragraph with materials only, kept as map references: THE FLOODED CHURCH DISTRICT: DRAINING THE FLOOD
 wiki paragraph with materials only, kept as map references: Talk to Hornsent
 kept from the sheet (no wiki stop within 160 px): Message from Leda [Message from Leda, Beast Horn x2, Dewgem x4, Fire Spritestone x3, Flight Pinion x2, Grave Glovewort [2], Antiquity Scholar's Cookbook [1]] -> after "Black Steel Twinblade"
 kept from the sheet (no wiki stop within 160 px): Scadutree Fragment - Moorth Ruins Encampment [Scadutree Fragment - Moorth Ruins Encampment] -> after "Boss: Furnace Golem, Ash of War: Rolling Sparks +2"
@@ -113,18 +121,26 @@ wiki paragraph with materials only, kept as map references: The Smoldering Churc
 wiki paragraph with materials only, kept as map references: Shack of the Rotting
 wiki paragraph with materials only, kept as map references: Ainsel River Main
 wiki paragraph with materials only, kept as map references: Sellia Crystal Tunnel
+wiki paragraph with materials only, kept as map references: Clear out the Coastal Cave
 wiki paragraph with materials only, kept as map references: Forlorn Hound Evergaol
 wiki paragraph with materials only, kept as map references: Murkwater Catacombs
+wiki paragraph with materials only, kept as map references: Stormveil Castle
 wiki paragraph with materials only, kept as map references: Minor Erdtree - Caelid
+wiki paragraph with materials only, kept as map references: Morne Tunnel
 wiki paragraph with materials only, kept as map references: Church of Pilgrimage
+wiki paragraph with materials only, kept as map references: Earthbore Cave
 wiki paragraph with materials only, kept as map references: Ailing Village
+wiki paragraph with materials only, kept as map references: Mini-Boss: Lion Guardian
 wiki paragraph with materials only, kept as map references: Stillwater Cave
 wiki paragraph with materials only, kept as map references: Optional Field Boss: Tree Sentinel
 wiki paragraph with materials only, kept as map references: The Student of Raya Lucaria Academy
+wiki paragraph with materials only, kept as map references: Stillwater Cave
 wiki paragraph with materials only, kept as map references: Moonfolk Ruins
 wiki paragraph with materials only, kept as map references: Deep Ainsel Well
-wiki paragraph with materials only, kept as map references: The Great Hall
+wiki paragraph with materials only, kept as map references: Academy Graveyard
+wiki paragraph with materials only, kept as map references: Where to Use the Academy Glintstone Key
 wiki paragraph with materials only, kept as map references: Cuckoo's Evergaol
+wiki paragraph with materials only, kept as map references: Academy Graveyard
 wiki paragraph with materials only, kept as map references: Malefactor's Evergaol
 wiki paragraph with materials only, kept as map references: Academy Gate Town
 wiki paragraph with materials only, kept as map references: Frenzy-Flaming Tower
@@ -140,27 +156,36 @@ wiki paragraph with materials only, kept as map references: Fort Faroth
 wiki paragraph with materials only, kept as map references: Sellia Gateway
 wiki paragraph with materials only, kept as map references: Gowry's Shack
 wiki paragraph with materials only, kept as map references: Sage's Cave
-wiki paragraph with materials only, kept as map references: Hermit Village
 kept from the sheet (no wiki stop within 160 px): Magic Scorpion Charm [Magic Scorpion Charm] -> after "Talk to Pidia, Carian Servant"
 wiki paragraph with materials only, kept as map references: Lake of Rot and the Grand Cloister
 wiki paragraph with materials only, kept as map references: Moonfolk Ruins
+wiki paragraph with materials only, kept as map references: Unsightly Catacombs
+wiki paragraph with materials only, kept as map references: The Old Altus Tunnel
 wiki paragraph with materials only, kept as map references: Sage's Cave
+wiki paragraph with materials only, kept as map references: Craftsman's Shack
+wiki paragraph with materials only, kept as map references: Altus Tunnel
 wiki paragraph with materials only, kept as map references: The Shaded Castle
 wiki paragraph with materials only, kept as map references: Mirage Rise
 wiki paragraph with materials only, kept as map references: Altus Tunnel
+wiki paragraph with materials only, kept as map references: Seethwater Cave
 wiki paragraph with materials only, kept as map references: The Volcano Manor
+wiki paragraph with materials only, kept as map references: Facing Rykard, Lord of Blasphemy
 wiki paragraph with materials only, kept as map references: Warmaster's Shack
 wiki paragraph with materials only, kept as map references: Mirage Rise
 wiki paragraph with materials only, kept as map references: Second Church of Marika
 wiki paragraph with materials only, kept as map references: Albinauric Rise
 wiki paragraph with materials only, kept as map references: Auriza Hero's Grave
+wiki paragraph with materials only, kept as map references: East Capital Rampart Site
 kept from the sheet (no wiki stop within 160 px): Bloodsoaked Set [Bloodsoaked Set] -> after "Avenue Balcony Site"
 wiki paragraph with materials only, kept as map references: Grand Lift of Rold
 wiki paragraph with materials only, kept as map references: Giant-Conquering Hero's Grave
-kept from the sheet (no wiki stop within 160 px): Fancy Spin [Fancy Spin (Gesture)] -> after "Facing Rykard, Lord of Blasphemy"
+kept from the sheet (no wiki stop within 160 px): Fancy Spin [Fancy Spin (Gesture)] -> after "Remembrance of the Blasphemous, Rykard's Great Rune +1"
+wiki paragraph with materials only, kept as map references: Spiritcaller Cave
 wiki paragraph with materials only, kept as map references: Minor Erdtree - Caelid
 wiki paragraph with materials only, kept as map references: Sellia Evergaol
 Mohgwyn Palace (2): nothing to rebuild
 wiki paragraph with materials only, kept as map references: Explore Miquella's Haligtree
+wiki paragraph with materials only, kept as map references: Complete Elphael, Brace of the Haligtree
+wiki paragraph with materials only, kept as map references: Miquella's Haligtree Town
 wiki paragraph with materials only, kept as map references: Complete Elphael, Brace of the Haligtree
 kept from the sheet (no wiki stop within 160 px): Pearldrake Talisman [Pearldrake Talisman] -> after "Forge of the Giants"

@@ -21,8 +21,6 @@ Clearing Belurat Gaol -> Miquella's Followers at the Three-Path Cross: Serpent C
 Consecrated Snowfield Catacombs -> Continuing through the Mountaintop of Giants: Lost Ashes of War - 1x Mountaintops of the Giants
 Consecrated Snowfield Catacombs -> Hidden Path to the Haligtree: Golden Seed (Consecrated Snowfield)
 Crumbling Beast Grave -> Dragon Temple: Beastman's Jar-Shield
-Crumbling Beast Grave -> Dragonlord Placidusax: Wormface - Crumbling Farum Azula
-DESCENDING THE GAOL -> Belurat Tower Settlement: Remembrance of the Dancing Lion - Belurat Tower Settlement
 Deathtouched Catacombs -> Summonwater Village: Triumphant Delight (Gesture)
 Deathtouched Catacombs -> Warmaster's Shack: Ash of War: Golden Vow
 Deathtouched Catacombs -> Warmaster's Shack: Beast Crest Heater Shield
@@ -50,6 +48,7 @@ Fissure Cross - Site of Grace -> Exploring Cerulean Coast: Velvet Sword of St Tr
 Fissure Cross - Site of Grace -> Fight the Spirit Form of Misbegotten Crusader: St. Trina's Blossom - Stone Coffin Fissure
 Gael Tunnel -> Shack of the Rotting: Ash of War: Flame of the Redmanes
 Gaol Cave -> Street of Sages Ruins: Ash of War: Lifesteal Fist
+Gelmir Hero's Grave -> Corpse-Stench Shack: Nomadic Merchant Mt. Gelmir
 Giants' Mountaintop Catacombs -> Guardians' Garrison: Map (Mountaintops of The Giants, East)
 Heading to Dragon's Pit -> Suppressing Pillar: Larval Tear - Near Suppressing Pillar
 Highroad Cave -> Summonwater Village: Lance Talisman
@@ -98,14 +97,16 @@ Sainted Hero's Grave -> Other Points of Interest in Altus Plateau: Ancient Drago
 Sealed Tunnel -> Minor Erdtree Church: Giant-Crusher
 Sealed Tunnel -> Minor Erdtree Church: Golden Seed - Capital Outskirts (Ulcerated Tree Spirit Drop)
 Sealed Tunnel -> West Capital Rampart: Ash of War: Prayerful Strike
+Seethwater Cave -> Fort Laiedd: Cerulean Hidden Tear
 Seethwater Cave -> Fort Laiedd: Leaden Hardtear
-Seethwater Cave -> How to get to Volcano Manor: Cerulean Hidden Tear
-Seethwater Cave -> How to get to Volcano Manor: Ulcerated Tree Spirit (Mt. Gelmir)
+Seethwater Cave -> Fort Laiedd: Ulcerated Tree Spirit (Mt. Gelmir)
 Sellia Hideaway -> Travel to Sellia, Town of Sorcery: Lusat's Set
 Southern Nameless Mausoleum -> Cerulean Coast/Southern Shore: Grave Keeper's Cookbook [1]
 Southern Nameless Mausoleum -> Cerulean Coast/Southern Shore: Lost Ashes of War
 Spiritcaller Cave -> Heretical Rise: Ash of War: Seppuku
 Spiritcaller Cave -> Heretical Rise: White Reed Set
+The Toxic Depths -> Clearing the Ruined Forge Lava Intake: Firespark Perfume Bottle
+The Toxic Depths -> Ellac Greatbridge: Horned Bairn
 Tombsward Catacombs -> Ailing Village: Erdtree Avatar
 Tombsward Catacombs -> Demi-Human Forest Ruins: Crimsonburst Crystal Tear
 Tombsward Catacombs -> Demi-Human Forest Ruins: Eclipse Crest Heater Shield

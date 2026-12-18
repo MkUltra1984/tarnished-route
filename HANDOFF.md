@@ -394,3 +394,26 @@ Not done: nobody has started the game with it yet. The Gauntlet tab in the app s
 - Weak spots, same kind as in the expansion: big legacy-dungeon stops (Stormveil has one with 14 objectives), titles
   from thing names, pictures on the wrong stop of a split section, wiki order inside a chapter not checked for keys
   and quest states.
+
+## UPDATE 22 (2026-12-18): the missing wiki prose, dungeon stops split, pictures by paragraph
+- Owner: "split the dungeon stops and fix the pictures and then continue working".
+- Root cause of the thin dungeon stops: the legacy-dungeon walkthroughs on the wiki are not in <p>/<li>; the prose
+  sits as bare text between the pictures inside a <div>. The parsers only read "h2, h3, p, li", so about 200,000
+  characters (and 410 marker links) never arrived. tools/loose-text.mjs wraps such runs (40+ characters) into
+  <p data-loose>; parse-walkthrough.mjs, walk-images.mjs and walk-image-places.mjs call it. Sections: base 204 -> 226,
+  expansion 142 -> 177. Rebuild order when the saved pages change: parse-walkthrough (base, dlc), walk-images,
+  walk-image-places, build-route, build-route-redmaw, build-journey. build-route-redmaw needs raw/redmaw/ (not in git).
+- build-journey.mjs: (1) activities at one spot are merged only up to CAP = 6 objectives and 1,500 characters;
+  (2) a stop with more than 6 objectives gives the ones its wiki text does not name back to the sheet's steps, one
+  stop each, in the sheet's order, right behind it (bought and farmed things do not count and stay); (3) a stop shows
+  at most LIM = 3,000 characters of wiki text: of a long run of paragraphs that name nothing, those nearest the
+  objective stay.
+- Pictures: tools/walk-image-places.mjs records for each picture the paragraph it sits at on the wiki page
+  (data/walk-image-places.json, offline). A picture goes to the stop that holds that paragraph; a picture whose
+  paragraph is not shown is not shown either. The file-name guess is only the fallback.
+- Result: 1,423 steps; largest wiki-led stop 6 objectives (was 14); Stormveil is walked as Castle's Entrance, Wine
+  Cellar, Banished Knight, Rooftops, Grafted Scion, ... with the wiki's own text and pictures.
+- Checked: npm test, five browser tests, all 1,423 steps opened without a page error, old saves (300 / 700 steps)
+  resume in West Liurnia / The Shaded Castle as before.
+- Still open: Astra's quest advice in journey.cjs is not checked against the wiki; titles come from thing names
+  ("Dozing Cross-Legged · Gesture"); 16 stops hold only things to buy or farm; 479 material spots are map references.

@@ -2,10 +2,12 @@
 // Usage: node tools/parse-walkthrough.mjs raw/walkthrough.html base
 import fs from 'node:fs';
 import * as cheerio from 'cheerio';
+import { wrapLoose } from './loose-text.mjs';
 
 const [file = 'raw/walkthrough.html', tag = 'base'] = process.argv.slice(2);
 const $ = cheerio.load(fs.readFileSync(file, 'utf8'));
 const root = $('#wiki-content-block').length ? $('#wiki-content-block') : $('body');
+wrapLoose($, root);   // the prose that sits outside <p> and <li>
 
 // marker index from every extracted map
 const maps = ['overland', 'underground', 'ashen', 'shadow'].filter(n => fs.existsSync(`data/map-${n}.json`));

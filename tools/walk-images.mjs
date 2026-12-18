@@ -5,6 +5,7 @@
 // Usage: node tools/walk-images.mjs      (downloads are cached; polite: one picture per 250 ms)
 import fs from 'node:fs';
 import * as cheerio from 'cheerio';
+import { wrapLoose } from './loose-text.mjs';
 import sharp from 'sharp';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
@@ -16,6 +17,7 @@ const out = {}; let got = 0, had = 0, small = 0, failed = 0;
 for (const [tag, file] of [['base', 'raw/walkthrough.html'], ['dlc', 'raw/Shadow_of_the_Erdtree_Walkthrough.html']]) {
   const $ = cheerio.load(fs.readFileSync(file, 'utf8'));
   const root = $('#wiki-content-block').length ? $('#wiki-content-block') : $('body');
+  wrapLoose($, root);
   const sections = []; let cur = null;
   const flush = () => { if (cur && (cur.text || cur.links)) sections.push(cur); cur = null; };
   root.find('h2, h3, p, li, img').each((_, el) => {
