@@ -101,9 +101,16 @@ for (const P of PILOT) {
   // something to do: an objective, or a person the sheet has you talk to (people are not ticked; the stop keeps the sheet's lines)
   const keyOf = i => from.get(i)[1], talk = i => L[i][3] === 'NPCs' && keyOf(i) === 'm' && /^rm:/.test(from.get(i)[0].id), goal = i => kindOf(i) === 'g' || talk(i);
   // the wiki's sections, cut into stops: one paragraph that names something = one activity
-  const stops = [];
+  const stops = [], opened = new Map();   // opened: what a dungeon's opening section held without naming it -> that section
+  // what a dungeon's table of contents lists is a thing to do there, wherever the map puts it
+  const POI = new Set(); { const names = new Set(FX.filter(f => f.game === GAME && f.toc).flatMap(f => f.toc.map(t => t.toLowerCase()))); for (const i of from.keys()) if (names.has(L[i][4].toLowerCase()) || /^(Bosses|Sites of Grace|NPCs)$/.test(L[i][3]) && names.has(base(L[i][4]).toLowerCase())) POI.add(i);
+    for (const f of FX) if (f.game === GAME) for (const i of f.m) if (from.has(i)) POI.add(i); }   // and so is what any section's own links name
   for (const f of FX.filter(f => f.game === GAME && (!P.wiki || P.wiki.test(f.region)))) {
-    const claim = [...f.m, ...f.n].filter(i => from.has(i)); if (!claim.length) { if (P.wiki) report.push(`wiki section without anything of this chapter, left out: ${f.title}`); continue; }
+    let claim = [...f.m, ...f.n].filter(i => from.has(i));
+    // the section that opens a legacy dungeon (infobox, table of contents, one paragraph about the place) is not where
+    // the dungeon's things are: it keeps only what its own words name. The rest goes to the stop it lies at (below).
+    if (f.intro) { const low = f.text.filter(p => !p.startsWith('## ')).join(' ').toLowerCase(), all = claim; claim = claim.filter(i => { const n = base(L[i][4]).toLowerCase(); return n.length > 5 && low.includes(n); }); for (const i of all) if (!claim.includes(i) && !opened.has(i)) opened.set(i, f); }
+    if (!claim.length) { if (P.wiki) report.push(`wiki section without anything of this chapter, left out: ${f.title}`); continue; }
     const paras = f.text.filter(p => !p.startsWith('## ')), parts = paras.map(p => ({ text: [p], ids: [] })), low = paras.map(p => p.toLowerCase());
     const loose = [];
     for (const i of claim) { const n = base(L[i][4]).toLowerCase(); let at = f.m.includes(i) ? low.findIndex((p, k) => p.includes(n) && !parts[k].ids.some(j => base(L[j][4]).toLowerCase() === n)) : -1; if (at < 0 && f.m.includes(i)) at = low.findIndex(p => p.includes(n)); if (at < 0) loose.push(i); else parts[at].ids.push(i); }
@@ -146,10 +153,16 @@ for (const P of PILOT) {
     if (moved.length) report.push(`${P.name}: ${moved.length} side entries moved behind the stop that names them: ${moved.map(s => s.f.title).join(', ')}`); }
   // what the wiki sections did not claim: the nearest stop if it is really close, otherwise the sheet's own step stays
   const taken = new Set(stops.flatMap(s => s.ids)), left = new Map();
+  const fxAt = f => FX.indexOf(f);
   const dist = (i, s) => Math.min(px(L[i][1], L[i][2], ...s.spot), ...s.ids.filter(j => L[j][0] === L[i][0]).map(j => px(L[i][1], L[i][2], L[j][1], L[j][2])));
   for (const [i, [s]] of from) { if (taken.has(i)) continue;
     const near = stops.filter(t => MK.maps[L[i][0]] === t.f.map).reduce((a, b) => !a || dist(i, b) < dist(i, a) ? b : a, null);
-    if (near && dist(i, near) <= REACH) { near.ids.push(i); near.att.push(i); taken.add(i); } else { if (!left.has(s)) left.set(s, []); left.get(s).push(i); } }
+    if (near && dist(i, near) <= REACH) { near.ids.push(i); near.att.push(i); taken.add(i); }
+    // far from every stop, but the dungeon's opening section held it: it stays with that opening (a stop of its own behind it), as the wiki has it
+    else if (opened.has(i) && goal(i)) { const f = opened.get(i); let o = stops.find(t => t.f === f);
+      if (!o) { o = { f, k: 0, of: 1, text: f.text.filter(p => !p.startsWith('## ')), ids: [], core: [], att: [], imgs: [], spot: [f.x, f.y] }; let at = stops.findIndex(t => !/(^|:)side:/.test(t.f.id) && fxAt(t.f) > fxAt(f)); if (at < 0) at = stops.length; stops.splice(at, 0, o); }
+      o.ids.push(i); o.att.push(i); taken.add(i); }
+    else { if (!left.has(s)) left.set(s, []); left.get(s).push(i); } }
 
   // build the steps. A stop holds what lies within reach of its main thing; what the same paragraph names further
   // away becomes a stop of its own right behind it, with the sheet's line for it.
@@ -174,10 +187,22 @@ for (const P of PILOT) {
     const named = what ? (nrm(what).includes(nrm(where)) || loc == null && grace == null && where.length > 32 ? what : where + ' · ' + what) : own.length ? base(L[own[0]][4]) : ids.length ? base(L[ids[0]][4]) : null;
     const src = [...new Set(ids.map(i => from.get(i)[0]))].filter(s => /^rm:|^altar:/.test(s.id));
     const whole = !sub && st.of === 1;
+    // The wiki's heading titles a stop only where it is about this stop. It is not when the stop shows the sheet's lines
+    // because the section has no text for it, or when the heading names a place the stop is not at (one section can
+    // serve two chapters). Then the stop is named like the others: its grace or place, and what it is for.
+    const headN = nrm(st.f.title);
+    const headLocs = LOCS.filter(i => { const n = nrm(base(L[i][4])); return n.length > 7 && nrm(st.f.title).includes(n); });
+    const farFrom = r => headLocs.length > 0 && !headLocs.some(i => L[i][0] === L[lead][0] && d2(i, lead) <= r), headFar = farFrom(2 * radius), headAway = farFrom(600), sideSec = /(^|:)side:/.test(st.f.id);
+    const plain = what ? (loc != null || grace != null) && !nrm(what).includes(nrm(where)) ? where + ' · ' + what : what : own.length ? base(L[own[0]][4]) : null;
+    // nothing the section says names what the stop holds (it only lies there) and the heading names no place either
+    const unnamed = own.length > 0 && own.every(i => (st.att || []).includes(i)) && !st.core.length && !headLocs.length && !L.some((a, i) => a[0] === L[lead][0] && d2(i, lead) <= 300 && (n => n.length > 7 && (headN.includes(n) || n.includes(headN)))(nrm(base(a[4]))));
+    let ttl = !named ? title1(st.f.title) : whole ? (!sideSec && (headFar || !text.length || unnamed) && plain ? plain : title1(st.f.title)) : loc == null && grace == null && headAway && plain ? plain : named;   // inside a large place a stop further in still carries the place's name
+    if (out.length && out.at(-1).title === ttl && named && named !== ttl && !headFar) ttl = named;   // two stops in a row do not share a title
+    else if (out.length && out.at(-1).title === ttl && plain && plain !== ttl) ttl = plain;
     const s = { id: 'fx:' + (P.steps ? P.key + '/' + st.f.id.replace(/^base:/, '') : st.f.id.replace(/^dlc:/, '').replace(/:shadow:\d+$/, '')) + (sub ? ':' + sub : st.of > 1 ? ':' + (st.k + 1) : ''), game: GAME, region: regionOf(st.f), area: title1(st.f.title),
-      title: whole || !named ? title1(st.f.title) : named, map: MK.maps[L[lead][0]], x: L[lead][1], y: L[lead][2], text, miss: [...new Set(src.map(s => s.miss).filter(Boolean))].join(' ') || null,
+      title: ttl, map: MK.maps[L[lead][0]], x: L[lead][1], y: L[lead][2], text, miss: [...new Set(src.map(s => s.miss).filter(Boolean))].join(' ') || null,
       boss: own.some(i => L[i][3] === 'Bosses'), m: [], n: [], imgs: sub ? [] : st.imgs || [], place: !sub && st.k === 0 ? st.f.place : null, card: lead };
-    for (const i of ids) { const k = keyOf(i); if (k === 'sell' || k === 'farm') (s[k] ??= []).push(i); else (goal(i) && (k === 'm' || st.f.m.includes(i)) ? s.m : s.n).push(i); }
+    for (const i of ids) { const k = keyOf(i); if (k === 'sell' || k === 'farm') (s[k] ??= []).push(i); else (goal(i) && (k === 'm' || st.f.m.includes(i) || POI.has(i)) ? s.m : s.n).push(i); }
     if (!s.m.length && s.n.some(goal)) { const g = pick(s.n.filter(goal)); s.m = [g]; s.n = s.n.filter(i => i !== g); }
     if (!s.m.includes(s.card)) { if (s.m.length) s.card = s.m[0]; else delete s.card; }
     // long wiki text: the paragraphs that name this stop's things show, with what fits around them; "show" = [from, to)
@@ -190,15 +215,19 @@ for (const P of PILOT) {
     if (!s.text.length && tips.length) { const want = own.map(i => base(L[i][4]).toLowerCase()); s.text = [...new Set(tips.flatMap(x => x.text).filter(p => want.some(n => p.toLowerCase().includes(n))))].slice(0, 6); }
     if (tips.length) s.tips = tips;
     if (!s.text.length) s.text = ids.filter(i => goal(i) && L[i][5]).map(i => base(L[i][4]) + ': ' + L[i][5]);
+    // still nothing (a grace the map has no line for): the sentences of the wiki walkthrough that name it, its own section first
+    if (!s.text.length) { const want = own.map(i => base(L[i][4]).toLowerCase()).filter(n => n.length > 5), hit = [];
+      for (const g of [st.f, ...FX.filter(x => x.game === GAME && x !== st.f)]) { for (const p of g.text) { if (p.startsWith('## ')) continue; const ss = sentences(p).filter(t => want.some(n => t.toLowerCase().includes(n))); if (ss.length) hit.push(ss.join(' ')); } if (hit.length) break; }
+      s.text = hit.slice(0, 2); }
     s.was = [...new Set(ids.map(i => from.get(i)[0].id))];   // for saved progress: the steps this stop replaces
     const adv = [...new Set(src.map(x => x.advice).filter(Boolean))]; if (adv.length) s.advice = adv.join(' ');
     const links = src.flatMap(x => x.links || []); if (links.length) s.links = links;
     out.push(s); return s;
   }
-  let split = 0;
+  let split = 0; const lost = [];
   for (const st of stops) {
     const goals = st.ids.filter(goal), rest = st.ids.filter(i => !goal(i));
-    if (!goals.length) { for (const i of rest) refs.push(i); report.push('wiki paragraph with materials only, kept as map references: ' + st.f.title); continue; }
+    if (!goals.length) { for (const i of rest) lost.push(i); report.push('wiki paragraph with materials only, kept as map references: ' + st.f.title); continue; }
     // a stop that grew too large: what the wiki text does not name goes back to the sheet's steps, one stop each, in
     // the sheet's order, right behind this one
     const own = goals.filter(i => !['sell', 'farm'].includes(keyOf(i)));   // what is bought or farmed here does not make a stop large
@@ -211,12 +240,14 @@ for (const P of PILOT) {
     sets.forEach((set, n) => { const lead = pick(set), gs = [[lead]];
       for (const i of set) { if (i === lead) continue; const g = gs.find(g => d2(i, g[0]) <= radius); if (g) g.push(i); else gs.push([i]); }
       gs.forEach((g, k) => { const head = pick(g); if (head !== g[0]) { g.splice(g.indexOf(head), 1); g.unshift(head); } groups.push({ g, first: !n && !k }); }); });
-    for (const i of rest) { const g = groups.reduce((a, b) => d2(i, b.g[0]) < d2(i, a.g[0]) ? b : a); if (d2(i, g.g[0]) <= radius) g.g.push(i); else refs.push(i); }
+    for (const i of rest) { const g = groups.reduce((a, b) => d2(i, b.g[0]) < d2(i, a.g[0]) ? b : a); if (d2(i, g.g[0]) <= radius) g.g.push(i); else lost.push(i); }
     for (const { g, first } of groups) { const head = g[0];
       const fit = g.filter(i => d2(i, head) <= radius), over = g.filter(i => !fit.includes(i));
       make(st, fit, head, first ? st.text : [], first ? null : L[head].slice(0, 5).join('|'));
-      for (const i of over) if (goal(i)) make(st, [i], i, [], L[i].slice(0, 5).join('|')); else refs.push(i); }
+      for (const i of over) if (goal(i)) make(st, [i], i, [], L[i].slice(0, 5).join('|')); else lost.push(i); }
   }
+  // a material too far from the stop that spoke of it is still listed at another stop of the chapter it lies at
+  for (const i of lost) { const t = out.filter(t => t.map === MK.maps[L[i][0]]).reduce((a, b) => !a || px(L[i][1], L[i][2], b.x, b.y) < px(L[i][1], L[i][2], a.x, a.y) ? b : a, null); if (t && MK.cats[L[i][3]].kind !== 'p' && px(L[i][1], L[i][2], t.x, t.y) <= radius) { const k = keyOf(i); (k === 'sell' || k === 'farm' ? t[k] ??= [] : t.n).push(i); } else refs.push(i); }
   // the sheet's steps that keep something: after the stop nearest to them, in the sheet's order
   const tail = new Map();
   for (const [s, ids] of left) {
@@ -251,6 +282,12 @@ for (const P of PILOT) {
 // Read from a page (not the thing's own map line) or a boss name there are several of: only when a few stops apart
 // in the route and within 300 px on the map (a "Grafted Scion" elsewhere is another one).
 { let moved = 0; const holds = (s, i) => KEYS.find(k => (s[k] || []).includes(i)), stepOf = i => steps.find(s => holds(s, i));
+  // a stop named after the thing that moves away is named after what it still holds
+  const nameOf = j => (L[j][3] === 'Bosses' ? 'Boss: ' : L[j][3] === 'NPCs' ? 'Talk to ' : '') + base(L[j][4]);
+  const retitle = (s, i) => { if (!/^fx:/.test(s.id)) return; const n = nameOf(i), at = s.title.lastIndexOf(n); if (at < 0 || !/^( \+\d+)?$/.test(s.title.slice(at + n.length)) || /(Farm|Buy): $/.test(s.title.slice(0, at))) return;
+    const own = s.m.filter(j => kindOf(j) === 'g' || L[j][3] === 'NPCs'), names = [...new Set([...own.filter(j => L[j][3] === 'Bosses'), ...own.filter(j => L[j][3] !== 'Bosses' && L[j][3] !== 'Sites of Grace')].map(nameOf))];
+    const head = s.title.slice(0, at).replace(/ · $/, ''), what = names.length ? names[0] + (names.length > 1 ? ' +' + (names.length - 1) : '') : null;
+    const t = what ? (head && !what.includes(head) ? head + ' · ' + what : what) : head || (own.length ? base(L[own[0]][4]) : s.area); if (t && t !== s.title) { s.title = t; s.boss = own.some(j => L[j][3] === 'Bosses'); } };
   const titled = (t, cat) => L.flatMap((a, i) => (a[4] === t || base(a[4]) === t) && (!cat || a[3] === cat) ? [i] : []);
   const rows = [];
   if (fs.existsSync('data/gates-auto.json')) for (const g of read('data/gates-auto.json')) if (!/\bor\b/.test(g.source)) { const a = L[g.marker], b = L[g.afterMarker], far = g.certain && g.own;
@@ -262,11 +299,13 @@ for (const P of PILOT) {
       const b = g.gate.map(stepOf).filter(Boolean).reduce((a, c) => !a || steps.indexOf(c) > steps.indexOf(a) ? c : a, null); if (!b || b.journey || s.game !== b.game) continue;
       const si = steps.indexOf(s), bi = steps.indexOf(b); if (si >= bi || bi - si > 40 && !g.far) continue;
       const i = g.i, key = holds(s, i); s[key] = s[key].filter(j => j !== i);
+      retitle(s, i);
       if (!s.m.length && s.n.some(j => kindOf(j) === 'g')) { const h = s.n.find(j => kindOf(j) === 'g'); s.m = [h]; s.n = s.n.filter(j => j !== h); }
       if (s.card === i) { if (s.m.length) s.card = s.m[0]; else delete s.card; }
       const empty = !KEYS.some(k => (s[k] || []).some(j => kindOf(j) === 'g' || L[j][3] === 'NPCs' && k === 'm')) && /^fx:/.test(s.id);
       const host = steps.slice(bi).find(t => !t.journey && t.game === s.game && t.map === MK.maps[L[i][0]] && px(L[i][1], L[i][2], t.x, t.y) <= radius);
-      if (host) { (key === 'm' && host.m.length ? host.n : host[key] ??= []).push(i); if (empty) host.was = [...new Set([...(host.was || [host.id]), ...(s.was || [s.id])])]; }
+      if (host) { (host[key] ??= []).push(i);   // an objective stays an objective at the stop it moves to
+        if (empty) host.was = [...new Set([...(host.was || [host.id]), ...(s.was || [s.id])])]; }
       else { let at = bi + 1; while (steps[at] && steps[at].after === b.id) at++;
         steps.splice(at, 0, { id: 'after:' + L[i].slice(0, 5).join('|'), game: b.game, region: b.region, area: b.area, title: (L[i][3] === 'NPCs' ? 'Talk to ' : '') + base(L[i][4]), map: MK.maps[L[i][0]], x: L[i][1], y: L[i][2], text: L[i][5] ? [L[i][5]] : [], miss: null, boss: L[i][3] === 'Bosses', m: [i], n: [], imgs: [], place: null, card: i, was: s.was || [s.id], after: b.id }); }
       if (empty) { for (const k of KEYS) for (const j of s[k] || []) refs.push(j); steps.splice(steps.indexOf(s), 1); }
@@ -293,7 +332,9 @@ steps.forEach((s, k) => { const p = steps[k - 1]; delete s.travel; if (!p || (s.
   let was = 0, now = 0; for (const s of built) { if (s.miss) was++; s.miss = [...new Set(mine.get(s))].join(' ') || null; if (s.miss) now++; }
   // a thing that moved behind its gate into a stop of its own takes its warning along
   for (const s of steps) if (s.id.startsWith('after:') && !s.miss) { const have = new Set(all(s)), l = [...sheet.values()].flatMap(x => x.missBy.filter(e => e.m.some(i => have.has(i))).map(e => e.t)); if (l.length) s.miss = [...new Set(l)].join(' '); }
-  report.push(`warnings of the sheet at the stop of their own thing: ${was} rebuilt stops carried one, ${now} do now`); }
+  // a warning whose things the journey plan moved to another step of the sheet (not a rebuilt stop) goes there with them
+  const added = []; for (const x of SHEET) for (const e of x.missBy) { if (!e.m.length || x.journey || steps.some(s => (s.miss || '').includes(e.t) || s.journey && e.m.some(i => all(s).includes(i)))) continue; const host = steps.find(s => !s.journey && e.m.some(i => all(s).includes(i))); if (host) { host.miss = [host.miss, e.t].filter(Boolean).join(' '); added.push(`${x.id} -> "${host.title}"`); } }
+  report.push(`warnings of the sheet at the stop of their own thing: ${was} rebuilt stops carried one, ${now} do now` + (added.length ? `; ${added.length} followed their things to another step: ${added.join(', ')}` : '')); }
 
 // ---------- 2c. points of no return ----------
 // The sheet says of 150 steps what closes them ("... before killing Maliketh"). Each such moment that is a step of the
@@ -352,6 +393,12 @@ for (const s of steps) if (s.miss) s.miss = [...new Set(sentences(spaces(s.miss)
   report.push(`title banners (wider than 5:1) not shown as pictures: ${wide.size} files, ${n} uses`); }
 const ids = new Set(); for (const s of steps) { if (ids.has(s.id)) throw Error('step id twice: ' + s.id); ids.add(s.id); }
 MK.key = {}; L.forEach((a, i) => { if (a.slice(0, 3).join('_') !== before[i]) MK.key[i] = before[i]; });
+// a marker an earlier builder placed elsewhere than last time (a thing of the sheet that follows the marker it comes with)
+// keeps the name it had in the app's data before this build, so its saved tick still finds it
+// (the earlier builders rewrite the app's marker file, so the names of the last build are kept in a file of their own: [title, name] per marker)
+const NAMES = 'data/marker-names.json';
+if (fs.existsSync(NAMES)) { const prev = read(NAMES); if (prev.length === L.length) L.forEach((a, i) => { const p = prev[i]; if (p && p[0] === a[4] && p[1] !== a.slice(0, 3).join('_') && MK.key[i] === undefined) MK.key[i] = p[1]; }); }
+fs.writeFileSync(NAMES, JSON.stringify(L.map((a, i) => [a[4], MK.key[i] || a.slice(0, 3).join('_')])));
 MK.refs = refs; MK.radius = radius;
 fs.writeFileSync('app/data/route.json', JSON.stringify(steps));
 fs.writeFileSync('app/data/markers.json', JSON.stringify(MK));

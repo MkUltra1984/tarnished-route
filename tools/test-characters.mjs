@@ -41,6 +41,9 @@ for (const [name, w, h] of [['phone', 412, 915], ['tablet', 1180, 820]]) {
   await page.evaluate(([k, ids]) => { const v = JSON.parse(localStorage.getItem(k)); Object.assign(v, { notes: { [ids[3]]: 'bring a torch' }, later: { [ids[4]]: 1 }, pins: [{ map: 'overland', x: 0.4, y: 0.6, t: 'cache' }], profile: 'ach', cf: { miss: 1 }, text: 'l', zzFuture: { a: [1, 2] } }); localStorage.setItem(k, JSON.stringify(v)); }, [KEY, route]);
   await page.reload({ waitUntil: 'networkidle' }); await page.locator('#bm, #mark, .bmk').first().waitFor({ timeout: 2000 }).catch(() => {});
   await tab('settings'); await page.locator('#al .btn[data-v="1"]').click(); await page.locator('#al .btn[data-v="0"]').click(); await page.waitForTimeout(150);   // any setting: the app writes the save itself
+  ok(await page.evaluate(() => document.documentElement.dataset.text + (document.documentElement.classList.contains('oled') ? '+oled' : '')) === 'm', `${name}: a text size written into a save by hand does not change the look of the device`);
+  await page.locator('#ts .btn[data-v="l"]').click(); await page.locator('#ol .btn[data-v="1"]').click(); await page.waitForTimeout(150);
+  ok(/this device/.test(await page.locator('#looknote').innerText()) && /per character/.test(await page.locator('#spnote').innerText()), `${name}: Settings says text size and background are the device's and spoilers the character's`);
   const A = pick(await saved());
   ok(same(A.zzFuture, { a: [1, 2] }) && A.profile === 'ach' && A.notes[route[3]] === 'bring a torch', `${name}: the app keeps a field it does not know when it saves`);
 
@@ -52,7 +55,8 @@ for (const [name, w, h] of [['phone', 412, 915], ['tablet', 1180, 820]]) {
   s = await saved();
   ok(Object.values(s.st || {}).filter(v => v === 'd').length === 0 && !Object.keys(s.notes || {}).length && !(s.pins || []).length && !Object.keys(s.later || {}).length && !Object.keys(s.marks || {}).length && s.zzFuture === undefined && !Object.keys(s.cf || {}).length,
     `${name}: nothing of the first character leaked into it (steps, notes, pins, return visits, bookmarks, filters, unknown field)`);
-  ok(s.text === 'l', `${name}: the reading size of the device stays`);
+  { const lk = JSON.parse(await page.evaluate(() => localStorage.getItem('tarnished-route-look')));
+    ok(!('text' in s) && !('oled' in s) && lk.text === 'l' && lk.oled === true && await page.evaluate(() => document.documentElement.dataset.text + (document.documentElement.classList.contains('oled') ? '+oled' : '')) === 'l+oled', `${name}: the new character opens with the device's large text and black background; its save does not carry them`); }
   await tab('settings');
   ok(same(await names(), ['Tarnished', 'Second']) && (await page.locator('#chars .char.on .cmain b').innerText()) === 'Second' && /Faith build/.test(await page.locator('#chars .char.on .cmain small').innerText()), `${name}: both are listed, the new one is being played and shows its note`);
   ok(same(pick(JSON.parse(await ls(CKEY + 'c1'))), A), `${name}: the first character is parked whole`);
@@ -115,7 +119,7 @@ for (const [name, w, h] of [['phone', 412, 915], ['tablet', 1180, 820]]) {
   await tab('settings'); await page.locator('#reset').scrollIntoViewIfNeeded(); await page.locator('#reset').click(); await page.waitForTimeout(100);
   await Promise.all([page.waitForEvent('load'), page.locator('#reset').click()]); await reloaded();
   s = await saved();
-  ok(/^step 1 of/i.test(await head()) && !Object.values(s.st).includes('d') && s.text === 'l', `${name}: "Start new playthrough" empties the played character and keeps the reading size`);
+  ok(/^step 1 of/i.test(await head()) && !Object.values(s.st).includes('d') && await page.evaluate(() => document.documentElement.dataset.text + (document.documentElement.classList.contains('oled') ? '+oled' : '')) === 'l+oled', `${name}: "Start new playthrough" empties the played character and keeps the text size and background`);
   ok(same(pick(JSON.parse(await ls(CKEY + 'c1'))), A) && (await index()).list.length === 2, `${name}: the other character is untouched by it`);
   ok(JSON.parse(await ls(AKEY + (await index()).active)).some(a => /new playthrough/.test(a.why)), `${name}: the erased progress is kept as an automatic backup`);
 
@@ -146,6 +150,16 @@ for (const [name, w, h] of [['phone', 412, 915], ['tablet', 1180, 820]]) {
   await page.locator('.veilrow').first().click(); await page.waitForTimeout(250); ok(await page.locator('.veilrow').count() === hb - 1, `${name}: tapping a hidden boss reveals it`);
   await tab('settings'); await page.locator('#sp .btn[data-v="0"]').click(); await page.waitForTimeout(150); await tab('bosses'); await page.waitForTimeout(300);
   ok(await page.locator('.veilrow').count() === 0, `${name}: switched off, everything is shown again`);
+
+  // ---- the look belongs to the device: a save that carries other values (an old backup put back) does not change it ----
+  await tab('settings'); await page.locator('#ts .btn[data-v="l"]').click(); await page.locator('#ol .btn[data-v="1"]').click(); await page.waitForTimeout(150);
+  await page.evaluate(k => { const v = JSON.parse(localStorage.getItem(k)); v.text = 's'; v.oled = false; localStorage.setItem(k, JSON.stringify(v)); }, KEY);
+  await page.reload({ waitUntil: 'networkidle' }); await page.waitForTimeout(300);
+  ok(await page.evaluate(() => document.documentElement.dataset.text + (document.documentElement.classList.contains('oled') ? '+oled' : '')) === 'l+oled', `${name}: after a save with another text size and background was put in place, the look is unchanged`);
+  await tab('settings'); await page.locator('#al .btn[data-v="1"]').click(); await page.locator('#al .btn[data-v="0"]').click(); await page.waitForTimeout(150);
+  { const v = await saved(); ok(!('text' in v) && !('oled' in v), `${name}: and the save is written back without them`); }
+  if (await page.locator('#chars [data-switch]').count()) { await Promise.all([page.waitForEvent('load'), page.locator('#chars [data-switch]').first().click()]); await page.waitForTimeout(400);
+    ok(await page.evaluate(() => document.documentElement.dataset.text + (document.documentElement.classList.contains('oled') ? '+oled' : '')) === 'l+oled', `${name}: switching character keeps the look`); }
 
   ok(errors.length === 0, `${name}: no page errors${errors.length ? ': ' + [...new Set(errors)].slice(0, 5).join(' | ') : ''}`);
   fs.rmSync(file, { force: true }); fs.rmSync(allFile, { force: true });

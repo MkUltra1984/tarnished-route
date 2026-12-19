@@ -111,8 +111,15 @@
   const giveStart = () => { M.forEach(m => { if (m.src === 'start') S.got[m.i] = 1; }); S.startGiven = 1; };
   S.skip = S.skip || {}; S.chk = S.chk || {};   // chk: ticks of the checklists that are not on the map (questlines, achievements, New Game Plus), by the sheet's own line id
   // notes per step, return visits ("Later"), personal map pins, reading size and background
-  S.notes ||= {}; S.later ||= {}; if (!Array.isArray(S.pins)) S.pins = []; if (!['s', 'm', 'l'].includes(S.text)) S.text = 'm';
-  const applyLook = () => { const h = document.documentElement; h.dataset.text = S.text; h.classList.toggle('oled', !!S.oled); $('meta[name=theme-color]')?.setAttribute('content', S.oled ? '#000000' : '#16150F'); };
+  S.notes ||= {}; S.later ||= {}; if (!Array.isArray(S.pins)) S.pins = [];
+  // text size and background belong to the device, not to a character: their own key, taken over once from the save
+  // that carried them; a save no longer holds them, so a switch or a restored backup cannot change the look
+  const LOOK_KEY = 'tarnished-route-look';
+  const LOOK = (() => { let v = null; try { v = JSON.parse(lsGet(LOOK_KEY) || 'null'); } catch {} const had = isObj(v); if (!had) v = { text: S.text, oled: S.oled }; const r = { text: ['s', 'm', 'l'].includes(v.text) ? v.text : 'm', oled: !!v.oled }; if (!had) { try { localStorage.setItem(LOOK_KEY, JSON.stringify(r)); } catch {} } return r; })();
+  delete S.text; delete S.oled;
+  addEventListener('storage', e => { if (e.storageArea !== localStorage || e.key !== LOOK_KEY) return; try { const v = JSON.parse(e.newValue || 'null'); if (isObj(v)) { LOOK.text = ['s', 'm', 'l'].includes(v.text) ? v.text : 'm'; LOOK.oled = !!v.oled; applyLook(); } } catch {} });
+  const saveLook = () => { try { localStorage.setItem(LOOK_KEY, JSON.stringify(LOOK)); } catch {} };
+  const applyLook = () => { const h = document.documentElement; h.dataset.text = LOOK.text; h.classList.toggle('oled', LOOK.oled); $('meta[name=theme-color]')?.setAttribute('content', LOOK.oled ? '#000000' : '#16150F'); };
   applyLook();
   if (S.gotV === 3) { const at = new Map(MK.list.map((a, i) => [tickKey(a), i])); for (const f of ['got', 'skip']) { const g = {}; for (const k in S[f]) { const i = at.get(k); if (i != null) g[i] = 1; } S[f] = g; } }
   else if (S.gotV === 2) { const at = new Map(); MK.list.forEach((a, i) => { const k = spotKey(a); if (!at.has(k)) at.set(k, []); at.get(k).push(i); }); const g = {}; for (const k in S.got) for (const i of at.get(k) || []) g[i] = 1; S.got = g; }
@@ -240,13 +247,24 @@
   map.setMaxBounds(L.latLngBounds(ll(-0.1, -0.1), ll(1.1, 1.1)));
   const stepLayer = L.layerGroup().addTo(map), allLayer = L.layerGroup().addTo(map), spot = L.layerGroup().addTo(map), pinLayer = L.layerGroup().addTo(map), pathLayer = L.layerGroup().addTo(map);
   let tileLayer = null, mapName = null;
+  // A map part or picture that was never opened online is not on the device (the map alone is 130 MB). A missing map
+  // tile is drawn as a plain muted square and the map says so; a missing picture becomes a plain box that says so.
+  const svgURI = t => 'data:image/svg+xml,' + encodeURIComponent(t);
+  const NOTILE = svgURI('<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#3A3528"/><path d="M0 0h256v256" fill="none" stroke="#4A4434" stroke-width="2"/></svg>');
+  const noPic = words => svgURI('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#2A2720"/>' + (words ? '<text x="160" y="94" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="15" fill="#A69E8B">' + words + '</text>' : '') + '</svg>');
+  let tileMiss = 0;
+  const tileNote = () => { let n = $('#mapoff'); if (!n) { n = document.createElement('div'); n.id = 'mapoff'; n.hidden = true; $('#map').appendChild(n); } n.textContent = navigator.onLine === false ? 'Map not saved for offline here' : 'This part of the map could not be loaded'; n.hidden = !tileMiss; };
+  document.addEventListener('error', e => { const im = e.target; if (!(im instanceof HTMLImageElement) || im.dataset.np || im.classList.contains('leaflet-tile')) return;
+    im.dataset.np = 1; const big = im.matches('.shot, .bigshot, .cpic img'); im.classList.add('nopic'); im.alt = navigator.onLine === false ? 'Picture not saved for offline' : 'Picture could not be loaded';
+    im.src = noPic(big ? im.alt : ''); }, true);
   function setMap(name) {
     if (name === mapName) return;
     $('#layer').textContent=MAPNAME[name]+'  ▾';
     mapName = name; if (tileLayer) tileLayer.remove();
     const native = (TILES[name] && TILES[name].maxZoom) || 5, hi = window.devicePixelRatio > 1.4;
     // on dense screens ask for the next sharper level and draw it at half size
-    tileLayer = L.tileLayer(`tiles/${name}/{z}/{y}/{x}.jpg`, { tileSize: hi ? 128 : 256, zoomOffset: hi ? 1 : 0, minNativeZoom: 0, maxNativeZoom: hi ? native - 1 : native, minZoom: 0, maxZoom: MAXZOOM, noWrap: true, bounds: L.latLngBounds(ll(0, 0), ll(1, 1)), keepBuffer: 3 }).addTo(map);
+    tileLayer = L.tileLayer(`tiles/${name}/{z}/{y}/{x}.jpg`, { tileSize: hi ? 128 : 256, zoomOffset: hi ? 1 : 0, minNativeZoom: 0, maxNativeZoom: hi ? native - 1 : native, minZoom: 0, maxZoom: MAXZOOM, noWrap: true, bounds: L.latLngBounds(ll(0, 0), ll(1, 1)), keepBuffer: 3, errorTileUrl: NOTILE }).addTo(map);
+    tileMiss = 0; tileNote(); tileLayer.on('loading', () => { tileMiss = 0; }).on('tileerror', () => { tileMiss++; tileNote(); }).on('load', tileNote);
     drawPins();
   }
   // ---------- your own pins ----------
@@ -767,9 +785,10 @@
     const show = s.show || [0, para.length], paras = l => l.map(p => p.startsWith('## ') ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join('');
     const fold = (a, b, label) => b > a ? `<details class="guide wfold"><summary>${label} &middot; ${b - a} paragraph${b - a > 1 ? 's' : ''}</summary>${paras(para.slice(a, b))}</details>` : '';
     const back = nearbyLeft(s), openAll = leftOpen().length;
-    /* point of no return: the earlier stops that close once this step is done (route.json "closes") */
+    /* point of no return: the earlier stops that close once this step is done (route.json "closes"). They all lie
+       before the step shown, so their names are never veiled; a warning that names a boss ahead still is. */
     const closing = (s.closes || []).map(id => ROUTE.findIndex(x => x.id === id)).filter(i => i >= 0), unsafe = closing.filter(i => S.st[ROUTE[i].id] !== 'd');
-    const noReturn = closing.length ? `<details class="guide noreturn"${unsafe.length ? ' open' : ''}><summary>Point of no return &middot; ${closing.length - unsafe.length} of ${closing.length} secured</summary><p class="soldnote">${unsafe.length ? 'These stops close once you do this step. Finish them first, or go on knowingly.' : 'Every stop that closes here is done.'}</p>${unsafe.map(i => `<button class="nr" data-nr="${i}"><em>${i + 1}</em><span>${stHTML(i)}<small>${veiled(i) ? '' : txHTML(ROUTE[i].miss || '', 'Hidden note')}</small></span><b>&rsaquo;</b></button>`).join('')}</details>` : '';
+    const noReturn = closing.length ? `<details class="guide noreturn"${unsafe.length ? ' open' : ''}><summary>Point of no return &middot; ${closing.length - unsafe.length} of ${closing.length} secured</summary><p class="soldnote">${unsafe.length ? 'These stops close once you do this step. Finish them first, or go on knowingly.' : 'Every stop that closes here is done.'}</p>${unsafe.map(i => `<button class="nr" data-nr="${i}"><em>${i + 1}</em><span>${esc(ROUTE[i].title)}<small>${txHTML(ROUTE[i].miss || '', 'Hidden note')}</small></span><b>&rsaquo;</b></button>`).join('')}</details>` : '';
     pane.innerHTML = `
       ${toolbar(s)}<div class="head">
         <div class="steprow"><span class="over gold">Step ${pos} of ${total}${s.journey===2?' · NG+':''}</span><span style="display:flex;align-items:center">${openAll ? `<button class="chip" id="openb">${openAll} open</button>` : ''}<span class="meta">${Math.round(dn / ptotal * 100)}%</span></span></div>
@@ -1161,10 +1180,14 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
   // ---------- characters and automatic backups (Settings) ----------
   const activeChar = () => CHARS.list.find(c => c.id === CHARS.active);
   // what a new save keeps: how this device shows things and which profile is walked, nothing of the progress
-  const freshSave = () => ({ text: S.text, oled: S.oled, size: S.size, all: S.all, spoil: S.spoil, profile: S.profile, pcats: S.pcats });
+  const freshSave = () => ({ size: S.size, all: S.all, spoil: S.spoil, profile: S.profile, pcats: S.pcats });
   const stampActive = () => { const c = activeChar(); c.last = Date.now(); c.profile = profName(); c.pct = Math.round(doneCount() / Math.max(1, profTotal()) * 100); return c; };
   const parkActive = () => { save(); stampActive(); localStorage.setItem(CKEY + CHARS.active, localStorage.getItem(KEY)); saveChars(); };
-  const enterChar = (id, data) => { CHARS.swap = id; saveChars(); localStorage.setItem(KEY, data); CHARS.active = id; delete CHARS.swap; saveChars(); location.replace(location.pathname); };
+  // Starting the page again (another character, a restored save): the history entries of the layers that are open
+  // (legend, full-screen map, a dialog) are walked back first, so none is left over under the fresh page.
+  const goFresh = () => { const go = () => location.replace(location.pathname); if (leaving) return; leaving = true;
+    if (hDepth > 0) { addEventListener('popstate', go, { once: true }); setTimeout(go, 700); history.go(-hDepth); } else go(); };
+  const enterChar = (id, data) => { CHARS.swap = id; saveChars(); localStorage.setItem(KEY, data); CHARS.active = id; delete CHARS.swap; saveChars(); goFresh(); };
   const switchChar = id => { if (!pull()) return; const c = CHARS.list.find(c => c.id === id), t = lsGet(CKEY + id); if (!c) return;
     if (t == null || !readSave(t)) return notice('The save of “' + c.name + '” on this device is damaged and cannot be opened. Nothing was changed; you are still playing “' + activeChar().name + '”.', [['OK']]);
     parkActive(); enterChar(id, t); };
@@ -1205,7 +1228,7 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
     localStorage.setItem(KEY, JSON.stringify(ok[act])); localStorage.setItem(CHARS_KEY, JSON.stringify({ active: act, list: good }));
     try { const gone = []; for (let n = 0; n < localStorage.length; n++) { const k = localStorage.key(n); for (const pre of [CKEY, AKEY]) if (k.startsWith(pre) && !seen.has(k.slice(pre.length))) gone.push(k); } gone.forEach(k => localStorage.removeItem(k)); } catch {}
     try { sessionStorage.setItem(MSG, good.length + (good.length === 1 ? ' character was' : ' characters were') + ' restored.' + (skipped ? ' ' + skipped + (skipped === 1 ? ' entry' : ' entries') + ' of the file could not be read and ' + (skipped === 1 ? 'was' : 'were') + ' left out.' : '') + (kept ? ' The characters from before are kept: Settings > Characters > “Bring back the characters from before the last restore”.' : '')); } catch {}
-    dead = true; location.replace(location.pathname); }
+    dead = true; goFresh(); }
   function autosHTML() { const a = autosOf(CHARS.active).slice().reverse();
     return `<div class="opt">Automatic backups</div>${a.length ? `<div class="autos" id="autos">${a.map(x => { let st = 0; try { st = Object.values(JSON.parse(x.data).st || {}).filter(v => v === 'd').length; } catch {}
       return `<button class="btn" data-auto="${x.t}"><b>${esc(new Date(x.t).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}</b><small>${st} stops done${x.why ? ' · ' + esc(x.why) : ''} · restore</small></button>`; }).join('')}</div>` : ''}<p class="credit">On each day you play, the save as it stood before is kept on this device; the last five per character. They are gone if the browser's site data is cleared, so download a save now and then.</p>`; }
@@ -1224,7 +1247,7 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
     if ($('#call')) $('#call').onclick = () => { if (!pull()) return; downloadJSON('tarnished-route-all-characters.json', allChars()); };
     if ($('#cback')) $('#cback').onclick = () => { let f = null; try { f = JSON.parse(lsGet(UNDO_ALL)); } catch {} try { if (!f) throw Error(); restoreAll(f.chars, f.saves, 'Bring back the characters as they stood before the last restore (' + new Date(f.t).toLocaleString() + ')?'); } catch { notice('That copy can no longer be read.', [['OK']]); } };
     document.querySelectorAll('#autos [data-auto]').forEach(b => b.onclick = () => { const x = autosOf(CHARS.active).find(x => String(x.t) === b.dataset.auto); if (!x) return;
-      if (confirm('Put “' + activeChar().name + '” back to how it stood on ' + new Date(x.t).toLocaleString() + '? What you did since is kept as another automatic backup.')) { if (!pull()) return; save(); autoBackup('before going back'); localStorage.setItem(KEY, x.data); location.replace(location.pathname); } });
+      if (confirm('Put “' + activeChar().name + '” back to how it stood on ' + new Date(x.t).toLocaleString() + '? What you did since is kept as another automatic backup.')) { if (!pull()) return; save(); autoBackup('before going back'); localStorage.setItem(KEY, x.data); goFresh(); } });
   }
 
   // ---------- Settings tab ----------
@@ -1239,15 +1262,17 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
       <div class="opt">Completion profile</div><div class="profs" id="pf">${PROFILES.map(p => `<button class="btn${p[0] === S.profile ? ' on' : ''}" data-v="${p[0]}"><b>${p[1]}</b><small>${p[2]}</small></button>`).join('')}</div>
       ${S.profile === 'custom' ? `<div class="pcats" id="pc">${GCATS.map(c => `<button class="fchip" data-c="${esc(c)}" aria-pressed="${S.pcats.includes(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
       <p class="credit" id="pfnote">${doneCount()} of ${profTotal()} stops done in this profile. Switching keeps every tick, note and bookmark; stops outside the profile are skipped, not removed.</p>
-      <div class="opt">Text size</div>${seg('ts', [['s', 'Small'], ['m', 'Normal'], ['l', 'Large']], S.text)}
-      <div class="opt">Background</div>${seg('ol', [[0, 'Charcoal'], [1, 'Black (OLED)']], S.oled ? 1 : 0)}
+      <div class="opt">Text size</div>${seg('ts', [['s', 'Small'], ['m', 'Normal'], ['l', 'Large']], LOOK.text)}
+      <div class="opt">Background</div>${seg('ol', [[0, 'Charcoal'], [1, 'Black (OLED)']], LOOK.oled ? 1 : 0)}
+      <p class="credit" id="looknote">Text size and background are set for this device and stay the same for every character.</p>
       <div class="opt">Spoilers</div>${seg('sp', [[0, 'Show everything'], [1, 'Hide what lies ahead']], S.spoil ? 1 : 0)}
+      <p class="credit" id="spnote">Spoilers are set per character, so a new character can hide what a finished one shows.</p>
       <div class="opt">Markers on the map</div>${seg('al', [[0, 'This step only'], [1, 'Everything']], S.all ? 1 : 0)}
       <p class="credit">The route adapts <a href="https://eldenring.redmaw.dev/" target="_blank" rel="noopener">Redmaw's Elden Ring Completion Sheets</a>, with a custom DLC and NG+ sequence. Guides include Fextralife’s Walkthrough, Game Progress Route and individual location pages. Map images, marker positions and descriptions come from the <a href="https://eldenring.wiki.fextralife.com/" target="_blank" rel="noopener">Fextralife Elden Ring Wiki</a>. Elden Ring is a trademark of its owners; this is a personal fan tool.</p></div>`;
     document.querySelectorAll('#pf .btn').forEach(b => b.onclick = () => { setProfile(b.dataset.v); renderSettings(); const c = currentStep(); if (c) drawStep(c, true); });
     document.querySelectorAll('#pc .fchip').forEach(b => b.onclick = () => { const c = b.dataset.c, l = S.pcats.includes(c) ? S.pcats.filter(x => x !== c) : [...S.pcats, c]; const y = $('.list').scrollTop; setProfile('custom', l); renderSettings(); $('.list').scrollTop = y; });
-    document.querySelectorAll('#ts .btn').forEach(b => b.onclick = () => { S.text = b.dataset.v; applyLook(); save(); renderSettings(); });
-    document.querySelectorAll('#ol .btn').forEach(b => b.onclick = () => { S.oled = !!+b.dataset.v; applyLook(); save(); renderSettings(); });
+    document.querySelectorAll('#ts .btn').forEach(b => b.onclick = () => { LOOK.text = b.dataset.v; applyLook(); saveLook(); renderSettings(); });
+    document.querySelectorAll('#ol .btn').forEach(b => b.onclick = () => { LOOK.oled = !!+b.dataset.v; applyLook(); saveLook(); renderSettings(); });
     document.querySelectorAll('#sp .btn').forEach(b => b.onclick = () => { S.spoil = !!+b.dataset.v; revealed.clear(); save(); renderSettings(); });
     wireChars();
     document.querySelectorAll('#al .btn').forEach(b => b.onclick = () => { S.all = !!+b.dataset.v; S.layer=""; save(); drawAll(); renderSettings(); });
@@ -1265,12 +1290,12 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
         if(app!==KEY || state.gotV!==3 || !Array.isArray(state.hist) ||
           !['st','got','skip','chk','marks'].every(k=>state[k] && typeof state[k]==='object' && !Array.isArray(state[k]))) throw Error();
         if(confirm('Replace the progress of “'+activeChar().name+'” with the selected backup?')){
-          if (!pull()) return; save(); autoBackup('before a restore'); localStorage.setItem(KEY,JSON.stringify(state)); location.replace(location.pathname);
+          if (!pull()) return; save(); autoBackup('before a restore'); localStorage.setItem(KEY,JSON.stringify(state)); goFresh();
         }
       }catch { $('#notice').textContent='Could not restore this file. Choose a Tarnished Route backup.'; }
     };
     let armed = false; $('#reset').onclick = e => { if (!armed) { armed = true; e.target.textContent = 'Tap again to erase all progress'; return; }
-      if (!pull()) return; save(); autoBackup('before a new playthrough'); localStorage.setItem(KEY, JSON.stringify(freshSave())); location.replace(location.pathname); };
+      if (!pull()) return; save(); autoBackup('before a new playthrough'); localStorage.setItem(KEY, JSON.stringify(freshSave())); goFresh(); };
   }
 
 
@@ -1324,11 +1349,11 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
     else if (t === 'cat') { openCat = null; if (progBack) { progBack = false; openProgress(); } else renderCollection(); }
     else if (t === 'matopen') { matOpen = null; renderMaterials(); } else if (t === 'mat') { matCat = null; renderMaterials(); }
     else if (t === 'quest') { openQuest = null; renderQuests(); } };
-  let hDepth = history.state && history.state.tr || 0, hSkip = 0, hT1 = 0, hT2 = 0, hGuard = 0;
-  const hSync = () => { if (hSkip) return; const want = layersNow().length;
+  let hDepth = history.state && history.state.tr || 0, hSkip = 0, hT1 = 0, hT2 = 0, hGuard = 0, leaving = false;
+  const hSync = () => { if (hSkip || leaving) return; const want = layersNow().length;
     if (want > hDepth) while (hDepth < want) history.pushState({ tr: ++hDepth }, '');
     else if (want < hDepth) { const n = hDepth - want; hDepth = want; hSkip = 1; clearTimeout(hGuard); hGuard = setTimeout(() => { hSkip = 0; hSync(); }, 600); history.go(-n); } };
-  addEventListener('popstate', e => { const d = e.state && e.state.tr || 0;
+  addEventListener('popstate', e => { if (leaving) return; const d = e.state && e.state.tr || 0;
     if (hSkip) { hSkip = 0; clearTimeout(hGuard); hDepth = d; return hSync(); }   /* our own step back after a layer was closed by its button */
     hDepth = d; for (let n = 0; n < 12 && layersNow().length > d; n++) closeTop(); hSync(); });
   const hLater = () => { clearTimeout(hT1); clearTimeout(hT2); hT1 = setTimeout(hSync, 0); hT2 = setTimeout(hSync, 350); };

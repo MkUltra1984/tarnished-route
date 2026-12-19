@@ -22,11 +22,12 @@ const STOP = /^(search|popular wikis|follow us|.* videos?|video walkthrough|.* t
 // Not walkthrough prose: a legacy dungeon's infobox (name, region, recommended levels, bosses) and the table of
 // contents under "Main Quest Guide - ... Points of Interest". Their words are left out; their links still count, and a
 // section that holds nothing else is kept (empty), so section numbers stay what tools/walk-images.mjs counts.
-root.find('aside.portable-infobox, .er-legacy-dungeon-infobox').find('p, li').attr('data-skip', '1');
+root.find('aside.portable-infobox, .er-legacy-dungeon-infobox').find('p, li').attr('data-skip', 'box');
 root.find('p').each((_, p) => { if (/Main Quest Guide\s*-.*Points of Interest\s*$/i.test($(p).text().replace(/\s+/g, ' ').trim())) { $(p).attr('data-skip', '1'); $(p).next('ul').find('li').attr('data-skip', '1'); } });
 const sections = [];
 let cur = null;
-const flush = () => { if (cur && (cur.text.length || cur.links.length || cur.skipped)) { delete cur.skipped; sections.push(cur); } cur = null; };
+// intro: the section opens a legacy dungeon or an area (it held an infobox or a table of contents)
+const flush = () => { if (cur && (cur.text.length || cur.links.length || cur.skipped)) { if (cur.skipped) cur.intro = true; delete cur.skipped; sections.push(cur); } cur = null; };
 root.find('h2, h3, p, li').each((_, el) => {
   const $el = $(el), name = el.tagName.toLowerCase();
   if (name === 'h2' || name === 'h3') {
@@ -40,7 +41,8 @@ root.find('h2, h3, p, li').each((_, el) => {
   if (name === 'p' && $el.parents('li').length) return;
   if (name === 'li' && $el.find('li').length) return;
   const t = $el.text().replace(/\s+/g, ' ').trim();
-  if (t.length > 2) { if ($el.attr('data-skip')) cur.skipped = true; else cur.text.push(t); }
+  if ($el.attr('data-skip') === '1') { cur.skipped = true; $el.find('a.wiki_link, a[href^="/"]').each((__, a) => { const t = $(a).text().replace(/\s+/g, ' ').trim(); if (t && !(cur.toc ??= []).includes(t)) cur.toc.push(t); }); return; }   // neither its words nor its links: a table of contents is not where its things are
+  if ($el.attr('data-skip')) cur.skipped = true; else if (t.length > 2) cur.text.push(t);   // an infobox: its links (the dungeon's bosses) still count
   $el.find('a.wiki_link, a[href^="/"]').each((__, a) => {
     const text = $(a).text().replace(/\s+/g, ' ').trim(), href = $(a).attr('href') || '';
     if (!text || /^(file|#)/i.test(href)) return;

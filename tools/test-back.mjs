@@ -93,6 +93,15 @@ for (const [name, w, h] of [['phone', 412, 915], ['desktop', 1366, 850]]) {
   ok(!(await dialogOpen()) && await depth() === 0 && inApp(), `${name}: a reload with Jump to open comes back clean (depth ${await depth()})`);
   await back(); await wait(300); ok(!inApp(), `${name}: and Back then leaves, with nothing left over`);
 
+  // ---- switching character with the legend and the full-screen map open leaves no entry behind ----
+  await start(); await tab('settings'); await page.locator('#cadd').click(); await wait(150); await page.locator('#nname').fill('Other');
+  await Promise.all([page.waitForEvent('load'), page.locator('#ncreate').click()]); await wait(500);
+  await start();
+  await page.locator('#legendb').click(); await wait(400); await page.locator('.tab[data-t="settings"]').dispatchEvent('click'); await wait(400); const dS = await depth();   /* the open legend may lie over the row: the tap is sent to the button itself */
+  await Promise.all([page.waitForEvent('load'), page.locator('#chars [data-switch]').first().dispatchEvent('click')]); await wait(900);
+  ok(dS >= 1 && await depth() === 0, `${name}: a switch with the legend open (depth ${dS}) starts the other character at the app's first entry`);   /* history.length also counts the entry ahead, so it is not compared */
+  await back(); ok(!inApp(), `${name}: one Back after that switch leaves the app`);
+
   ok(errors.length === 0, `${name}: no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   await ctx.close();
 }

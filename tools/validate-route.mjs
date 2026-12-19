@@ -144,6 +144,14 @@ const first = route.filter(s => s.journey !== 2);
     const ab = px(a.x, a.y, b.x, b.y), bc = px(b.x, b.y, c.x, c.y), ac = px(a.x, a.y, c.x, c.y);
     if (ab > 250 && bc > 250 && ac < 100) pong.push([ab, `${label(k)}: ${Math.round(ab)} px away from "${a.title}", and the next step "${c.title}" is back within ${Math.round(ac)} px of it`]); }
   pong.sort((a, b) => b[0] - a[0]);
+  // a title that names a place on the map the stop is not at, although another named place is right there
+  { const flat = t => t.toLowerCase().replace(/[^a-z0-9]+/g, ''), LOCS = L.flatMap((a, i) => a[3] === 'Locations' && !/Duplication Coffin/.test(a[4]) && flat(base(a[4])).length > 7 ? [i] : []), rows = [];
+    route.forEach((s, k) => { if (s.journey || /^rm:|^after:|^local:|^arrival:/.test(s.id)) return; const mi = MK.maps.indexOf(s.map), t = flat(s.title);
+      const named = LOCS.filter(i => t.includes(flat(base(L[i][4])))); if (!named.length) return;
+      const d = i => L[i][0] === mi ? px(L[i][1], L[i][2], s.x, s.y) : Infinity; if (named.some(i => d(i) <= 2 * radius)) return;
+      const near = LOCS.filter(i => !named.includes(i) && d(i) <= radius).sort((a, b) => d(a) - d(b))[0]; if (near == null) return;
+      const far = Math.min(...named.map(d)); rows.push(`${label(k)}: the title names ${base(L[named[0]][4])} (${Number.isFinite(far) ? Math.round(far) + ' px away' : 'on another map'}); ${base(L[near][4])} is ${Math.round(d(near))} px away`); });
+    add('SOFT', 'title names a place the stop is not at', 'The title holds the name of a map location more than twice the stop radius away, and another named location lies within the radius.', rows); }
   add('SOFT', 'there and straight back', 'A step far from the one before, followed by a step back where the player just was.', pong.map(p => p[1]));
   { const ar = []; first.forEach((s, k) => { const c = chapter(s) + ' | ' + (s.area || s.title), r = ar.at(-1); if (r && r.c === c) r.to = k; else ar.push({ c, a: s.area || s.title, ch: chapter(s), from: k, to: k }); });
     for (let n = 2; n < ar.length; n++) { const A = ar[n - 2], B = ar[n - 1], C = ar[n]; if (A.c === C.c && B.ch === A.ch && B.to - B.from < 3 && route[A.from].area) {

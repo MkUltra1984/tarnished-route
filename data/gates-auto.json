@@ -1920,26 +1920,6 @@
   "source": "after defeating the boss, Miranda the Blighted Bloom"
  },
  {
-  "thing": "Medicine Peddler's Bell Bearing",
-  "cat": "Key Items",
-  "marker": 660,
-  "after": "Bell Bearing Hunter (Hermit Merchant's Shack)",
-  "afterMarker": 650,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by the Bell Bearing Hunter that invades the Hermit Merchant's Shack at night time"
- },
- {
-  "thing": "Twinbird Kite Shield",
-  "cat": "Shields",
-  "marker": 577,
-  "after": "Deathbird (Leyndell Capital Outskirts)",
-  "afterMarker": 587,
-  "certain": false,
-  "own": true,
-  "source": "dropped by nighttime spawn Deathbird near Leyndell's Hermit Merchant's Shack"
- },
- {
   "thing": "Dragon Greatclaw",
   "cat": "Weapons",
   "marker": 790,
@@ -1958,6 +1938,26 @@
   "certain": false,
   "own": true,
   "source": "drops from the Draconic Tree Sentinel guarding the path into the capital"
+ },
+ {
+  "thing": "Twinbird Kite Shield",
+  "cat": "Shields",
+  "marker": 577,
+  "after": "Deathbird (Leyndell Capital Outskirts)",
+  "afterMarker": 587,
+  "certain": false,
+  "own": true,
+  "source": "dropped by nighttime spawn Deathbird near Leyndell's Hermit Merchant's Shack"
+ },
+ {
+  "thing": "Medicine Peddler's Bell Bearing",
+  "cat": "Key Items",
+  "marker": 660,
+  "after": "Bell Bearing Hunter (Hermit Merchant's Shack)",
+  "afterMarker": 650,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by the Bell Bearing Hunter that invades the Hermit Merchant's Shack at night time"
  },
  {
   "thing": "Ordovis's Greatsword",
@@ -2190,26 +2190,6 @@
   "source": "After defeating Rykard, Lord of Blasphemy, speak with Tanith then go back to Rykard's body"
  },
  {
-  "thing": "Hoslow's Set",
-  "cat": "Armor",
-  "marker": 184,
-  "after": "Juno Hoslow, Knight of Blood",
-  "afterMarker": 182,
-  "certain": true,
-  "own": true,
-  "source": "Dropped by Juno Hoslow, Knight of Blood upon defeat"
- },
- {
-  "thing": "Hoslow's Petal Whip",
-  "cat": "Weapons",
-  "marker": 187,
-  "after": "Juno Hoslow, Knight of Blood",
-  "afterMarker": 182,
-  "certain": true,
-  "own": true,
-  "source": "Dropped by Juno Hoslow, Knight of Blood upon defeat"
- },
- {
   "thing": "Crimson Bubbletear",
   "cat": "Flask Upgrades",
   "marker": 183,
@@ -2230,16 +2210,6 @@
   "source": "Dropped by the Erdtree Avatar guarding this tree"
  },
  {
-  "thing": "Deathroot - Giants' Mountaintop Catacombs",
-  "cat": "Key Items",
-  "marker": 571,
-  "after": "Ulcerated Tree Spirit (Giants' Mountaintop Catacombs)",
-  "afterMarker": 536,
-  "certain": false,
-  "own": true,
-  "source": "after defeating the Ulcerated Tree Spirit Boss inside the Giants' Mountaintop Catacombs"
- },
- {
   "thing": "Glovewort Picker's Bell Bearing [2]",
   "cat": "Key Items",
   "marker": 556,
@@ -2248,6 +2218,16 @@
   "certain": false,
   "own": true,
   "source": "Dropped by the Ulcerated Tree Spirit Boss fought inside the Giants' Mountaintop Catacombs"
+ },
+ {
+  "thing": "Deathroot - Giants' Mountaintop Catacombs",
+  "cat": "Key Items",
+  "marker": 571,
+  "after": "Ulcerated Tree Spirit (Giants' Mountaintop Catacombs)",
+  "afterMarker": 536,
+  "certain": false,
+  "own": true,
+  "source": "after defeating the Ulcerated Tree Spirit Boss inside the Giants' Mountaintop Catacombs"
  },
  {
   "thing": "Helphen's Steeple",
@@ -2268,6 +2248,26 @@
   "certain": false,
   "own": true,
   "source": "Dropped by the Death Rite Bird boss upon defeat"
+ },
+ {
+  "thing": "Hoslow's Set",
+  "cat": "Armor",
+  "marker": 184,
+  "after": "Juno Hoslow, Knight of Blood",
+  "afterMarker": 182,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by Juno Hoslow, Knight of Blood upon defeat"
+ },
+ {
+  "thing": "Hoslow's Petal Whip",
+  "cat": "Weapons",
+  "marker": 187,
+  "after": "Juno Hoslow, Knight of Blood",
+  "afterMarker": 182,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by Juno Hoslow, Knight of Blood upon defeat"
  },
  {
   "thing": "Veteran's Prosthesis",
@@ -2510,46 +2510,6 @@
   "source": "Dropped by the Bell Bearing Hunter that spawns at this location at night time"
  },
  {
-  "thing": "Sacred Scorpion Charm",
-  "cat": "Talismans",
-  "marker": 2166,
-  "after": "Anastasia Tarnished-Eater (Consecrated Snowfield)",
-  "afterMarker": 195,
-  "certain": true,
-  "own": true,
-  "source": "Dropped by invader Anastasia, Tarnished-Eater when defeated"
- },
- {
-  "thing": "Furlcalling Finger Remedy - Smoldering Church",
-  "cat": "Key Items",
-  "marker": 2168,
-  "after": "Anastasia Tarnished-Eater (Consecrated Snowfield)",
-  "afterMarker": 195,
-  "certain": true,
-  "own": true,
-  "source": "Dropped by invader Anastasia, Tarnished-Eater when defeated"
- },
- {
-  "thing": "Butchering Knife",
-  "cat": "Weapons",
-  "marker": 397,
-  "after": "Anastasia Tarnished-Eater (Consecrated Snowfield)",
-  "afterMarker": 195,
-  "certain": true,
-  "own": true,
-  "source": "Dropped by Anastasia, Tarnished-Eater"
- },
- {
-  "thing": "Furlcalling Finger Remedy",
-  "cat": "Key Items",
-  "marker": 413,
-  "after": "Anastasia Tarnished-Eater (Consecrated Snowfield)",
-  "afterMarker": 195,
-  "certain": true,
-  "own": true,
-  "source": "Dropped by Anastasia, Tarnished-Eater"
- },
- {
   "thing": "Cleanrot Greaves",
   "cat": "Armor",
   "marker": 5613,
@@ -2618,6 +2578,46 @@
   "certain": false,
   "own": true,
   "source": "Dropped by the Putrid Avatar under the Minor Erdtree in Consecrated Snowfield"
+ },
+ {
+  "thing": "Sacred Scorpion Charm",
+  "cat": "Talismans",
+  "marker": 2166,
+  "after": "Anastasia Tarnished-Eater (Consecrated Snowfield)",
+  "afterMarker": 195,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by invader Anastasia, Tarnished-Eater when defeated"
+ },
+ {
+  "thing": "Furlcalling Finger Remedy - Smoldering Church",
+  "cat": "Key Items",
+  "marker": 2168,
+  "after": "Anastasia Tarnished-Eater (Consecrated Snowfield)",
+  "afterMarker": 195,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by invader Anastasia, Tarnished-Eater when defeated"
+ },
+ {
+  "thing": "Butchering Knife",
+  "cat": "Weapons",
+  "marker": 397,
+  "after": "Anastasia Tarnished-Eater (Consecrated Snowfield)",
+  "afterMarker": 195,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by Anastasia, Tarnished-Eater"
+ },
+ {
+  "thing": "Furlcalling Finger Remedy",
+  "cat": "Key Items",
+  "marker": 413,
+  "after": "Anastasia Tarnished-Eater (Consecrated Snowfield)",
+  "afterMarker": 195,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by Anastasia, Tarnished-Eater"
  },
  {
   "thing": "Golden Order Greatsword",
@@ -2938,6 +2938,16 @@
   "certain": false,
   "own": true,
   "source": "drops from the Furnace Golem located around Charo's Grave"
+ },
+ {
+  "thing": "Lamenter's Mask - Lamenter's Gaol",
+  "cat": "Key Items",
+  "marker": 4923,
+  "after": "Lamenter - Lamenter's Gaol",
+  "afterMarker": 4928,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by Lamenter at Lamenter's Gaol"
  },
  {
   "thing": "Moonrithyll's Knight Sword",
@@ -3690,16 +3700,6 @@
   "source": "Dropped by the Erdtree Avatar patrolling the ring walkway in the east"
  },
  {
-  "thing": "Flock's Canvas Talisman",
-  "cat": "Talismans",
-  "marker": 5634,
-  "after": "Millicent (NPC Invader)",
-  "afterMarker": 2552,
-  "certain": true,
-  "own": false,
-  "source": "Drops from Gowry after you kill him, only if he is crying about Millicent's death"
- },
- {
   "thing": "Golden Seed - Elphael, Brace of the Haligtree",
   "cat": "Flask Upgrades",
   "marker": 50,
@@ -3708,6 +3708,16 @@
   "certain": false,
   "own": true,
   "source": "Dropped by the Ulcerated Tree Spirit lurking beneath the second lake of rot, past a second set "
+ },
+ {
+  "thing": "Flock's Canvas Talisman",
+  "cat": "Talismans",
+  "marker": 5634,
+  "after": "Millicent (NPC Invader)",
+  "afterMarker": 2552,
+  "certain": true,
+  "own": false,
+  "source": "Drops from Gowry after you kill him, only if he is crying about Millicent's death"
  },
  {
   "thing": "Rotten Crystal Staff",
@@ -3820,16 +3830,6 @@
   "source": "Dropped by Dragonlord Placidusax upon defeat"
  },
  {
-  "thing": "Staff of the Avatar",
-  "cat": "Weapons",
-  "marker": 3642,
-  "after": "Erdtree Avatar (Mountaintops East)",
-  "afterMarker": 179,
-  "certain": false,
-  "own": true,
-  "source": "dropped by a Lesser Erdtree Avatar"
- },
- {
   "thing": "All-Knowing Set",
   "cat": "Armor",
   "marker": 3629,
@@ -3858,6 +3858,16 @@
   "certain": false,
   "own": true,
   "source": "Dropped by Godfrey, First Elden Lord "
+ },
+ {
+  "thing": "Staff of the Avatar",
+  "cat": "Weapons",
+  "marker": 3642,
+  "after": "Erdtree Avatar (Mountaintops East)",
+  "afterMarker": 179,
+  "certain": false,
+  "own": true,
+  "source": "dropped by a Lesser Erdtree Avatar"
  },
  {
   "thing": "Frenzied Flame Proscription",

@@ -29,6 +29,8 @@ for (const [name, w, h] of [['phone', 390, 844], ['tablet', 1180, 820]]) {
   // ---- settings: text size and black background ----
   const dirSize = () => page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.dir')).fontSize));
   const normal = await dirSize();
+  const sizes = () => page.evaluate(() => Object.fromEntries(['#pane h1', '.tab span', '.done', '#later', '.steprow, .stepno, #pane .head small', '.chk .cn', '#layer'].map(s => { const e = document.querySelector(s); return [s, e ? parseFloat(getComputedStyle(e).fontSize) : 0]; })));
+  await tab('route'); await page.waitForTimeout(200); const sz0 = await sizes();
   await tab('settings'); await page.locator('#ts .btn[data-v="l"]').click(); await page.locator('#ol .btn[data-v="1"]').click(); await page.waitForTimeout(150);
   ok(await page.evaluate(() => document.documentElement.dataset.text === 'l' && document.documentElement.classList.contains('oled')), `${name}: large text and the black background switch on`);
   ok(await page.evaluate(() => getComputedStyle(document.querySelector('#pane')).backgroundColor) === 'rgb(0, 0, 0)', `${name}: the pane is black`);
@@ -36,6 +38,11 @@ for (const [name, w, h] of [['phone', 390, 844], ['tablet', 1180, 820]]) {
   await page.reload({ waitUntil: 'networkidle' }); await tab('route'); await page.waitForTimeout(300);
   const large = await dirSize(); ok(large > normal, `${name}: reading text is larger after reload (${normal}px -> ${large}px)`);
   for (const sel of ['.done', '#later', '#tabs']) ok(await inside(sel), `${name}: ${sel} fully visible with large text`);
+  { const sz1 = await sizes(), kept = Object.keys(sz0).filter(k => sz0[k] && !(sz1[k] > sz0[k] * 1.1));
+    ok(Object.values(sz0).filter(Boolean).length >= 5 && !kept.length, `${name}: large text enlarges titles, tabs, buttons and list rows too, not only the reading text${kept.length ? ' — unchanged: ' + kept.join(', ') : ''}`);
+    ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${name}: no sideways scrolling with large text`);
+    for (const t of ['bosses', 'collection', 'quests', 'materials', 'settings']) { await tab(t); await page.waitForTimeout(150); const bad = await page.evaluate(() => { const vw = innerWidth; return document.documentElement.scrollWidth > vw + 1 || [...document.querySelectorAll('.tab')].some(e => { const s = e.querySelector('span'); return s.scrollWidth > e.clientWidth + 1; }); }); ok(!bad, `${name}: ${t} with large text fits the width, tab names not cut`); }
+    await shot('large-settings'); await tab('route'); await page.waitForTimeout(200); }
   await shot('large-oled');
   await tab('settings'); await page.locator('#ts .btn[data-v="s"]').click(); await tab('route'); await page.waitForTimeout(200);
   ok(await dirSize() < normal, `${name}: small text is smaller (${await dirSize()}px)`);

@@ -51,7 +51,20 @@ const med = a => { const v = [...a].sort((p, q) => p - q); return v[v.length >> 
 
 // ---- markers ----
 const all = new Map(), byName = new Map();
-for (const m of MAPS) for (const k of JSON.parse(fs.readFileSync(`data/map-${m}.json`, 'utf8')).markers) {
+// The wiki's map files a few things under a material layer although it draws them with the symbol of a weapon, a key item
+// or an ash of war (Dueling Shield: thrusting-shield symbol, "Upgrade Materials" layer). Such a marker takes the category
+// its symbol has everywhere else, unless another marker of the same name is a material by its own symbol too.
+const RECAT = [];
+{ const sym = k => (k.icon || '').replace(/^.*Elden-Ring-|\.png.*$/g, ''), plain = t => clean(t).replace(/\s+-\s+.*$/, '').replace(/\s+x?\d+x?$/i, '').trim().toLowerCase();
+  const files = MAPS.map(m => [m, JSON.parse(fs.readFileSync(`data/map-${m}.json`, 'utf8')).markers]), count = {};
+  for (const [, ms] of files) for (const k of ms) if (CAT[k.cat] && sym(k)) (count[sym(k)] ??= {})[k.cat] = ((count[sym(k)] || {})[k.cat] || 0) + 1;
+  const usual = k => { const e = Object.entries(count[sym(k)] || {}).sort((a, b) => b[1] - a[1])[0]; return e ? e[0] : k.cat; };
+  const material = k => CAT[usual(k)] && CAT[usual(k)][2] === 'x', everyone = files.flatMap(([, ms]) => ms.filter(k => CAT[k.cat]));
+  for (const [m, ms] of files) for (const k of ms) { if (!CAT[k.cat] || CAT[k.cat][2] !== 'x' || !sym(k)) continue; const u = usual(k); if (u === k.cat || CAT[u][2] === 'x') continue;
+    if (everyone.some(o => o !== k && plain(o.title) === plain(k.title) && CAT[o.cat][2] === 'x' && material(o))) continue;
+    RECAT.push(`${clean(k.title)} (${m}): "${k.cat}" layer, ${sym(k)} symbol -> ${u}`); k.cat = u; }
+  var MAPFILES = new Map(files); }
+for (const m of MAPS) for (const k of MAPFILES.get(m)) {
   const c = CAT[k.cat]; if (!c) continue;
   const mk = { key: `${m}:${k.id}`, map: m, x: k.x, y: k.y, cat: k.cat, f: c[0], kind: c[2], title: clean(k.title), desc: clean(k.desc) };
   all.set(mk.key, mk);
@@ -209,7 +222,7 @@ for (const [game, file] of [['base', 'walkthrough-base.json'], ['dlc', 'walkthro
       }
       if (before && before.src === 'walk' && before.game === game && before.title === niceTitle && before.map === map) {
         before.text.push(...(pending ? pending.text : []), ...paras); if (pending) before.imgs.push(...pending.imgs); pending = null; before.m.push(...mine.filter(k => !before.m.includes(k))); before.imgs.push(...takeImgs(game, s.title)); log.push(`joined with the section before it (same title): ${title}`);
-      } else { steps.push({ listed: primary && ppin ? new Set(primary.links.map(norm)) : null, own: primary && ppin ? { p: primary, pin: ppin } : null, header: !!h || /walkthrough$/i.test(title), game, region, title: niceTitle, map, text: pending ? [...pending.text, '## ' + niceTitle, ...paras] : paras, miss: null, m: mine, pin, imgs: [...(pending ? pending.imgs : []), ...takeImgs(game, s.title)], place, src: 'walk' }); pending = null; }
+      } else { steps.push({ listed: primary && ppin ? new Set(primary.links.map(norm)) : null, own: primary && ppin ? { p: primary, pin: ppin } : null, header: !!h || /walkthrough$/i.test(title), game, region, title: niceTitle, map, text: pending ? [...pending.text, '## ' + niceTitle, ...paras] : paras, miss: null, m: mine, pin, imgs: [...(pending ? pending.imgs : []), ...takeImgs(game, s.title)], place, src: 'walk', intro: !!s.intro, toc: s.toc || null }); pending = null; }
     } else if ((paras.length || h) && (pending || h)) {
       // the introduction of a new area belongs to the first step in that area, not to the last step of the area before
       // (an area's heading opens this even when all it held was the table of contents tools/parse-walkthrough.mjs leaves out)
@@ -498,7 +511,7 @@ const outSteps = steps.map(st => {
   const P = st.m.map(k => all.get(k)), place = all.get(st.pin);
   let id = `${st.game}:${st.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)}:${st.pin}`; while (ids.has(id)) id += '+'; ids.add(id);   // stable across rebuilds, so saved progress survives
   return { id, game: st.game, region: st.region, title: st.title, map: st.map, x: +place.x.toFixed(5), y: +place.y.toFixed(5), text: st.text, miss: null, boss: P.some(p => p.cat === 'Bosses'),
-    m: st.m.map(k => idx.get(k)), n: (st.n || []).map(k => idx.get(k)), imgs: st.imgs, place: st.place };
+    m: st.m.map(k => idx.get(k)), n: (st.n || []).map(k => idx.get(k)), imgs: st.imgs, place: st.place, ...(st.intro ? { intro: true } : {}), ...(st.toc ? { toc: st.toc } : {}) };
 });
 fs.mkdirSync('app/data', { recursive: true });
 fs.writeFileSync('app/data/route.json', JSON.stringify(outSteps));
@@ -508,6 +521,7 @@ fs.writeFileSync('app/data/markers.json', JSON.stringify({ cats: Object.fromEntr
 const R = [], kb = f => (fs.statSync(f).size / 1024).toFixed(0) + ' KB';
 const bySrc = k => steps.filter(s => s.src === k).length;
 R.push(`${steps.length} steps: ${bySrc('walk')} from walkthrough sections, ${bySrc('place')} places with their own page, ${bySrc('map')} places the walkthrough never mentions`);
+R.push(`${RECAT.length} markers take the category of their symbol, not of the map layer they are filed under: ${RECAT.join('; ')}`);
 R.push(`${all.size} markers: ${claimed.size} named by a step, ${attached} attached to the nearest step, ${orphan} without a step`);
 const locs = [...all.values()].filter(m => m.cat === 'Locations'), pinned = new Set(steps.map(s => s.pin));
 R.push(`map locations: ${locs.length}; ${locs.filter(m => pinned.has(m.key)).length} have their own step, ${locs.filter(m => claimed.has(m.key) && !pinned.has(m.key)).length} are named inside another step, ${locs.filter(m => !claimed.has(m.key)).length} only attached to the nearest step`);

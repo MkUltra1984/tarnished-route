@@ -1,4 +1,4 @@
-Materials: 2052 places, Upgrade Materials 40, Consumables 147, Crafting Materials 92
+Materials: 2048 places, Upgrade Materials 39, Consumables 144, Crafting Materials 92
 
 Spelling:
   Hefty Beast Bones -> Hefty Beast Bone

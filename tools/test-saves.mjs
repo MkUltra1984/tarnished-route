@@ -111,6 +111,15 @@ for (const [name, w, h] of [['phone', 412, 915], ['desktop', 1366, 850]]) {
     const same = good(60); delete same.profile; await set({ [KEY]: JSON.stringify(same) }); await open();
     ok(await page.locator('#notices .notice').count() === 0, `${name}: a save that needed no refitting gets no notice`); }
 
+  // ---- text size and background move from the save to the device, once ----
+  { const old = good(20); old.text = 'l'; old.oled = true; await set({ [KEY]: JSON.stringify(old) }); await open();
+    const lk = JSON.parse(await ls('tarnished-route-look') || 'null');
+    ok(lk && lk.text === 'l' && lk.oled === true && await page.evaluate(() => document.documentElement.dataset.text + (document.documentElement.classList.contains('oled') ? '+oled' : '')) === 'l+oled', `${name}: a save that carried large text and the black background hands them to the device`);
+    await tab('settings'); await page.locator('#al .btn[data-v="1"]').click(); await page.locator('#al .btn[data-v="0"]').click(); await page.waitForTimeout(150);
+    const s2 = JSON.parse(await ls(KEY)); ok(!('text' in s2) && !('oled' in s2) && Object.keys(s2.st).length === 20, `${name}: the save is written back without them, its steps intact`);
+    await page.evaluate(() => localStorage.setItem('tarnished-route-look', 'not json')); await open();
+    ok(await alive() && await page.evaluate(() => document.documentElement.dataset.text + (document.documentElement.classList.contains('oled') ? '+oled' : '')) === 'm', `${name}: an unreadable look setting falls back to normal text, the app opens`); }
+
   ok(errors.length === 0, `${name}: no page errors${errors.length ? ': ' + [...new Set(errors)].slice(0, 4).join(' | ') : ''}`);
   await ctx.close();
 }

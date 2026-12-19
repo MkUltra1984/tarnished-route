@@ -571,3 +571,22 @@ here was fixed, the rest is under "Open".
   areas are black. Large text only enlarges reading text. Text size/OLED/spoilers are per character. First load
   about 7.4 MB uncompressed. Dueling Shield marker 3804 is in no Collection list. Linked boss drops untick together
   (app.js syncDrops/toggle), left as is.
+
+## UPDATE 30 - open items closed, released (2026-12-19)
+
+- Route data: table-of-contents and infobox elements no longer contribute links when placing things; an intro stop
+  keeps only what its own paragraphs name (Margit on "Boss: Margit", Godfrey's shade at Upper Leyndell, Placidusax
+  before Maliketh). "How to get to Volcano Manor" exists once, before the manor. Sheet-filled stops are titled by
+  place and thing; repeated titles 120 -> 81. Five markers take the category of their item page (Dueling Shield ->
+  Weapons, Lost Ashes of War at Ruins of Unte, a Furlcalling Finger Remedy, Lamenter's Mask, Rock Heart).
+  data/marker-names.json (written by build-journey) keeps tick names stable when sheet markers move: commit it.
+  Route is 1,404 steps. Three things are listed "Nearby" rather than "Here" (Mending Rune of Perfect Order, an Elden
+  Throne grace, a Domain of Dragons painting solution); still tickable.
+- App: text size scales every font through --ts (0.875 / 1 / 1.1875). Text size and background are device-wide under
+  localStorage tarnished-route-look {text, oled}; saves no longer hold text/oled. Spoilers stay per character.
+  Offline: failed tiles are a muted square with "Map not saved for offline here", failed pictures a plain box.
+- sw.js: cache tarnished-shell-v11.
+- Checked on the final tree: npm test (22 hard checks at 0), 17 browser suites, sweep of all 1,404 steps
+  (0 mismatches, 0 page errors), old saves 300/700.
+- Open: 11 soft title findings; stops 721/722 keep headings not about their grace; Stormveil Main Gate grace comes
+  late in its chapter; new objectives have no card picture; first load about 7.4 MB before compression.

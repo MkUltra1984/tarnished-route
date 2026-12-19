@@ -19,7 +19,6 @@ Clear out the Coastal Cave -> Limgrave - Church of Elleh: Boc the Seamster (Seco
 Clearing Belurat Gaol -> Miquella's Followers at the Three-Path Cross: Incursion Painting Solution
 Clearing Belurat Gaol -> Miquella's Followers at the Three-Path Cross: Serpent Crest Shield
 Consecrated Snowfield Catacombs -> Continuing through the Mountaintop of Giants: Lost Ashes of War - 1x Mountaintops of the Giants
-Consecrated Snowfield Catacombs -> Hidden Path to the Haligtree: Golden Seed (Consecrated Snowfield)
 Crumbling Beast Grave -> Dragon Temple: Beastman's Jar-Shield
 Deathtouched Catacombs -> Summonwater Village: Triumphant Delight (Gesture)
 Deathtouched Catacombs -> Warmaster's Shack: Ash of War: Golden Vow
@@ -93,6 +92,7 @@ Royal Grave Evergaol -> Exploring Altus Plateau: Juvenile Scholar Cap
 Royal Grave Evergaol -> Exploring Altus Plateau: Juvenile Scholar Robe
 Royal Grave Evergaol -> Exploring Altus Plateau: Larval Tear (B)
 Royal Grave Evergaol -> Perfumer's Ruins: Albinauric Ashes
+Ruin-Strewn Precipice -> Exploring Altus Plateau: Ash of War: Barbaric Roar
 Sainted Hero's Grave -> Other Points of Interest in Altus Plateau: Ancient Dragon Apostle's Cookbook [2]
 Sealed Tunnel -> Minor Erdtree Church: Giant-Crusher
 Sealed Tunnel -> Minor Erdtree Church: Golden Seed - Capital Outskirts (Ulcerated Tree Spirit Drop)
@@ -105,6 +105,7 @@ Southern Nameless Mausoleum -> Cerulean Coast/Southern Shore: Grave Keeper's Coo
 Southern Nameless Mausoleum -> Cerulean Coast/Southern Shore: Lost Ashes of War
 Spiritcaller Cave -> Heretical Rise: Ash of War: Seppuku
 Spiritcaller Cave -> Heretical Rise: White Reed Set
+The Old Altus Tunnel -> Mirage Rise: Furlcalling Finger Remedy
 The Toxic Depths -> Clearing the Ruined Forge Lava Intake: Firespark Perfume Bottle
 The Toxic Depths -> Ellac Greatbridge: Horned Bairn
 Tombsward Catacombs -> Ailing Village: Erdtree Avatar
@@ -112,3 +113,5 @@ Tombsward Catacombs -> Demi-Human Forest Ruins: Crimsonburst Crystal Tear
 Tombsward Catacombs -> Demi-Human Forest Ruins: Eclipse Crest Heater Shield
 Tombsward Catacombs -> Demi-Human Forest Ruins: Opaline Bubbletear
 Tombsward Cave -> Fourth Church of Marika: Lordsworn's Straight Sword (B)
+Yelough Anix Tunnel -> Yelough Anix Ruins: Anastasia Tarnished-Eater (Consecrated Snowfield)
+Yelough Anix Tunnel -> Yelough Anix Ruins: Ash of War: White Shadow's Lure

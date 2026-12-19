@@ -67,6 +67,34 @@ for (const [name, w, h] of [['phone', 412, 915], ['desktop', 1366, 850]]) {
     ok(order.indexOf(ln) < order.length - 1 && inView, `${name}: "${ln}" moved up from the last place at its first tick (now ${order.indexOf(ln) + 1} of ${order.length}) and is still in view`); await shot('quests-order'); }
   ok(errors.length === 0, `${name}: no page errors${errors.length ? ': ' + [...new Set(errors)].slice(0, 4).join(' | ') : ''}`);
   await ctx.close();
+
+  // ---- offline at a place never opened before: map parts and pictures are not on the device ----
+  { const off = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, hasTouch: name === 'phone' });
+    await off.addInitScript(() => Object.defineProperty(Navigator.prototype, 'onLine', { get: () => false }));
+    const p = await off.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+    const gone = r => r.abort(); await p.route(/\/(tiles\/[^/]+\/\d+\/|walk\/|cards\/)/, gone);
+    const pic = R.findIndex((s, k) => k > 150 && s.imgs && s.imgs.length);
+    await p.goto(base + '?step=' + pic, { waitUntil: 'networkidle' }); await p.waitForTimeout(900);
+    const broken = () => p.evaluate(() => [...document.images].filter(i => i.offsetParent && i.complete && !i.naturalWidth).map(i => i.className + ' ' + i.getAttribute('src').slice(0, 40)));
+    ok(await p.locator('#mapoff').isVisible() && /not saved for offline/i.test(await p.locator('#mapoff').innerText()), `${name}: offline, the map says this part is not saved`);
+    ok(await p.evaluate(() => [...document.querySelectorAll('.leaflet-tile')].length > 0 && [...document.querySelectorAll('.leaflet-tile')].every(t => t.src.startsWith('data:image/svg'))), `${name}: missing map parts are drawn as plain squares`);
+    ok(await p.locator('#pane img.shot.nopic').count() > 0 && /not saved for offline/i.test(await p.locator('#pane img.shot.nopic').first().getAttribute('alt')), `${name}: the step picture is a plain box that says it is not saved`);
+    let b = await broken(); ok(!b.length, `${name}: no broken-picture icon on the step${b.length ? ' — ' + b.slice(0, 3).join(' | ') : ''}`);
+    await p.screenshot({ path: path.join(dir, `polish-${name}-offline-step.png`) });
+    await p.locator('.tab[data-t="bosses"]').click(); await p.waitForTimeout(600); b = await broken(); ok(!b.length, `${name}: no broken-picture icon in the Bosses list${b.length ? ' — ' + b.slice(0, 3).join(' | ') : ''}`);
+    await p.locator('#pane .row').first().click(); await p.waitForTimeout(700); b = await broken(); ok(!b.length, `${name}: none in a boss card either${b.length ? ' — ' + b.slice(0, 3).join(' | ') : ''}`);
+    await p.screenshot({ path: path.join(dir, `polish-${name}-offline-card.png`) }); await p.keyboard.press('Escape');
+    await p.unroute(/\/(tiles\/[^/]+\/\d+\/|walk\/|cards\/)/, gone); await p.locator('.tab[data-t="route"]').click(); await p.waitForTimeout(300);
+    await p.locator('#zout').click(); await p.waitForTimeout(1800);
+    ok(await p.locator('#mapoff').isHidden(), `${name}: once the map loads again the note goes away`);
+    ok(errs.length === 0, `${name}: no page errors offline${errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''}`); await off.close(); }
+
+  // ---- the largest text, phone held sideways ----
+  if (name === 'phone') { const big = await browser.newContext({ viewport: { width: 915, height: 412 }, deviceScaleFactor: 2, hasTouch: true });
+    await big.addInitScript(() => localStorage.setItem('tarnished-route-look', JSON.stringify({ text: 'l', oled: false })));
+    const p = await big.newPage(); await p.goto(base + '?step=' + longStep, { waitUntil: 'networkidle' }); await p.waitForTimeout(600);
+    const fit = await p.evaluate(() => { const r = document.querySelector('.done').getBoundingClientRect(), t = document.querySelector('#tabs').getBoundingClientRect(); return document.documentElement.scrollWidth <= innerWidth + 1 && r.top >= 0 && r.bottom <= innerHeight && t.bottom <= innerHeight + 1 && r.bottom <= t.top + 1; });
+    ok(fit, `sideways with large text: no sideways scrolling, Done and the tabs on screen`); await p.screenshot({ path: path.join(dir, 'polish-sideways-large.png') }); await big.close(); }
 }
 await browser.close();
 console.log(fails ? `\n${fails} FAILED` : '\nALL PASSED'); process.exit(fails ? 1 : 0);
