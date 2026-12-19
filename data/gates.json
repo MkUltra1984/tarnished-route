@@ -316,5 +316,144 @@
    "sure": true,
    "source": "app/data/cards.json [Lord's Divine Fortification, where]: \"After defeating Malenia, Blade of Miquella, talk to Gideon Ofnir about the Haligtree roots.\""
   }
+ ],
+ "aboutAreas": "'areas': places the route cannot enter before something else is done. A stop is inside an area when it is on the area's 'map', when the place its title starts with or the place one of its own objectives is named after ('X - Place', 'X (Place)') matches 'names', or when it is in one of the area's 'chapters' and the opener is not part of those chapters (a chapter that holds its own opener also holds the way up to it). No such stop may come before the stop that holds the opener: 'after' is a list of alternatives, each a list of marker titles that must all be held. tools/build-journey.mjs keeps the rule (a stop of the area's own chapter goes behind the opener); tools/validate-route.mjs fails on every stop that breaks it. Every row carries the saved text it was read from.",
+ "areas": [
+  {
+   "area": "Stormveil Castle",
+   "chapters": "^Stormveil Castle",
+   "names": "^Stormveil Castle",
+   "after": [
+    [
+     {
+      "title": "Margit, the Fell Omen",
+      "cat": "Bosses"
+     }
+    ]
+   ],
+   "source": "raw/walkthrough.html: \"Margit the Fell Omen who is guarding the main gate of Stormveil Castle\"; raw/places/stormveil-castle.html: \"You've beaten Margit the Fell Omen and have arrived at the main gate of the Stormveil Castle\""
+  },
+  {
+   "area": "Raya Lucaria Academy",
+   "chapters": "^Academy of Raya Lucaria",
+   "names": "^(Raya Lucaria Academy|Academy of Raya Lucaria)",
+   "after": [
+    [
+     {
+      "title": "Academy Glintstone Key (A)"
+     }
+    ]
+   ],
+   "source": "data/walkthrough-base.json [Find the Academy Glintstone Key]: \"The only way in is by passing through the South Raya Lucaria Gate which is actually blocked by a barrier and can only be entered if the person is holding the Academy Glintstone Key.\""
+  },
+  {
+   "area": "Altus Plateau",
+   "chapters": "^(West Altus|Central Altus|East Altus|The Shaded Castle|Mt\\. Gelmir|Capital Outskirts)",
+   "names": "^(Altus Plateau|Capital Outskirts|Sealed Tunnel)",
+   "after": [
+    [
+     {
+      "title": "Magma Wyrm Makar",
+      "cat": "Bosses"
+     }
+    ],
+    [
+     {
+      "title": "Dectus Medallion (Left)"
+     },
+     {
+      "title": "Dectus Medallion (Right)"
+     }
+    ]
+   ],
+   "source": "raw/places/altus-plateau.html: \"(Requires the collection of both halves of the Dectus Medallion, which can be done at an early stage in the game).\" / \"Going through the Ruin-Strewn Precipice (after making your way through the Ravine-veiled Village, the Miner's Caves and Ruin-Strewn Precipice and defeating Magma Wyrm Makar).\"; raw/places/sealed-tunnel.html: \"The Sealed Tunnel is found in Capital Outskirts.\" (Volcano Manor is left out: raw/places/leyndell-royal-capital.html names a third way, \"to be abducted by the Abductor Virgin at the bottom of Raya Lucaria Academy\")"
+  },
+  {
+   "area": "Leyndell, Royal Capital",
+   "chapters": "^(Leyndell, Royal Capital|Subterranean Shunning-Grounds)",
+   "names": "^(Leyndell, Royal Capital|Leyndell Royal Capital|Subterranean Shunning-Grounds|Leyndell Catacombs)",
+   "after": [
+    [
+     {
+      "title": "Draconic Tree Sentinel (Capital Outskirts)",
+      "cat": "Bosses"
+     }
+    ]
+   ],
+   "source": "marker line of Draconic Tree Sentinel (Capital Outskirts): \"Field Boss. Defeating it is required to enter Leyndell, Royal Capital. Found right outside the capital's entrance.\"; raw/places/altus-plateau.html: \"The gate at the end of this bridge is blocked by a Boss Fog Gate that cannot be passed until the Draconic Tree Sentinel on the other side has been vanquished\""
+  },
+  {
+   "area": "Mountaintops of the Giants",
+   "chapters": "^(Forbidden Lands|West Mountaintops|Castle Sol|East Mountaintops)",
+   "names": "^(Mountaintops of the Giants|Castle Sol)",
+   "after": [
+    [
+     {
+      "title": "Rold Medallion",
+      "cat": "Key Items"
+     }
+    ]
+   ],
+   "source": "raw/places/grand-lift-of-rold.html: \"Head to the lift and use the Rold Medallion given by Melina after defeating Morgott the Omen King.\" / \"You won't be able to activate it without the Rold Medallion\"; raw/places/castle-sol.html: \"The Castle Sol is found in Mountaintops of the Giants in the northeast.\""
+  },
+  {
+   "area": "Consecrated Snowfield and the Haligtree",
+   "chapters": "^(Consecrated Snowfield|Miquella's Haligtree|Elphael)",
+   "names": "^(Consecrated Snowfield|Miquella's Haligtree|Elphael)",
+   "after": [
+    [
+     {
+      "title": "Haligtree Secret Medallion (Left)"
+     },
+     {
+      "title": "Haligtree Secret Medallion (Right)"
+     }
+    ]
+   ],
+   "source": "markers.json description of the location Hidden Path to the Haligtree: \"Can only be accessed by those who have found both pieces of the Haligtree Secret Medallion\"; raw/places/miquella-s-haligtree.html: \"Miquella's Haligtree is accessed by completing the evergaol candle puzzle located at the Ordina Liturgical Town to be able to go through the Waygate that leads to the Haligtree.\""
+  },
+  {
+   "area": "Crumbling Farum Azula",
+   "chapters": "^Crumbling Farum Azula",
+   "names": "^Crumbling Farum Azula",
+   "after": [
+    [
+     {
+      "title": "Forge of the Giants",
+      "cat": "Sites of Grace"
+     }
+    ]
+   ],
+   "source": "raw/places/crumbling-farum-azula.html: \"Interact with Melina at the Forge of the Giants Site of Grace to teleport to Crumbling Farum Azula.\""
+  },
+  {
+   "area": "Leyndell, Ashen Capital",
+   "map": "ashen",
+   "chapters": "^Leyndell, Ashen Capital",
+   "names": "^(Leyndell, Ashen Capital|Leyndell, Capital of Ash)",
+   "after": [
+    [
+     {
+      "title": "Beast Clergyman / Maliketh, The Black Blade",
+      "cat": "Bosses"
+     }
+    ]
+   ],
+   "source": "raw/places/leyndell-ashen-capital.html: \"To get to the Ashen Capital, defeat Maliketh, the Black Blade at Crumbling Farum Azula, and after a cutscene plays, you'll get teleported right to the Leyndell, Capital of Ash Site of Grace.\""
+  },
+  {
+   "area": "Jagged Peak",
+   "chapters": "^Jagged Peak",
+   "names": "^(Jagged Peak|Grand Altar of Dragon Communion)",
+   "after": [
+    [
+     {
+      "title": "Dragon's Pit Terminus",
+      "cat": "Sites of Grace"
+     }
+    ]
+   ],
+   "source": "raw/places/dragon-s-pit.html: \"proceed through this door to reach the Dragon's Pit Terminus Site of Grace, which is also the path leading to the Jagged Peak Region where all the dragons reside.\"; raw/places/grand-altar-of-dragon-communion.html: \"You can reach this location by heading east then south from the Dragon's Pit Terminus Site of Grace.\""
+  }
  ]
 }

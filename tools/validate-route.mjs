@@ -134,13 +134,22 @@ const add = (level, name, why, rows) => { const open = [], ok = [];
 
 // ---------------------------------------------------------------- 2. flow
 const first = route.filter(s => s.journey !== 2);
-{ const jumps = [], mapJump = [];
-  first.forEach((s, k) => { const p = first[k - 1]; if (!p) return;
-    if (s.map !== p.map) { if (!s.travel) mapJump.push(`${label(k)}: comes from "${p.title}" on the ${p.map} map, no grace to travel to is named`); return; }
-    const d = px(s.x, s.y, p.x, p.y); if (d > 320 && !s.travel) jumps.push([d, `${label(k)}: ${Math.round(d)} px from the step before ("${p.title}"), no grace to travel to is named`]); });
+{ const jumps = [], mapJump = [], arrivals = [], unlit = [];
+  // "Nearest grace" (the step's travel line) is a grace the player can stand at: one listed at an earlier step. A far
+  // step without a line is a first arrival when no grace lit before lies within 410 px of it; where lit graces do lie
+  // within 410 px and none is named, tools/build-journey.mjs judged each of them across a level or a gate.
+  const lit = new Set(), isGrace = i => L[i][3] === 'Sites of Grace';
+  first.forEach((s, k) => { const p = first[k - 1], own = [...s.m, ...s.n].filter(isGrace);
+    if (s.travel && ![...lit].some(i => L[i][4] === s.travel && MK.maps[L[i][0]] === s.map)) unlit.push(label(k) + ': names ' + s.travel + ', which no earlier step lists');
+    if (p && !s.travel && (s.map !== p.map || px(s.x, s.y, p.x, p.y) > 320)) { const near = [...lit].filter(i => MK.maps[L[i][0]] === s.map && px(s.x, s.y, L[i][1], L[i][2]) < 410).map(i => L[i][4] + ' (' + Math.round(px(s.x, s.y, L[i][1], L[i][2])) + ' px)');
+      const from = s.map !== p.map ? 'comes from "' + p.title + '" on the ' + p.map + ' map' : Math.round(px(s.x, s.y, p.x, p.y)) + ' px from the step before ("' + p.title + '")';
+      if (!near.length) arrivals.push(label(k) + ': ' + from); else (s.map !== p.map ? mapJump : jumps).push([s.map !== p.map ? 0 : px(s.x, s.y, p.x, p.y), label(k) + ': ' + from + ', no grace to travel to is named; lit within 410 px: ' + near.join(', ')]); }
+    for (const i of own) lit.add(i); });
   jumps.sort((a, b) => b[0] - a[0]);
-  add('SOFT', 'long jump without a grace to travel to', 'More than 320 map px from the step before and no "travel" line (the build names a grace only if one lies within 410 px of the step).', jumps.map(j => j[1]));
-  add('SOFT', 'change of map without a grace to travel to', '', mapJump);
+  add('HARD', '"Nearest grace" that is not lit yet', 'The travel line of a step must name a grace an earlier step lists.', unlit);
+  add('SOFT', 'long jump without a grace to travel to', 'More than 320 map px from the step before, graces lit before lie within 410 px, and none is named: the build judged each across a level or a gate (its own map line puts it inside something or behind a fight, or it belongs to a gated area the step is not in).', jumps.map(j => j[1]));
+  add('SOFT', 'change of map without a grace to travel to', 'As above, for a step on another map than the one before.', mapJump.map(j => j[1]));
+  add('INFO', 'far steps that are a first arrival (no grace lit before within 410 px, so none is named)', '', arrivals);
 
   // chapters: a chapter that is left and entered again
   const runs = []; first.forEach((s, k) => { const c = chapter(s), r = runs.at(-1); if (r && r.c === c) r.to = k; else runs.push({ c, from: k, to: k }); });
@@ -259,6 +268,73 @@ const derived = [], guesses = []; let ordinary = 0, ordered = 0;
   add('CHECK', 'gate the saved text does not state outright ("sure": false) and the route breaks', 'Needs a look in the game.', softGate.map(x => x[1]));
   add('CHECK', 'drop whose boss could not be told apart', 'The name in the marker text matches a boss, but none of that name lies within 300 px. Not listed: ' + ordinary + ' whose own line says it is an ordinary enemy at the spot (lesser, patrolling, disguised ...), and ' + ordered + ' whose only boss of that name comes earlier in the route anyway.', guesses);
   add('INFO', 'rows of data/gates.json the route keeps', '', okRows);
+}
+
+// ---------------------------------------------------------------- 3b. graces settled by hand (data/grace-moves.json)
+// A grace listed at a later step than an earlier stop within a stop's reach of it, after the walk had left the place in
+// between (a step on another map, or more than 300 px from the grace), is a candidate for "listed late". Every one was
+// read against the saved text and has a row: "move" (tools/build-journey.mjs lists it at the step named) or "stay" with
+// the reason. Hard failures: a candidate without a row; a row the route does not show; a moved grace that sits before
+// the boss, key or quest step a gate (data/gates.json, data/gates-auto.json) names for it.
+{ const TABLE = fs.existsSync('data/grace-moves.json') ? read('data/grace-moves.json').rows : [], rowOf = new Map(TABLE.map(r => [r.marker, r]));
+  const AUTO = fs.existsSync('data/gates-auto.json') ? read('data/gates-auto.json') : [];
+  const AWAY = 300, open = [], wrong = [], early = []; let moves = 0, stays = 0;
+  route.forEach((s, k) => { if (s.journey === 2) return; for (const key of ['m', 'n']) for (const i of s[key]) { if (L[i][3] !== 'Sites of Grace' || rowOf.has(i)) continue; const gm = MK.maps[L[i][0]];
+    for (let j = 0; j < k; j++) { const e = route[j]; if (e.journey === 2 || e.map !== gm) continue; const d = px(e.x, e.y, L[i][1], L[i][2]); if (d > radius) continue;
+      if (!route.slice(j + 1, k).some(t => t.map !== gm || px(t.x, t.y, L[i][1], L[i][2]) > AWAY)) continue;
+      open.push(label(k) + ': the grace ' + L[i][4] + ' (marker ' + i + ') is listed here, but ' + label(j) + ' lay ' + Math.round(d) + ' px from it ' + (k - j) + ' steps earlier'); break; } } });
+  const holds = (s, r) => s.id === r.to || (s.was || []).includes(r.to);
+  for (const r of TABLE) { const i = r.marker, a = L[i];
+    if (!a || a[3] !== 'Sites of Grace' || a[4] !== r.grace) { wrong.push('marker ' + i + ' is not the grace "' + r.grace + '"'); continue; }
+    if (!r.reason || !r.source || (r.decision !== 'move' && r.decision !== 'stay')) { wrong.push(r.grace + ': the row lacks a decision, a reason or a source'); continue; }
+    if (r.decision === 'stay') { stays++; continue; }
+    const k = stepOf.get(i);
+    if (k == null || !holds(route[k], r)) { wrong.push(r.grace + ': the row lists it at ' + r.to + ', the route has it at ' + (k == null ? 'no step' : label(k))); continue; }
+    moves++;
+    for (const g of AUTO) { if (g.marker !== i) continue; const gk = at(g.afterMarker); if (inFirst(gk) && k < gk) early.push(label(k) + ': ' + a[4] + ' was moved here, ' + (gk - k) + ' steps before ' + g.after + ' (' + label(gk) + ')\n        source: ' + g.source); }
+    for (const g of GATES) { if (!g.thing || !exact(g.thing, g.cat).includes(i)) continue; const afters = [].concat(g.after).map(t => exact(t, g.afterCat).map(at).filter(inFirst)); if (afters.some(l => !l.length)) continue;
+      const gk = Math.max(...afters.map(l => Math.min(...l))); if (k < gk) early.push(label(k) + ': ' + a[4] + ' was moved here, ' + (gk - k) + ' steps before ' + [].concat(g.after).join(' + ') + ' (' + label(gk) + ')\n        source: ' + g.source); } }
+  add('HARD', 'grace listed later than an earlier stop within reach of it, without a row in data/grace-moves.json', 'Read the saved text for it and add a row: "move" only where the text shows the walk reaches the grace at that stop, on the same level and not before what opens it; otherwise "stay" with the reason.', open);
+  add('HARD', 'row of data/grace-moves.json the route does not show', 'A marker or step id changed, or tools/build-journey.mjs did not apply the row.', wrong);
+  add('HARD', 'grace moved by data/grace-moves.json to a step before the boss, key or quest step that opens it', '', early);
+  add('INFO', 'graces settled one by one in data/grace-moves.json', '', [moves + ' listed at the stop their row names, ' + stays + ' kept where they were, each with its reason and source']);
+}
+
+// ---------------------------------------------------------------- 3c. gated areas (data/gates.json, "areas")
+// No stop inside a gated area may come before the stop that opens it: a legacy dungeon behind its boss or key, the
+// Altus Plateau behind the lift or the precipice, the Mountaintops behind the Rold Medallion, the Ashen Capital behind
+// Maliketh. A stop is inside when it is on the area's map, when the place its title starts with or the place one of its
+// own objectives is named after matches the area's names, or when it is in one of the area's chapters and the opener is
+// not itself part of those chapters (a chapter that holds its own opener also holds the way up to it).
+{ const AREAS = fs.existsSync('data/gates.json') ? read('data/gates.json').areas || [] : [], early = [], lost = [], kept = [];
+  const firstOf = t => route.findIndex(s => s.journey !== 2 && [...s.m, ...s.n].some(i => L[i][4] === t.title && (!t.cat || L[i][3] === t.cat)));
+  const hint = i => { const m = L[i][4].match(/\s+-\s+(.+)$/) || L[i][4].match(/\(([^)]+)\)\s*$/); return m ? m[1].replace(/^\d+x\s*/i, '').replace(/\s*\([A-Z]\)$/, '').trim() : ''; };
+  for (const a of AREAS) { const names = new RegExp(a.names), chapters = a.chapters ? new RegExp(a.chapters) : null;
+    const alts = a.after.map(g => g.map(firstOf)), opens = Math.min(...alts.map(g => g.some(k => k < 0) ? Infinity : Math.max(...g)));
+    if (opens === Infinity) { lost.push(a.area + ': no stop of the route holds ' + a.after.map(g => g.map(t => t.title).join(' + ')).join(', or ')); continue; }
+    const own = chapters && chapters.test(chapter(route[opens])); let n = 0;
+    route.forEach((s, k) => { if (s.journey === 2) return; const why = a.map && s.map === a.map ? 'it is on the ' + a.map + ' map' : names.test(s.title.split(' · ')[0]) ? 'its title names the place' : s.m.some(i => names.test(hint(i))) ? 'its objective ' + L[s.m.find(i => names.test(hint(i)))][4] + ' is named after the place' : chapters && !own && chapters.test(chapter(s)) ? 'it is in the chapter' : null;
+      if (!why) return; n++; if (k < opens) early.push(label(k) + ' is inside ' + a.area + ' (' + why + '), ' + (opens - k) + ' steps before ' + label(opens) + ' opens it\n        source: ' + a.source); });
+    kept.push(a.area + ': opened at ' + label(opens) + '; ' + n + ' stops inside'); }
+  add('HARD', 'stop inside a gated area before the stop that opens it — data/gates.json, "areas"', 'The player cannot be there yet. Move the stop behind the opener (a wrong match of the sheet is repaired in data/sheet-fixes.json), or correct the row.', early);
+  add('HARD', 'gated area of data/gates.json whose opener the route does not hold', 'A marker title changed.', lost);
+  add('INFO', 'gated areas of data/gates.json the route keeps', '', kept);
+  // data/sheet-fixes.json: the repairs must still show in the route
+  const FIX = fs.existsSync('data/sheet-fixes.json') ? read('data/sheet-fixes.json').rows : [], off = [];
+  const mk = q => L.flatMap((x, i) => x[4] === q.title && (!q.cat || x[3] === q.cat) && (!q.map || MK.maps[x[0]] === q.map) ? [i] : []);
+  const stepHolding = i => route.findIndex(s => s.journey !== 2 && all(s).includes(i)), carries = (s, id) => s && (s.id === id || (s.was || []).includes(id));
+  for (const r of FIX) { const tag = r.op + ' ' + (r.marker ? r.marker.title : r.step) + ': ';
+    if (!r.why || !r.source) off.push(tag + 'the row lacks a reason or a source');
+    for (const key of ['marker', 'at', 'for', 'carry']) if (r[key] && mk(r[key]).length !== 1) off.push(tag + JSON.stringify(r[key]) + ' names ' + mk(r[key]).length + ' markers');
+    if (r.op === 'place' && mk(r.marker).length === 1 && mk(r.at).length === 1) { const i = mk(r.marker)[0], j = mk(r.at)[0]; if (L[i][0] !== L[j][0] || px(L[i][1], L[i][2], L[j][1], L[j][2]) > 12) off.push(tag + 'the marker is not at ' + r.at.title); }
+    if (r.op === 'swap' && mk(r.for).length === 1 && mk(r.marker).length === 1) { const k = stepHolding(mk(r.for)[0]), o = stepHolding(mk(r.marker)[0]); if (k < 0) off.push(tag + 'no stop holds the marker it was swapped for'); else if (o >= 0 && o <= k) off.push(tag + 'the marker swapped out is listed at ' + label(o) + ', not later than ' + label(k)); }
+    if (r.op === 'give' && r.to && mk(r.marker).length === 1) { const k = stepHolding(mk(r.marker)[0]); if (k < 0 || !carries(route[k], r.to)) off.push(tag + 'the marker is not at ' + r.to + ' but at ' + (k < 0 ? 'no step' : label(k))); }
+    if (r.op === 'give' && mk(r.marker).length === 1) { const k = stepHolding(mk(r.marker)[0]); if (k >= 0 && carries(route[k], r.from) && !(r.to && carries(route[k], r.to))) off.push(tag + 'the marker is still at ' + label(k)); }
+    if (r.op === 'drop' && route.some(s => s.id === r.step)) off.push(tag + 'the step is still in the route');
+    if (r.op === 'drop' && !route.some(s => (s.was || []).includes(r.step))) off.push(tag + 'no stop carries the id of the dropped step');
+    if (r.op === 'chapter') { const s = route.find(s => carries(s, r.step)); if (!s) off.push(tag + 'no stop carries the step'); else if (chapter(s) !== r.region) off.push(tag + 'the stop is in the chapter ' + chapter(s)); } }
+  add('HARD', 'row of data/sheet-fixes.json the route does not show', 'A marker or step id changed, or tools/build-journey.mjs did not apply the row.', off);
+  add('INFO', 'matches of the sheet repaired by hand in data/sheet-fixes.json', '', [FIX.length + ' rows, each with its reason and source']);
 }
 
 // ---------------------------------------------------------------- 4. things the files cannot settle

@@ -239,8 +239,8 @@
     const depth=step('rm:w36-85');
     depth.title="Frenzied Flame Proscription";
     depth.text=depth.text.slice(0,14);
-    depth.m=[3604,3616,3194];
-    anchor(depth,3604); depth.card=3604; depth.miss=null;
+    depth.m=[953,3616,3194];
+    anchor(depth,953); depth.card=953; depth.miss=null;
     step('rm:w36-30').text.shift();
     const grave=step('rm:w34-65');
     grave.title="Auriza Hero’s Grave · Golden Epitaph";

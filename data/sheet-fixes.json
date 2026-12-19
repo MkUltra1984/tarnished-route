@@ -1,0 +1,125 @@
+{
+ "about": "Hand corrections of the completion sheet's steps, read by tools/build-journey.mjs before anything else is planned. The sheet's lines are matched to map markers by name; where a name stands for several markers, or the map has no marker, a step can end up at the wrong place. Each row repairs one such match and carries the saved text it was read from. Operations: 'give' (a marker leaves the step 'from' and is listed at the step 'to', or at the nearest step of the chapter 'toRegion'), 'place' (a marker the sheet made itself is put at the marker 'at'), 'swap' (the step holds 'for' instead of 'marker'; 'marker' is listed at the nearest step of the chapter 'toRegion'), 'drop' (an emptied step is removed; its id is carried by the stop that holds 'carry'), 'chapter' (a step is walked in another chapter, behind the step 'after' or in front of the step 'before'; \"when\": \"planned\" applies the row after the hand-ordered journey plan of tools/journey.cjs, 'hand' keeps the step whole). Fill this only from saved wiki material and the sheet, never from memory.",
+ "rows": [
+  {
+   "op": "give",
+   "marker": {
+    "title": "Freezing Grease - Castle Sol",
+    "cat": "Consumables"
+   },
+   "from": "rm:w36-8",
+   "toRegion": "^Castle Sol",
+   "as": "n",
+   "why": "The sheet's line is a Freezing Grease in the sewers; the only map marker of that name the matcher found free lies in Castle Sol, and it drew the whole step (and Mohg's Shackle) to Castle Sol.",
+   "source": "data/route-redmaw.json rm:w36-8 [Subterranean Shunning-Grounds]: \"Descend the nearby ladder to find Freezing Grease on a wooden platform.\"; marker line of Freezing Grease - Castle Sol: \"Found on a corpse hanging at the edge of a wooden walkway in the courtyard.\""
+  },
+  {
+   "op": "give",
+   "marker": {
+    "title": "Castle Sol",
+    "cat": "Locations"
+   },
+   "from": "rm:w36-8",
+   "toRegion": "^Castle Sol",
+   "as": "n",
+   "why": "Came along with the Castle Sol grease; the step is in the sewers of Leyndell.",
+   "source": "data/route-redmaw.json rm:w36-8: chapter \"Subterranean Shunning-Grounds\""
+  },
+  {
+   "op": "place",
+   "marker": {
+    "title": "Mohg's Shackle",
+    "cat": "Key Items"
+   },
+   "at": {
+    "title": "Smithing Stone [7] - Subterranean Shunning-Grounds"
+   },
+   "step": "rm:w36-8",
+   "why": "The map has no marker for Mohg's Shackle; the sheet's own marker was put at Castle Sol. The sheet's line takes it together with the Smithing Stone [7] of the sewers.",
+   "source": "data/route-redmaw.json rm:w36-8: \"Grab the Smithing Stone [7] x2 and Mohg's Shackle at the end of the room.\"; marker line of Smithing Stone [7] - Subterranean Shunning-Grounds: \"One found in the Aqueducts section of the Subterranean Shunning-Grounds.\""
+  },
+  {
+   "op": "give",
+   "marker": {
+    "title": "Magic Grease - Stormveil Castle",
+    "cat": "Consumables"
+   },
+   "from": "rm:w5-14",
+   "toRegion": "^Stormveil Castle",
+   "as": "n",
+   "why": "The sheet's line is a Magic Grease in a graveyard of Stormhill; the marker taken for it lies inside Stormveil Castle, behind Margit.",
+   "source": "marker line of Magic Grease - Stormveil Castle: \"Can be found inside Stormveil Castle, on a corpse laying in the courtyard.\"; data/route-redmaw.json rm:w5-14: \"Continue east-southeast to find another graveyard, but with Magic Grease x3, Godrick Soldier Ashes, and Bloodrose x3\""
+  },
+  {
+   "op": "place",
+   "marker": {
+    "title": "Crossed Legs (Gesture)",
+    "cat": "Key Items"
+   },
+   "at": {
+    "title": "Crossed Legs Gesture",
+    "cat": "Key Items"
+   },
+   "step": "rm:w5-16",
+   "why": "The sheet's own marker for the gesture stood at the Stormveil courtyard (where the wrongly matched Magic Grease was), so the stop was titled and described as the castle courtyard, in front of Margit. The gesture lies south of Stormhill Shack.",
+   "source": "marker line of Crossed Legs Gesture: \"Obtained by interacting with a corpse on a large piece of debris, South of Stormhill Shack.\""
+  },
+  {
+   "op": "swap",
+   "step": "rm:w36-85",
+   "marker": {
+    "title": "Frenzied Flame Proscription",
+    "cat": "Sites of Grace",
+    "map": "ashen"
+   },
+   "for": {
+    "title": "Frenzied Flame Proscription",
+    "cat": "Sites of Grace",
+    "map": "overland"
+   },
+   "why": "The sheet reaches the grace through the sewers, behind Mohg, the Omen; the matcher took the copy of the grace on the Ashen Capital map, which exists only after Maliketh.",
+   "source": "marker line of Frenzied Flame Proscription (overland): \"Reached upon defeating Mohg, the Omen, at Subterranean Shunning-Grounds.\"; raw/places/leyndell-ashen-capital.html: \"To get to the Ashen Capital, defeat Maliketh, the Black Blade at Crumbling Farum Azula\"",
+   "toRegion": "^Leyndell, Ashen Capital"
+  },
+  {
+   "op": "give",
+   "marker": {
+    "title": "Misbegotten Warrior",
+    "cat": "Bosses"
+   },
+   "from": "rm:split:911",
+   "to": "rm:w28-17",
+   "as": "m",
+   "why": "The Misbegotten Warrior of Redmane Castle is the duo marker \"Crucible Knight / Misbegotten Warrior\", which the Redmane step already holds. The marker split off here is the one of the Unsightly Catacombs, fought together with Perfumer Tricia.",
+   "source": "marker line of Misbegotten Warrior: \"Duo boss of Unsightly Catacombs - paired with Perfumer Tricia.\"; data/route-redmaw.json rm:w28-17: \"Kill Perfumer Tricia & Misbegotten Warrior for Perfumer Tricia and 9,400 runes.\""
+  },
+  {
+   "op": "drop",
+   "step": "rm:split:911",
+   "carry": {
+    "title": "Misbegotten Warrior",
+    "cat": "Bosses"
+   },
+   "why": "Nothing is left in the step split off for the wrong marker; its id is carried by the stop that holds the boss.",
+   "source": "see the row above"
+  },
+  {
+   "op": "chapter",
+   "step": "rm:w3-92",
+   "region": "Capital Outskirts",
+   "after": "rm:w34-20",
+   "why": "The sheet lists the bell bearing among its early preparations, before the route has a way up to the Altus Plateau (it holds one half of the Dectus Medallion at that point, and Magma Wyrm Makar comes later). The chest is inside the Sealed Tunnel; it is taken when the route walks that tunnel.",
+   "source": "raw/places/sealed-tunnel.html: \"The Sealed Tunnel is found in Capital Outskirts.\"; raw/places/altus-plateau.html: \"(Requires the collection of both halves of the Dectus Medallion, which can be done at an early stage in the game).\" / \"Going through the Ruin-Strewn Precipice (after making your way through the Ravine-veiled Village, the Miner's Caves and Ruin-Strewn Precipice and defeating Magma Wyrm Makar).\""
+  },
+  {
+   "op": "chapter",
+   "when": "planned",
+   "step": "rm:w34-97",
+   "region": "Seluvis · Leyndell detour",
+   "before": "rm:w15-72",
+   "hand": true,
+   "why": "The route's detour into Leyndell for the Dung Eater comes before the Capital Outskirts chapter, and its own text has the Draconic Tree Sentinel defeated there (\"With two Great Runes and Roundtable access, defeat the Draconic Tree Sentinel.\"). The boss that opens the capital is fought at the stop in front of the one that enters it, not 200 stops later.",
+   "source": "marker line of Draconic Tree Sentinel (Capital Outskirts): \"Field Boss. Defeating it is required to enter Leyndell, Royal Capital. Found right outside the capital's entrance. Drops the Dragon Greatclaw and Dragonclaw Shield\""
+  }
+ ]
+}

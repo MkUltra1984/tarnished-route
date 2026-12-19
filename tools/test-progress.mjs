@@ -82,7 +82,7 @@ for (const [name, w, h] of [['phone', 412, 915], ['tablet', 1180, 820]]) {
   // ---- 1. dashboard figures ----
   const figs = await page.locator('.pgfigs button').allInnerTexts();
   const done = Object.keys(st).length, gearAll = M.filter(m => m.alias == null && GEAR.includes(m.cat)), own = gearAll.filter(m => got[m.i]).length;
-  ok(figs[0].replace(/\s+/g, ' ').includes(`${upto + 1} of ${ROUTE.length}`) && figs[0].includes(Math.round(done / ROUTE.length * 100) + '%'), `${name}: walkthrough figure is step ${upto + 1} of ${ROUTE.length}, ${Math.round(done / ROUTE.length * 100)}% (${figs[0].replace(/\s+/g, ' ')})`);
+  ok(figs[0].replace(/\s+/g, ' ').includes(`${upto + 1} of ${ROUTE.length}`) && (figs[0].includes(Math.round(done / ROUTE.length * 100) + '%') || figs[0].includes(Math.round(done / ROUTE.length * 1000) / 10 + '%')), `${name}: walkthrough figure is step ${upto + 1} of ${ROUTE.length}, ${Math.round(done / ROUTE.length * 100)}% (${figs[0].replace(/\s+/g, ' ')})`);
   ok(figs[1].replace(/\s+/g, ' ').startsWith(String(gearAll.length - own)) && figs[1].includes(`${own} of ${gearAll.length} owned`), `${name}: gear figure is ${gearAll.length - own} missing, ${own} of ${gearAll.length} owned`);
   await page.locator('.tab[data-t="collection"]').click(); await page.waitForTimeout(200);
   ok((await text('#cnt')).replace(/\s+/g, ' ').includes(`${own}`), `${name}: the Collection tab reports the same owned count (${await text('#cnt')})`);

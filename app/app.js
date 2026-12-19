@@ -240,6 +240,13 @@
     if(S.notes[old]) { S.notes[s.id]=[S.notes[s.id],S.notes[old]].filter(Boolean).join('\n'); delete S.notes[old]; }
     if(S.later[old]) { S.later[s.id]=1; delete S.later[old]; }
   }
+  // a stop of an earlier release that a rebuild folded or renamed: its note, bookmark and "later" flag follow it (data/moved.json)
+  { const MOVED = await json('data/moved.json', {}); S.marks ||= {}; let n = 0;
+    for (const old of new Set([...Object.keys(S.notes), ...Object.keys(S.later), ...Object.keys(S.marks)])) { const to = MOVED[old]; if (knownIds.has(old) || !to || !knownIds.has(to)) continue;
+      if (S.notes[old]) { S.notes[to] = [S.notes[to], S.notes[old]].filter(Boolean).join('\n'); delete S.notes[old]; n++; }
+      if (S.later[old]) { S.later[to] = 1; delete S.later[old]; n++; }
+      if (S.marks[old]) { S.marks[to] = true; delete S.marks[old]; n++; } }
+    if (n) save(); }
   for(const id of stale) delete S.st[id];
   S.hist=S.hist.filter(id=>knownIds.has(id));
   let remapped = false;   // a save made for another route order was fitted to this one

@@ -1,4 +1,4 @@
-Leyndell, Ashen Capital: 16 sheet steps -> 15 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 50 things, 35 objectives
+Leyndell, Ashen Capital: 16 sheet steps -> 15 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 51 things, 36 objectives
 Crumbling Farum Azula: 27 sheet steps -> 18 wiki-led stops + 1 kept sheet steps + 1 hand-placed; 121 things, 44 objectives
 Elphael, Brace of the Haligtree: 17 sheet steps -> 14 wiki-led stops + 0 kept sheet steps + 2 hand-placed; 66 things, 34 objectives
 Miquella's Haligtree: 11 sheet steps -> 11 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 38 things, 20 objectives
@@ -6,25 +6,25 @@ Mohgwyn Palace: 13 sheet steps -> 11 wiki-led stops + 0 kept sheet steps + 2 han
 Consecrated Snowfield: 28 sheet steps -> 29 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 114 things, 51 objectives
 Greyoll's Dragonbarrow: 18 sheet steps -> 19 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 64 things, 36 objectives
 East Mountaintops: 25 sheet steps -> 26 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 80 things, 49 objectives
-Castle Sol: 8 sheet steps -> 5 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 27 things, 12 objectives
+Castle Sol: 8 sheet steps -> 5 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 30 things, 13 objectives
 West Mountaintops: 29 sheet steps -> 27 wiki-led stops + 1 kept sheet steps + 0 hand-placed, 1 oversized stops split; 98 things, 59 objectives
 Forbidden Lands: 10 sheet steps -> 11 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 26 things, 19 objectives
-Subterranean Shunning-Grounds: 17 sheet steps -> 17 wiki-led stops + 1 kept sheet steps + 0 hand-placed, 1 oversized stops split; 39 things, 27 objectives
+Subterranean Shunning-Grounds: 17 sheet steps -> 15 wiki-led stops + 1 kept sheet steps + 0 hand-placed, 1 oversized stops split; 37 things, 26 objectives
 Leyndell, Royal Capital (2): 1 sheet steps -> 1 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 2 things, 2 objectives
-Leyndell, Royal Capital: 49 sheet steps -> 24 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 140 things, 87 objectives
-Capital Outskirts: 35 sheet steps -> 33 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 108 things, 66 objectives
+Leyndell, Royal Capital: 49 sheet steps -> 24 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 139 things, 87 objectives
+Capital Outskirts: 35 sheet steps -> 32 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 103 things, 64 objectives
 Volcano Manor: 39 sheet steps -> 26 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 89 things, 59 objectives
 Mt. Gelmir: 45 sheet steps -> 32 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 194 things, 80 objectives
 East Altus: 25 sheet steps -> 19 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 58 things, 33 objectives
 Central Altus: 23 sheet steps -> 23 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 84 things, 47 objectives
 The Shaded Castle: 7 sheet steps -> 4 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 38 things, 15 objectives
-West Altus: 36 sheet steps -> 31 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 113 things, 63 objectives
+West Altus: 36 sheet steps -> 31 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 114 things, 64 objectives
 Moonlight Altar: 10 sheet steps -> 11 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 30 things, 17 objectives
 Lake of Rot: 9 sheet steps -> 6 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 44 things, 11 objectives
 Nokstella: 17 sheet steps -> 16 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 82 things, 30 objectives
 Deeproot Depths: 16 sheet steps -> 17 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 77 things, 30 objectives
 Nokron: 24 sheet steps -> 22 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 2 oversized stops split; 91 things, 44 objectives
-Redmane Castle: 16 sheet steps -> 15 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 46 things, 27 objectives
+Redmane Castle: 15 sheet steps -> 14 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 45 things, 26 objectives
 Sellia: 24 sheet steps -> 24 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 80 things, 43 objectives
 Caelid: 41 sheet steps -> 34 wiki-led stops + 0 kept sheet steps + 2 hand-placed, 1 oversized stops split; 154 things, 89 objectives
 Siofra River: 17 sheet steps -> 14 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 80 things, 25 objectives
@@ -37,12 +37,12 @@ Central Liurnia: 26 sheet steps -> 27 wiki-led stops + 0 kept sheet steps + 0 ha
 West Liurnia: 25 sheet steps -> 21 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 94 things, 54 objectives
 South Liurnia: 25 sheet steps -> 25 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 93 things, 49 objectives
 Fringefolk Hero's Grave: 16 sheet steps -> 15 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 31 things, 21 objectives
-Stormveil Castle: 40 sheet steps -> 35 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 139 things, 83 objectives
+Stormveil Castle: 40 sheet steps -> 35 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 140 things, 83 objectives
 Castle Morne: 7 sheet steps -> 6 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 30 things, 13 objectives
 Weeping Peninsula: 28 sheet steps -> 32 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 125 things, 58 objectives
-North Limgrave: 26 sheet steps -> 25 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 90 things, 50 objectives
+North Limgrave: 26 sheet steps -> 24 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 89 things, 50 objectives
 West Limgrave: 32 sheet steps -> 39 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 149 things, 93 objectives
-Early Liurnia and Caelid: 35 sheet steps -> 30 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 119 things, 88 objectives
+Early Liurnia and Caelid: 34 sheet steps -> 28 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 117 things, 86 objectives
 First steps in Limgrave: 57 sheet steps -> 50 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 239 things, 135 objectives
 Enir-Ilim: 13 sheet steps -> 10 wiki-led stops + 1 kept sheet steps + 0 hand-placed; 53 things, 26 objectives
 Belurat: 13 sheet steps -> 11 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 72 things, 23 objectives
@@ -213,6 +213,7 @@ Leyndell, Royal Capital: 1 graces listed at the earlier stop that speaks of them
 wiki paragraph with materials only, kept as map references: Auriza Hero's Grave
 wiki paragraph with materials only, kept as map references: Subterranean Shunning-Grounds
 Subterranean Shunning-Grounds: 1 graces listed at the earlier stop that speaks of them: Leyndell Catacombs (Subterranean Shunning-Grounds -> Leyndell Catacombs)
+wiki paragraph with materials only, kept as map references: Auriza Hero's Grave
 wiki paragraph with materials only, kept as map references: East Capital Rampart Site
 kept from the sheet (no wiki stop within 160 px): Bloodsoaked Set [Bloodsoaked Set] -> after "Avenue Balcony Site"
 wiki paragraph with materials only, kept as map references: Stargazers' Ruins
@@ -232,12 +233,14 @@ Crumbling Farum Azula: 3 graces listed at the earlier stop that speaks of them: 
 kept from the sheet (no wiki stop within 160 px): Pearldrake Talisman [Pearldrake Talisman] -> after "Forge of the Giants"
 7 graces listed late (in a step kept from the sheet, or after the stops were split) moved to the earlier stop that reaches them
 5 stops that lay far between two neighbouring stops moved behind the later stop they lie next to
-86 things moved behind the boss, key or quest step the wiki says they come after
-30 far stops are a first arrival: no grace reached before lies within 410 px, the nearest grace of all is named
-warnings of the sheet at the stop of their own thing: 118 rebuilt stops carried one, 100 do now; 1 followed their things to another step: rm:w36-85 -> "Outer moat · Dung Eater’s invasion"
-11 points of no return carry the 65 stops that close there
-walkthrough paragraphs an earlier stop already shows, not repeated: 370 at 122 stops
-page furniture taken out of the written text: 0 paragraphs; 28 stops left without wiki text say what the sheet and the map say, 1 keep a repeated text for want of any other
-world-map screenshots: 1 no longer the first picture of their stop, 35 left out where they were the only picture
+87 things moved behind the boss, key or quest step the wiki says they come after
+72 graces listed at the stop data/grace-moves.json names for them (each row read from the saved text); 26 stops that held nothing else folded into that stop
+1 stops inside a gated place moved behind the stop that opens it (data/gates.json, "areas")
+37 far stops are a first arrival: no grace lit before lies within 410 px, so no grace is named; 3 more have lit graces within 410 px, but each lies across a level or a gate
+warnings of the sheet at the stop of their own thing: 113 rebuilt stops carried one, 98 do now; 1 followed their things to another step: rm:w36-85 -> "Outer moat · Dung Eater’s invasion"
+11 points of no return carry the 63 stops that close there
+walkthrough paragraphs an earlier stop already shows, not repeated: 345 at 113 stops
+page furniture taken out of the written text: 0 paragraphs; 24 stops left without wiki text say what the sheet and the map say, 0 keep a repeated text for want of any other
+world-map screenshots: 1 no longer the first picture of their stop, 32 left out where they were the only picture
 title banners (wider than 5:1) not shown as pictures: 12 files, 13 uses
-titles: 7 grace-only stops named after their grace, 5 no longer name a far location, 189 stops shared a title and 0 do now
+titles: 8 grace-only stops named after their grace, 5 no longer name a far location, 179 stops shared a title and 0 do now

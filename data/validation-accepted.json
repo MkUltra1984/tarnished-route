@@ -47,11 +47,6 @@
    "why": "Tarnished Pack bonus items (their own lines: \"If you own the Tarnished Pack DLC ...\"). app/data/cards.json has no picture file for them; the app shows the Key Items icon."
   },
   {
-   "check": "long jump without a grace",
-   "match": "\"Finger Ruins of Dheo\"",
-   "why": "The stop's own text rides past the grace on the way (\"you can see the Fingestone Hill - Site of Grace. Activate it, then continue\"); that grace lies more than 410 px before the ruins and no other is nearer, so no nearest grace is printed."
-  },
-  {
    "check": "chapter left and entered again",
    "match": "in Stormveil revisited",
    "why": "Named two-step chapter of the sheet route (the final locations of Kenneth Haight and Nepheli Loux), placed inside the Leyndell visit on purpose: both are quest ends that open at that point of the sheet."
@@ -105,11 +100,6 @@
    "check": "there and straight back",
    "match": "\"Golden Seed (Capital Outskirts Ulcerated Tree Spirit Drop)\"",
    "why": "Section of the Leyndell page in page order. The stop before it is the chapter's opening text, which has no place of its own."
-  },
-  {
-   "check": "there and straight back",
-   "match": "\"Corpse-Stench Shack · Marais Mask\"",
-   "why": "Section \"Corpse-Stench Shack\" of the West Altus page, in page order between two caves; the stop prints its nearest grace."
   },
   {
    "check": "there and straight back",
@@ -250,6 +240,51 @@
    "check": "reconcile C",
    "match": "Flamedrake Talisman +1",
    "why": "The Beastman sentence is the page's line for the plain Flamedrake Talisman. This copy's own line: on the ground in Leyndell, against a column."
+  },
+  {
+   "check": "step without an objective",
+   "match": "\"Return to the Cathedral of Manus Metyr\"",
+   "why": "A return visit the wiki tells (examine the throne, climb down to the Finger Ruins of Miyr). Its only thing was the cathedral's grace, which data/grace-moves.json lists at the first visit, where the text takes it."
+  },
+  {
+   "check": "grace the walk passes early",
+   "match": "the grace Chair-Crypt of Sellia is listed here",
+   "why": "The grace opens with the Nox Swordstress & Nox Priest fight (its map line: \"Accessible after defeating them\"), so data/grace-moves.json lists it at that fight; the earlier stop's text runs ahead through the fight."
+  },
+  {
+   "check": "there and straight back",
+   "match": "\"Nomadic Warrior's Cookbook [17]\"",
+   "why": "The wiki's order: the cookbook lies 338 px off the river path and no later stop of the chapter lies next to it. The grace-only stop that used to follow it there (Siofra River Well Depths) is folded into the stop that reaches that grace (data/grace-moves.json), so the detour now shows as one stop; the walking got shorter (338 + 389 px, before 338 + 289 + 658 px)."
+  },
+  {
+   "check": "long jump without a grace",
+   "match": "\"Crimson Seed Talisman +1\"",
+   "why": "The only grace lit before within 410 px is the Grand Altar of Dragon Communion, which belongs to the Jagged Peak side behind Dragon's Pit (data/gates.json, areas: \"You can reach this location by heading east then south from the Dragon's Pit Terminus Site of Grace\"); the bell is in the Finger Ruins of Rhia, reached \"by traveling southeast from the Cerulean Coast Site of Grace\" (raw/places/cathedral-of-manus-metyr.html), more than 410 px away. No walkable grace is near, so none is named."
+  },
+  {
+   "check": "long jump without a grace",
+   "match": "\"Map (Mt. Gelmir)\"",
+   "why": "The stop lights its own grace (Road of Iniquity, listed here). The only grace lit before within 410 px is Volcano Manor (Site of Grace), whose map line puts it indoors (\"located just inside the Volcano Manor\"); the map stele is out on the road."
+  },
+  {
+   "check": "long jump without a grace",
+   "match": "\"Other Points of Interest in Altus Plateau\"",
+   "why": "The only grace lit before within 410 px is Old Altus Tunnel, which lies inside the tunnel below its lift (\"Site of Grace found within the Old Altus Tunnel. Found after descending the lift at the entrance.\"); the stop is on the plateau above."
+  },
+  {
+   "check": "chapter with three or more jumps",
+   "match": "First steps in Limgrave ",
+   "why": "The sheet's opening chapter rides ahead across Limgrave, Caelid and Liurnia to collect early items before anything there has been visited. Each of these jumps ends where no grace was lit before, so no nearest grace can be named (the line used to name the nearest grace of all, lit or not)."
+  },
+  {
+   "check": "chapter with three or more jumps",
+   "match": "Early Liurnia and Caelid ",
+   "why": "The sheet's early collection run through Liurnia and Caelid: each of these jumps ends where no grace was lit before, so no nearest grace can be named (the line used to name the nearest grace of all, lit or not)."
+  },
+  {
+   "check": "grace the walk passes early",
+   "match": "the grace Frenzied Flame Proscription is listed here",
+   "why": "The grace lies below the altar behind Mohg, the Omen (its map line: \"Reached upon defeating Mohg, the Omen, at Subterranean Shunning-Grounds.\"), so data/grace-moves.json lists it at the stop that makes the descent after that fight; the earlier stop only carries the sheet's line for it, which runs ahead of the fight."
   }
  ]
 }

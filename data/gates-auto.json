@@ -850,6 +850,16 @@
   "source": "Dropped by Dragonkin Soldier of Nokstella in Ainsel River"
  },
  {
+  "thing": "Dragonkin Soldier of Nokstella",
+  "cat": "Sites of Grace",
+  "marker": 3256,
+  "after": "Dragonkin Soldier of Nokstella",
+  "afterMarker": 3253,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Dragonkin Soldier of Nokstella"
+ },
+ {
   "thing": "Ancestral Follower Ashes",
   "cat": "Spirit Ashes",
   "marker": 3594,
@@ -1110,6 +1120,26 @@
   "source": "Dropped by the Night's Cavalry"
  },
  {
+  "thing": "Dragon Greatclaw",
+  "cat": "Weapons",
+  "marker": 790,
+  "after": "Draconic Tree Sentinel (Capital Outskirts)",
+  "afterMarker": 819,
+  "certain": false,
+  "own": true,
+  "source": "drops from the Draconic Tree Sentinel"
+ },
+ {
+  "thing": "Dragonclaw Shield",
+  "cat": "Shields",
+  "marker": 797,
+  "after": "Draconic Tree Sentinel (Capital Outskirts)",
+  "afterMarker": 819,
+  "certain": false,
+  "own": true,
+  "source": "drops from the Draconic Tree Sentinel guarding the path into the capital"
+ },
+ {
   "thing": "Sword of Milos",
   "cat": "Weapons",
   "marker": 836,
@@ -1308,16 +1338,6 @@
   "certain": true,
   "own": false,
   "source": "after defeating Fia's champions"
- },
- {
-  "thing": "Dragonkin Soldier of Nokstella",
-  "cat": "Sites of Grace",
-  "marker": 3256,
-  "after": "Dragonkin Soldier of Nokstella",
-  "afterMarker": 3253,
-  "certain": true,
-  "own": true,
-  "source": "after defeating Dragonkin Soldier of Nokstella"
  },
  {
   "thing": "Discarded Palace Key",
@@ -1910,26 +1930,6 @@
   "source": "after defeating the boss, Miranda the Blighted Bloom"
  },
  {
-  "thing": "Dragon Greatclaw",
-  "cat": "Weapons",
-  "marker": 790,
-  "after": "Draconic Tree Sentinel (Capital Outskirts)",
-  "afterMarker": 819,
-  "certain": false,
-  "own": true,
-  "source": "drops from the Draconic Tree Sentinel"
- },
- {
-  "thing": "Dragonclaw Shield",
-  "cat": "Shields",
-  "marker": 797,
-  "after": "Draconic Tree Sentinel (Capital Outskirts)",
-  "afterMarker": 819,
-  "certain": false,
-  "own": true,
-  "source": "drops from the Draconic Tree Sentinel guarding the path into the capital"
- },
- {
   "thing": "Twinbird Kite Shield",
   "cat": "Shields",
   "marker": 577,
@@ -2068,6 +2068,16 @@
   "certain": true,
   "own": false,
   "source": "after defeating Mohg, the Omen, attack the altar at the front of the boss room"
+ },
+ {
+  "thing": "Frenzied Flame Proscription",
+  "cat": "Sites of Grace",
+  "marker": 953,
+  "after": "Mohg, the Omen",
+  "afterMarker": 1037,
+  "certain": true,
+  "own": true,
+  "source": "upon defeating Mohg, the Omen, at Subterranean Shunning-Grounds"
  },
  {
   "thing": "Flamedrake Talisman +1",
@@ -2668,6 +2678,16 @@
   "certain": true,
   "own": true,
   "source": "Dropped by Mohg, Lord of Blood upon defeat"
+ },
+ {
+  "thing": "Cocoon of the Empyrean",
+  "cat": "Sites of Grace",
+  "marker": 3479,
+  "after": "Mohg, Lord of Blood",
+  "afterMarker": 3480,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Mohg, Lord of Blood"
  },
  {
   "thing": "Ash of War: Savage Claws",
@@ -3610,16 +3630,6 @@
   "source": "Dropped by Radahn, Consort of Miquella upon defeat"
  },
  {
-  "thing": "Cocoon of the Empyrean",
-  "cat": "Sites of Grace",
-  "marker": 3479,
-  "after": "Mohg, Lord of Blood",
-  "afterMarker": 3480,
-  "certain": true,
-  "own": true,
-  "source": "after defeating Mohg, Lord of Blood"
- },
- {
   "thing": "Law of Causality",
   "cat": "Spells",
   "marker": 5698,
@@ -3838,16 +3848,6 @@
   "certain": false,
   "own": true,
   "source": "Dropped by Godfrey, First Elden Lord "
- },
- {
-  "thing": "Frenzied Flame Proscription",
-  "cat": "Sites of Grace",
-  "marker": 953,
-  "after": "Mohg, the Omen",
-  "afterMarker": 1037,
-  "certain": true,
-  "own": true,
-  "source": "upon defeating Mohg, the Omen, at Subterranean Shunning-Grounds"
  },
  {
   "thing": "Leather Set (No Helmet)",

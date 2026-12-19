@@ -623,3 +623,23 @@ here was fixed, the rest is under "Open".
   three Spectral Steed Regalia; a page for "Giantslab Firefly"; which of the two map records of Leather Leg/Arm Wraps
   is wrong; graces listed in a later chapter than a stop that passes near them (auto-move was wrong for about nine).
   ?step=N in the address is a 0-based index used by the tests.
+
+## UPDATE 32 - graces settled one by one (2026-12-19)
+
+- data/grace-moves.json: one row per grace that was listed later than a stop near it (184 rows: 72 move, 112 stay),
+  each with a reason and a quoted source; build-journey applies the moves, folds stops left holding only a moved
+  grace. Hard checks: a late grace without a row, a row the route does not show, a moved grace before a gate naming it.
+- data/sheet-fixes.json: ten hand corrections of wrong sheet matches and order faults (Stormveil courtyard, Sealed
+  Tunnel, Mohg's Shackle, Frenzied Flame Proscription, Unsightly Catacombs boss, Leyndell detour, Stormveil intro).
+  data/gates.json "areas": nine gated areas; hard check that no stop inside one comes before the stop that opens it.
+- "Nearest grace" names only a grace lit at an earlier step, within reach and not across a level or gate; no line when
+  none qualifies.
+- Route is 1,363 steps. tools/build-moved.mjs -> app/data/moved.json maps every stop id of an earlier release
+  (commits listed in the tool: add each new release commit there) to the stop that took its place; app.js moves
+  notes, bookmarks and "later" flags along. Run it after build-journey. tools/test-moved.mjs checks it.
+- sw.js: cache tarnished-shell-v14, data/moved.json in the shell.
+- Checked: npm test (0 hard, 0 unexplained), 20 browser suites, sweep of all 1,363 steps, old saves 300/700.
+- Open, found in this pass: three sheet matches the saved text does not settle (rm:d8-31 fragment at an encampment
+  matched to the Church District marker; rm:d9-2 fragment by the Moorth Ruins pond matched to "Recluses' River
+  Upstream"; rm:d13-61 Message from Leda at Rauh Ancient Ruins East); some stops carry the name of a wiki section they
+  are not at (e.g. Ravine-Veiled Village items under "Exploring Altus Plateau").
