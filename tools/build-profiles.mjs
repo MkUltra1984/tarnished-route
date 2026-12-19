@@ -34,14 +34,15 @@ const names = {}; L.forEach((a, i) => { if (a[3] === 'Bosses') (names[nrm(base(a
 const story = new Set();
 for (const [n, ids] of Object.entries(names)) { const first = n.split(' ')[0];   // "Fight Margit": the page names some bosses by first name only
   if (n.length < 6 || !said.includes(n) && !(first.length >= 6 && n !== first && new RegExp('(fight|defeat|face|kill) ' + first + '\\b').test(said))) continue; const here = ids.map(i => stepOf.get(i)).filter(s => s && s.game === 'base' && !s.journey).sort((a, b) => route.indexOf(a) - route.indexOf(b));
-  // a name the map uses more than twice (Margit): the first one the route meets
-  for (const s of ids.length <= 2 ? here : here.slice(0, 1)) story.add(s.id); }
+  // a name the map uses more than twice is a field boss met again and again (Night's Cavalry): not the story's,
+  // unless the page names it by first name ("Fight Margit"): then the first one the route meets
+  for (const s of ids.length <= 2 ? here : said.includes(n) ? [] : here.slice(0, 1)) story.add(s.id); }
 for (const s of route) { if (s.journey) continue; if (/^(Starting Out|Endings)$/.test(s.region)) story.add(s.id);
   // the expansion: its remembrance bosses
   if (s.game === 'dlc' && KEYS.some(k => (s[k] || []).some(i => L[i][3] === 'Remembrances'))) story.add(s.id);
   if (s.id === 'arrival:shadow' || s.closes) story.add(s.id); }
 report.push(`story: ${story.size} of ${route.length} steps`);
-const out = { note: "Story: the steps holding a boss that the wiki's Game Progress Route names in its numbered lists (of a name the map uses more than twice, the first one the route meets), the chapters Starting Out and Endings, the points of no return, and in Shadow of the Erdtree the remembrance bosses. Achievements: the bosses and legendary weapons, ashes, spells and talismans on the completion sheet's achievements page.",
+const out = { note: "Story: the steps holding a boss that the wiki's Game Progress Route names in its numbered lists (a name the map uses more than twice is left out, unless the page names the boss by first name: then the first one the route meets), the chapters Starting Out and Endings, the points of no return, and in Shadow of the Erdtree the remembrance bosses. Achievements: the bosses and legendary weapons, ashes, spells and talismans on the completion sheet's achievements page.",
   story: route.filter(s => story.has(s.id)).map(s => s.id), ach: [...ach].sort((a, b) => a - b) };
 fs.writeFileSync('app/data/profiles.json', JSON.stringify(out));
 console.log(report.join('\n'));

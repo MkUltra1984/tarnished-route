@@ -145,7 +145,7 @@ for (const [name, w, h] of [['phone', 412, 915], ['tablet', 1180, 820]]) {
   // Custom: only the chosen kinds
   { await pick('custom'); const cats = Object.keys(MK.cats).filter(c => MK.cats[c].kind === 'g'); ok(await page.locator('#pc .fchip').count() === cats.length, `${name}: Custom lists the ${cats.length} kinds of things`);
     for (const c of cats) if (c !== 'Talismans' && await page.locator(`#pc .fchip[data-c="${c}"]`).getAttribute('aria-pressed') === 'true') { await page.locator(`#pc .fchip[data-c="${c}"]`).click(); await page.waitForTimeout(60); }
-    await page.waitForTimeout(300); const [, tot] = await figure(), exp = R.filter(x => grab(x).some(i => L[i][3] === 'Talismans')).length;
+    await page.waitForTimeout(300); const [, tot] = await figure(), exp = R.filter(x => story.has(x.id) || grab(x).some(i => L[i][3] === 'Talismans')).length;   // Custom walks the story stops too
     ok(tot === exp && exp > 0 && exp < R.length, `${name}: with only Talismans chosen ${tot} stops count (expected ${exp})`); await shot('custom');
     const a = await saved(); ok(same(a.pcats, ['Talismans']) && same(a.got, (await saved()).got), `${name}: the choice is saved`);
     await page.reload({ waitUntil: 'networkidle' }); await tab('settings'); ok(await page.locator('#pf .btn.on').getAttribute('data-v') === 'custom' && (await figure())[1] === exp, `${name}: and still there after a reload`);

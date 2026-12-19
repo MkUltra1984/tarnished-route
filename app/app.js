@@ -6,6 +6,7 @@
   const json = (u, fallback) => fetch(u).then(r => r.ok ? r.json() : Promise.reject()).catch(() => fallback);
 
   const [ROUTE, MK, TILES, CARDS, EXTRA] = await Promise.all([json('data/route.json'), json('data/markers.json'), json('tiles/meta.json', {}), json('data/cards.json', { by: {}, pages: {} }), json('data/extra.json', { quests: [], achievements: [], ngplus: [], reference: [] })]);
+  const FARM = await json('data/farm.json', { enemies: [] }) || { enemies: [] };   // farming assistant: tools/build-farm.mjs
   const PROF = await json('data/profiles.json', {}) || {};   // completion profiles: tools/build-profiles.mjs
   if (!ROUTE || !MK) {
     $('#pane').innerHTML='<p>Route data unavailable. Reconnect and reload.</p>';
@@ -97,7 +98,7 @@
     return g.filter(m => S.pcats.includes(m.cat)); };
   const pin = new Map();   // step id -> is it part of the profile (cleared on every switch)
   const inP = s => { const p = S.profile; if (p === 'comp' || p === 'abs') return true; let v = pin.get(s.id);
-    if (v == null) pin.set(s.id, v = p === 'story' ? STORY.has(s.id) : p === 'ach' ? STORY.has(s.id) || dueOf(s).length > 0 : dueOf(s).length > 0); return v; };
+    if (v == null) pin.set(s.id, v = p === 'story' ? STORY.has(s.id) : p === 'ach' ? STORY.has(s.id) || dueOf(s).length > 0 : STORY.has(s.id) || dueOf(s).length > 0); return v; };   /* Custom walks the story stops too: the progression needs them */
   const profTotal = () => ROUTE.filter(inP).length;
   function setProfile(p, cats) {
     if (p !== S.profile) S.pcur[S.profile] = S.cursor || null;
@@ -383,6 +384,67 @@
     const st = stepOf.has(i) ? ROUTE[stepOf.get(i)] : null; if (!st || !S.st[st.id]) return;
     S.st[st.id] = dueOf(st).some(isOpen) ? 'l' : 'd';
   }
+  // ---------- the Journey 2 plan: read-only sums over the save (PLAN.md section 03) ----------
+  // What a second journey still has to bring, worked out from what is ticked. It never changes a tick.
+  // J2ALT: the thing a second-journey stop gives -> the first-journey thing taken instead of it. The pairs are the
+  // ones tools/journey.cjs plans (its advice lines and "second" list) and PLAN.md section 03 names.
+  let showPlan = false;
+  const J2ALT = [['Nepheli Loux Puppet', 'Dung Eater Puppet'], ['Mending Rune of the Fell Curse', 'Omen Set'], ["Millicent's Prosthesis", 'Rotten Winged Sword Insignia'],
+    ['Warrior Jar Shard', 'Shard of Alexander'], ['Lacerating Crossed-Tree', 'Ash of War: Swift Slash'], ["Ansbach's Longbow", 'Ash of War: Swift Slash'], ['Retaliatory Crossed-Tree', 'Ash of War: Swift Slash'],
+    ["Queelign's Greatsword", 'Fire Knight Queelign', 'Spirit Ashes'], ['Sword of Night', 'Swordhand of Night Jolan', 'Spirit Ashes'], ['Dragonbolt of Florissax', 'Flowerstone Gavel'], ['Ancient Dragon Florissax', 'Flowerstone Gavel'], ["Bayle's Tyranny", "Bayle's Flame Lightning"]];
+  const j2alt = m => { const p = J2ALT.find(p => p[0] === m.title); return p ? M.find(x => x && x.title === p[1] && x.kind === 'g' && (!p[2] || x.cat === p[2])) || null : null; };
+  function planData() {
+    const passed = s => S.st[s.id] === 'd' || S.st[s.id] === 'l';
+    // 1. first-journey objectives of the profile that are not ticked; "closed" = their stop closes at a point of no return already passed
+    const closedBy = new Map(); for (const p of ROUTE) if (p.closes && passed(p)) for (const id of p.closes) if (!closedBy.has(id)) closedBy.set(id, p);
+    const missing = [], chaptersOf = new Map(); let closed = 0, doubt = 0;
+    ROUTE.forEach((s, k) => { if (s.journey || !inP(s)) return; const open = dueOf(s).filter(m => !S.got[m.i]); if (!open.length) return;
+      const by = closedBy.get(s.id), unsure = !by && s.miss && S.st[s.id] === 'l';
+      const c = chapter(s); if (!chaptersOf.has(c)) { chaptersOf.set(c, { name: c, rows: [], closed: 0 }); missing.push(chaptersOf.get(c)); }
+      // the stop's warning usually names what is lost: then only those things are closed, the rest of the stop is still there
+      const low = (s.miss || '').toLowerCase(), said = open.filter(m => low.includes(baseName(m.title).toLowerCase())), lost = m => by && (!said.length || said.includes(m));
+      for (const m of open) { const gone = lost(m); chaptersOf.get(c).rows.push({ m, k, by: gone ? by : null, unsure: unsure && (!said.length || said.includes(m)) }); if (gone) { closed++; chaptersOf.get(c).closed++; } else if (unsure && (!said.length || said.includes(m))) doubt++; } });
+    const total = missing.reduce((n, c) => n + c.rows.length, 0);
+    // 2. the second-journey stops, made personal
+    const alt = [], have = [];
+    ROUTE.forEach((s, k) => { if (s.journey !== 2) return; for (const m of grabOf(s)) { const c = j2alt(m);
+      if (S.got[m.i]) { if (c && !S.got[c.i]) alt.push({ m: c, k: stepOf.get(c.i) ?? k, s: ROUTE[stepOf.get(c.i) ?? k], swap: m }); else have.push(m); }
+      else alt.push({ m, k, s, instead: c && S.got[c.i] ? c : null }); } });
+    const seen = new Set(), alts = alt.filter(a => !seen.has(a.m.i) && seen.add(a.m.i));
+    // 3. remembrances: one reward per boss and journey; every further one costs a duplication (ten in all, as the Roundtable checklist plans them)
+    const ex = new Map(); for (const i of MK.hold) { const m = M[i]; if (!/remembrance/i.test(m.desc)) continue; const key = m.desc.split('Hold. ').at(-1).replace(/^MISSABLE /, '').replace(/:SOTE|\.$/g, ''); if (!ex.has(key)) ex.set(key, []); ex.get(key).push(m); }
+    const groups = [...ex].map(([name, items]) => ({ name, items, got: items.filter(m => S.got[m.i]).length, plan: HOLDCOPIES.get(items[0].i) || 0 }));
+    const DUPS = [...HOLDCOPIES.values()].reduce((a, b) => a + b, 0), used = groups.reduce((n, g) => n + Math.max(0, g.got - 1), 0); let left = Math.max(0, DUPS - used);
+    const dupsLeft = left;
+    for (const g of groups) { g.open = g.items.filter(m => !S.got[m.i]); g.now = g.got ? 0 : Math.min(1, g.open.length); g.dup = 0; }
+    // the duplications still free go where the checklist planned them first, then to whoever has rewards left
+    for (const g of [...groups].sort((a, b) => b.plan - a.plan)) { const want = Math.min(g.open.length - g.now, g.plan ? Math.max(0, g.plan - Math.max(0, g.got - 1)) : 0, left); g.dup = want; left -= want; }
+    for (const g of groups) { const want = Math.min(g.open.length - g.now - g.dup, left); if (want > 0) { g.dup += want; left -= want; } }
+    for (const g of groups) g.later = g.open.length - g.now - g.dup;
+    const rem = { groups, open: groups.reduce((n, g) => n + g.open.length, 0), now: groups.reduce((n, g) => n + g.now + g.dup, 0), later: groups.reduce((n, g) => n + g.later, 0), dupsLeft, DUPS, third: groups.filter(g => g.later > 1).length };
+    return { missing, total, closed, doubt, alts, have, rem };
+  }
+  const planCount = () => { const d = planData(); return d.alts.length + d.rem.later + d.closed; };
+  function renderPlan() {
+    const d = planData(), cur = currentStep(), at = cur ? ROUTE.indexOf(cur) + 1 : ROUTE.length, another = d.alts.length + d.rem.later + d.closed;
+    const row = (m, sub, k, tag) => '<div class="j2row"><button class="j2main" data-j2i="' + m.i + '"><img src="icons/' + m.f + '.png" alt=""><span><b>' + esc(m.title) + '</b>' + (tag ? '<i>' + esc(tag) + '</i>' : '') + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></button>' + (k != null && k >= 0 ? '<button class="j2go" data-j2go="' + k + '" aria-label="Go to step ' + (k + 1) + '">Step ' + (k + 1) + ' &rsaquo;</button>' : '') + '</div>';
+    const head = '<div class="j2figs"><div><b>' + at + ' <small>of ' + ROUTE.length + '</small></b><span>Walkthrough &middot; ' + Math.round(doneCount() / (profTotal() || 1) * 100) + '% of ' + esc(profName()) + '</span></div><div><b>' + d.total + '</b><span>Things missing' + (d.closed ? ' &middot; ' + d.closed + ' closed' : '') + '</span></div><div><b>' + another + '</b><span>Need another journey</span></div></div>';
+    const sec1 = '<div class="over sec qh"><span>Still missing from Journey 1</span><span>' + d.total + '</span></div>' + (d.total ? '<p class="credit">Of the ' + esc(profName()) + ' profile, in route order. ' + (d.closed ? d.closed + ' can no longer be had this journey: they move to Journey 2. ' : '') + (d.doubt ? d.doubt + ' sit in a stop with a warning that you moved past: check its note. ' : '') + 'Open a chapter to see its things.</p>' +
+      d.missing.map((c, n) => '<details class="guide j2ch" data-j2c="' + n + '"><summary>' + esc(c.name) + ' &middot; ' + c.rows.length + (c.closed ? ' &middot; <em>' + c.closed + ' closed</em>' : '') + '</summary><div class="j2list"></div></details>').join('') : '<p class="lead">Nothing is missing. Every objective of the ' + esc(profName()) + ' profile in the first journey is ticked.</p>');
+    const sec2 = '<div class="over sec qh"><span>Alternate rewards</span><span>' + d.alts.length + '</span></div>' + (d.alts.length ? '<p class="credit">One choice per journey. These are the ones your first journey leaves' + (d.have.length ? '; ' + d.have.length + ' you already hold' : '') + '.</p>' +
+      d.alts.map(a => row(a.m, a.swap ? 'You took ' + a.swap.title + ' this journey, so this is the one left for the next.' : (a.s.text[0] || a.s.miss || '') , a.k, a.swap ? 'Swapped' : a.instead ? 'Instead of ' + a.instead.title : '')).join('') : '<p class="lead">You hold every alternate reward. No second journey is needed for them.</p>');
+    const r = d.rem, sec3 = '<div class="over sec qh"><span>Remembrance rewards</span><span>' + r.open + '</span></div>' + (r.open ? '<p class="credit">' + r.open + ' of 51 not taken. A boss gives one reward per journey; every further one costs a duplication. ' + r.dupsLeft + ' of ' + r.DUPS + ' duplications are still free by your ticks, so ' + r.now + ' more fit into this journey and ' + r.later + ' wait for Journey 2.' + (r.third ? ' ' + r.third + (r.third > 1 ? ' bosses keep' : ' boss keeps') + ' more than one reward open: the second journey gives one of them, the other needs a duplication there or a third journey.' : '') + ' The count assumes all ten duplications of the Roundtable checklist can be reached.</p>' +
+      r.groups.filter(g => g.open.length).map(g => '<div class="j2grp"><span>' + esc(g.name) + '</span><span>' + (g.later ? 'Journey 2: ' + g.later : 'This journey') + (g.dup ? ' &middot; duplicate ' + (g.dup === 1 ? 'once' : g.dup + ' times') : '') + '</span></div>' + g.open.map((m, n) => row(m, n < g.now + g.dup ? (n < g.now ? 'This journey, with the remembrance' : 'This journey, with a duplication') : 'One reward per journey without a duplication', null, n < g.now + g.dup ? '' : 'Journey 2')).join('')).join('') +
+      '<button class="link wide" id="j2hold">Roundtable checklist &rsaquo;</button>' : '<p class="lead">All 51 remembrance rewards are taken.</p>');
+    listPage('Journey 2 plan', 'Worked out from your ticks. Nothing here changes them.', '<button class="back">&lsaquo; Back to the route</button>' + head + sec2 + sec3 + sec1);
+    const pane = $('#pane'), back = () => { showPlan = false; renderRoute(); const s = currentStep(); if (s) drawStep(s, true); };
+    $('.back', pane).onclick = back;
+    const wire = root => { root.querySelectorAll('[data-j2i]').forEach(b => b.onclick = () => showSpot(M[+b.dataset.j2i], true)); root.querySelectorAll('[data-j2go]').forEach(b => b.onclick = () => go(+b.dataset.j2go)); };
+    wire(pane);
+    pane.querySelectorAll('.j2ch').forEach(x => x.ontoggle = () => { const box = $('.j2list', x); if (!x.open || box.childElementCount) return; const c = d.missing[+x.dataset.j2c];
+      box.innerHTML = c.rows.map(o => row(o.m, ROUTE[o.k].title + (o.by ? ' · closed at ' + o.by.title : o.unsure ? ' · ' + ROUTE[o.k].miss : ''), o.k, o.by ? 'Closed this journey' : o.unsure ? 'Check' : '')).join(''); wire(box); });
+    const h = $('#j2hold', pane); if (h) h.onclick = () => { showPlan = false; S.tab = 'collection'; openCat = '@hold'; save(); render(); };
+  }
   function renderOpen() {
     const all = leftOpen(), by = new Map(); for (const m of all) { const k = stepOf.get(m.i); if (!by.has(k)) by.set(k, []); by.get(k).push(m); }
     const html = [...by.keys()].sort((a, b) => a - b).map(k => `<div class="over sec qh"><span>${esc(ROUTE[k].title)}</span><span>${by.get(k).length}</span></div>` + by.get(k).map(m => rowHTML(m, m.desc || m.label)).join('')).join('');
@@ -427,7 +489,7 @@
     if (!ROUTE[i]) return;
     dialog.close();
     S.cursor=ROUTE[i].id;
-    S.tab='route'; keptTab=null; showOpen=false; openInfo=null; peek=null;
+    S.tab='route'; keptTab=null; showOpen=false; showPlan=false; openInfo=null; peek=null;
     const url=new URL(location.href);
     url.searchParams.delete('step'); url.searchParams.delete('tab');
     history.replaceState(null,'',url);
@@ -481,6 +543,7 @@
         if(first>=0) html='<button class="resume" data-go="'+first+'">First unfinished · '+(first+1)+' · '+esc(ROUTE[first].title)+'</button>';
         const back=ROUTE.filter(s=>S.later[s.id]).length;
         if(back) html+='<button class="resume" data-mode="Later">Return visits · '+back+'</button>';
+        html+='<button class="resume" data-plan="1">Journey 2 plan · '+planCount()+' for another journey</button>';
         let prev='';
         for (const c of chapters) {
           if (prev!==c.phase) html+='<h3>'+esc(prev=c.phase)+'</h3>';
@@ -513,6 +576,7 @@
       if (b.dataset.mode){mode=b.dataset.mode;input.value='';display();}
       if (b.hasAttribute('data-back')) display();
       if (b.hasAttribute('data-go')) go(+b.dataset.go);
+      if (b.hasAttribute('data-plan')) { dialog.close(); S.tab='route'; keptTab=null; showOpen=false; showPlan=true; save(); render(); $('#pane').scrollTop=0; }
       if (b.hasAttribute('data-page')) article(+b.dataset.page);
     };
     input.oninput=display;
@@ -527,6 +591,7 @@
   }
 
   function renderRoute() {
+    if (showPlan) return renderPlan();
     if (showOpen) return renderOpen();
     const pane = $('#pane'), s = currentStep(), total = ROUTE.length, dn = doneCount(), ptotal = profTotal() || 1;
     if (!s) { stepLayer.clearLayers(); pathLayer.clearLayers(); markerOf.clear(); spot.clearLayers(); pane.innerHTML = `${toolbar(null)}<div class="listhead"><h1>Route complete</h1></div><div class="list"><p class="lead">Every step is done.</p>${S.hist.length ? '<button class="link wide" id="undo">&#8630; Undo the last step</button>' : ''}</div>`;
@@ -554,8 +619,9 @@
         ${s.advice ? `<aside><strong>${s.journey===2?'Journey 2':'Route note'}</strong>${esc(s.advice)}</aside>` : ''}
         ${noReturn}
         ${s.id==='rm:w49-6'||s.id==='rm:d20-64'||s.id==='rm:w15-72'?'<button class="link wide" id="hold">Roundtable checklist ›</button>':''}
+        ${s.journey===2||/^(Endings|New Game Plus Preparation)$/.test(s.region)?'<button class="link wide" id="j2plan">Journey 2 plan ›</button>':''}
         ${s.travel ? `<div class="travel">Nearest grace · <b>${esc(s.travel)}</b></div>` : ''}
-        <div class="sechead"><span class="over">Walkthrough</span>${grab.length ? `<button class="link" id="jump">To do &middot; ${grab.length - open} of ${grab.length} &darr;</button>` : ''}</div>
+        <div class="sechead"><span class="over">Walkthrough</span>${dueP.length ? `<button class="link" id="jump">To do &middot; ${dueP.length - openP} of ${dueP.length} &darr;</button>` : ''}</div>
         <div class="dir">${shot(s.imgs[0], 'lead')}${s.card != null && cardOf(M[s.card]) && cardOf(M[s.card]).img ? `<img class="shot lead cardlead${cardOf(M[s.card]).boss ? '' : ' item'}" data-card="${s.card}" loading="lazy" src="cards/${esc(cardOf(M[s.card]).img)}?v=${CARDS.v || 1}" alt="">` : ''}${fold(0, show[0], 'The way here')}${paras(para.slice(show[0], show[1]))}${fold(show[1], para.length, 'More from the wiki')}${s.imgs.length > 1 ? `<div class="strip">${s.imgs.slice(1).map(f => shot(f, 'thumb')).join('')}</div>` : ''}</div>
         ${s.place && (s.place.walk.length || s.place.notes.length || s.place.img) ? `<div class="over sechead">${esc(s.place.title)} in detail</div><div class="dir">${shot(s.place.img, 'lead')}${s.place.walk.map(p => p.startsWith('## ') ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join('')}${s.place.notes.length ? `<h3>Notes</h3><ul>${s.place.notes.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div>` : ''}
         ${(s.guide || []).map(g => `<details class="guide"><summary>Wiki walkthrough: ${esc(g.title)}</summary><div class="dir">${g.text.map(p => `<p>${esc(p)}</p>`).join('')}</div></details>`).join('')}
@@ -576,6 +642,7 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
         <div class="undo"><span class="next">${nx ? `Next: <b>${esc(nx.title)}</b>${nx.boss ? '<em>Boss</em>' : ''}` : Object.values(S.st).some(v => v === 'l' || v === 's') ? 'Next: what you left open' : 'Last step'}</span>${S.hist.length ? '<button id="undo">&#8630; Undo</button>' : ''}</div>
       </div>`;
     if ($('#hold')) $('#hold').onclick=()=>{S.tab='collection';openCat='@hold';save();render();};
+    if ($('#j2plan')) $('#j2plan').onclick=()=>{showPlan=true;renderRoute();$('#pane').scrollTop=0;};
     wireTools(s); $('.body', pane).scrollTop = keep;
     pane.querySelectorAll('.chk').forEach(r => r.onclick = e => {
       const m = M[+r.dataset.i];
@@ -727,6 +794,7 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
     const cats = Object.keys(MK.cats).filter(c => MK.cats[c].kind === 'g' && !['Bosses', 'NPCs', 'NPC Invaders'].includes(c));
     const all = M.filter(m => m.alias==null && cats.includes(m.cat));
     if(openCat==='@hold') return roundtable();
+    if(openCat==='@farm') return farming();
     if (openCat) {
       if (openCat === '@achievements' || openCat === '@ngplus') { const ach = openCat === '@achievements'; goBack = () => { openCat = null; renderCollection(); };
         checklistPage(ach ? 'Achievements' : 'New Game Plus', ach ? EXTRA.achievements : EXTRA.ngplus, 'All categories', ach ? 'Every achievement and how to earn it.' : 'What is worth doing again in a later cycle, for the things one playthrough gives only once.'); $('.back').onclick = goBack; refreshCounts = () => {}; return; }
@@ -736,6 +804,7 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
     listPage('Collection', count(all) + ' collected',
       '<button class="group" data-c="@hold"><span><img src="icons/remembrance.png" alt="">Roundtable Hold</span><span class="meta">Remembrances ›</span></button>'+
       '<button class="group" data-c="@search"><span><img src="icons/location.png" alt="">Search all items</span><span class="meta">Missing · By area ›</span></button>'+
+      (FARM.enemies.length ? '<button class="group" data-c="@farm"><span><img src="icons/weapon.png" alt="">Farming</span><span class="meta">'+[...FTHING.keys()].filter(i=>stepOf.has(i)&&!S.got[i]).length+' to farm ›</span></button>' : '')+
 cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="group" data-c="${esc(c)}"><span><img src="icons/${MK.cats[c].f}.png" alt="">${esc(c)}</span><span class="meta">${count(l)}</span></button>`; }).join('') +
       (EXTRA.achievements.length ? `<button class="group" data-c="@achievements"><span><img src="icons/trophy.png" alt="">Achievements</span><span class="meta">${doneAll(EXTRA.achievements)} of ${sizeAll(EXTRA.achievements)}</span></button>` : '') +
       (EXTRA.ngplus.length ? `<button class="group" data-c="@ngplus"><span><img src="icons/cycle.png" alt="">New Game Plus</span><span class="meta">${doneAll(EXTRA.ngplus)} of ${sizeAll(EXTRA.ngplus)}</span></button>` : ''));
@@ -757,6 +826,47 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
     document.querySelectorAll('.qline').forEach(d => d.ontoggle = () => { if (d.open) openQuest = d.dataset.n; else if (openQuest === d.dataset.n) openQuest = null; });
     wireChecks($('#pane'), renderQuests);
     refreshCounts = () => { if (S.tab === 'quests') { const y = $('.list').scrollTop; renderQuests(); $('.list').scrollTop = y; } };
+  }
+
+  // ---------- Farming: which enemy drops what is still missing (data/farm.json, tools/build-farm.mjs) ----------
+  if (!Array.isArray(S.fsess)) S.fsess = []; if (!['', 'base', 'dlc'].includes(S.fgame)) S.fgame = ''; S.fdisc = Math.round(+S.fdisc) || 100;
+  const FTHING = new Map(); FARM.enemies.forEach(e => e.things.forEach(t => FTHING.set(t.i, t)));
+  let fPicking = false;   // choosing enemies for a session: the full list stays until "Show session"
+  function farming() {
+    const F = FARM.formula, disc = F ? Math.min(F.max, Math.max(F.min, S.fdisc)) : 100, pOf = b => F ? b * (disc / 100) / (1 - b + b * (disc / 100)) : b;
+    const odds = t => { if (!t.rate) return 'Drop rate not stated on the wiki'; const p = pOf(t.rate), pc = x => (x * 100).toFixed(x < 0.1 ? 1 : 0).replace(/\.0$/, '') + '%';
+      return pc(p) + ' a kill' + (F && disc !== 100 ? ' at ' + disc + ' discovery' : F ? '' : ' at base discovery') + ' \u00b7 about ' + Math.round(1 / p) + ' kills on average, ' + Math.ceil(Math.log(0.1) / Math.log(1 - p)) + ' for a 9 in 10 chance'; };
+    const live = e => e.things.filter(t => M[t.i] && stepOf.has(t.i) && (!S.fgame || ROUTE[stepOf.get(t.i)].game === S.fgame));
+    const session = S.fsess.filter(n => FARM.enemies.some(e => e.name === n));
+    let cards = FARM.enemies.map(e => ({ e, things: live(e) })).filter(c => c.things.length);
+    const total = cards.flatMap(c => c.things), missing = total.filter(t => !S.got[t.i]).length;
+    if (session.length && !fPicking) cards = cards.filter(c => session.includes(c.e.name)); else if (!S.fall) cards = cards.filter(c => c.things.some(t => !S.got[t.i]));
+    // who else can be farmed at the same stop: one trip, several drops
+    const atStop = new Map(); FARM.enemies.forEach(e => live(e).forEach(t => { if (S.got[t.i]) return; const k = stepOf.get(t.i); if (!atStop.has(k)) atStop.set(k, new Map()); atStop.get(k).set(e.name, (atStop.get(k).get(e.name) || 0) + 1); }));
+    const card = ({ e, things }) => { const open = things.filter(t => !S.got[t.i]), stops = [...new Set(things.map(t => stepOf.get(t.i)))].sort((a, b) => a - b), unknown = e.name === 'Unknown enemy', inS = S.fsess.includes(e.name);
+      return '<section class="fcard' + (open.length ? '' : ' fdone') + '" data-e="' + esc(e.name) + '"><div class="fhead"><h2>' + esc(unknown ? 'Enemy not named on the wiki' : e.name) + '</h2><button class="fchip fsess" aria-pressed="' + inS + '" data-sess="' + esc(e.name) + '">' + (inS ? 'In session \u2713' : 'Add to session') + '</button></div>'
+        + '<div class="meta">' + (things.length - open.length) + ' of ' + things.length + ' owned' + (open.length > 1 && !unknown ? ' \u00b7 ' + open.length + ' still drop from this enemy' : '') + '</div>'
+        + stops.map(k => { const s = ROUTE[k], here = things.filter(t => stepOf.get(t.i) === k).sort((a, b) => !!S.got[a.i] - !!S.got[b.i]), grace = s.travel || (markers(s).map(i => M[i]).find(m => m.cat === 'Sites of Grace') || {}).title;
+            const also = [...(atStop.get(k) || [])].filter(([n]) => n !== e.name);
+            return '<div class="fplace"><span><b>' + esc(s.title.split(' \u00b7 ')[0]) + '</b><small>' + esc(s.region.split(' \u00b7 meeting')[0]) + (grace ? ' \u00b7 Grace: ' + esc(baseName(grace)) : '') + '</small></span><button class="link" data-fstep="' + k + '">Step ' + (k + 1) + ' \u203a</button></div>'
+              + (also.length ? '<p class="falso">Same stop: ' + also.map(([n, c]) => esc(n === 'Unknown enemy' ? 'other drops' : n) + ' (' + c + ' missing)').join(', ') + '</p>' : '')
+              + here.map(t => rowHTML(M[t.i], odds(t))).join(''); }).join('') + '</section>'; };
+    const chip = (k, label, on) => '<button class="fchip" data-ff="' + k + '" aria-pressed="' + on + '">' + label + '</button>';
+    listPage('Farming', (total.length - missing) + ' of ' + total.length + ' owned \u00b7 ' + cards.length + (cards.length === 1 ? ' enemy' : ' enemies') + ' shown',
+      '<button class="back">&lsaquo; All categories</button><p class="lead">Things ordinary enemies drop by chance, grouped by the enemy. Tap a row to see the spot on the map, tap the picture once you own it.</p>'
+      + '<div class="fchips">' + chip('missing', 'Missing only', !S.fall) + chip('base', 'Base game', S.fgame === 'base') + chip('dlc', 'Shadow of the Erdtree', S.fgame === 'dlc') + '</div>'
+      + (F ? '<label class="fdisc">Your Discovery <input type="number" inputmode="numeric" id="fdisc" min="' + F.min + '" max="' + F.max + '" value="' + disc + '"><small>Chance a kill = BD / (1 \u2212 B + BD), from the wiki\u2019s Discovery page. ' + F.min + ' is the base value.</small></label>' : '')
+      + (session.length ? '<div class="fsbar"><span>Session \u00b7 ' + session.length + (session.length === 1 ? ' enemy' : ' enemies') + '</span><span><button class="link" id="fpick">' + (fPicking ? 'Show session' : 'Add more') + '</button><button class="link" id="fclear">Clear</button></span></div>' : '')
+      + (cards.length ? cards.sort((a, b) => !a.things.some(t => !S.got[t.i]) - !b.things.some(t => !S.got[t.i])).map(card).join('') : '<p class="lead">' + (session.length && !fPicking ? 'Nothing left in this session.' : 'Nothing left to farm here.') + '</p>'));
+    const again = () => { const l = $('.list'), y = l ? l.scrollTop : 0; farming(); if ($('.list')) $('.list').scrollTop = y; };
+    $('.back').onclick = () => { openCat = null; renderCollection(); };
+    document.querySelectorAll('[data-ff]').forEach(b => b.onclick = () => { const k = b.dataset.ff; if (k === 'missing') S.fall = S.fall ? 0 : 1; else S.fgame = S.fgame === k ? '' : k; save(); again(); });
+    document.querySelectorAll('[data-sess]').forEach(b => b.onclick = () => { const n = b.dataset.sess; if (!S.fsess.length) fPicking = true; S.fsess = S.fsess.includes(n) ? S.fsess.filter(x => x !== n) : [...S.fsess, n]; if (!S.fsess.length) fPicking = false; save(); again(); });
+    if ($('#fpick')) $('#fpick').onclick = () => { fPicking = !fPicking; const l = $('.list'); farming(); if ($('.list')) $('.list').scrollTop = 0; };
+    document.querySelectorAll('[data-fstep]').forEach(b => b.onclick = () => go(+b.dataset.fstep));
+    if ($('#fclear')) $('#fclear').onclick = () => { S.fsess = []; fPicking = false; save(); again(); };
+    if ($('#fdisc')) $('#fdisc').onchange = e => { S.fdisc = Math.min(F.max, Math.max(F.min, Math.round(+e.target.value) || F.min)); save(); again(); };
+    refreshCounts = () => { if (S.tab === 'collection' && openCat === '@farm') again(); };
   }
 
   // ---------- Materials tab: where each material can be found ----------
@@ -818,7 +928,7 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
         }
       }catch { $('#notice').textContent='Could not restore this file. Choose a Tarnished Route backup.'; }
     };
-    let armed = false; $('#reset').onclick = e => { if (!armed) { armed = true; e.target.textContent = 'Tap again to erase all progress'; return; } S.cursor=null; S.pcur={}; S.marks={}; S.notes={}; S.later={}; S.pins=[]; drawPins(); S.page=null; S.st = {}; S.got = {}; S.skip = {}; S.chk = {}; S.hist = []; S.again = 0; giveStart(); history.replaceState(null,'',location.pathname); S.tab = 'route'; keptTab = null; save(); peek = null; openInfo = null; showOpen = false; render(); };
+    let armed = false; $('#reset').onclick = e => { if (!armed) { armed = true; e.target.textContent = 'Tap again to erase all progress'; return; } S.cursor=null; S.pcur={}; S.marks={}; S.notes={}; S.later={}; S.pins=[]; drawPins(); S.fsess=[]; S.page=null; S.st = {}; S.got = {}; S.skip = {}; S.chk = {}; S.hist = []; S.again = 0; giveStart(); history.replaceState(null,'',location.pathname); S.tab = 'route'; keptTab = null; save(); peek = null; openInfo = null; showOpen = false; render(); };
   }
 
 

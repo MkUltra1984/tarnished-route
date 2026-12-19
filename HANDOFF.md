@@ -490,3 +490,22 @@ Not done: nobody has started the game with it yet. The Gauntlet tab in the app s
   story stops; the route line is straight between stop anchors.
 - Checked: npm test, eight browser suites (test-app, -fixes, -drops, -forget, -extra, -ui2, -map2, -profiles), sweep of
   all 1,412 steps, old saves 300/700.
+
+## UPDATE 27 (2026-12-19): profile gaps, Journey 2 plan, farming assistant
+- Owner: "fix the profile gaps then optimizer and farming in parallel", "merge and push when the workers are done".
+- Profiles: "To do x of y" counts the profile's things; Custom walks the story stops too; Story is 68 stops (a boss
+  name the map uses more than twice is out unless the wiki page names it by first name). Gideon is still not in Story:
+  no saved page names him as required.
+- Journey 2 plan (app.js: showPlan, J2ALT, planData, renderPlan; no data file): read-only page from Jump to and from
+  the Endings / NG+ steps. Alternate rewards (personal: ticked ones drop out, a swapped branch lists the counterpart),
+  remembrance rewards against the ten duplications, and what is still missing per chapter, with "Closed this journey"
+  for stops behind a passed point of no return. J2ALT is a hand-written pairing of 12 things read from journey.cjs's
+  advice lines; three pairs are a reading, not an explicit line (Mending Rune / Omen Set, Millicent's Prosthesis /
+  Rotten Winged Sword Insignia, Florissax's rewards / Flowerstone Gavel). Duplications are a count, not a map.
+- Farming (tools/build-farm.mjs -> app/data/farm.json, run after build-journey; raw/farm/discovery.html is the wiki's
+  Discovery page, the only source of the formula BD / (1 - B + BD)): Collection -> "Farming". 278 farmed things, 219
+  with an enemy read from their own sentence (82 enemies), 34 with a rate the wiki states, 59 under "enemy not named".
+  Session list in S.fsess. Enemy names are not hand-merged ("Raya Lucarian Soldier" / "Raya Lucaria Soldier").
+- sw.js: cache tarnished-shell-v8, data/farm.json in the shell.
+- Checked: npm test, ten browser suites (the eight before plus test-farm, test-journey2), sweep of all 1,412 steps,
+  old saves 300/700.
