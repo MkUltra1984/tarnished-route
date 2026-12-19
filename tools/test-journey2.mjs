@@ -16,11 +16,11 @@ const rewards = [...groups.values()].flat().length;
 const point = route.find(s => s.closes && !s.journey && s.closes.some(id => things(route.find(t => t.id === id)).length));
 // of a closing stop, the things its warning names are lost; if it names none, all of them
 const baseName = t => t.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+-\s+.*$/, '').trim();
-const lostOf = s => { const all = things(s), said = all.filter(i => (s.miss || '').toLowerCase().includes(baseName(L[i][4]).toLowerCase())); return said.length ? said : all; };
+const lostOf = s => { const all = things(s), said = all.filter(i => (s.miss || '').toLowerCase().includes(baseName(L[i][4]).toLowerCase())); return said.length ? said : all.filter(i => L[i][3] !== 'Sites of Grace' && L[i][3] !== 'Maps'); };
 const closing = point.closes.map(id => route.find(t => t.id === id)), closedThings = [...new Set(closing.flatMap(lostOf))];
 const nepheli = named('Nepheli Loux Puppet'), dung = named('Dung Eater Puppet');
 // the first journey's side of each choice (the pairs the app lists in J2ALT, from tools/journey.cjs)
-const partners = [dung, named('Omen Set'), named('Rotten Winged Sword Insignia'), named('Shard of Alexander'), named('Ash of War: Swift Slash'), named('Fire Knight Queelign', 'Spirit Ashes'), named('Swordhand of Night Jolan', 'Spirit Ashes'), named('Flowerstone Gavel'), named("Bayle's Flame Lightning")];
+const partners = [dung, named('Rotten Winged Sword Insignia'), named('Shard of Alexander'), named('Ash of War: Swift Slash'), named('Fire Knight Queelign', 'Spirit Ashes'), named('Swordhand of Night Jolan', 'Spirit Ashes'), named('Flowerstone Gavel'), named("Bayle's Flame Lightning")];
 
 const browser = await chromium.launch();
 let fails = 0; const ok = (c, msg) => { console.log((c ? 'PASS ' : 'FAIL ') + msg); if (!c) fails++; };

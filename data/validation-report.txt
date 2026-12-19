@@ -1,4 +1,4 @@
-Route validation — 1412 steps, 5895 markers, 40 hand-kept gates. 2026-12-18
+Route validation — 1412 steps, 5895 markers, 40 hand-kept gates. 2026-12-19
 
 Summary
   HARD      0  step id used twice

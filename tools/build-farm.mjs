@@ -49,7 +49,10 @@ route.forEach(s => (s.farm || []).forEach(i => { if (MK.cats[L[i][3]].kind !== '
   const name = e ? e.name : 'Unknown enemy'; if (e) named++; else unknown.push(L[i][4]);
   if (!by.has(name)) { by.set(name, []); order.push(name); } by.get(name).push(thing); }));
 // one spelling per enemy: "Godrick Soldier" and "Godrick Soldiers" were merged above; merge names that differ only in case
-const merged = new Map(); for (const n of order) { const k = n.toLowerCase(); if (!merged.has(k)) merged.set(k, { name: n, things: [] }); merged.get(k).things.push(...by.get(n)); }
+// ... and two the wiki spells two ways: "Raya Lucarian Soldier", and a Lesser Cleanrot Knight named by its weapon
+const ALIAS = { 'raya lucarian soldier': 'Raya Lucaria Soldier', 'scythe-wielding lesser cleanrot knight': 'Lesser Cleanrot Knight' };
+const merged = new Map(); for (const n0 of order) { const n = ALIAS[n0.toLowerCase()] || n0; if (n !== n0) by.set(n, [...(by.get(n) || []), ...by.get(n0)]), by.delete(n0); }
+for (const n of [...by.keys()].sort((a, b) => order.indexOf(a) - order.indexOf(b))) { const k = n.toLowerCase(); if (!merged.has(k)) merged.set(k, { name: n, things: [] }); merged.get(k).things.push(...by.get(n)); }
 const enemies = [...merged.values()].filter(e => e.name !== 'Unknown enemy'); const unk = merged.get('unknown enemy'); if (unk) enemies.push(unk);
 fs.writeFileSync('app/data/farm.json', JSON.stringify({ formula, enemies }));
 const total = enemies.reduce((n, e) => n + e.things.length, 0);

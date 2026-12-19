@@ -509,3 +509,28 @@ Not done: nobody has started the game with it yet. The Gauntlet tab in the app s
 - sw.js: cache tarnished-shell-v8, data/farm.json in the shell.
 - Checked: npm test, ten browser suites (the eight before plus test-farm, test-journey2), sweep of all 1,412 steps,
   old saves 300/700.
+
+## UPDATE 28 - quests, progress, characters (2026-12-19)
+
+- Weak spots fixed: J2ALT pairs Mending Rune of the Fell Curse with the Dung Eater Puppet (saved Dung Eater page), not
+  the Omen Set. "Closed this journey" no longer counts graces and maps when the warning names nothing. build-farm.mjs
+  merges enemy spellings (ALIAS): 80 enemies. Still open: 59 farmed things with no named enemy, duplications are a
+  count, Gideon is not in Story (no saved source).
+- Quest stages (tools/build-quests.mjs -> app/data/quests.json, run after build-extra; 52 quests, 587 stage lines from
+  raw/redmaw/questlines.html): Quests tab shows per quest the state, next stage, where the person is, "Show on map",
+  the route step, deadlines, "Mark closed" and undo. Save keys in S: qf, qchoice, qhist, qoff, qfail. Five people have
+  no marker; deadline text is the sheet's wording; the sync with ticks runs when the Quests tab opens.
+- Progress screen (tools/build-trackers.mjs -> app/data/trackers.json from raw/trackers/*.html; app.js: TRACK,
+  showProg, renderProgress, S.recent): read-only dashboard (walkthrough position, things missing per category, need
+  another journey, recent steps) and trackers for Scadutree Blessing, Revered Spirit Ash Blessing, Golden Seeds,
+  Sacred Tears, Bell Bearings with the next steps on the route. Markers sum to 49 fragments / 24 ashes, one short of
+  the wiki's maximum each; five bell bearings are unmatched.
+- Characters (Settings): several characters, each a whole-S snapshot. Keys: tarnished-route-v2 stays the active
+  character (old saves load unchanged), tarnished-route-chars (index), tarnished-route-char:<id>,
+  tarnished-route-auto:<id> (automatic backups). Download all characters / restore. The active character cannot be
+  deleted. Spoiler controls (S.spoil) veil boss names and step text on the Route and Bosses screens only.
+- sw.js: cache tarnished-shell-v9, data/trackers.json and data/quests.json in the shell.
+- Rebuild order additions: ... build-farm -> build-quests (after build-extra) -> build-trackers.
+- Checked: npm test, thirteen browser suites (adds test-progress, test-quests, test-characters), sweep of all 1,412
+  steps (0 mismatches, 0 page errors), old saves 300/700. Not run: test-offline, test-update (live only).
+- Not built: dungeon floor maps (no floor data or art in the saved sources). Release to main is the owner's call.
