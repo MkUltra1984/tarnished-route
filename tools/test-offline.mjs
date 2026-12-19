@@ -18,6 +18,7 @@ await page.reload(); await page.waitForSelector('.title', { timeout: 20000 }).ca
 ok(await page.locator('.title').count() === 1, 'offline: the app starts and shows a step');
 const icons = await page.locator('.tab img').evaluateAll(els => els.map(e => e.complete && e.naturalWidth > 0));
 ok(icons.length === 6 && icons.every(Boolean), `offline: all tab icons are there (${icons.filter(Boolean).length} of ${icons.length})`);
+await page.goto(url + '?step=2'); await page.waitForSelector('.title', { timeout: 20000 }).catch(() => {});   // step 1 has no checklist
 const sym = await page.locator('.chk .ci').first().evaluate(e => e.complete && e.naturalWidth > 0).catch(() => false);
 ok(sym, 'offline: the symbols of the objectives are there');
 await page.locator('.tab[data-t="bosses"]').click(); await page.waitForSelector('.row');
