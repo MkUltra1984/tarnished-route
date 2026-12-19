@@ -59,7 +59,7 @@ Not started:
 
 - tools/shot.mjs: screenshot a local page at a device size (tablet 1280x800, phone 412x915, 2x pixel density).
 - tools/extract-map.mjs, tools/parse-walkthrough.mjs: rebuild the data from raw/.
-- tools/img.mjs: one image from the OpenAI API. Set IMG_MODEL; gpt-image-1.5 supports transparent backgrounds, gpt-image-2 does not. Set IMG_BG=opaque for gpt-image-2.
+- tools/img.mjs: one image from the OpenAI API. Set IMG_MODEL; gpt-image-1.5 supported transparent backgrounds but is gone from the API (2026-12); gpt-image-2.6-flare does, gpt-image-2 does not. Set IMG_BG=opaque for gpt-image-2.
 - The OpenAI key is read from the OPENAI_API_KEY user environment variable. It is not in this repository and must never be committed or printed.
 - PowerShell sessions need the PATH refreshed after installs: `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`, and `$env:OPENAI_API_KEY = [Environment]::GetEnvironmentVariable('OPENAI_API_KEY','User')`.
 
@@ -72,7 +72,7 @@ The map images, marker text and walkthrough text come from the Fextralife Elden 
 - MAP DECISION CHANGED: the owner dropped the AI repaint. The app uses the ORIGINAL wiki map, unchanged. Ignore the repaint "next step" above; do not spend more on it. assets/maps2 and assets/repaint are leftovers from the rejected experiment.
 - The original maps are already cut into tile pyramids for the app: app/tiles/<map>/<z>/<y>/<x>.jpg, 256 px tiles, zoom levels 0 to 5 (level 5 = native 8192 px), built by tools/build-tiles.mjs. Use them with a Leaflet tile layer in CRS.Simple. About 31 MB for all four maps.
 - SYMBOL DIRECTION (owner's words): markers "in the style of the map", they should "blend in easily with the map while still being easily readable on first glance". That means inked, parchment-toned cartography symbols (closest earlier candidate: assets/anchor/b.png), with rim colour per group as already approved. Trimmed 96 px candidates are in assets/anchor/<a|b|c>-<boss|weapon|grace|key>.png.
-- The owner also said: start generating the app assets now (symbols for all categories, route markers, tab icons, interface pieces, app icon). Generate one style anchor in the map's style, get it approved on a contact sheet rendered on the real map at real size (48 px), then generate the full set using the approved anchor as the reference image (images/edits) so the set is consistent. gpt-image-1.5 supports transparent backgrounds.
+- The owner also said: start generating the app assets now (symbols for all categories, route markers, tab icons, interface pieces, app icon). Generate one style anchor in the map's style, get it approved on a contact sheet rendered on the real map at real size (48 px), then generate the full set using the approved anchor as the reference image (images/edits) so the set is consistent. gpt-image-1.5 supported transparent backgrounds but is gone from the API (2026-12); gpt-image-2.6-flare does.
 - After all custom assets are approved, re-run the UX review, then build the app.
 - The project was moved to this PC through a private GitHub repository. The owner works from this PC from now on.
 ## UPDATE 3, evening of 2026-11-27: the app exists now. Read this first.
@@ -590,3 +590,36 @@ here was fixed, the rest is under "Open".
   (0 mismatches, 0 page errors), old saves 300/700.
 - Open: 11 soft title findings; stops 721/722 keep headings not about their grace; Stormveil Main Gate grace comes
   late in its chapter; new objectives have no card picture; first load about 7.4 MB before compression.
+
+## UPDATE 31 - everything open closed (2026-12-19)
+
+- Route data: the three "Nearby" pickups are objectives again (hard check against data/here-baseline.json); every
+  step title is unique (duplicate title = hard failure); about 30 graces moved to the stop whose text reaches them;
+  every validator and reconcile finding is fixed or has a reason in data/validation-accepted.json (stale entries are
+  reported); seven duplicate map records are aliases in tools/journey.cjs; "Lesser Golden Hippopotamus" has its own
+  name; lead pictures prefer the stop's own paragraphs (99 changed); every warning starts with its thing.
+  Route is 1,394 steps.
+- Fetched wiki pages: tools/fetch-gaps.mjs -> raw/gaps/ (23 pages). Farming names an enemy for 276 of 278 things (the
+  other two are pickups, flagged pick:1); data/farm-pages.json and data/boss-required.json are the extracts the
+  builders read when raw/cards is absent (raw/cards and raw/index are junctions to untracked folders: never commit).
+  Story includes Gideon and Base Serpent Messmer (70 steps). Bell bearings all matched. All 52 quests have a
+  location (quests[name].where for Roundtable Hold people). tools/build-mausoleums.mjs -> app/data/mausoleums.json;
+  the Journey 2 plan lists where to duplicate.
+- Dungeon maps: tools/build-dungeon-maps.mjs -> app/data/dmaps.json, 70 wiki floor maps in app/dmaps/ for 18
+  dungeons (sources in raw/dungeon-maps/sources.json); "Dungeon map" on 277 steps; the app works out which steps
+  itself. Other dungeons have no floor map on the wiki.
+- App: real map switcher plus separate markers button; first-run intro (save field intro); "X% walked"; Guides
+  search ranked; map folded on phone list tabs (tarnished-route-look.listmap); quests tick at once; linked-drop note
+  with Undo; Progress per profile; boss names to veil derived from the Bosses list; restore-all is all-or-nothing
+  (tarnished-route-tmp:* during a restore); first screen no longer waits for cards/trackers/farm/materials; map fit
+  keeps markers clear of the controls. Save fields ocat, mcat, mopen remember open groups.
+- Toolbar icons: eleven painted icons app/icons/tab-*.png (image model note corrected above).
+- sw.js: cache tarnished-shell-v13; mausoleums.json, dmaps.json and all icons in the shell; dmaps/ in the big cache.
+- Build order after a route change: fetch-cards, build-profiles, build-farm, build-quests, build-trackers,
+  build-materials, build-mausoleums, build-dungeon-maps.
+- Checked: npm test (0 hard failures, 0 unexplained findings), 19 browser suites (adds test-dmaps, test-closeout),
+  sweep of all 1,394 steps, old saves 300/700.
+- What the sources do not have (not fixable from the wiki): floor maps for the other dungeons; pictures for the
+  three Spectral Steed Regalia; a page for "Giantslab Firefly"; which of the two map records of Leather Leg/Arm Wraps
+  is wrong; graces listed in a later chapter than a stop that passes near them (auto-move was wrong for about nine).
+  ?step=N in the address is a 0-based index used by the tests.

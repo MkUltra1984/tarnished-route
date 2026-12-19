@@ -27,6 +27,8 @@ const names = t => {
   const b = strip(plain(t)), out = [b];
   for (const sep of [' & ', ' / ', ' and ']) if (b.includes(sep)) out.push(...b.split(sep).reverse().map(x => x.trim()));
   if (plain(t) !== b) out.push(plain(t));
+  // the map's 'Lesser Golden Hippopotamus' is on the Golden Hippopotamus page ('fight the lesser Golden Hippopotamus'): tried last, after the name itself
+  if (/^Lesser /.test(b)) out.push(b.slice(7));
   // other spellings the wiki uses for the same page: without the "[3]", "the" in lower case, every word capitalised
   for (const x of [...out]) { out.push(x.replace(/\s*\[\d+\]$/, ''), x.replace(/, The /g, ', the '), x.replace(/\b[a-z]/g, c => c.toUpperCase()).replace(/\b(Of|The|And|In)\b/g, w => w.toLowerCase()).replace(/^./, c => c.toUpperCase())); }
   // the name without its place ("Imp Head (Lion) - Scorpion River Catacombs"), without a count ("Golden Vow x3"),
@@ -37,6 +39,10 @@ const names = t => {
   for (const x of [...out]) { const h = ALIAS.get(norm(x)); if (h) out.push(decodeURIComponent(h.slice(1)).replace(/_/g, ' ')); }
   if (/Turtle Marker/.test(p)) out.push("Chelona's Rise");
   if (p === 'Ghost Troll') out.push('Troll');
+  // a set the wiki files without the possessive ("Eccentric's Set" -> "Eccentric Set"), and a name ending in s's
+  for (const x of [...out]) out.push(x.replace(/'s Set$/, ' Set'), x.replace(/'s Set$/, '’s Armor Set'), x.replace(/'s Set$/, "'s Armor Set"), x.replace(/s's /g, "s' "), x.replace(/s's /g, "'s "));
+  // a hostile person marked with a note in brackets has a page of their own under that note ("Madding Hand (NPC)")
+  if (/\((NPC|Enemy|NPC Invader)\)/.test(p)) out.unshift(p.replace(/\s+-\s+.*$/, ''));
   for (const x of [...out]) if (x.includes('"')) out.push(x.replace(/"/g, ''));
   return [...new Set(out)].filter(x => x.length > 2);
 };
@@ -53,7 +59,7 @@ if (fs.existsSync('raw/index')) for (const f of fs.readdirSync('raw/index')) { c
     ENTRY.set(norm(name), { title: name, lines: [t], src: src(box), from: f.replace('.html', '').replace(/\+/g, ' ') }); }); }
 const entryOf = t => { const p = plain(t); for (const x of [p, strip(p), p.replace(/\s+-\s+.*$/, ''), strip(p.replace(/\(?gesture\)?/i, '')), p.replace(/\s+-\s+.*$/, '').replace(/\(?gesture\)?/i, '')]) { const e = ENTRY.get(norm(x)); if (e) return e; } return null; };
 
-const want = MK.list.filter(m => MK.cats[m[3]].kind === 'g' && !['NPCs', 'NPC Invaders', 'Sites of Grace'].includes(m[3]));
+const want = MK.list.filter(m => MK.cats[m[3]].kind === 'g' && !['NPCs', 'Sites of Grace'].includes(m[3]));
 const by = {}, pages = {};
 let fetched = 0, none = 0, pics = 0;
 
@@ -145,7 +151,7 @@ for (const m of uniq) {
   const e = entryOf(m[4]);
   if (e && !by[m[4]]) { const key = e.title + ' (' + e.from + ')'; if (!pages[key]) pages[key] = { title: e.title, boss: boss ? 1 : 0, facts: [], intro: e.lines, where: [], strat: [], img: e.src ? await picture(e.src, slugOf('entry-' + e.title), false) : null, list: e.from }; by[m[4]] = key; }
   else if (e && e.src && by[m[4]] && !pages[by[m[4]]].img) pages[by[m[4]]].img = await picture(e.src, slugOf('entry-' + e.title), false);
-  if (!by[m[4]]) none++;
+  if (!by[m[4]]) { none++; console.log('no page:', m[3], '|', m[4]); }
   if (k % 100 === 0) console.log(k, '/', uniq.length, '| fetched', fetched, 'pictures', pics, 'no page', none);
 }
 // v: the pictures' version. The app asks for cards/<file>?v=<v>; count it up after fetching pictures again, so that

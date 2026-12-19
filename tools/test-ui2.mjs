@@ -122,6 +122,15 @@ for (const [name, w, h] of [['phone', 390, 844], ['tablet', 1180, 820]]) {
   await page.locator('#browse').click(); await page.locator('[data-mode="Later"]').click(); await page.waitForTimeout(150);
   ok(/No return visits/.test(await page.locator('#results').innerText()), `${name}: the Later list is empty again`); await page.locator('#close').click();
 
+  // painted toolbar emblems: every one is an image that loaded, no line glyph is left in the chrome
+  await page.goto(base + '?step=3', { waitUntil: 'networkidle' }); await page.waitForSelector('.title'); await page.locator('.done').click(); await page.waitForSelector('#undo');
+  const tb = await page.evaluate(() => { const q = s => [...document.querySelectorAll(s)]; const im = q('.mapbtn img, .tools img, #later img, #undo img'); return { n: im.length, bad: im.filter(e => !(e.complete && e.naturalWidth > 0)).map(e => e.getAttribute('src')), svg: q('.mapbtn svg, .tools svg, #later svg, #undo svg').length, small: im.filter(e => e.getBoundingClientRect().width < 16).length }; });
+  ok(tb.n >= 11 && tb.bad.length === 0, `${name}: all ${tb.n} toolbar emblems loaded${tb.bad.length ? ' (missing ' + tb.bad.join(', ') + ')' : ''}`);
+  ok(tb.svg === 0, `${name}: no line glyph is left in the map and step toolbars (${tb.svg})`);
+  ok(tb.small === 0, `${name}: no toolbar emblem is drawn smaller than 16 px (${tb.small})`);
+  await page.locator('#full').click(); await page.waitForTimeout(300);
+  ok(await page.locator('#full img').evaluate(e => /tab-unfull/.test(e.src) && e.complete && e.naturalWidth > 0), `${name}: full screen shows the leave-full-screen emblem`);
+  await page.locator('#full').click(); await page.waitForTimeout(300);
   ok(errors.length === 0, `${name}: no page errors${errors.length ? ': ' + [...new Set(errors)].slice(0, 5).join(' | ') : ''}`);
   await ctx.close();
 }

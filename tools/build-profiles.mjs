@@ -41,8 +41,19 @@ for (const s of route) { if (s.journey) continue; if (/^(Starting Out|Endings)$/
   // the expansion: its remembrance bosses
   if (s.game === 'dlc' && KEYS.some(k => (s[k] || []).some(i => L[i][3] === 'Remembrances'))) story.add(s.id);
   if (s.id === 'arrival:shadow' || s.closes) story.add(s.id); }
+// a boss whose own wiki page says it cannot be skipped ("This is not an optional boss"): Sir Gideon Ofnir, whom the
+// Game Progress Route only names in a paragraph, and the first phase of Messmer. The lines are read from the saved
+// boss pages (raw/cards/, not in the repository) and kept in data/boss-required.json, which is read when they are absent.
+const REQ_FILE = 'data/boss-required.json', C = read('app/data/cards.json'), slugOf = n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
+let required = fs.existsSync(REQ_FILE) ? read(REQ_FILE) : {};
+if (fs.existsSync('raw/cards')) { required = {}; for (const pg of new Set(L.filter(a => a[3] === 'Bosses').map(a => C.by[a[4]]).filter(Boolean))) { const f = 'raw/cards/' + slugOf(pg) + '.html'; if (!fs.existsSync(f)) continue;
+    const $ = cheerio.load(fs.readFileSync(f, 'utf8')), line = $('#mw-content-text li').map((_, e) => $(e).text().replace(/\s+/g, ' ').trim()).get().find(t => /\bnot an optional boss\b|\bboss is not optional\b/i.test(t) && t.length < 200 && !/does not have to be defeated/i.test(t));   /* the Grafted Scion of the tutorial: met again later as an ordinary enemy */
+    if (line) required[pg] = line; }
+  fs.writeFileSync(REQ_FILE, JSON.stringify(Object.fromEntries(Object.entries(required).sort()), null, 1)); }
+const byPage = []; L.forEach((a, i) => { if (a[3] !== 'Bosses' || !required[C.by[a[4]]]) return; const s = stepOf.get(i); if (s && !s.journey) { if (!story.has(s.id)) byPage.push(a[4]); story.add(s.id); } });
+report.push('story, added because the boss page says it is not optional: ' + (byPage.join(' | ') || 'none') + ' (pages: ' + Object.keys(required).join(', ') + ')');
 report.push(`story: ${story.size} of ${route.length} steps`);
-const out = { note: "Story: the steps holding a boss that the wiki's Game Progress Route names in its numbered lists (a name the map uses more than twice is left out, unless the page names the boss by first name: then the first one the route meets), the chapters Starting Out and Endings, the points of no return, and in Shadow of the Erdtree the remembrance bosses. Achievements: the bosses and legendary weapons, ashes, spells and talismans on the completion sheet's achievements page.",
+const out = { note: "Story: the steps holding a boss that the wiki's Game Progress Route names in its numbered lists (a name the map uses more than twice is left out, unless the page names the boss by first name: then the first one the route meets), the chapters Starting Out and Endings, the points of no return, and in Shadow of the Erdtree the remembrance bosses; and every boss whose own wiki page says \"This is not an optional boss\" (" + Object.entries(required).map(([k, v]) => k + ': \"' + v + '\"').join('; ') + "). Achievements: the bosses and legendary weapons, ashes, spells and talismans on the completion sheet's achievements page.",
   story: route.filter(s => story.has(s.id)).map(s => s.id), ach: [...ach].sort((a, b) => a - b) };
 fs.writeFileSync('app/data/profiles.json', JSON.stringify(out));
 console.log(report.join('\n'));

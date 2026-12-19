@@ -54,11 +54,16 @@ for (const [k, page, re, nm] of [['scadu', 'Scadutree Fragment', /^Scadutree Fra
   if (a && b) out.tears = { max: +a[1], total: +b[1], source: url('Sacred Tear'), quote: a[0] + ' … ' + b[0] }; }
 // Bell bearings: Name | Item Unlocks | Item Unlocks Cont. | Location | Requires | NG+
 { const $ = load('Bell Bearings'), bells = {}; if ($) $('table').each((_, t) => { const rows = $(t).find('tr').get(), head = cells($, rows[0]), iN = head.findIndex(h => /^Name$/i.test(h)), iU = head.findIndex(h => /^Item Unlocks/i.test(h)), iK = head.findIndex(h => /^NG\+$/i.test(h)); if (iN < 0 || iU < 0) return;
-    for (const r of rows.slice(1)) { const tds = $(r).find('td,th').get(); if (tds.length <= iU) continue; const name = clean($(tds[iN]).text());
+    for (const r of rows.slice(1)) { const tds = $(r).find('td,th').get(); if (tds.length <= iU) continue; const name = clean($(tds[iN]).text()).replace(/'s(?=Bell Bearing)/, "'s ");   /* the table writes three names without the space */
       // the things a bell bearing unlocks are links (or lines) inside the cell
       const items = c => { const links = $(c).find('a').map((_, a) => clean($(a).text())).get().filter(x => x.length > 1); return links.length ? links : clean($(c).text()).split(/\s{2,}|, /).filter(x => x.length > 1 && x !== '-'); };
       const unlocks = [...new Set([...items(tds[iU]), ...(tds[iU + 1] && /Unlocks Cont/i.test(head[iU + 1]) ? items(tds[iU + 1]) : [])])].filter(u => /[A-Za-z]/.test(u));   /* an empty cell reads "--" */
       if (name && /Bell Bearing/.test(name)) bells[name] = { unlocks, kept: iK >= 0 && tds[iK] ? clean($(tds[iK]).text()) : '' }; } });
+  // the map writes "[2]" where the table writes "(2)", and the app reads a marker's name without a bracket at its end:
+  // the same entry under the name the app asks for
+  { const MKb = JSON.parse(fs.readFileSync('app/data/markers.json', 'utf8')), nrm = x => x.toLowerCase().replace(/[^a-z0-9]/g, ''), byN = new Map(Object.keys(bells).map(k => [nrm(k), k]));
+    for (const m of MKb.list) if (m[3] === 'Key Items' && /Bell Bearing/.test(m[4])) { const key = m[4].replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+-\s+.*$/, ''); if (bells[key]) continue;
+      const hit = byN.get(nrm(key)) || byN.get(nrm(m[4].replace(/\s+-\s+.*$/, ''))) || byN.get(nrm(key) + '1'); if (hit) bells[key] = bells[hit]; else console.log('bell bearing on the map without a row in the table:', m[4]); } }
   if (Object.keys(bells).length) out.bells = { list: bells, source: url('Bell Bearings') }; }
 
 fs.writeFileSync('app/data/trackers.json', JSON.stringify(out));

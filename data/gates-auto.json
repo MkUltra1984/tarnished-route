@@ -10,16 +10,6 @@
   "source": "Dropped by the boss of Forlorn Hound Evergaol, Bloodhound Knight Darriwil"
  },
  {
-  "thing": "Gold Scarab",
-  "cat": "Talismans",
-  "marker": 5641,
-  "after": "Cleanrot Knight - Stillwater Cave",
-  "afterMarker": 2153,
-  "certain": true,
-  "own": false,
-  "source": "Dropped by the Cleanrot Knight "
- },
- {
   "thing": "Ash of War: Poison Moth Flight",
   "cat": "Ashes of War",
   "marker": 2670,
@@ -1030,16 +1020,6 @@
   "source": "Dropped by Commander O'Neil upon defeat"
  },
  {
-  "thing": "Ruins Greatsword",
-  "cat": "Weapons",
-  "marker": 2783,
-  "after": "Starscourge Radahn",
-  "afterMarker": 2622,
-  "certain": true,
-  "own": false,
-  "source": "after defeating Starscourge Radahn and exhausting Witch-Hunter Jerren's subsequent dialogue"
- },
- {
   "thing": "Radahn's Great Rune",
   "cat": "Key Items",
   "marker": 2627,
@@ -1068,6 +1048,16 @@
   "certain": true,
   "own": true,
   "source": "after defeating Starscourge Radahn"
+ },
+ {
+  "thing": "Ruins Greatsword",
+  "cat": "Weapons",
+  "marker": 2783,
+  "after": "Starscourge Radahn",
+  "afterMarker": 2622,
+  "certain": true,
+  "own": false,
+  "source": "after defeating Starscourge Radahn and exhausting Witch-Hunter Jerren's subsequent dialogue"
  },
  {
   "thing": "Larval Tear",
@@ -1620,16 +1610,6 @@
   "source": "after defeating the invader Eleonora, Violet Bloody Finger"
  },
  {
-  "thing": "Lannseax's Glaive",
-  "cat": "Spells",
-  "marker": 899,
-  "after": "Ancient Dragon Lansseax (Altus Plateau)",
-  "afterMarker": 891,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by Ancient Dragon Lansseaxt"
- },
- {
   "thing": "Black Knife",
   "cat": "Weapons",
   "marker": 856,
@@ -1648,6 +1628,16 @@
   "certain": false,
   "own": true,
   "source": "Dropped by the Ancient Hero of Zamor found in the Sainted Hero's Grave"
+ },
+ {
+  "thing": "Lannseax's Glaive",
+  "cat": "Spells",
+  "marker": 899,
+  "after": "Ancient Dragon Lansseax (Altus Plateau)",
+  "afterMarker": 891,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by Ancient Dragon Lansseaxt"
  },
  {
   "thing": "Lansseax's Glaive",
@@ -3080,16 +3070,6 @@
   "source": "drops from the Furnace Golem located east of the Cathedral of Manus Metyr within the Scadu Atlu"
  },
  {
-  "thing": "Roar of Rugalea",
-  "cat": "Spells",
-  "marker": 3806,
-  "after": "Rugalea the Great Red Bear",
-  "afterMarker": 3815,
-  "certain": true,
-  "own": true,
-  "source": "Dropped by Rugalea the Great Red Bear, northwest of the Ravine North Site of Grace, in the "
- },
- {
   "thing": "Iron Rivet Set",
   "cat": "Armor",
   "marker": 4188,
@@ -3118,6 +3098,16 @@
   "certain": true,
   "own": true,
   "source": "upon defeating the Red Bear located at the Northern Nameless Mausoleum"
+ },
+ {
+  "thing": "Roar of Rugalea",
+  "cat": "Spells",
+  "marker": 3806,
+  "after": "Rugalea the Great Red Bear",
+  "afterMarker": 3815,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by Rugalea the Great Red Bear, northwest of the Ravine North Site of Grace, in the "
  },
  {
   "thing": "Cerulean Amber Medallion +3 - Scorpion River Catacombs",
@@ -3180,22 +3170,12 @@
   "source": "drops from the Furnace Golem located around the army campsite, outside of the Shadow Keep"
  },
  {
-  "thing": "Message from Leda",
-  "cat": "Key Items",
-  "marker": 3953,
-  "after": "Messmer the Impaler",
-  "afterMarker": 3676,
-  "certain": true,
-  "own": false,
-  "source": "after defeating Messmer the Impaler"
- },
- {
   "thing": "Domain of Dragons Painting",
   "cat": "Key Items",
   "marker": 3921,
   "after": "Golden Hippopotamus",
   "afterMarker": 3908,
-  "certain": false,
+  "certain": true,
   "own": true,
   "source": "Upon defeating the Golden Hippopotamus, proceed to the western wing of the Shadow Keep"
  },
@@ -3205,7 +3185,7 @@
   "marker": 3917,
   "after": "Golden Hippopotamus",
   "afterMarker": 3908,
-  "certain": false,
+  "certain": true,
   "own": true,
   "source": "after defeating the Golden Hippopotamus found in Shadow Keep"
  },
@@ -3215,7 +3195,7 @@
   "marker": 3907,
   "after": "Golden Hippopotamus",
   "afterMarker": 3908,
-  "certain": false,
+  "certain": true,
   "own": true,
   "source": "after defeating the Golden Hippopotamus found in Shadow Keep"
  },
@@ -3680,16 +3660,6 @@
   "source": "after defeating Loretta, Knight of the Haligtree "
  },
  {
-  "thing": "Lord's Divine Fortification",
-  "cat": "Spells",
-  "marker": 5685,
-  "after": "Malenia, Blade of Miquella",
-  "afterMarker": 30,
-  "certain": true,
-  "own": false,
-  "source": "After defeating Malenia, Blade of Miquella, talk to Gideon Ofnir about the Haligtree roots"
- },
- {
   "thing": "Rotten Staff",
   "cat": "Weapons",
   "marker": 34,
@@ -3748,6 +3718,16 @@
   "certain": true,
   "own": true,
   "source": "Dropped by Malenia, Blade of Miquella upon defeat"
+ },
+ {
+  "thing": "Lord's Divine Fortification",
+  "cat": "Spells",
+  "marker": 5685,
+  "after": "Malenia, Blade of Miquella",
+  "afterMarker": 30,
+  "certain": true,
+  "own": false,
+  "source": "After defeating Malenia, Blade of Miquella, talk to Gideon Ofnir about the Haligtree roots"
  },
  {
   "thing": "Ash of War: Black Flame Tornado",
@@ -3858,16 +3838,6 @@
   "certain": false,
   "own": true,
   "source": "Dropped by Godfrey, First Elden Lord "
- },
- {
-  "thing": "Staff of the Avatar",
-  "cat": "Weapons",
-  "marker": 3642,
-  "after": "Erdtree Avatar (Mountaintops East)",
-  "afterMarker": 179,
-  "certain": false,
-  "own": true,
-  "source": "dropped by a Lesser Erdtree Avatar"
  },
  {
   "thing": "Frenzied Flame Proscription",

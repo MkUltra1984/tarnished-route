@@ -11,7 +11,8 @@
 // Gates come from two places: data/gates.json (kept by hand, each row with the saved wiki text it was read from) and
 // the marker descriptions themselves ("Dropped by <boss>", "unlocked using the <key>"), matched by name: "derived".
 import fs from 'node:fs';
-import { CHECKS as DEBRIS, plainName, paraKey } from './debris.mjs';
+import { CHECKS as DEBRIS, plainName, paraKey, sentences } from './debris.mjs';
+const reachesGrace = (text, g) => sentences(text).some(t => { const w = t.toLowerCase(); return (w.includes(g + ' site of grace') || w.includes(g + ' grace')) && !new RegExp('\\b(below|beneath|under|above)\\s+(the\\s+)?' + g.replace(/[.*+?^$()|[\]\\{}]/g, '\\$&')).test(w) && !/\b(defeat|defeated|defeating|kill|killed|killing|unlock|unlocked|unlocks|beating|beaten)\b/.test(w); });
 
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const route = read('app/data/route.json'), MK = read('app/data/markers.json'), sheet = read('data/route-redmaw.json');
@@ -30,8 +31,14 @@ const label = k => `step ${no(k)} "${route[k].title}" [${chapter(route[k])}]`;
 // width and height of a JPEG, read from its header (no image library needed here)
 const jpegSize = f => { let b; try { b = fs.readFileSync(f); } catch { return null; } let i = 2; while (i + 9 < b.length) { if (b[i] !== 0xFF) { i++; continue; } const m = b[i + 1]; if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; if (m === 0xD8 || m === 0x01 || m >= 0xD0 && m <= 0xD7) { i += 2; continue; } i += 2 + b.readUInt16BE(i + 2); } return null; };
 
-const checks = [];   // { level, name, why, rows }
-const add = (level, name, why, rows) => checks.push({ level, name, why, rows });
+const checks = [];   // { level, name, why, rows, ok }
+// data/validation-accepted.json: findings a person has read and explained. { check: start of the check's name, match: text
+// of the row, why: the reason }. An explained row is listed with its reason and not counted; an entry that matches
+// nothing any more is reported, so the file cannot go stale.
+const ACCEPT = fs.existsSync('data/validation-accepted.json') ? read('data/validation-accepted.json').accepted : [], used = new Set();
+const add = (level, name, why, rows) => { const open = [], ok = [];
+  for (const r of rows) { const a = level === 'INFO' ? null : ACCEPT.find(a => name.startsWith(a.check) && r.includes(a.match)); if (a) { used.add(a); ok.push(r + '\n        explained: ' + a.why); } else open.push(r); }
+  checks.push({ level, name, why, rows: open, ok }); };
 
 // ---------------------------------------------------------------- 1. structure
 { const ids = new Set(), twice = [], shape = [], badIndex = [], inTwo = [], wrongMap = [], far = [], card = [], show = [], second = [];
@@ -89,7 +96,7 @@ const add = (level, name, why, rows) => checks.push({ level, name, why, rows });
     for (const w of s.was || []) if (!sheetIds.has(w) && !/^(local|altar|arrival|rm:extra):/.test(w) && !/^(altar|arrival):/.test(w)) wasBad.push(`${label(k)}: "was" names ${w}, which is no step of the sheet's route`);
     const goals = [...s.m, ...s.n].filter(i => L[i] && (kind(i) === 'g' || L[i][3] === 'NPCs')), words = s.text.join('').length + (s.advice || '').length + (s.tips || []).reduce((n, t) => n + t.text.join('').length, 0);
     if (!all(s).length && !words) empty.push(label(k) + ': nothing to do and nothing to read');
-    else if (!goals.length) bare.push(`${label(k)}: no objective and no person (${all(s).length} other things, ${words} characters of text)`);
+    else if (!goals.length && !/(^| · )(Farm|Buy): /.test(s.title)) bare.push(`${label(k)}: no objective and no person (${all(s).length} other things, ${words} characters of text)`);
   });
   for (const [c, v] of Object.entries(MK.cats)) if (!icons.has(v.f + '.png')) noIcon.push(`category ${c}: app/icons/${v.f}.png`);
   const pages = new Set(); for (const p of Object.values(CARDS.pages || {})) if (p.img) { if (!cardFiles.has(p.img)) pages.add(p.img); }
@@ -99,7 +106,13 @@ const add = (level, name, why, rows) => checks.push({ level, name, why, rows });
   add('HARD', 'card picture named in cards.json but missing in app/cards', 'The app shows cards/<img> for a thing whose title is in cards.json "by".', noCardFile);
   add('HARD', 'step with nothing to do and nothing to read', '', empty);
   add('SOFT', '"was" id that is no step of the sheet', 'Old saves are carried over through "was"; an unknown id is ignored by the app.', wasBad);
-  add('SOFT', 'step without an objective or a person', 'Only things to buy, farm or gather, or a note.', bare);
+  add('SOFT', 'step without an objective or a person', 'Only things to gather, or a note. A stop titled "Farm:" or "Buy:" says what it is for and is not counted.', bare);
+  // titles: Jump to lists steps by title
+  { const seenT = new Map(), same = []; route.forEach((s, k) => { if (seenT.has(s.title)) same.push(label(k) + ': the title is also that of step ' + (seenT.get(s.title) + 1)); else seenT.set(s.title, k); });
+    add('HARD', 'title used by two steps', 'The builder tells same-named stops apart (place of the thing, what the stop is for, chapter, number).', same); }
+  // what was a step's own thing stays one
+  if (fs.existsSync('data/here-baseline.json')) { const rows = []; for (const [i, t] of read('data/here-baseline.json').here) { if (!L[i] || L[i][4] !== t) continue; const k = where.get(i); if (k != null && (route[k].n || []).includes(i)) rows.push(L[i][4] + ' (' + L[i][3] + ', marker ' + i + ') was "Here" and is only "Nearby" now, at ' + label(k)); }
+    add('HARD', 'objective that was "Here" and is only "Nearby" now', 'Against data/here-baseline.json (the released routes). A reason in data/validation-accepted.json lets one pass.', rows); }
 
   // artwork: the app shows the category icon when cards.json has no picture for the title
   const artOf = t => { const c = (CARDS.pages || {})[(CARDS.by || {})[t]]; return c && c.img; };
@@ -114,8 +127,9 @@ const add = (level, name, why, rows) => checks.push({ level, name, why, rows });
   for (const i of assigned) { if (!['Weapons', 'Armor', 'Shields', 'Talismans', 'Spells', 'Ashes of War', 'Spirit Ashes', 'Key Items'].includes(L[i][3])) continue;
     const s = route[where.get(i)], how = KEYS.find(k => (s[k] || []).includes(i)); if (how === 'sell' || how === 'farm' || s.journey === 2) continue;
     const n = L[i][3] + ' | ' + base(L[i][4]); if (REPEAT.test(base(L[i][4]))) continue; (byName.get(n) || byName.set(n, []).get(n)).push(i); }
-  const dup = [...byName].filter(([, l]) => l.length > 1).map(([n, l]) => `${n}: ${l.map(i => `${no(where.get(i)).trim()} (${L[i][4]})`).join(', ')}`);
-  add('CHECK', 'one name, two objectives in the first journey', 'Either the item really has two sources (then one is an alias and should be hidden) or the game hands it out twice. Uncertain match: by name only.', dup);
+  const sameTitle = l => l.filter(i => l.some(j => j !== i && L[j][4] === L[i][4]));
+  const dup = [...byName].map(([n, l]) => [n, sameTitle(l)]).filter(([, l]) => l.length > 1).map(([n, l]) => `${n}: ${l.map(i => `${no(where.get(i)).trim()} (${L[i][4]})`).join(', ')}`);
+  add('CHECK', 'one name, two objectives in the first journey', 'Either the item really has two sources (then one is an alias and should be hidden) or the game hands it out twice. Only markers with the very same title are listed: "Dectus Medallion (Left)" and "(Right)", or a twig at two named places, are told apart by the map itself.', dup);
 }
 
 // ---------------------------------------------------------------- 2. flow
@@ -147,7 +161,9 @@ const first = route.filter(s => s.journey !== 2);
   // a title that names a place on the map the stop is not at, although another named place is right there
   { const flat = t => t.toLowerCase().replace(/[^a-z0-9]+/g, ''), LOCS = L.flatMap((a, i) => a[3] === 'Locations' && !/Duplication Coffin/.test(a[4]) && flat(base(a[4])).length > 7 ? [i] : []), rows = [];
     route.forEach((s, k) => { if (s.journey || /^rm:|^after:|^local:|^arrival:/.test(s.id)) return; const mi = MK.maps.indexOf(s.map), t = flat(s.title);
-      const named = LOCS.filter(i => t.includes(flat(base(L[i][4])))); if (!named.length) return;
+      // not a misnomer: the name is part of the name of one of the stop's own things ("Castle Morne Rampart"), or of its chapter (a large place is more than its pin)
+      const mine = all(s).flatMap(i => [flat(L[i][4]), flat(base(L[i][4]))]).filter(m => t.includes(m)), ch = flat(chapter(s) + ' ' + s.region);
+      const named = LOCS.filter(i => { const n = flat(base(L[i][4])); return t.includes(n) && !ch.includes(n) && !mine.some(m => m.includes(n) && m !== n); }); if (!named.length) return;
       const d = i => L[i][0] === mi ? px(L[i][1], L[i][2], s.x, s.y) : Infinity; if (named.some(i => d(i) <= 2 * radius)) return;
       const near = LOCS.filter(i => !named.includes(i) && d(i) <= radius).sort((a, b) => d(a) - d(b))[0]; if (near == null) return;
       const far = Math.min(...named.map(d)); rows.push(`${label(k)}: the title names ${base(L[named[0]][4])} (${Number.isFinite(far) ? Math.round(far) + ' px away' : 'on another map'}); ${base(L[near][4])} is ${Math.round(d(near))} px away`); });
@@ -159,8 +175,12 @@ const first = route.filter(s => s.journey !== 2);
   add('SOFT', 'place interrupted by a short visit elsewhere', 'Inside one chapter: place A, then one or two steps of place B more than 200 px away, then place A again.', areaPong);
 
   // per chapter: how much walking
-  const table = runs.map(r => { let sum = 0, far = 0; for (let k = r.from + 1; k <= r.to; k++) { if (first[k].map !== first[k - 1].map) { far++; continue; } const d = px(first[k].x, first[k].y, first[k - 1].x, first[k - 1].y); sum += d; if (d > 400) far++; } return [far, `${r.c.padEnd(44)} steps ${String(r.from + 1).padStart(4)}-${String(r.to + 1).padEnd(4)} ${String(Math.round(sum)).padStart(6)} px walked, ${far} jumps over 400 px`]; }).filter(t => t[0] >= 3).sort((a, b) => b[0] - a[0]);
-  add('SOFT', 'chapter with three or more jumps over 400 px', 'Not wrong by itself; the chapters where the order is most worth a look.', table.map(t => t[1]));
+  const table = runs.map(r => { let sum = 0, far = 0; for (let k = r.from + 1; k <= r.to; k++) { if (first[k].map !== first[k - 1].map) { far++; continue; } const d = px(first[k].x, first[k].y, first[k - 1].x, first[k - 1].y); sum += d; if (d > 400 && !first[k].travel) far++; } return [far, `${r.c.padEnd(44)} steps ${String(r.from + 1).padStart(4)}-${String(r.to + 1).padEnd(4)} ${String(Math.round(sum)).padStart(6)} px walked, ${far} jumps over 400 px`]; }).filter(t => t[0] >= 3).sort((a, b) => b[0] - a[0]);
+  add('SOFT', 'chapter with three or more jumps over 400 px', 'Only jumps for which the step names no grace to travel to are counted: a jump with a "travel" line is a fast travel the app announces.', table.map(t => t[1]));
+  // a grace the walk passes early, listed late
+  { const rows = []; first.forEach((s, k) => { for (const i of [...s.m, ...s.n]) { if (L[i][3] !== 'Sites of Grace') continue; const n = base(L[i][4]).replace(/\s*Site of Grace$/i, '').replace(/\.$/, '').toLowerCase(); if (n.length < 8) continue;
+      for (let j = 0; j < k - 3; j++) { const e = first[j]; if (chapter(e) !== chapter(s) || e.map !== s.map || px(e.x, e.y, L[i][1], L[i][2]) > radius) continue; if (reachesGrace(e.text.join(' '), n)) { rows.push(label(k) + ': the grace ' + L[i][4] + ' is listed here, but ' + label(j) + ' (' + (k - j) + ' steps earlier, ' + Math.round(px(e.x, e.y, L[i][1], L[i][2])) + ' px from it) already speaks of it'); break; } } } });
+    add('SOFT', 'grace the walk passes early, listed late', 'An earlier stop of the chapter, no further from the grace than a stop reaches (' + radius + ' px), names it in its text (sentences about the fight that unlocks a grace are not counted).', rows); }
 }
 
 // ---------------------------------------------------------------- 3. gates
@@ -198,7 +218,9 @@ for (const g of GATES) {
   const what = g.thing ? `${g.thing}${g.cat ? ' (' + g.cat + ')' : ''}` : `chapter /${g.region}/`;
   if (!g.source) unmatched.push(`${what}: the row has no source text`);
   const afters = [].concat(g.after).map(t => { const l = exact(t, g.afterCat).map(i => [i, at(i)]).filter(x => inFirst(x[1])); return { t, l }; });
-  const missing = afters.filter(a => !a.l.length); if (missing.length) { unmatched.push(`${what}: gate "${missing.map(m => m.t).join('", "')}" is not in the first journey (no such marker, or it is not in a step)`); continue; }
+  const missing = afters.filter(a => !a.l.length);
+  if (missing.length && missing.every(m => exact(m.t, g.afterCat).some(i => (MK.hold || []).includes(i)))) { okRows.push(`${what} after ${missing.map(m => m.t).join(' + ')}: handed over at the Roundtable Hold, which is open from the start and is not a step (markers.json "hold")`); continue; }
+  if (missing.length) { unmatched.push(`${what}: gate "${missing.map(m => m.t).join('", "')}" is not in the first journey (no such marker, or it is not in a step)`); continue; }
   // all gates must be passed: the latest of their earliest places
   const gateAt = Math.max(...afters.map(a => Math.min(...a.l.map(x => x[1])))), gateName = afters.map(a => a.t).join(' + ');
   let things;
@@ -210,7 +232,7 @@ for (const g of GATES) {
   if (!bad) okRows.push(`${what} after ${gateName}: step ${things.map(t => t[1] + 1).join(', ')} / gate at step ${gateAt + 1}`);
 }
 // derived from the marker descriptions
-const derived = [], guesses = [];
+const derived = [], guesses = []; let ordinary = 0, ordered = 0;
 { const bosses = new Map(); L.forEach((a, i) => { if (a[3] === 'Bosses' || a[3] === 'NPC Invaders') { const k = base(a[4]).toLowerCase(); (bosses.get(k) || bosses.set(k, []).get(k)).push(i); } });
   const names = [...bosses.keys()].filter(n => n.length > 5).sort((a, b) => b.length - a.length);
   const DROP = /(?:after (?:defeating|you defeat|killing|you kill|beating)|dropped by|drops from|drop from|reward for defeating|obtained by defeating|upon defeating|for defeating|once you defeat) (?:the |mini-boss |npc invader |npc |boss |a |an )*([^.;:(\[]{3,70})/i;
@@ -223,7 +245,7 @@ const derived = [], guesses = [];
     if (a[3] !== 'Bosses' && a[3] !== 'NPC Invaders') { const m = d.match(DROP);
       if (m) { const t = m[1].toLowerCase(), hit = names.find(n => t.startsWith(n)) || names.find(n => t.includes(n));
         if (hit) { const cand = bosses.get(hit).filter(j => inFirst(at(j))); let b = null, sure = true;
-          if (cand.length) { const near = cand.filter(j => L[j][0] === a[0]).sort((x, y) => px(a[1], a[2], L[x][1], L[x][2]) - px(a[1], a[2], L[y][1], L[y][2]))[0]; if (near != null && px(a[1], a[2], L[near][1], L[near][2]) <= 300) b = near; else { guesses.push(`${a[4]} (${a[3]}), step ${k + 1}: "${d.slice(0, 110)}" — ${cand.length === 1 ? 'the boss called' : cand.length + ' bosses are called'} ${base(L[cand[0]][4])}, none within 300 px on the same map: not checked`); return; } }
+          if (cand.length) { const near = cand.filter(j => L[j][0] === a[0]).sort((x, y) => px(a[1], a[2], L[x][1], L[x][2]) - px(a[1], a[2], L[y][1], L[y][2]))[0]; if (near != null && px(a[1], a[2], L[near][1], L[near][2]) <= 300) b = near; else if (/\b(lesser|non-boss|enemy|enemies|disguised|patrolling|guarding|lurking|wandering|roaming|hiding|regular)\b/i.test(d)) { ordinary++; return; } else if (cand.length === 1 && at(cand[0]) <= k) { ordered++; return; } else { guesses.push(`${a[4]} (${a[3]}), step ${k + 1}: "${d.slice(0, 110)}" — ${cand.length === 1 ? 'the boss called' : cand.length + ' bosses are called'} ${base(L[cand[0]][4])}, none within 300 px on the same map: not checked`); return; } }
           if (b != null) { nBoss++; const gk = at(b); if (k < gk) derived.push([gk - k, `${label(k)}: ${a[4]} (${a[3]}) is listed ${gk - k} steps before ${L[b][4]} (step ${gk + 1} "${route[gk].title}")\n        marker text: "${d.slice(0, 200)}"`]); } } } }
     // unlocked with a named key
     for (const [name, l] of keyItems) { if (base(a[4]) === name || !d.includes(name)) continue; const sent = d.split(/(?<=[.!?])\s+/).find(x => x.includes(name)) || d; if (!OPEN.test(sent) || /^(Given by|Return it|Dropped by)/i.test(sent)) continue;
@@ -235,7 +257,7 @@ const derived = [], guesses = [];
   add('SOFT', `thing listed before the boss that drops it or the key that unlocks it — derived from ${nBoss} + ${nKey} marker descriptions`, 'Matched by name; a boss name used several times is matched to the nearest one within 300 px.', derived.map(x => x[1]));
   add('SOFT', 'row of data/gates.json that matches nothing', 'A title changed, or the thing is held back for the second journey.', unmatched);
   add('CHECK', 'gate the saved text does not state outright ("sure": false) and the route breaks', 'Needs a look in the game.', softGate.map(x => x[1]));
-  add('CHECK', 'drop whose boss could not be told apart', 'The name in the marker text matches a boss, but none of that name lies within 300 px: another enemy of the same name, or a reward handed over elsewhere.', guesses);
+  add('CHECK', 'drop whose boss could not be told apart', 'The name in the marker text matches a boss, but none of that name lies within 300 px. Not listed: ' + ordinary + ' whose own line says it is an ordinary enemy at the spot (lesser, patrolling, disguised ...), and ' + ordered + ' whose only boss of that name comes earlier in the route anyway.', guesses);
   add('INFO', 'rows of data/gates.json the route keeps', '', okRows);
 }
 
@@ -259,13 +281,16 @@ const derived = [], guesses = [];
 }
 
 // ---------------------------------------------------------------- report
+add('SOFT', 'entry of data/validation-accepted.json that matches nothing', 'The finding it explained is gone or reads differently now: take the entry out.', ACCEPT.filter(a => !used.has(a) && a.check !== 'reconcile C').map(a => a.check + ' | ' + a.match));
 const out = [`Route validation — ${route.length} steps, ${L.length} markers, ${GATES.length} hand-kept gates. ${new Date().toISOString().slice(0, 10)}`, ''];
 const order = ['HARD', 'SOFT', 'CHECK', 'INFO'], title = { HARD: 'HARD — the files contradict themselves (these fail npm test)', SOFT: 'SOFT — worth a look', CHECK: 'CHECK — needs a look in the game', INFO: 'INFO' };
-out.push('Summary'); for (const lv of order) for (const c of checks.filter(c => c.level === lv)) out.push(`  ${lv.padEnd(5)} ${String(c.rows.length).padStart(5)}  ${c.name}`); out.push('');
+out.push('Summary'); for (const lv of order) for (const c of checks.filter(c => c.level === lv)) out.push(`  ${lv.padEnd(5)} ${String(c.rows.length).padStart(5)}  ${c.name}${c.ok.length ? `   (+ ${c.ok.length} explained)` : ''}`); out.push('');
+const unexplained = checks.filter(c => c.level === 'SOFT' || c.level === 'CHECK').filter(c => c.name !== 'what no automated pass can prove').reduce((n, c) => n + c.rows.length, 0);
+out.splice(1, 0, unexplained + ' findings without an explanation (SOFT and CHECK), ' + checks.reduce((n, c) => n + c.ok.length, 0) + ' explained in data/validation-accepted.json.');
 for (const lv of order) { out.push('='.repeat(100), title[lv], '='.repeat(100), '');
-  for (const c of checks.filter(c => c.level === lv)) { out.push(`--- ${c.name}: ${c.rows.length}`); if (c.why) out.push('    ' + c.why); for (const r of c.rows) out.push('  ' + r); out.push(''); } }
+  for (const c of checks.filter(c => c.level === lv)) { out.push(`--- ${c.name}: ${c.rows.length}`); if (c.why) out.push('    ' + c.why); for (const r of c.rows) out.push('  ' + r); if (c.ok.length) { out.push('  explained (' + c.ok.length + '):'); for (const r of c.ok) out.push('    ' + r); } out.push(''); } }
 fs.writeFileSync('data/validation-report.txt', out.join('\n') + '\n');
 for (const lv of order) for (const c of checks.filter(c => c.level === lv)) if (lv !== 'INFO') console.log(`${lv.padEnd(5)} ${String(c.rows.length).padStart(5)}  ${c.name}`);
 const hard = checks.filter(c => c.level === 'HARD').reduce((n, c) => n + c.rows.length, 0);
-console.log(`\n${hard} hard failures. Report: data/validation-report.txt`);
+console.log(`\n${hard} hard failures, ${unexplained} findings without an explanation. Report: data/validation-report.txt`);
 if (process.argv.includes('--strict') && hard) { for (const c of checks.filter(c => c.level === 'HARD' && c.rows.length)) console.error(`\n${c.name}:\n  ` + c.rows.slice(0, 10).join('\n  ')); process.exit(1); }

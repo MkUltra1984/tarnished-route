@@ -1,0 +1,255 @@
+{
+ "about": "Findings of tools/validate-route.mjs and of section C of tools/reconcile.mjs that a person has read. check = start of the check's name (\"reconcile C\" for the reconcile report), match = text of the row, why = one line. An entry that matches nothing is itself reported.",
+ "accepted": [
+  {
+   "check": "step without an objective",
+   "match": "\"Character creation\"",
+   "why": "The sheet's opening note (origin and keepsake). Nothing to tick by design."
+  },
+  {
+   "check": "step without an objective",
+   "match": "\"Tower of Return\"",
+   "why": "Wiki section kept for its text (\"There is little to do at the Tower of Return itself\"): things to gather, no objective."
+  },
+  {
+   "check": "step without an objective",
+   "match": "\"Stormveil Castle\" [Stormveil Castle]",
+   "why": "Opening section of the Stormveil Castle page (what the dungeon is). Wiki section kept for its walk text and the things to gather on the way; the objectives of the section have stops of their own."
+  },
+  {
+   "check": "step without an objective",
+   "match": "\"Find the Academy Glintstone Key\"",
+   "why": "Wiki section kept for its walk text and the things to gather on the way; the objectives of the section have stops of their own. The key itself is ticked earlier (data/gates.json puts the chapter behind it)."
+  },
+  {
+   "check": "step without an objective",
+   "match": "\"Complete Caria Manor of Liurnia\"",
+   "why": "Wiki section kept for its walk text and the things to gather on the way; the objectives of the section have stops of their own."
+  },
+  {
+   "check": "step without an objective",
+   "match": "\"Leyndell, Royal Capital\" [Leyndell, Royal Capital]",
+   "why": "Opening section of the Leyndell page (the two ways in). Wiki section kept for its walk text and the things to gather on the way; the objectives of the section have stops of their own."
+  },
+  {
+   "check": "step without an objective",
+   "match": "\"Miquella's Haligtree\" [Miquella's Haligtree]",
+   "why": "Opening section of the Haligtree page (the two parts of the dungeon). Wiki section kept for its walk text and the things to gather on the way; the objectives of the section have stops of their own."
+  },
+  {
+   "check": "step without an objective",
+   "match": "\"Getting to Elphael, Brace of the Haligtree\"",
+   "why": "Wiki section kept for its walk text and the things to gather on the way; the objectives of the section have stops of their own."
+  },
+  {
+   "check": "objective without its own picture",
+   "match": "Spectral Steed Regalia",
+   "why": "Tarnished Pack bonus items (their own lines: \"If you own the Tarnished Pack DLC ...\"). app/data/cards.json has no picture file for them; the app shows the Key Items icon."
+  },
+  {
+   "check": "long jump without a grace",
+   "match": "\"Finger Ruins of Dheo\"",
+   "why": "The stop's own text rides past the grace on the way (\"you can see the Fingestone Hill - Site of Grace. Activate it, then continue\"); that grace lies more than 410 px before the ruins and no other is nearer, so no nearest grace is printed."
+  },
+  {
+   "check": "chapter left and entered again",
+   "match": "in Stormveil revisited",
+   "why": "Named two-step chapter of the sheet route (the final locations of Kenneth Haight and Nepheli Loux), placed inside the Leyndell visit on purpose: both are quest ends that open at that point of the sheet."
+  },
+  {
+   "check": "chapter left and entered again",
+   "match": "in Seluvis · Leyndell detour",
+   "why": "Named four-step chapter ordered by hand in tools/journey.cjs (Dung Eater's cell, his invasion at the moat, Seluvis's potion, the puppet): the quest's order."
+  },
+  {
+   "check": "chapter left and entered again",
+   "match": "Mohgwyn Palace: left after",
+   "why": "The plan of the route: Shadow of the Erdtree is entered right after Mohg, and the route comes back through the Cocoon of the Empyrean (\"Return to the Lands Between\")."
+  },
+  {
+   "check": "there and straight back",
+   "match": "\"Fancy Spin\"",
+   "why": "Step of the completion sheet (rm:w38-69), kept at the place the sheet gives it; the step prints its nearest grace."
+  },
+  {
+   "check": "there and straight back",
+   "match": "\"Soiled Loincloth\"",
+   "why": "Placed directly behind \"Hornsent's invasion\" because its own line says Hornsent drops it when he invades; the map record lies elsewhere, the step prints its nearest grace."
+  },
+  {
+   "check": "there and straight back",
+   "match": "\"Crimson Seed Talisman +1\"",
+   "why": "data/gates.json: after the Hole-Laden Necklace (the bell at the Finger Ruins of Rhia). Placed directly behind the necklace; the route then goes on at the cathedral."
+  },
+  {
+   "check": "there and straight back",
+   "match": "\"Golden Seed (Lux Ruins)\"",
+   "why": "Step of the completion sheet (rm:w23-19), kept at the place the sheet gives it; the step prints its nearest grace."
+  },
+  {
+   "check": "there and straight back",
+   "match": "\"Invader: Great Horned Tragoth\"",
+   "why": "Assassination target of the Volcano Manor, reached through a summoning sign away from the manor (\"You can invade their world using a summoning sign after accepting the assassination request\"); the quest returns to the manor."
+  },
+  {
+   "check": "there and straight back",
+   "match": "\"Dancer's Castanets\"",
+   "why": "Its own line: \"Given by Patches in Shaded Castle ... after killing Rykard, Lord of Blasphemy\": placed directly behind Rykard, whose remembrance step follows."
+  },
+  {
+   "check": "there and straight back",
+   "match": "\"Rivermouth Cave Exploration\"",
+   "why": "Order of the wiki page (\"an optional dungeon that can be accessed from Temple Town Ruins ... our recommended path\"); the stop prints its nearest grace (Rivermouth Cave)."
+  },
+  {
+   "check": "there and straight back",
+   "match": "\"Golden Seed (Capital Outskirts Ulcerated Tree Spirit Drop)\"",
+   "why": "Section of the Leyndell page in page order. The stop before it is the chapter's opening text, which has no place of its own."
+  },
+  {
+   "check": "there and straight back",
+   "match": "\"Corpse-Stench Shack · Marais Mask\"",
+   "why": "Section \"Corpse-Stench Shack\" of the West Altus page, in page order between two caves; the stop prints its nearest grace."
+  },
+  {
+   "check": "there and straight back",
+   "match": "\"Boss: Ghostflame Dragon (Cerulean Coast)\"",
+   "why": "Step of the completion sheet (rm:d1-60), kept at the place the sheet gives it; the step prints its nearest grace."
+  },
+  {
+   "check": "there and straight back",
+   "match": "\"Forager Brood Cookbook (6)\"",
+   "why": "Step of the completion sheet (rm:d9-4), kept at the place the sheet gives it; the step prints its nearest grace."
+  },
+  {
+   "check": "there and straight back",
+   "match": "\"Academy Gate Town · Golden Seed\"",
+   "why": "Order of the Academy page (\"Start by exploring the Academy Gate Town from its site of grace\")."
+  },
+  {
+   "check": "there and straight back",
+   "match": "\"Scadutree Fragment - Moorth Ruins Encampment\"",
+   "why": "278 px: a walk (a stop counts as far from 320 px). One fragment picked up between two stops of the approach to the keep."
+  },
+  {
+   "check": "there and straight back",
+   "match": "\"Lamenter's Gaol · Boss: Furnace Golem +2\"",
+   "why": "275 px: a walk. The sheet's text goes from the gaol to the golem and back (\"Take the spiritspring at the top, then kill the Furnace Golem\")."
+  },
+  {
+   "check": "place interrupted",
+   "match": "interrupted by \"Talk to Nomadic Merchant Caelid South\"",
+   "why": "Step of the completion sheet (rm:w3-13), kept at the place the sheet gives it; the step prints its nearest grace."
+  },
+  {
+   "check": "place interrupted",
+   "match": "interrupted by \"Bloodsoaked Set\"",
+   "why": "Step of the completion sheet (rm:w36-1), kept at the place the sheet gives it; the step prints its nearest grace. Its text starts at the Underground Roadside; the map record of the set lies 781 px away."
+  },
+  {
+   "check": "place interrupted",
+   "match": "interrupted by \"Forager Brood Cookbook (7)\"",
+   "why": "Step of the completion sheet (rm:d8-95), kept at the place the sheet gives it; the step prints its nearest grace."
+  },
+  {
+   "check": "place interrupted",
+   "match": "interrupted by \"Scadutree Fragment (Church District, Shadow Keep)\"",
+   "why": "Step of the completion sheet (rm:d8-31), kept at the place the sheet gives it; the step prints its nearest grace. 302 px: a walk."
+  },
+  {
+   "check": "place interrupted",
+   "match": "interrupted by \"Forager Brood Cookbook (6)\"",
+   "why": "Step of the completion sheet (rm:d9-4), kept at the place the sheet gives it; the step prints its nearest grace."
+  },
+  {
+   "check": "place interrupted",
+   "match": "interrupted by \"Scadutree Fragment - Moorth Ruins Encampment\"",
+   "why": "278 px: a walk. One fragment picked up between two stops of the approach to the keep."
+  },
+  {
+   "check": "place interrupted",
+   "match": "interrupted by \"Antiquity Scholar's Cookbook [1]\"",
+   "why": "Step of the completion sheet (rm:d13-61), kept at the place the sheet gives it; the step prints its nearest grace."
+  },
+  {
+   "check": "chapter with three or more jumps",
+   "match": "Nokstella ",
+   "why": "The chapter follows Ranni's quest, which leaves the underground map three times: Renna's Rise (Snow Witch Set) and the two stops data/gates.json places behind the Baleful Shadow (Discarded Palace Key, Dark Moon Ring)."
+  },
+  {
+   "check": "one name, two objectives",
+   "match": "Erdsteel Dagger:",
+   "why": "Two sources on the saved item page: \"Given by Kenneth Haight as a reward for clearing out Fort Haight\" and \"Found NW of the Avenue Balcony site of Leyndell ... on a corpse\". Both are handed out."
+  },
+  {
+   "check": "one name, two objectives",
+   "match": "Festering Bloody Finger:",
+   "why": "A consumable with several sources on its page (Varre's gift, pickups, merchants): not one unique item."
+  },
+  {
+   "check": "one name, two objectives",
+   "match": "Stormhawk Axe:",
+   "why": "Three sources on the saved item page: where Nepheli stood (two axes, only if she is gone), a body in Leyndell, a corpse at Castle Sol. Separate pickups."
+  },
+  {
+   "check": "one name, two objectives",
+   "match": "Leather Leg Wraps:",
+   "why": "Two map records with different places; the saved item page gives one place (north-west of Ravine North). The saved sources do not say which record is wrong, so neither is hidden."
+  },
+  {
+   "check": "one name, two objectives",
+   "match": "Leather Arm Wraps:",
+   "why": "Two map records with different places (the same pair as the Leather Leg Wraps); the saved sources do not say which record is wrong, so neither is hidden."
+  },
+  {
+   "check": "drop whose boss",
+   "match": "Omenkiller Set (No Helm)",
+   "why": "Its line names the place: \"drops from Omenkiller after defeating in Perfumer's Ruins\". The stop is Perfumer's Ruins; the two bosses of that name are elsewhere."
+  },
+  {
+   "check": "drop whose boss",
+   "match": "Horned Bairn",
+   "why": "Its line names the place: \"the Ulcerated Tree Spirit found under the Ellac Greatbridge\". The stop is at the Ellac River; none of the nine bosses of that name is there."
+  },
+  {
+   "check": "reconcile C",
+   "match": "Golden Seed (B) - Stormveil Castle",
+   "why": "Own line: \"defeating a Lesser Ulcerated Tree Spirit in the underground area of Stormveil Castle\": the enemy at the spot, not the boss record matched by name."
+  },
+  {
+   "check": "reconcile C",
+   "match": "Larval Tear - Liurnia of the Lakes",
+   "why": "Own line: \"Dropped by a Grafted Scion disguised as a Giant Lobster\": the enemy at the spot, not the tutorial boss."
+  },
+  {
+   "check": "reconcile C",
+   "match": "Haligtree Secret Medallion (Right)",
+   "why": "The Commander Niall sentence on the shared page is about the Left half (kept by data/gates.json). The Right half's own line: Albus at the Village of the Albinaurics."
+  },
+  {
+   "check": "reconcile C",
+   "match": "Golden Seed - Grand Cloister",
+   "why": "Own line: \"Dropped by a non-boss Ulcerated Tree Spirit hiding behind the waterfall\": not the boss matched by name."
+  },
+  {
+   "check": "reconcile C",
+   "match": "Omenkiller Set (No Helm)",
+   "why": "Own line: \"drops from Omenkiller after defeating in Perfumer's Ruins\": the Omenkiller at this stop, not the boss of Perfumer's Grotto."
+  },
+  {
+   "check": "reconcile C",
+   "match": "Golden Seed - Capital Outskirts",
+   "why": "Own line: \"Dropped by a Lesser Ulcerated Tree Spirit enemy in an unmarked military camp\": the enemy at the spot."
+  },
+  {
+   "check": "reconcile C",
+   "match": "Gargoyle's Halberd",
+   "why": "Own line: \"Dropped by the Lesser Black Blade Kindred\": the lesser enemy at the spot, not the boss in the Forbidden Lands."
+  },
+  {
+   "check": "reconcile C",
+   "match": "Flamedrake Talisman +1",
+   "why": "The Beastman sentence is the page's line for the plain Flamedrake Talisman. This copy's own line: on the ground in Leyndell, against a column."
+  }
+ ]
+}

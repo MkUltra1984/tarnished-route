@@ -16,12 +16,12 @@ ok(Object.keys(QD).length === E.quests.length && E.quests.every(q => QD[q.name])
 let badLine = 0, badMarker = 0, badChoice = 0, badStep = 0, choices = 0;
 for (const q of E.quests) { const D = QD[q.name] || { lines: {}, choices: [], closes: [], j2: [], npc: [] }, own = new Set(q.lines.map(l => l.id));
   if (!D.npc.every(valid)) badMarker++;
-  for (const [id, R] of Object.entries(D.lines)) { if (!own.has(id)) badLine++; for (const k of ['gives', 'needs', 'boss', 'place']) if (R[k] && !R[k].every(valid)) badMarker++; for (const k of ['at', 'auto']) if (R[k] != null && !valid(R[k])) badMarker++; if (R.at != null && MK.list[R.at][3] !== 'NPCs') badMarker++; }
+  for (const [id, R] of Object.entries(D.lines)) { if (!own.has(id)) badLine++; for (const k of ['gives', 'needs', 'boss', 'place']) if (R[k] && !R[k].every(valid)) badMarker++; for (const k of ['at', 'auto']) if (R[k] != null && !valid(R[k])) badMarker++; if (R.at != null && !(MK.list[R.at][3] === 'NPCs' || (q.name === 'Melina' && MK.list[R.at][3] === 'Sites of Grace') || (MK.list[R.at][3] === 'Bosses' && MK.list[R.at][4].toLowerCase() === q.name.toLowerCase()))) badMarker++; }
   for (const c of D.choices) { choices++; if (c.options.length < 2 || (c.ask && !own.has(c.ask)) || c.options.some(o => !own.has(o.id) || o.lines.some(id => !own.has(id) || D.lines[id]?.opt !== o.id))) badChoice++; }
   for (const c of D.closes) if (!stepIds.has(c.at) || !ROUTE.find(s => s.id === c.at).closes || !c.why || !c.by.every(id => stepIds.has(id))) badStep++;
   for (const id of D.j2) if (!stepIds.has(id) || ROUTE.find(s => s.id === id).journey !== 2) badStep++; }
 ok(badLine === 0 && lineIds.size > 500, `every table line is a line of its own quest (${lineIds.size} lines in the sheet)`);
-ok(badMarker === 0, 'every item, boss, place and person named is a marker of the map, a person a person');
+ok(badMarker === 0, 'every item, boss, place and person named is a marker of the map, a person a person (Melina: the grace her line names; a person fought as a boss: that boss)');
 ok(badChoice === 0 && choices >= 5, `choices have two or more options made of the quest's own lines (${choices})`);
 ok(badStep === 0, 'deadlines are points of no return of the route, later-journey stops are Journey 2 stops');
 // one reward, one line: nothing that syncs by itself is given by two lines
@@ -75,7 +75,7 @@ for (const [name, w, h] of [['phone', 412, 915], ['tablet', 1180, 820]]) {
   let synced = null;
   for (const [qn, id, i] of rewards.slice(0, 12)) { await put({ st: {}, got: {}, hist: [], tab: 'route', cursor: stepWith(i).id });
     const box = page.locator(`.chk[data-i="${i}"] .box`); if (await box.count() !== 1) continue;
-    await box.click(); await page.waitForTimeout(200); s = await saved(); ok(!(s.chk || {})[id], `${name}: the reward is ticked on the route, the quest untouched until the tab is opened`);
+    await box.click(); await page.waitForTimeout(200); s = await saved(); ok((s.chk || {})[id] === 1, `${name}: the reward is ticked on the route, and its quest stage with it, before the Quests tab is opened`);
     await tab('quests'); synced = [qn, id, i]; break; }
   ok(!!synced, `${name}: a reward of one stage can be ticked on the route`);
   if (synced) { const [qn, id, i] = synced; s = await saved(); const e = (s.qhist || []).at(-1);
@@ -153,6 +153,18 @@ for (const [name, w, h] of [['phone', 412, 915], ['tablet', 1180, 820]]) {
   ok(errors.length === 0, `${name}: no script errors${errors.length ? ' (' + errors.slice(0, 3).join(' | ') + ')' : ''}`);
   await ctx.close();
 }
+// ---- every quest card says where the person is: a point on the map, or a place by name when there is none ----
+{ const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2 }); const page = await ctx.newPage();
+  await page.goto(base + '?tab=quests', { waitUntil: 'networkidle' }); await page.evaluate(() => localStorage.clear()); await page.goto(base + '?tab=quests', { waitUntil: 'networkidle' }); await page.waitForSelector('.qline');
+  const r = await page.evaluate(async () => { const out = { n: 0, none: [], off: [] };
+    for (const d of [...document.querySelectorAll('#pane .qline')].map(d => d.dataset.n)) { const el = [...document.querySelectorAll('#pane .qline')].find(x => x.dataset.n === d); el.querySelector('summary').click(); await new Promise(r => setTimeout(r, 40));
+      const card = [...document.querySelectorAll('#pane .qline')].find(x => x.dataset.n === d).querySelector('.q2card'); out.n++;
+      const p = card && [...card.querySelectorAll('.q2p')].find(p => /^(Where they are|Last place named|Next place on the map)/i.test(p.innerText.trim()));
+      if (!p || p.innerText.replace(/Where they are|Last place named|Next place on the map/i, '').trim().length < 4) out.none.push(d); else if (p.hasAttribute('data-qwhere')) { out.off.push(d); if (p.querySelector('[data-qmap]') || !/not on the map/.test(p.innerText)) out.none.push(d + ' (button or note wrong)'); } }
+    return out; });
+  ok(r.n === Object.keys(QD).length && r.none.length === 0, 'all ' + r.n + ' quest cards show a location' + (r.none.length ? ' (missing: ' + r.none.join(', ') + ')' : ''));
+  ok(r.off.length > 0, 'people with no point on the map are placed by name, with no map button and a note why (' + r.off.join(', ') + ')');
+  await page.locator('.qline', { hasText: r.off[0] || 'Hewg' }).first().scrollIntoViewIfNeeded().catch(() => {}); await page.screenshot({ path: path.join(dir, 'quests-offmap.png') }); await ctx.close(); }
 await browser.close();
 console.log(fails ? `\n${fails} FAILED` : '\nAll quest tracking checks passed');
 process.exit(fails ? 1 : 0);

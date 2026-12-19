@@ -5,13 +5,17 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const json = (u, fallback) => fetch(u).then(r => r.ok ? r.json() : Promise.reject()).catch(() => fallback);
 
-  const [ROUTE, MK, TILES, CARDS, EXTRA] = await Promise.all([json('data/route.json'), json('data/markers.json'), json('tiles/meta.json', {}), json('data/cards.json', { by: {}, pages: {} }), json('data/extra.json', { quests: [], achievements: [], ngplus: [], reference: [] })]);
+  // Only what the first screen needs is waited for. The cards (1.9 MB), the trackers, the farming list and the materials list are asked
+  // for once the first screen is drawn and join in when they arrive (startLate, near the end): until then READY says they are not there.
+  const CARDS = { by: {}, pages: {} }, TRACK = {}, FARM = { enemies: [] }, MAT = { name: {}, qty: {}, cat: {}, drop: [] }, READY = {};
+  const [ROUTE, MK, TILES, EXTRA, PROF0, QUESTS0] = await Promise.all([json('data/route.json'), json('data/markers.json'), json('tiles/meta.json', {}), json('data/extra.json', { quests: [], achievements: [], ngplus: [], reference: [] }), json('data/profiles.json', {}), json('data/quests.json', { quests: {} })]);
+  const DMAPS = await json('data/dmaps.json', { dungeons: [] });   // dungeon floor maps (optional: the app works without the file)
   // rows the sheet left as a placeholder ("Coming soon...") are not things to tick: they and their empty sections stay out
   for (const k of ['ngplus', 'achievements']) if (Array.isArray(EXTRA[k])) EXTRA[k] = EXTRA[k].map(sec => ({ ...sec, lines: (sec.lines || []).filter(l => !/^coming soon\b/i.test(l.text || '')) })).filter(sec => sec.lines.length);
-  const TRACK = await json('data/trackers.json', {}) || {};   // blessing levels, flask thresholds, bell bearings: tools/build-trackers.mjs
-  const FARM = await json('data/farm.json', { enemies: [] }) || { enemies: [] };   // farming assistant: tools/build-farm.mjs
-  const PROF = await json('data/profiles.json', {}) || {};   // completion profiles: tools/build-profiles.mjs
-  const QUESTS = await json('data/quests.json', { quests: {} }) || { quests: {} };   // quest tracking: tools/build-quests.mjs
+  // TRACK (trackers.json), late: blessing levels, flask thresholds, bell bearings: tools/build-trackers.mjs
+  // FARM (farm.json), late: farming assistant: tools/build-farm.mjs
+  const PROF = PROF0 || {};   // completion profiles: tools/build-profiles.mjs
+  const QUESTS = QUESTS0 || { quests: {} };   // quest tracking: tools/build-quests.mjs
   if (!ROUTE || !MK) {
     $('#pane').innerHTML='<p>Route data unavailable. Reconnect and reload.</p>';
     return;
@@ -34,8 +38,9 @@
       else delete S.got[i];
     }
   };
-  function toggle(m) {
-    const t=owner(m.i);
+  function toggle(m, quiet) {
+    const t=owner(m.i), was=!!S.got[t];
+    if (!quiet) setTimeout(() => linkedNote(m, t, was), 0);
     if (S.got[t]) delete S.got[t];
     else { S.got[t]=1; delete S.skip[t]; }
     settle(t); save();
@@ -93,7 +98,8 @@
   const autosRaw = id => { try { const a = JSON.parse(lsGet(AKEY + id) || '[]'); return Array.isArray(a) ? a.filter(x => x && typeof x.data === 'string') : []; } catch { return []; } };
   const autosOf = id => autosRaw(id).filter(x => readSave(x.data));
   let autoDay = null;
-  const autoBackup = (why) => { const d = new Date().toISOString().slice(0, 10); if (!why && autoDay === d) return; autoDay = d;
+  const autoBackup = (why) => { const now = new Date(), d = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');   /* the day as this device counts it, not UTC */
+    if (!why && autoDay === d) return; autoDay = d;
     try { const cur = lsGet(KEY); if (!cur || cur.length < 80) return; let a = autosRaw(CHARS.active); if (!why && a.some(x => x.day === d)) return;
       a.push({ day: d, t: Date.now(), why: why || '', data: cur }); a = a.slice(-5); while (a.length > 1 && a.reduce((n, x) => n + x.data.length, 0) > 1200000) a.shift();
       localStorage.setItem(AKEY + CHARS.active, JSON.stringify(a)); } catch { try { localStorage.removeItem(AKEY + CHARS.active); } catch {} } };
@@ -115,7 +121,7 @@
   // text size and background belong to the device, not to a character: their own key, taken over once from the save
   // that carried them; a save no longer holds them, so a switch or a restored backup cannot change the look
   const LOOK_KEY = 'tarnished-route-look';
-  const LOOK = (() => { let v = null; try { v = JSON.parse(lsGet(LOOK_KEY) || 'null'); } catch {} const had = isObj(v); if (!had) v = { text: S.text, oled: S.oled }; const r = { text: ['s', 'm', 'l'].includes(v.text) ? v.text : 'm', oled: !!v.oled }; if (!had) { try { localStorage.setItem(LOOK_KEY, JSON.stringify(r)); } catch {} } return r; })();
+  const LOOK = (() => { let v = null; try { v = JSON.parse(lsGet(LOOK_KEY) || 'null'); } catch {} const had = isObj(v); if (!had) v = { text: S.text, oled: S.oled }; const r = { text: ['s', 'm', 'l'].includes(v.text) ? v.text : 'm', oled: !!v.oled, listmap: v.listmap === 'open' ? 'open' : 'shut' }; if (!had) { try { localStorage.setItem(LOOK_KEY, JSON.stringify(r)); } catch {} } return r; })();
   delete S.text; delete S.oled;
   addEventListener('storage', e => { if (e.storageArea !== localStorage || e.key !== LOOK_KEY) return; try { const v = JSON.parse(e.newValue || 'null'); if (isObj(v)) { LOOK.text = ['s', 'm', 'l'].includes(v.text) ? v.text : 'm'; LOOK.oled = !!v.oled; applyLook(); } } catch {} });
   const saveLook = () => { try { localStorage.setItem(LOOK_KEY, JSON.stringify(LOOK)); } catch {} };
@@ -125,7 +131,8 @@
   else if (S.gotV === 2) { const at = new Map(); MK.list.forEach((a, i) => { const k = spotKey(a); if (!at.has(k)) at.set(k, []); at.get(k).push(i); }); const g = {}; for (const k in S.got) for (const i of at.get(k) || []) g[i] = 1; S.got = g; }
   const stored = () => { const g = {}, k = {}; for (const i in S.got) if (S.got[i] && MK.list[i]) g[tickKey(MK.list[i])] = 1; for (const i in S.skip) if (S.skip[i] && MK.list[i]) k[tickKey(MK.list[i])] = 1; return { ...S, got: g, skip: k, gotV: 3, tab: keptTab == null ? S.tab : keptTab }; };
   let keptTab = null;   // the tab to remember while a tab from the address (?tab=) is only being looked at
-  const save = () => { if (!pull()) return; spoilMemo = null; syncDrops(); const v = JSON.stringify(stored()); autoBackup();
+  let booted = false, inSync = false;   // once the page stands, every save first brings the quest stages in line with the ticks (qSync)
+  const save = () => { if (!pull()) return; spoilMemo = null; syncDrops(); if (booted && !inSync) { inSync = true; try { qSync(); } finally { inSync = false; } } const v = JSON.stringify(stored()); autoBackup();
     try { localStorage.setItem(KEY, v); } catch { try { localStorage.removeItem(AKEY + CHARS.active); localStorage.setItem(KEY, v); } catch {} }   /* a full store gives up the backups, never the save */
     touch(); };
   // spoilers (Settings): what lies beyond the current step keeps its name until reached or tapped
@@ -135,10 +142,21 @@
   // carries the name of one (hidM). A text is veiled while it carries the name of a veiled boss (hidText). The names
   // a boss goes by are read from its marker title: the whole name, the part before a comma, "X" of "X the Y", and the
   // name after a rank ("Starscourge Radahn" -> "Radahn"). A name two bosses share only counts while both are ahead.
-  const BOSSKEYS = new Map(), RANKED = /^(?:Starscourge|Dragonlord|Lichdragon|Commander|(?:Ancient|Glintstone|Flying|Elder|Ghostflame) Dragon|(?:Great|Magma) Wyrm|(?:Royal|Crucible|Black|Bloodhound|Roundtable) Knight|Perfumer|Necromancer|Battlemage|Demi-Human (?:Queen|Swordmaster)|Decaying|Promised Consort|Curseblade|Count|Sir) ([A-Z][A-Za-z'’-]{3,})\b/;
-  for (const m of M) if (m.cat === 'Bosses') for (const part of m.title.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+-\s+.*$/, '').split(/\s+(?:\/|&|and)\s+/)) { const ks = new Set([part.trim()]), c = part.split(',')[0].trim(), t = c.match(/^(\S{4,}) the /i), e = c.match(RANKED);
-    if (c.length > 3) ks.add(c); if (t) ks.add(t[1]); if (e) ks.add(e[1]);
-    for (const k of ks) { const l = k.toLowerCase(); if (l.length < 4) continue; if (!BOSSKEYS.has(l)) BOSSKEYS.set(l, []); BOSSKEYS.get(l).push(m.i); } }
+  // The names a boss goes by are worked out from the data alone, with no list of ranks kept by hand: the whole name, the part before
+  // a comma, the word before " the ..." ("Godrick the Grafted" -> "Godrick"), and of a name of several words ("Starscourge Radahn",
+  // "Sir Gideon Ofnir", "Tree Sentinel") its last word and any other word no marker title uses apart from this boss. A word the
+  // route's own texts also write in small letters ("knight", "dragon", "spirit") is an ordinary word and never counts.
+  const BOSSKEYS = new Map();
+  { const small = new Set(), feed = t => { if (typeof t === 'string') for (const w of t.match(/\b[a-z][a-z'’-]{3,}/g) || []) small.add(w.replace(/['’]s$/, '')); };
+    for (const m of M) feed(m.desc); for (const s of ROUTE) { for (const t of s.text || []) feed(t); for (const t of s.tips || []) feed(t); feed(s.miss); }
+    const tok = t => (t.match(/[A-Za-z][A-Za-z’'-]*/g) || []).map(w => w.replace(/['’]s$/, '')), used = new Map();
+    for (const m of M) for (const w of new Set(tok(m.title))) { if (!used.has(w)) used.set(w, []); used.get(w).push(m.title); }
+    for (const m of M) if (m.cat === 'Bosses') for (const part of m.title.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+-\s+.*$/, '').split(/\s+(?:\/|&|and)\s+/)) { const ks = new Set([part.trim()]), c = part.split(',')[0].trim(), t = c.match(/^(\S{4,}) the /i);
+      if (c.length > 3) ks.add(c); if (t) ks.add(t[1]);
+      const head = c.split(/ (?:of|the) /)[0].trim(), ws = head.split(/\s+/), mine = new Set(tok(c));
+      if (ws.length > 1 || head !== c) ws.forEach((w, n) => { w = w.replace(/['’]s$/, ''); if (!/^[A-Z][A-Za-z’'-]{3,}$/.test(w) || small.has(w.toLowerCase())) return;
+        if (n === ws.length - 1 || (used.get(w) || []).every(x => tok(x).some(y => y !== w && mine.has(y) && !small.has(y.toLowerCase())))) ks.add(w); });
+      for (const k of ks) { const l = k.toLowerCase(); if (l.length < 4) continue; if (!BOSSKEYS.has(l)) BOSSKEYS.set(l, []); BOSSKEYS.get(l).push(m.i); } } }
   let spoilMemo = null;
   const bossHid = i => !S.got[i] && veiled(stepOf.get(i), 'm' + i);
   const spoilRe = () => { if (spoilMemo) return spoilMemo.re; const ks = []; for (const [k, l] of BOSSKEYS) if (l.every(bossHid)) ks.push(k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
@@ -177,6 +195,10 @@
   }
   const nextAfter = s => { const at = ROUTE.indexOf(s); return ROUTE.find((x, i) => i > at && !S.st[x.id] && inP(x)) || ROUTE.find(x => x !== s && !S.st[x.id] && inP(x)); };
   const doneCount = () => ROUTE.filter(x => S.st[x.id] === 'd' && inP(x)).length;
+  // "walked": the share of the profile's stops you have been through, with everything ticked or not. It moves with every step, which
+  // the share of fully finished stops does not; below ten percent it is given to one decimal.
+  const passedCount = () => ROUTE.filter(x => (S.st[x.id] === 'd' || S.st[x.id] === 'l') && inP(x)).length, walkedShare = () => passedCount() / (profTotal() || 1);
+  const pctTxt = v => { const p = v * 100; return (p <= 0 ? 0 : p < 10 ? String(Math.max(0.1, Math.round(p * 10) / 10)) : Math.round(p)) + '%'; }, walkedTxt = () => pctTxt(walkedShare());
   const grabOf = s => [...new Set([...s.m, ...s.n])].map(i => M[i]).filter(m => m.kind === 'g' && !dropOf.has(m.i));
   const extraOf = s => [...new Set([...s.m, ...s.n])].map(i => M[i]).filter(m => m.kind === 'x');
   // ---------- completion profiles ----------
@@ -309,7 +331,7 @@
   }
   $('#legendb').onclick = () => { legendOpen = !legendOpen; drawLegend(); };
   // ---------- the map on the whole screen ----------
-  const FULL = '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>', UNFULL = '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M20 15h-5v5M4 15h5v5"/></svg>';
+  const FULL = '<img src="icons/tab-full.png" alt="">', UNFULL = '<img src="icons/tab-unfull.png" alt="">';
   function setFull(on) { const c = map.getCenter(); $('#app').classList.toggle('mapfull', on); const b = $('#full'); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Leave full screen map' : 'Full screen map'); b.innerHTML = on ? UNFULL : FULL; placeMapButton(); map.invalidateSize(); map.setView(c, map.getZoom(), { animate: false }); }
   $('#full').onclick = () => setFull(!$('#app').classList.contains('mapfull'));
   const numOf = new Map();   // the things of the open step's own list -> the number of their row
@@ -365,9 +387,10 @@
     for (let i = 1; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = P[i].distanceTo(P[j]); if (d > 2 && d < near) near = d; }
     const want = near < SIZE ? Math.min(MAXZOOM, FITZOOM + Math.ceil(Math.log2(SIZE / near))) : FITZOOM;
     map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [px, py + 20], paddingBottomRight: [px + 40, py], maxZoom: want, animate: false });
+    clearControls(pts);
   }
   function drawAll() {
-    if(mapName) $('#layer').textContent=(S.all?(S.layer||'All markers'):MAPNAME[mapName])+'  ▾';
+    if(mapName) { $('#layer').textContent=MAPNAME[mapName]+'  ▾'; layersLabel(); }   /* the map's name on the map button, what is shown on the markers button */
     allLayer.clearLayers(); if (!S.all || !mapName) return drawLegend();
     const b = map.getBounds().pad(0.1), list = M.filter(m =>
       (!S.layer || m.cat===S.layer) && (!S.hideFound || !S.got[m.i]) && m.alias==null && m.map === mapName && !markerOf.has(m.i) && b.contains(ll(m.x, m.y)));
@@ -401,9 +424,9 @@
     if (pan) map.setView(ll(m.x, m.y), Math.max(map.getZoom(), 5), { animate: true });
     setTimeout(() => pulse(mk), 300); drawLegend();
   }
-  $('#layer').onclick=()=>{
+  const openLayers=()=>{
     dialog.className='';
-    dialog.innerHTML='<header><h2>Map layers</h2><button id="close" aria-label="Close">×</button></header>'+
+    dialog.innerHTML='<header><h2>Markers on the map</h2><button id="close" aria-label="Close">×</button></header>'+
       '<div id="results"><p>Keep this step on the map and show additional markers nearby.</p>'+
       '<label><input type="checkbox" id="hideFound"> Hide collected extras</label>'+
       [['off','This step only'],['','All nearby markers'],...Object.keys(MK.cats).sort().map(c=>[c,c])].map(([v,label])=>
@@ -427,7 +450,7 @@
     /* the legend never covers a small map: on a phone it opens below the map, over the step text */
     const lg = $('#legend'), small = r.width < 700 && innerHeight - r.bottom > 200;
     lg.style.left = (r.left + (small ? 8 : 12)) + 'px'; lg.style.top = (small ? r.bottom + 6 : r.top + 56) + 'px'; lg.style.width = small ? (r.width - 16) + 'px' : ''; lg.style.maxHeight = (small ? Math.max(160, innerHeight - r.bottom - 96) : Math.max(80, r.height - 68)) + 'px';
-    const h = $('#maphint'); h.style.left = (r.left + 12) + 'px'; h.style.top = (r.bottom - 46) + 'px'; }
+    const h = $('#maphint'); h.style.left = (r.left + 12) + 'px'; h.style.top = (r.bottom - 46) + 'px'; placeLayers(); placeHandle(); }
   addEventListener('resize', () => { placeMapButton(); map.invalidateSize(); });
 
   // ---------- rows ----------
@@ -457,13 +480,16 @@
     sh.innerHTML = `<div class="panel card"><button class="cx" aria-label="Close">&times;</button>
       ${c.img ? `<div class="cpic${c.boss ? ' boss' : ''}"><img src="cards/${esc(c.img)}?v=${CARDS.v || 1}" alt=""></div>` : ''}
       <h2>${esc(m.title)}</h2><div class="over">${esc(m.label)} &middot; ${esc(MAPNAME[m.map] || (MK.hold.includes(m.i)?'Roundtable Hold':'Starting inventory'))}</div>
-      ${m.desc ? `<p class="cnote">${esc(m.desc)}</p>` : ''}
+      ${m.desc ? `<p class="cnote">${txHTML(m.desc, 'Hidden note')}</p>` : ''}
       ${c.intro.length ? c.intro.map(p => `<p>${esc(p)}</p>`).join('') : ''}
       ${c.boss ? sec('Key facts', c.facts) + drops + sec('Strategy', c.strat) : sec('Where to find', c.where)}
       <div class="seg cbtn">${m.map ? '<button class="btn" id="cmap">Show on map</button>' : ''}<button class="btn${S.got[m.i] ? ' on' : ''}" id="ctick">${S.got[m.i] ? '&#10003; ' : ''}${c.boss ? 'Defeated' : 'Collected'}</button></div>
       <p class="credit">Picture and text from the <a href="https://eldenring.wiki.fextralife.com/${encodeURIComponent(c.list || CARDS.by[m.title] || m.title).replace(/%20/g, '+')}" target="_blank" rel="noopener">Fextralife Elden Ring Wiki</a>.</p></div>`;
     const close = () => { sh.hidden = true; sh.innerHTML = ''; sh.onclick = null; };
-    sh.onclick = e => { if (e.target === sh) close(); }; $('.cx', sh).onclick = close; if ($('#cmap')) $('#cmap').onclick = () => { close(); showSpot(m, true); };
+    sh.onclick = e => { if (e.target === sh) close(); }; $('.cx', sh).onclick = close; if ($('#cmap')) $('#cmap').onclick = () => { close(); openListMap(); showSpot(m, true); };
+    sh.dataset.card = m.i;
+    if (!READY.cards) { const w = document.createElement('p'); w.className = 'credit cwait'; w.textContent = 'Loading the picture and notes…'; $('.cbtn', sh).before(w);
+      cardWait.push(() => { if (!sh.hidden && sh.dataset.card === String(m.i) && $('.cwait', sh)) openCard(m); }); }
     const dest=stepOf.get(owner(m.i));
     if (owner(m.i)!==m.i) {
       const hint=document.createElement('p');
@@ -474,7 +500,7 @@
     if (dest!=null) {
       const jump=document.createElement('button');
       jump.className='link wide';
-      jump.textContent='Go to step '+(dest+1)+' · '+ROUTE[dest].title;
+      jump.textContent='Go to step '+(dest+1)+(veiled(dest)?'':' · '+ROUTE[dest].title);   /* a stop ahead keeps its name with spoilers hidden */
       jump.onclick=()=>{close();go(dest);};
       $('.cbtn',sh).after(jump);
     }
@@ -507,7 +533,18 @@
   // J2ALT: the thing a second-journey stop gives -> the first-journey thing taken instead of it. The pairs are the
   // ones tools/journey.cjs plans (its advice lines and "second" list) and PLAN.md section 03 names. The Mending Rune's
   // counterpart is the Dung Eater Puppet, not the Omen Set: the wiki's Dung Eater page says the set drops on both paths.
+  // Three pairs were once a reading; the saved wiki pages now say them outright:
+  //   Millicent's Prosthesis page: "If you choose to aid her and successfully fend off her sisters, she will drop the
+  //     Rotten Winged Sword Insignia instead and this talisman can no longer be obtained during this playthrough".
+  //   Flowerstone Gavel page: "The Dragon Communion Priestess drops this item ... after defeating Bayle The Dread and
+  //     not giving her Thiollier's Concoction beforehand"; her own page lists Dragonbolt of Florissax and Ancient Dragon
+  //     Florissax for the other path ("This is an alternate ending to her questline and yields different rewards").
+  //   Mending Rune of the Fell Curse page: "Awarded ... after following his questline and giving him 5 Seedbed Curse";
+  //     Dung Eater Puppet page: "Sold by Seluvis after using Seluvis's Potion on the Dung Eater."
   let showPlan = false;
+  // where a remembrance can be duplicated: data/mausoleums.json (tools/build-mausoleums.mjs, from the wiki's Walking
+  // Mausoleum and Remembrance Duplication Coffin pages). The plan works without it and then shows the count only.
+  let MAUS = null; json('data/mausoleums.json', null).then(v => { if (v && Array.isArray(v.places) && Array.isArray(v.anywhere)) { MAUS = v; if (showPlan && S.tab === 'route') renderPlan(); } });
   const J2ALT = [['Nepheli Loux Puppet', 'Dung Eater Puppet'], ['Mending Rune of the Fell Curse', 'Dung Eater Puppet'], ["Millicent's Prosthesis", 'Rotten Winged Sword Insignia'],
     ['Warrior Jar Shard', 'Shard of Alexander'], ['Lacerating Crossed-Tree', 'Ash of War: Swift Slash'], ["Ansbach's Longbow", 'Ash of War: Swift Slash'], ['Retaliatory Crossed-Tree', 'Ash of War: Swift Slash'],
     ["Queelign's Greatsword", 'Fire Knight Queelign', 'Spirit Ashes'], ['Sword of Night', 'Swordhand of Night Jolan', 'Spirit Ashes'], ['Dragonbolt of Florissax', 'Flowerstone Gavel'], ['Ancient Dragon Florissax', 'Flowerstone Gavel'], ["Bayle's Tyranny", "Bayle's Flame Lightning"]];
@@ -540,7 +577,10 @@
     for (const g of [...groups].sort((a, b) => b.plan - a.plan)) { const want = Math.min(g.open.length - g.now, g.plan ? Math.max(0, g.plan - Math.max(0, g.got - 1)) : 0, left); g.dup = want; left -= want; }
     for (const g of groups) { const want = Math.min(g.open.length - g.now - g.dup, left); if (want > 0) { g.dup += want; left -= want; } }
     for (const g of groups) g.later = g.open.length - g.now - g.dup;
-    const rem = { groups, open: groups.reduce((n, g) => n + g.open.length, 0), now: groups.reduce((n, g) => n + g.now + g.dup, 0), later: groups.reduce((n, g) => n + g.later, 0), dupsLeft, DUPS, third: groups.filter(g => g.later > 1).length };
+    // a mausoleum without a bell takes only the remembrances the wiki stars; the others need a bell or a coffin
+    for (const g of groups) g.any = !MAUS || MAUS.anywhere.includes(g.name);
+    const dupPlaces = MAUS ? MAUS.places.filter(p => M[p.i]).map(p => ({ ...p, m: M[p.i], k: stepOf.has(p.i) ? stepOf.get(p.i) : -1 })).sort((a, b) => (a.k < 0 ? 1e9 : a.k) - (b.k < 0 ? 1e9 : b.k)) : [];
+    const rem = { places: dupPlaces, bellNeed: groups.reduce((n, g) => n + (g.any ? 0 : g.dup + Math.max(0, g.got - 1)), 0), groups, open: groups.reduce((n, g) => n + g.open.length, 0), now: groups.reduce((n, g) => n + g.now + g.dup, 0), later: groups.reduce((n, g) => n + g.later, 0), dupsLeft, DUPS, third: groups.filter(g => g.later > 1).length };
     return { missing, total, closed, doubt, alts, have, rem };
   }
   const planCount = () => { const d = planData(); return d.alts.length + d.rem.later + d.closed; };
@@ -552,8 +592,10 @@
       d.missing.map((c, n) => '<details class="guide j2ch" data-j2c="' + n + '"><summary>' + esc(c.name) + ' &middot; ' + c.rows.length + (c.closed ? ' &middot; <em>' + c.closed + ' closed</em>' : '') + '</summary><div class="j2list"></div></details>').join('') : '<p class="lead">Nothing is missing. Every objective of the ' + esc(profName()) + ' profile in the first journey is ticked.</p>');
     const sec2 = '<div class="over sec qh"><span>Alternate rewards</span><span>' + d.alts.length + '</span></div>' + (d.alts.length ? '<p class="credit">One choice per journey. These are the ones your first journey leaves' + (d.have.length ? '; ' + d.have.length + ' you already hold' : '') + '.</p>' +
       d.alts.map(a => row(a.m, a.swap ? 'You took ' + a.swap.title + ' this journey, so this is the one left for the next.' : (a.s.text[0] || a.s.miss || '') , a.k, a.swap ? 'Swapped' : a.instead ? 'Instead of ' + a.instead.title : '')).join('') : '<p class="lead">You hold every alternate reward. No second journey is needed for them.</p>');
-    const r = d.rem, sec3 = '<div class="over sec qh"><span>Remembrance rewards</span><span>' + r.open + '</span></div>' + (r.open ? '<p class="credit">' + r.open + ' of 51 not taken. A boss gives one reward per journey; every further one costs a duplication. ' + r.dupsLeft + ' of ' + r.DUPS + ' duplications are still free by your ticks, so ' + r.now + ' more fit into this journey and ' + r.later + ' wait for Journey 2.' + (r.third ? ' ' + r.third + (r.third > 1 ? ' bosses keep' : ' boss keeps') + ' more than one reward open: the second journey gives one of them, the other needs a duplication there or a third journey.' : '') + ' The count assumes all ten duplications of the Roundtable checklist can be reached.</p>' +
-      r.groups.filter(g => g.open.length).map(g => '<div class="j2grp"><span>' + txHTML(g.name, 'Hidden boss') + '</span><span>' + (g.later ? 'Journey 2: ' + g.later : 'This journey') + (g.dup ? ' &middot; duplicate ' + (g.dup === 1 ? 'once' : g.dup + ' times') : '') + '</span></div>' + g.open.map((m, n) => row(m, n < g.now + g.dup ? (n < g.now ? 'This journey, with the remembrance' : 'This journey, with a duplication') : 'One reward per journey without a duplication', null, n < g.now + g.dup ? '' : 'Journey 2')).join('')).join('') +
+    const r = d.rem, sec3 = '<div class="over sec qh"><span>Remembrance rewards</span><span>' + r.open + '</span></div>' + (r.open ? '<p class="credit">' + r.open + ' of 51 not taken. A boss gives one reward per journey; every further one costs a duplication. ' + r.dupsLeft + ' of ' + r.DUPS + ' duplications are still free by your ticks, so ' + r.now + ' more fit into this journey and ' + r.later + ' wait for Journey 2.' + (r.third ? ' ' + r.third + (r.third > 1 ? ' bosses keep' : ' boss keeps') + ' more than one reward open: the second journey gives one of them, the other needs a duplication there or a third journey.' : '') + (MAUS ? ' ' + r.places.filter(p => p.bell).length + ' of the ' + r.places.length + ' places take any remembrance; the ' + r.places.filter(p => !p.bell).length + ' mausoleums without a bell take only ' + MAUS.anywhere.length + ' of the ' + MAUS.all.length + '.' + (r.bellNeed > r.places.filter(p => p.bell).length ? ' Your ticks and this plan need ' + r.bellNeed + ' duplications at a bell or a coffin, more than exist: one of them waits for Journey 2.' : '') : ' The count assumes all ten duplications of the Roundtable checklist can be reached.') + '</p>' +
+      r.groups.filter(g => g.open.length).map(g => '<div class="j2grp"><span>' + txHTML(g.name, 'Hidden boss') + '</span><span>' + (g.later ? 'Journey 2: ' + g.later : 'This journey') + (g.dup ? ' &middot; duplicate ' + (g.dup === 1 ? 'once' : g.dup + ' times') + (MAUS ? g.any ? ', at any mausoleum or coffin' : ', at a bell mausoleum or a coffin' : '') : '') + '</span></div>' + g.open.map((m, n) => row(m, n < g.now + g.dup ? (n < g.now ? 'This journey, with the remembrance' : 'This journey, with a duplication') : 'One reward per journey without a duplication', null, n < g.now + g.dup ? '' : 'Journey 2')).join('')).join('') +
+      (r.places.length ? '<div class="over sec qh"><span>Where to duplicate</span><span>' + r.places.length + '</span></div><p class="credit">One use each, in route order. ' + esc(MAUS.rules.bell) + ' ' + esc(MAUS.rules.coffin) + ' Without a bell: ' + txHTML(MAUS.anywhere.join(', '), 'hidden names') + '.</p>' +
+        r.places.map(p => row(p.m, (p.bell ? 'Takes any remembrance' : 'Takes only the ' + MAUS.anywhere.length + ' named above') + (p.k >= 0 ? ' \u00b7 ' + ROUTE[p.k].title : ' \u00b7 not a stop of the route'), p.k >= 0 ? p.k : null, p.kind === 'coffin' ? 'Coffin' : p.bell ? 'Bell' : 'No bell')).join('') : '') +
       '<button class="link wide" id="j2hold">Roundtable checklist &rsaquo;</button>' : '<p class="lead">All 51 remembrance rewards are taken.</p>');
     listPage('Journey 2 plan', 'Worked out from your ticks. Nothing here changes them.', '<button class="back">&lsaquo; ' + (planBack ? 'Back to Progress' : 'Back to the route') + '</button>' + head + sec2 + sec3 + sec1);
     const pane = $('#pane'), back = () => { showPlan = false; if (planBack) { planBack = false; return openProgress(); } renderRoute(); const s = currentStep(); if (s) drawStep(s, true); };
@@ -574,7 +616,7 @@
   function checkHTML(m, sub) {
     // the symbol already says what kind of thing it is; the second line is only for what the name cannot say
     const note = [typeof sub === 'string' ? sub : '', DROPS[m.i] ? (m.cat === 'Bosses' ? 'Drops ' : 'Includes ') + DROPS[m.i].map(i => baseName(M[i].title)).join(', ') : ''].filter(Boolean).join(' · ');
-    return `<button class="chk${S.got[m.i] ? ' got' : ''}${S.skip[m.i] && !S.got[m.i] ? ' gone' : ''}" data-i="${m.i}"><img class="ci" data-pan="${m.i}" src="icons/${m.f}.png" alt=""><span class="cn">${note ? `<span class="nm">${esc(m.title)}</span><small>${esc(note)}</small>` : esc(m.title)}</span><span class="box" data-tick="1" aria-hidden="true"></span></button>${openInfo === m.i ? `<div class="info">${esc(m.desc || "The wiki map has no extra note for this one.")}${DROPS[m.i] ? `<br><br>${m.cat === 'Bosses' ? 'Drops, ticked together with the boss' : 'Ticked together with it'}: ${esc(DROPS[m.i].map(i => M[i].title).join(', '))}.` : ''}${cardOf(m) ? `<button class="link more" data-card="${m.i}">Picture and details &rsaquo;</button>` : ''}${S.got[m.i] ? '' : `<button class="link more" data-skip="${m.i}">${S.skip[m.i] ? 'Bring it back' : 'Not for me: forget this one'}</button>`}</div>` : ""}`;
+    return `<button class="chk${S.got[m.i] ? ' got' : ''}${S.skip[m.i] && !S.got[m.i] ? ' gone' : ''}" data-i="${m.i}"><img class="ci" data-pan="${m.i}" src="icons/${m.f}.png" alt=""><span class="cn">${note ? `<span class="nm">${esc(m.title)}</span><small>${txHTML(note, 'Hidden note')}</small>` : esc(m.title)}</span><span class="box" data-tick="1" aria-hidden="true"></span></button>${openInfo === m.i ? `<div class="info">${m.desc ? txHTML(m.desc, 'Hidden note') : "The wiki map has no extra note for this one."}${DROPS[m.i] ? `<br><br>${m.cat === 'Bosses' ? 'Drops, ticked together with the boss' : 'Ticked together with it'}: ${esc(DROPS[m.i].map(i => M[i].title).join(', '))}.` : ''}${cardOf(m) ? `<button class="link more" data-card="${m.i}">Picture and details &rsaquo;</button>` : ''}${S.got[m.i] ? '' : `<button class="link more" data-skip="${m.i}">${S.skip[m.i] ? 'Bring it back' : 'Not for me: forget this one'}</button>`}</div>` : ""}`;
   }
   const shot = (f, cls) => f ? `<img class="shot ${cls || ''}" loading="lazy" src="walk/${esc(f)}" alt="">` : '';
   function zoomPicture(src) { const sh = $('#sheet'); sh.hidden = false; sh.innerHTML = `<img class="bigshot" src="${src}" alt="">`; sh.onclick = () => { sh.hidden = true; sh.innerHTML = ''; }; }
@@ -632,14 +674,15 @@
   function renderProgress() {
     const d = progressData(), dn = doneCount(), pt = profTotal() || 1, pct = (a, b) => b ? Math.round(a / b * 100) : 0, bar = (a, b) => '<i class="pgbar"><i style="width:' + (b ? a / b * 100 : 0) + '%"></i></i>';
     const own = d.cats.reduce((n, c) => n + c.own, 0), all = d.cats.reduce((n, c) => n + c.n, 0), another = planCount();
+    const pset = S.profile === 'comp' ? null : [...new Set(ROUTE.filter(inP).flatMap(dueOf))], pown = pset ? pset.filter(m => S.got[m.i]).length : 0, ps = passedCount();   /* pset: what the active profile asks for */
     const sec = (t, r) => '<div class="over sec qh"><span>' + t + '</span><span>' + r + '</span></div>';
     const next = t => t.next.length ? '<div class="pgnext"><span>Next on the route</span>' + t.next.map(m => '<button data-pgo="' + stepOf.get(m.i) + '">Step ' + (stepOf.get(m.i) + 1) + ' &middot; ' + esc(chapter(ROUTE[stepOf.get(m.i)])) + ' &rsaquo;</button>').join('') + '</div>' : '';
     const x = n => String(n).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
     const level = (name, t, unit) => '<div class="pgcard" data-pgt="' + name + '"><div class="pgtop"><b>' + esc(name) + '</b><span>' + (t.lv ? 'Level ' + t.lv.level + (t.max ? ' of ' + t.max.level : '') : t.have + ' of ' + t.all) + '</span></div>' + bar(t.have, t.all) +
       '<p>' + t.have + ' of ' + t.all + ' ' + unit + (t.places !== t.all ? ', from ' + t.picks + ' of ' + t.places + ' pickups ticked (some pickups give more than one).' : ' ticked.') + (t.lv && t.lv.dealt ? ' Damage dealt ' + x(t.lv.dealt) + 'x, damage taken ' + x(t.lv.taken) + 'x.' : '') + (t.nx ? ' Level ' + t.nx.level + ' at ' + t.nx.total + ' (' + (t.nx.total - t.have) + ' more).' : t.lv && t.max && t.lv.level === t.max.level ? ' Highest level.' : '') + (t.lv ? '' : ' The wiki page gave no level table.') + '</p>' + next(t) + '</div>';
-    const figs = '<div class="j2figs pgfigs"><button data-pg="route"><b>' + d.at + ' <small>of ' + ROUTE.length + '</small></b><span>Walkthrough &middot; ' + pct(dn, pt) + '% of ' + esc(profName()) + '</span></button><button data-pg="gear"><b>' + (all - own) + '</b><span>Collection items missing &middot; ' + own + ' of ' + all + ' owned</span></button><button data-pg="plan"><b>' + another + '</b><span>Need another journey</span></button></div>';
-    const walk = sec('Where am I', pct(dn, pt) + '%') + '<p class="credit">Step ' + d.at + ' of ' + ROUTE.length + '. ' + dn + ' of ' + pt + ' stops of the ' + esc(profName()) + ' profile are done.</p>' + bar(dn, pt);
-    const gear = sec('What gear am I missing', (all - own)) + '<div id="pggear">' + d.cats.map(c => '<button class="pgrow" data-pgc="' + esc(c.c) + '"><img src="icons/' + c.f + '.png" alt=""><span><b>' + esc(c.c) + '</b>' + bar(c.own, c.n) + '</span><em>' + c.own + ' / ' + c.n + '</em></button>').join('') + '</div>';
+    const figs = '<div class="j2figs pgfigs"><button data-pg="route"><b>' + d.at + ' <small>of ' + ROUTE.length + '</small></b><span>Walkthrough &middot; ' + walkedTxt() + ' of ' + esc(profName()) + ' walked</span></button><button data-pg="gear">' + (pset ? '<b>' + (pset.length - pown) + '</b><span>' + esc(profName()) + ' things missing &middot; ' + pown + ' of ' + pset.length + ' owned</span><small>All items: ' + (all - own) + ' missing</small>' : '<b>' + (all - own) + '</b><span>Collection items missing &middot; ' + own + ' of ' + all + ' owned</span>') + '</button><button data-pg="plan"><b>' + another + '</b><span>Need another journey</span></button></div>';
+    const walk = sec('Where am I', walkedTxt() + ' walked') + '<p class="credit">Step ' + d.at + ' of ' + ROUTE.length + '. You have been through ' + ps + ' of ' + pt + ' stops of the ' + esc(profName()) + ' profile: ' + dn + ' with everything ticked, ' + (ps - dn) + ' with something left open.</p>' + bar(ps, pt);
+    const gear = sec('What gear am I missing' + (pset ? ' &middot; all items' : ''), (all - own)) + (pset ? '<p class="credit" id="pgprof">The ' + esc(profName()) + ' profile asks for ' + pset.length + ' things, and ' + pown + ' of them are ticked. The list below is every item in the game.</p>' : '') + '<div id="pggear">' + d.cats.map(c => '<button class="pgrow" data-pgc="' + esc(c.c) + '"><img src="icons/' + c.f + '.png" alt=""><span><b>' + esc(c.c) + '</b>' + bar(c.own, c.n) + '</span><em>' + c.own + ' / ' + c.n + '</em></button>').join('') + '</div>';
     const plan = sec('What needs another journey', another) + '<button class="link wide" id="pgplan">Journey 2 plan &middot; ' + another + ' for another journey &rsaquo;</button>';
     const area = ph => { const l = d.areas.filter(a => a.phase === ph); return l.length ? '<details class="guide pgarea" data-pgph="' + esc(ph) + '"' + (ph === phase(currentStep() || ROUTE[0]) ? ' open' : '') + '><summary>' + esc(ph) + ' &middot; ' + l.reduce((n, a) => n + a.done, 0) + ' of ' + l.reduce((n, a) => n + a.stops, 0) + ' stops</summary>' + l.map(a => '<button class="pgrow" data-pgo="' + a.start + '" data-pga="' + a.k + '"><span><b>' + esc(a.label) + '</b>' + bar(a.done, a.stops) + '<small>' + a.done + ' of ' + a.stops + ' stops &middot; ' + a.got + ' of ' + a.things + ' things</small></span><em>' + pct(a.done, a.stops) + '%</em></button>').join('') + '</details>' : ''; };
     const areas = sec('Areas', d.areas.filter(a => a.done === a.stops).length + ' of ' + d.areas.length + ' complete') + area('Lands Between') + area('Shadow of the Erdtree') + area('Journey 2');
@@ -650,7 +693,7 @@
     const l = d.larval, larval = '<div class="pgcard" data-pgt="Larval Tears"><div class="pgtop"><b>Larval Tears</b><span>' + l.have + ' of ' + l.all + '</span></div>' + bar(l.have, l.all) + '<p>' + txHTML('One rebirth at Rennala each.', 'Hidden note') + '</p>' + next(l) + '</div>';
     const bg = d.bells.filter(b => S.got[b.m.i]).length, bells = '<details class="guide pgbells"><summary>Bell bearings &middot; ' + bg + ' of ' + d.bells.length + '</summary>' + d.bells.map(b => '<div class="pgbell' + (S.got[b.m.i] ? ' got' : '') + '"><button data-pgo="' + stepOf.get(b.m.i) + '"><b>' + (S.got[b.m.i] ? '&#10003; ' : '') + mHTML(b.m) + '</b><small>' + (hidM(b.m) ? '' : b.info && b.info.unlocks.length ? 'Unlocks: ' + esc(b.info.unlocks.slice(0, 8).join(', ')) + (b.info.unlocks.length > 8 ? ' +' + (b.info.unlocks.length - 8) : '') : 'Not in the wiki\'s bell bearing table') + '</small></button></div>').join('') + '</details>';
     const trackers = sec('Trackers', '') + level('Scadutree Blessing', d.scadu, 'Scadutree Fragments') + level('Revered Spirit Ash Blessing', d.ash, 'Revered Spirit Ashes') + flask + larval + bells + '<p class="credit">Levels and thresholds are the wiki\'s tables. The trackers count what you ticked in this app; pieces already spent or not yet spent are the same to them.</p>';
-    listPage('Progress', 'Worked out from your ticks. Nothing here changes them.', '<button class="back">&lsaquo; Back to the route</button>' + figs + walk + gear + plan + areas + recent + trackers);
+    listPage('Progress', 'Worked out from your ticks. Nothing here changes them.', '<button class="back">&lsaquo; Back to the route</button>' + figs + walk + gear + plan + areas + recent + (READY.track ? trackers : sec('Trackers', '') + '<p class="credit" id="pgwait">Loading the trackers…</p>'));
     const pane = $('#pane'); $('.back', pane).onclick = () => { showProg = false; renderRoute(); const s = currentStep(); if (s) drawStep(s, true); };
     pane.querySelectorAll('[data-pgo]').forEach(b => b.onclick = () => { showProg = false; go(+b.dataset.pgo); });
     const toCat = c => { showProg = false; progBack = true; S.tab = 'collection'; openCat = c; S.cfs = 'missing'; S.cf = {}; save(); render(); $('#pane').scrollTop = 0; };
@@ -661,6 +704,7 @@
   }
   function go(i) {
     if (!ROUTE[i]) return;
+    questBack = null;
     dialog.close();
     S.cursor=ROUTE[i].id;
     S.tab='route'; keptTab=null; showOpen=false; showPlan=false; showProg=false; progBack=planBack=false; openInfo=null; peek=null;
@@ -673,8 +717,8 @@
   }
   function toolbar(s) {
     const i=ROUTE.indexOf(s);
-    return '<div class="tools"><button id="browse">'+glyph(symbols.list)+'Jump to</button><button id="read">'+glyph(symbols.quests)+'Guides</button>'+
-      (s?'<button id="mark" aria-label="Bookmark step" aria-pressed="'+!!S.marks[s.id]+'">'+glyph(symbols.star)+'</button><button id="prev" aria-label="Previous step" '+(i?'':'disabled')+'>‹</button><button id="forward" aria-label="Next without completing" '+(i===ROUTE.length-1?'disabled':'')+'>›</button>':'')+'</div>';
+    return '<div class="tools"><button id="browse"><img src="icons/tab-jump.png" alt="">Jump to</button><button id="read"><img src="icons/tab-guides.png" alt="">Guides</button>'+
+      (s?'<button id="mark" aria-label="Bookmark step" aria-pressed="'+!!S.marks[s.id]+'"><img src="icons/tab-bookmark.png" alt=""></button><button id="prev" aria-label="Previous step" '+(i?'':'disabled')+'>‹</button><button id="forward" aria-label="Next without completing" '+(i===ROUTE.length-1?'disabled':'')+'>›</button>':'')+'</div>';
   }
   function wireTools(s) {
     $('#browse').onclick=()=>atlas();
@@ -707,17 +751,25 @@
       if (reading) {
         if (!library) return;
         if (S.page!=null && library[S.page]?.group===mode && !query) html='<button class="resume" data-page="'+S.page+'">Continue · '+esc(library[S.page].title)+'</button>';
+        // a page whose title answers the search comes before one that only mentions it: title from its first word, title anywhere,
+        // its region, and last the text (those say so)
+        const found=[];
         for(const i of group()){
           const p=library[i];
           if (query && !terms.every(t=>(p.search??=normalize([p.title,p.region,...p.body].join(' '))).includes(t))) continue;
-          html+='<button class="result" data-page="'+i+'"><span>'+esc(p.title)+'<small>'+esc(p.region||p.group)+'</small></span><b>›</b></button>';
+          const ti=normalize(p.title), re=normalize(p.region||'');
+          found.push([!query?0:ti.startsWith(query)?0:terms.every(t=>ti.includes(t))?1:terms.every(t=>(ti+' '+re).includes(t))?2:3,i]);
+        }
+        found.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+        for(const [rank,i] of found){ const p=library[i];
+          html+='<button class="result" data-page="'+i+'" data-rank="'+rank+'"><span>'+esc(p.title)+'<small>'+esc(p.region||p.group)+(rank===3?' · mentioned in the text':'')+'</small></span><b>›</b></button>';
         }
       } else if(mode==='Chapters' && !query) {
         const first=ROUTE.findIndex(s=>S.st[s.id]!=='d'&&inP(s));
         if(first>=0) html='<button class="resume" data-go="'+first+'">First unfinished · '+(first+1)+(veiled(first)?'':' · '+esc(ROUTE[first].title))+'</button>';
         const back=ROUTE.filter(s=>S.later[s.id]).length;
         if(back) html+='<button class="resume" data-mode="Later">Return visits · '+back+'</button>';
-        html='<button class="resume" data-prog="1">Progress · '+Math.round(doneCount()/(profTotal()||1)*100)+'% · areas, gear and trackers</button>'+html;
+        html='<button class="resume" data-prog="1">Progress · '+walkedTxt()+' walked · areas, gear and trackers</button>'+html;
         html+='<button class="resume" data-plan="1">Journey 2 plan · '+planCount()+' for another journey</button>';
         let prev='';
         for (const c of chapters) {
@@ -788,11 +840,13 @@
     /* point of no return: the earlier stops that close once this step is done (route.json "closes"). They all lie
        before the step shown, so their names are never veiled; a warning that names a boss ahead still is. */
     const closing = (s.closes || []).map(id => ROUTE.findIndex(x => x.id === id)).filter(i => i >= 0), unsafe = closing.filter(i => S.st[ROUTE[i].id] !== 'd');
-    const noReturn = closing.length ? `<details class="guide noreturn"${unsafe.length ? ' open' : ''}><summary>Point of no return &middot; ${closing.length - unsafe.length} of ${closing.length} secured</summary><p class="soldnote">${unsafe.length ? 'These stops close once you do this step. Finish them first, or go on knowingly.' : 'Every stop that closes here is done.'}</p>${unsafe.map(i => `<button class="nr" data-nr="${i}"><em>${i + 1}</em><span>${esc(ROUTE[i].title)}<small>${txHTML(ROUTE[i].miss || '', 'Hidden note')}</small></span><b>&rsaquo;</b></button>`).join('')}</details>` : '';
+    /* "Next:" is where Done leads. When that is not the stop right after this one (you went back, or stops in between are done), it says so. */
+    const nxAt = nx ? ROUTE.indexOf(nx) : -1, nxLab = nxAt === pos ? 'Next:' : 'Next open &middot; step ' + (nxAt + 1) + ':';
+    const noReturn = closing.length ? `<details class="guide noreturn"${unsafe.length ? ' open' : ''}><summary>Point of no return &middot; ${closing.length - unsafe.length} of ${closing.length} secured</summary><p class="soldnote">${unsafe.length ? 'These stops close once you do this step. Finish them first, or go on knowingly.' : 'Every stop that closes here is done.'}</p>${unsafe.map(i => `<button class="nr" data-nr="${i}"><em>${i + 1}</em><span>${esc(ROUTE[i].title)}<small>${txHTML(unSubj(ROUTE[i].title, ROUTE[i].miss || ''), 'Hidden note')}</small></span><b>&rsaquo;</b></button>`).join('')}</details>` : '';
     pane.innerHTML = `
       ${toolbar(s)}<div class="head">
-        <div class="steprow"><span class="over gold">Step ${pos} of ${total}${s.journey===2?' · NG+':''}</span><span style="display:flex;align-items:center">${openAll ? `<button class="chip" id="openb">${openAll} open</button>` : ''}<span class="meta">${Math.round(dn / ptotal * 100)}%</span></span></div>
-        <div class="bar"><i style="width:${dn / ptotal * 100}%"></i></div>
+        <div class="steprow"><span class="over gold">Step ${pos} of ${total}${s.journey===2?' · NG+':''}</span><span style="display:flex;align-items:center">${openAll ? `<button class="chip" id="openb" aria-label="${openAll} things left open on stops you passed">${openAll} open</button>` : ''}<span class="meta">${walkedTxt()} walked</span></span></div>
+        <div class="bar"><i style="width:${walkedShare() * 100}%;min-width:${walkedShare() ? 3 : 0}px"></i></div>
         <h1 class="title">${esc(s.title)}</h1>
         ${s.region ? `<div class="reg">${esc(s.region)}${s.area && s.area!==s.title && s.area!==s.region ? ' &middot; '+esc(s.area) : ''}</div>` : ''}
         ${S.profile === 'comp' ? '' : `<button class="ptag${inP(s) ? '' : ' out'}" id="ptag">${esc(profName())} &middot; ${inP(s) ? dn + ' of ' + profTotal() + ' stops' : 'this stop is outside the profile'}</button>`}
@@ -801,6 +855,7 @@
         ${noReturn}
         ${s.id==='rm:w49-6'||s.id==='rm:d20-64'||s.id==='rm:w15-72'?'<button class="link wide" id="hold">Roundtable checklist ›</button>':''}
         ${s.journey===2||/^(Endings|New Game Plus Preparation)$/.test(s.region)?'<button class="link wide" id="j2plan">Journey 2 plan ›</button>':''}
+        ${dmapBtn(s)}
         ${s.travel ? `<div class="travel">Nearest grace · <b>${esc(s.travel)}</b></div>` : ''}
         <div class="sechead"><span class="over">Walkthrough</span>${dueP.length ? `<button class="link" id="jump">To do &middot; ${got(dueP)} of ${due(dueP)} &darr;</button>` : ''}</div>
         <div class="dir">${shot(s.imgs[0], 'lead')}${s.card != null && cardOf(M[s.card]) && cardOf(M[s.card]).img ? `<img class="shot lead cardlead${cardOf(M[s.card]).boss ? '' : ' item'}" data-card="${s.card}" loading="lazy" src="cards/${esc(cardOf(M[s.card]).img)}?v=${CARDS.v || 1}" alt="">` : ''}${fold(0, show[0], 'The way here')}${paras(para.slice(show[0], show[1]))}${fold(show[1], para.length, 'More from the wiki')}${s.imgs.length > 1 ? `<div class="strip">${s.imgs.slice(1).map(f => shot(f, 'thumb')).join('')}</div>` : ''}</div>
@@ -819,10 +874,10 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
         <details class="guide note" id="noted"${noteFor === s.id || S.notes[s.id] ? ' open' : ''}><summary>Your note${S.notes[s.id] ? ' &middot; saved' : ''}</summary><textarea id="note" rows="3" maxlength="2000" aria-label="Your note for this step" placeholder="Anything to remember about this stop">${esc(S.notes[s.id] || '')}</textarea></details>
       </div>
       <div class="foot">
-        <div class="go"><button class="later" id="later" aria-pressed="${!!S.later[s.id]}" aria-label="${S.later[s.id] ? 'Marked as a return visit. Tap to unmark' : 'Come back later'}">${S.later[s.id] ? '&#8634; Later' : 'Later'}</button><button class="done">${openP ? `Next step<small>${openP} left open</small>` : 'Done'}</button></div>
-        <div class="undo"><span class="next">${nx ? (veiled(ROUTE.indexOf(nx)) ? `Next: <button class="veil" id="nxveil">hidden &middot; tap to reveal</button>` : `Next: <b>${esc(nx.title)}</b>${nx.boss ? '<em>Boss</em>' : ''}`) : Object.values(S.st).some(v => v === 'l' || v === 's') ? 'Next: what you left open' : 'Last step'}</span>${S.hist.length ? '<button id="undo">&#8630; Undo</button>' : ''}</div>
+        <div class="go"><button class="later" id="later" aria-pressed="${!!S.later[s.id]}" aria-label="${S.later[s.id] ? 'Marked as a return visit. Tap to unmark' : 'Come back later'}"><img src="icons/tab-later.png" alt="">Later</button><button class="done">${openP ? `Next step<small>${openP} left open</small>` : 'Done'}</button></div>
+        <div class="undo"><span class="next">${nx ? (veiled(ROUTE.indexOf(nx)) ? `${nxLab} <button class="veil" id="nxveil">hidden &middot; tap to reveal</button>` : `${nxLab} <b>${esc(nx.title)}</b>${nx.boss ? '<em>Boss</em>' : ''}`) : Object.values(S.st).some(v => v === 'l' || v === 's') ? 'Next: what you left open' : 'Last step'}</span>${S.hist.length ? '<button id="undo"><img src="icons/tab-undo.png" alt="">Undo</button>' : ''}</div>
       </div>`;
-    wireProg(); noteRecent(s);
+    wireProg(); noteRecent(s); afterStep(s);
     if ($('#hold')) $('#hold').onclick=()=>{S.tab='collection';openCat='@hold';save();render();};
     if ($('#j2plan')) $('#j2plan').onclick=()=>{planBack=false;showPlan=true;renderRoute();$('#pane').scrollTop=0;};
     wireTools(s); $('.body', pane).scrollTop = keep;
@@ -858,6 +913,7 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
     const u = $('#undo', pane); if (u) u.onclick = () => { const id = S.hist.pop(); delete S.st[id]; S.cursor=id; peek = null; openInfo = null; save(); renderRoute(); drawStep(currentStep(), true); };
   }
   function finish(s, how) {
+    questBack = null; if (S.intro === 0) S.intro = 1;
     $('#pane').scrollTop = 0;
     if (peek != null) { history.replaceState(history.state,'',location.pathname); keptTab=null; }
     S.cursor = nextAfter(s)?.id;
@@ -896,7 +952,7 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
       <div class="filters">${categories.length>1?'<select id="category" aria-label="Type"><option value="">All types</option>'+categories.map(c=>'<option>'+esc(c)+'</option>').join('')+'</select>':''}
       <select id="world" aria-label="Map"><option value="">All maps</option>${MK.maps.map(k=>'<option value="'+k+'">'+esc(MAPNAME[k])+'</option>').join('')}</select>
       <select id="order" aria-label="Order"><option value="route">Route order</option><option value="name">A–Z</option></select></div>
-      ${back ? `<div class="fchips" id="fchips">${FILTERS.map(f => `<button class="fchip" data-f="${f[0]}" aria-pressed="${!!S.cf[f[0]]}">${f[1]}</button>`).join('')}</div>` : ''}`);
+      ${back ? `<div class="fchips" id="fchips">${FILTERS.filter(f => S.cf[f[0]] || list.some(m => chipHas(f[0], m))).map(f => `<button class="fchip" data-f="${f[0]}" aria-pressed="${!!S.cf[f[0]]}">${f[1]}</button>`).join('')}</div>` : ''}`);
     if (back) { $('select', head).value = S.cfs; head.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { const k = b.dataset.f; if (S.cf[k]) delete S.cf[k]; else { S.cf[k] = 1; if (k === 'base') delete S.cf.dlc; if (k === 'dlc') delete S.cf.base; }
       head.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', !!S.cf[x.dataset.f])); save(); paint(true); }); }
     const results=$('.list');
@@ -942,7 +998,8 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
     listPage(title, `${doneAll(list)} of ${sizeAll(list)} done`, `<button class="back">&lsaquo; ${back}</button>${lead ? `<p class="lead">${lead}</p>` : ''}` + list.map(sec => `<div class="over sec qh"><span>${esc(sec.name)}</span><span>${doneOf(sec)} of ${sec.lines.length}</span></div>` + sec.lines.map(lineHTML).join('')).join(''));
     wireChecks($('#pane'), () => { checklistPage(title, list, back, lead); $('.back').onclick = goBack; }); }
   let goBack = () => {};
-  let openCat = null;
+  // the open group is kept in the save, so a reload comes back to it
+  let openCat = typeof S.ocat === 'string' && (S.ocat[0] === '@' ? ['@hold', '@farm', '@search', '@achievements', '@ngplus'].includes(S.ocat) : !!MK.cats[S.ocat]) ? S.ocat : null;
   const HOLDCOPIES = new Map([[5149,1],[5706,1],[5164,1],[5187,1],[5179,1],[5135,1],[5150,1],[5197,1],[5141,2]]);
   // of a remembrance with two rewards and no duplication, the second reward waits for the second journey
   function holdSecond() { const ex = new Map(), out = []; for (const i of MK.hold) { const m = M[i]; if (!/remembrance/i.test(m.desc)) continue; const key = m.desc.split('Hold. ').at(-1).replace(/^MISSABLE /, '').replace(/:SOTE|\.$/g, ''); if (!ex.has(key)) ex.set(key, []); ex.get(key).push(m); }
@@ -981,10 +1038,11 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
     };
   }
   function renderCollection() {
+    if ((S.ocat || null) !== (openCat || null)) { S.ocat = openCat; save(); }
     const cats = Object.keys(MK.cats).filter(c => MK.cats[c].kind === 'g' && !['Bosses', 'NPCs', 'NPC Invaders'].includes(c));
     const all = M.filter(m => m.alias==null && cats.includes(m.cat));
     if(openCat==='@hold') return roundtable();
-    if(openCat==='@farm') return farming();
+    if(openCat==='@farm') { if (READY.farm) return farming(); listPage('Farming', 'Loading…', '<button class="back">&lsaquo; All categories</button><p class="lead" id="fwait">Loading the farming list…</p>'); $('.back').onclick = () => { openCat = null; renderCollection(); }; return; }
     if (openCat) {
       if (openCat === '@achievements' || openCat === '@ngplus') { const ach = openCat === '@achievements'; goBack = () => { openCat = null; renderCollection(); };
         checklistPage(ach ? 'Achievements' : 'New Game Plus', ach ? EXTRA.achievements : EXTRA.ngplus, 'All categories', ach ? 'Every achievement and how to earn it.' : 'What is worth doing again in a later cycle, for the things one playthrough gives only once.'); $('.back').onclick = goBack; refreshCounts = () => {}; return; }
@@ -1061,16 +1119,21 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
       for (const o of n.choice.options) { const R = of([o.id, ...o.lines]), gives = qThings(R.flatMap(r => r.gives || [])), needs = qThings(R.flatMap(r => r.needs || []));
         h += '<button class="q2opt" data-qopt="' + esc(o.id) + '"><b>' + vt(text(o.id)) + '</b>' + (gives ? '<small>Gives: ' + gives + '</small>' : '') + (needs ? '<small>Needs: ' + needs + '</small>' : '') + '</button>'; } }
     if (cur) { let w = null; for (let j = q.lines.indexOf(cur); j >= 0 && !w; j--) { const a = qLine(q, q.lines[j]).at; if (a != null && M[a]) w = { m: M[a], here: q.lines[j] === cur, near: [...new Set((qLine(q, q.lines[j]).place || []).filter(i => M[i]).map(i => baseName(M[i].title)))].slice(0, 2).join(', ') }; }
-      if (w) h += '<p class="q2p"><em>' + (w.here ? 'Where they are' : 'Last place named') + '</em>' + esc(w.m.title) + (w.near ? ' &middot; ' + esc(w.near) : '') + (w.m.map ? ' &middot; ' + esc(MAPNAME[w.m.map] || '') : '') + '<br><button class="q2btn" data-qmap="' + w.m.i + '">Show on map</button>' + (stepOf.has(w.m.i) ? qStepBtn(stepOf.get(w.m.i)) : '') + '</p>'; }
+      const wh0 = q.where || (QUESTS.quests[q.name] || {}).where;
+      /* nothing on the map up to this stage and no place by name either: the next stage that has a point on the map, said as such */
+      if (!w && !(wh0 && wh0.text)) for (let j = q.lines.indexOf(cur) + 1; j < q.lines.length && !w; j++) { const a = qLine(q, q.lines[j]).at; if (a != null && M[a]) w = { m: M[a], here: false, later: true, near: '' }; }
+      if (w) h += '<p class="q2p"><em>' + (w.here ? 'Where they are' : w.later ? 'Next place on the map' : 'Last place named') + '</em>' + esc(w.m.title) + (w.near ? ' &middot; ' + esc(w.near) : '') + (w.m.map ? ' &middot; ' + esc(MAPNAME[w.m.map] || '') : '') + '<br><button class="q2btn" data-qmap="' + w.m.i + '">Show on map</button>' + (stepOf.has(w.m.i) ? qStepBtn(stepOf.get(w.m.i)) : '') + '</p>';
+      else { const wh = q.where || (QUESTS.quests[q.name] || {}).where;   /* a person with no point on the map (Roundtable Hold): the place by name, and why there is no map button */
+        if (wh && wh.text) h += '<p class="q2p" data-qwhere><em>Where they are</em>' + esc(wh.text) + (wh.offMap ? '<small class="q2off">' + esc(wh.text) + ' is not on the map: it is reached by fast travel only.</small>' : '') + '</p>'; } }
     if (n && n.line) { const R = qLine(q, n.line), needs = qThings(R.needs), boss = qThings(R.boss) + (R.bossn || []).map(b => '<span class="q2it">' + txHTML(b, 'Hidden boss') + '</span>').join(''), gives = qThings(R.gives);
       if (needs) h += '<p class="q2p"><em>Needs</em>' + needs + '</p>'; if (boss) h += '<p class="q2p"><em>Bosses named</em>' + boss + '</p>'; if (gives) h += '<p class="q2p"><em>Gives</em>' + gives + '</p>'; }
-    if (st !== 'done') { for (const c of qMissed(q)) h += '<p class="q2p q2dead"><em>Passed with a part left open</em>' + stHTML(routeIx.get(c.at)) + '<small>' + txHTML(c.why || '', 'Hidden note') + '</small></p>';
-      for (const c of qAhead(q).slice(0, 3)) h += '<p class="q2p q2dead"><em>Closes at</em>' + stHTML(routeIx.get(c.at)) + '<small>' + (veiled(routeIx.get(c.at)) ? '' : txHTML(c.why || '', 'Hidden note')) + '</small>' + qStepBtn(routeIx.get(c.at)) + '</p>'; }
+    if (st !== 'done') { for (const c of qMissed(q)) h += '<p class="q2p q2dead"><em>Passed with a part left open</em>' + stHTML(routeIx.get(c.at)) + qSubj(c) + '<small>' + txHTML(c.why || '', 'Hidden note') + '</small></p>';
+      for (const c of qAhead(q).slice(0, 3)) h += '<p class="q2p q2dead"><em>Closes at</em>' + stHTML(routeIx.get(c.at)) + qSubj(c) + '<small>' + (veiled(routeIx.get(c.at)) ? '' : txHTML(c.why || '', 'Hidden note')) + '</small>' + qStepBtn(routeIx.get(c.at)) + '</p>'; }
     const j2 = (D.j2 || []).filter(id => routeIx.has(id)).slice(0, 4);
     if (j2.length) h += '<p class="q2p"><em>Also on the Journey 2 route</em>' + j2.map(id => stHTML(routeIx.get(id)) + ' ' + qStepBtn(routeIx.get(id))).join('<br>') + '</p>';
     const hist = S.qhist.filter(e => e.q === q.name), live = hist.filter(e => !e.u);
     const say = e => { const t = text(e.id), m = e.m != null && M[e.m] ? M[e.m].title : ''; return e.how === 'closed' ? 'Marked closed' : e.how === 'reopen' ? 'Reopened' : e.how === 'choice' ? 'Chose: ' + t : e.how === 'reward' ? 'Synced, you ticked ' + m + ': ' + t : e.how === 'step' ? 'Synced, the step with ' + m + ' is done: ' + t : (e.on ? 'Ticked: ' : 'Unticked: ') + t; };
-    h += '<div class="q2acts"><button class="q2btn" data-qundo' + (live.length ? '' : ' disabled') + '>Undo last change</button><button class="q2btn" data-qfail>' + (S.qfail[q.name] ? 'Reopen quest' : 'Mark closed') + '</button>' + (hist.length ? '<button class="q2btn" data-qhist aria-expanded="' + (qHistOpen === q.name) + '">History &middot; ' + hist.length + '</button>' : '') + '</div>';
+    h += '<div class="q2acts"><button class="q2btn" data-qundo' + (live.length ? '' : ' disabled') + '>Undo last change</button><button class="q2btn" data-qfail>' + (S.qfail[q.name] ? 'Reopen quest' : 'Mark closed') + '</button>' + (hist.length ? '<button class="q2btn" data-qhist aria-expanded="' + (qHistOpen === q.name) + '">History' + (live.length ? ' &middot; ' + live.length : '') + '</button>' : '') + '</div>';
     if (hist.length && qHistOpen === q.name) h += '<ol class="q2hist">' + hist.slice(-12).reverse().map(e => '<li' + (e.u ? ' class="u"' : '') + '>' + esc(say(e)) + (e.u ? ' (undone)' : '') + '</li>').join('') + '</ol>';
     return '<div class="q2card">' + h + '</div>'; }
   function qAsk(q, c, optId, l) { const byId = new Map(q.lines.map(x => [x.id, x])), o = c.options.find(x => x.id === optId), prev = S.qchoice[qKey(c)], ask = byId.get(c.ask);
@@ -1085,7 +1148,7 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
   function qOrder() { const rank = { active: 0, new: 1, late: 2, done: 3, closed: 4 }, due = q => { const a = qAhead(q)[0]; return a ? routeIx.get(a.at) : 1e9; };
     const f = S.qf, pass = st => f === 'all' || (f === 'closed' ? st === 'closed' || st === 'late' : st === f);
     return EXTRA.quests.map((q, k) => ({ q, k, st: qStatus(q) })).filter(x => pass(x.st)).sort((a, b) => rank[a.st] - rank[b.st] || (a.st === 'active' ? due(a.q) - due(b.q) : 0) || a.k - b.k).map(x => x.q.name); }
-  let openQuest = null;
+  let openQuest = null, questBack = null;   // questBack: the quest whose "Step N" link brought you to the route; Back (and a button on the step) returns to it
   function renderQuests(keep) {
     qSync(); if (keep !== true || !qShown) qShown = qOrder();
     // characters move as their story goes on: the wiki map has one marker per place, shown here in route order
@@ -1103,8 +1166,8 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
     for (const q of EXTRA.quests) for (const l of q.lines) if (qUntaken(q, l)) { const b = pane.querySelector('.qline [data-q="' + l.id + '"]'); if (b) b.classList.add('q2off'); }
     pane.querySelectorAll('.qline [data-q]').forEach(b => b.onclick = () => { const q = questOf(b), l = q.lines.find(x => x.id === b.dataset.q); if (l && qTap(q, l)) { save(); again(); } });
     pane.querySelectorAll('[data-qf]').forEach(b => b.onclick = () => { S.qf = b.dataset.qf; save(); renderQuests(); });
-    pane.querySelectorAll('[data-qmap]').forEach(b => b.onclick = () => showSpot(M[+b.dataset.qmap], true));
-    pane.querySelectorAll('[data-qstep]').forEach(b => b.onclick = () => go(+b.dataset.qstep));
+    pane.querySelectorAll('[data-qmap]').forEach(b => b.onclick = () => { openListMap(); showSpot(M[+b.dataset.qmap], true); });
+    pane.querySelectorAll('[data-qstep]').forEach(b => b.onclick = () => { const from = openQuest; go(+b.dataset.qstep); questBack = from; afterStep(currentStep()); });
     pane.querySelectorAll('[data-qopt]').forEach(b => b.onclick = () => { const q = questOf(b); qAsk(q, qChoiceOf(q, b.dataset.qopt), b.dataset.qopt, null); });
     pane.querySelectorAll('[data-qundo]').forEach(b => b.onclick = () => { qUndo(questOf(b)); save(); again(); });
     pane.querySelectorAll('[data-qfail]').forEach(b => b.onclick = () => { const q = questOf(b); if (S.qfail[q.name]) { delete S.qfail[q.name]; qLog(q, null, 0, 'reopen'); } else { S.qfail[q.name] = 1; qLog(q, null, 1, 'closed'); } save(); again(); });
@@ -1118,7 +1181,7 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
   let fPicking = false;   // choosing enemies for a session: the full list stays until "Show session"
   function farming() {
     const F = FARM.formula, disc = F ? Math.min(F.max, Math.max(F.min, S.fdisc)) : 100, pOf = b => F ? b * (disc / 100) / (1 - b + b * (disc / 100)) : b;
-    const odds = t => { if (!t.rate) return 'Drop rate not stated on the wiki'; const p = pOf(t.rate), pc = x => (x * 100).toFixed(x < 0.1 ? 1 : 0).replace(/\.0$/, '') + '%';
+    const odds = t => { if (t.pick) return 'Picked up, not a drop'; if (!t.rate) return 'Drop rate not stated on the wiki'; const p = pOf(t.rate), pc = x => (x * 100).toFixed(x < 0.1 ? 1 : 0).replace(/\.0$/, '') + '%';
       return pc(p) + ' a kill' + (F && disc !== 100 ? ' at ' + disc + ' discovery' : F ? '' : ' at base discovery') + ' \u00b7 about ' + Math.round(1 / p) + ' kills on average, ' + Math.ceil(Math.log(0.1) / Math.log(1 - p)) + ' for a 9 in 10 chance'; };
     const live = e => e.things.filter(t => M[t.i] && stepOf.has(t.i) && (!S.fgame || ROUTE[stepOf.get(t.i)].game === S.fgame));
     const session = S.fsess.filter(n => FARM.enemies.some(e => e.name === n));
@@ -1128,7 +1191,7 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
     // who else can be farmed at the same stop: one trip, several drops
     const atStop = new Map(); FARM.enemies.forEach(e => live(e).forEach(t => { if (S.got[t.i]) return; const k = stepOf.get(t.i); if (!atStop.has(k)) atStop.set(k, new Map()); atStop.get(k).set(e.name, (atStop.get(k).get(e.name) || 0) + 1); }));
     const card = ({ e, things }) => { const open = things.filter(t => !S.got[t.i]), stops = [...new Set(things.map(t => stepOf.get(t.i)))].sort((a, b) => a - b), unknown = e.name === 'Unknown enemy', inS = S.fsess.includes(e.name);
-      return '<section class="fcard' + (open.length ? '' : ' fdone') + '" data-e="' + esc(e.name) + '"><div class="fhead"><h2>' + txHTML(unknown ? 'Enemy not named on the wiki' : e.name, 'Hidden enemy') + '</h2><button class="fchip fsess" aria-pressed="' + inS + '" data-sess="' + esc(e.name) + '">' + (inS ? 'In session \u2713' : 'Add to session') + '</button></div>'
+      return '<section class="fcard' + (open.length ? '' : ' fdone') + '" data-e="' + esc(e.name) + '"><div class="fhead"><h2>' + txHTML(unknown ? (things.every(t => t.pick) ? 'Not a drop: picked up, says the wiki' : 'Enemy not named on the wiki') : e.name, 'Hidden enemy') + '</h2><button class="fchip fsess" aria-pressed="' + inS + '" data-sess="' + esc(e.name) + '">' + (inS ? 'In session \u2713' : 'Add to session') + '</button></div>'
         + '<div class="meta">' + (things.length - open.length) + ' of ' + things.length + ' owned' + (open.length > 1 && !unknown ? ' \u00b7 ' + open.length + ' still drop from this enemy' : '') + '</div>'
         + stops.map(k => { const s = ROUTE[k], here = things.filter(t => stepOf.get(t.i) === k).sort((a, b) => !!S.got[a.i] - !!S.got[b.i]), grace = s.travel || (markers(s).map(i => M[i]).find(m => m.cat === 'Sites of Grace') || {}).title;
             const also = [...(atStop.get(k) || [])].filter(([n]) => n !== e.name);
@@ -1154,10 +1217,13 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
   }
 
   // ---------- Materials tab: where each material can be found ----------
-  const MAT = await json('data/materials.json', { name: {}, qty: {}, cat: {}, drop: [] }), MATDROP = new Set(MAT.drop || []);
+  const MATDROP = new Set();   // MAT (materials.json) is late data: filled in startLate
   const MATS = M.filter(m => m.kind === 'x' && !MATDROP.has(m.i)), matName0 = m => { let t = m.title, p; do { p = t; t = baseName(t).replace(/\s+[A-Z]$/, '').trim(); } while (t !== p); return t; }, matName = m => MAT.name[m.i] ?? matName0(m), matQty = m => MAT.qty[m.i] ?? +((m.title.match(/(\d+)x\b/) || [])[1] || 1), matCatOf = m => MAT.cat[m.i] || m.cat;
-  let matCat = null, matOpen = null;
+  let matCat = typeof S.mcat === 'string' && (S.mcat === '@reference' || MK.cats[S.mcat] && MK.cats[S.mcat].kind === 'x') ? S.mcat : null, matOpen = matCat && matCat !== '@reference' && typeof S.mopen === 'string' ? S.mopen : null;
   function renderMaterials() {
+    if (!READY.mat) return listPage('Materials', 'Loading…', '<p class="lead" id="mwait">Loading the materials list…</p>');
+    if (matOpen && !MATS.some(m => matCatOf(m) === matCat && matName(m) === matOpen)) matOpen = null;
+    if ((S.mcat || null) !== (matCat || null) || (S.mopen || null) !== (matOpen || null)) { S.mcat = matCat; S.mopen = matOpen; save(); }
     const cats = Object.keys(MK.cats).filter(c => MK.cats[c].kind === 'x');
     if (matOpen) {
       const l = MATS.filter(m => matCatOf(m) === matCat && matName(m) === matOpen).sort(routeOrder);
@@ -1224,8 +1290,17 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
     let kept = true; try { localStorage.setItem(UNDO_ALL, JSON.stringify(before)); } catch { kept = false; }
     if (!kept && !confirm('There is no room on this device for the safety copy. Replace the characters anyway?')) return;
     const act = good.some(c => c.id === chars.active) ? chars.active : good[0].id;
-    for (const c of good) localStorage.setItem(CKEY + c.id, JSON.stringify(ok[c.id]));
-    localStorage.setItem(KEY, JSON.stringify(ok[act])); localStorage.setItem(CHARS_KEY, JSON.stringify({ active: act, list: good }));
+    // All or nothing. Everything is first written under temporary names and read back; only then the real names are replaced, one by
+    // one, each temporary copy given up just before (so no more room is needed than the restore itself takes). If a write fails half
+    // way, what stood there before is put back and the restore is called off.
+    const plan = new Map(); for (const c of good) plan.set(CKEY + c.id, JSON.stringify(ok[c.id])); plan.set(KEY, JSON.stringify(ok[act])); plan.set(CHARS_KEY, JSON.stringify({ active: act, list: good }));
+    const old = new Map(); for (const k of plan.keys()) old.set(k, lsGet(k));
+    const dropTmp = () => { try { for (const k of plan.keys()) localStorage.removeItem(TMP + k); } catch {} };
+    try { for (const [k, v] of plan) { localStorage.setItem(TMP + k, v); if (localStorage.getItem(TMP + k) !== v) throw Error(); } }
+    catch { dropTmp(); notice('The restore was not done: this device has no room for it. Nothing was changed.'); return; }
+    try { for (const [k, v] of plan) { localStorage.removeItem(TMP + k); localStorage.setItem(k, v); if (localStorage.getItem(k) !== v) throw Error(); } }
+    catch { dropTmp(); let back = true; try { for (const [k, v] of old) { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } } catch { back = false; }
+      notice(back ? 'The restore could not be finished, so everything was put back as it stood. Nothing was changed.' : 'The restore could not be finished, and not everything could be put back. Reload, then use Settings > Characters > “Bring back the characters from before the last restore”.'); if (!back) dead = true; return; }
     try { const gone = []; for (let n = 0; n < localStorage.length; n++) { const k = localStorage.key(n); for (const pre of [CKEY, AKEY]) if (k.startsWith(pre) && !seen.has(k.slice(pre.length))) gone.push(k); } gone.forEach(k => localStorage.removeItem(k)); } catch {}
     try { sessionStorage.setItem(MSG, good.length + (good.length === 1 ? ' character was' : ' characters were') + ' restored.' + (skipped ? ' ' + skipped + (skipped === 1 ? ' entry' : ' entries') + ' of the file could not be read and ' + (skipped === 1 ? 'was' : 'were') + ' left out.' : '') + (kept ? ' The characters from before are kept: Settings > Characters > “Bring back the characters from before the last restore”.' : '')); } catch {}
     dead = true; goFresh(); }
@@ -1262,6 +1337,7 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
       <div class="opt">Completion profile</div><div class="profs" id="pf">${PROFILES.map(p => `<button class="btn${p[0] === S.profile ? ' on' : ''}" data-v="${p[0]}"><b>${p[1]}</b><small>${p[2]}</small></button>`).join('')}</div>
       ${S.profile === 'custom' ? `<div class="pcats" id="pc">${GCATS.map(c => `<button class="fchip" data-c="${esc(c)}" aria-pressed="${S.pcats.includes(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
       <p class="credit" id="pfnote">${doneCount()} of ${profTotal()} stops done in this profile. Switching keeps every tick, note and bookmark; stops outside the profile are skipped, not removed.</p>
+      <div class="opt">Help</div><div class="modes"><button class="btn" id="howto">How this works</button></div>
       <div class="opt">Text size</div>${seg('ts', [['s', 'Small'], ['m', 'Normal'], ['l', 'Large']], LOOK.text)}
       <div class="opt">Background</div>${seg('ol', [[0, 'Charcoal'], [1, 'Black (OLED)']], LOOK.oled ? 1 : 0)}
       <p class="credit" id="looknote">Text size and background are set for this device and stay the same for every character.</p>
@@ -1274,7 +1350,7 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
     document.querySelectorAll('#ts .btn').forEach(b => b.onclick = () => { LOOK.text = b.dataset.v; applyLook(); saveLook(); renderSettings(); });
     document.querySelectorAll('#ol .btn').forEach(b => b.onclick = () => { LOOK.oled = !!+b.dataset.v; applyLook(); saveLook(); renderSettings(); });
     document.querySelectorAll('#sp .btn').forEach(b => b.onclick = () => { S.spoil = !!+b.dataset.v; revealed.clear(); save(); renderSettings(); });
-    wireChars();
+    wireChars(); $('#howto').onclick = openIntro;
     document.querySelectorAll('#al .btn').forEach(b => b.onclick = () => { S.all = !!+b.dataset.v; S.layer=""; save(); drawAll(); renderSettings(); });
     $('#export').onclick=()=>{
       const a=document.createElement('a');
@@ -1311,11 +1387,12 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
   });
   function render() {
     $('#tabs').innerHTML = TABS.map(t => `<button class="tab${S.tab === t[0] ? ' on' : ''}" data-t="${t[0]}"><span><img src="icons/tab-${t[0]}.png" alt="">${t[1]}</span></button>`).join('');
-    document.querySelectorAll('.tab').forEach(b => b.onclick = () => { const same = S.tab === b.dataset.t; S.tab = b.dataset.t; keptTab = null; showProg = showPlan = showOpen = false; progBack = planBack = false;
+    document.querySelectorAll('.tab').forEach(b => b.onclick = () => { const same = S.tab === b.dataset.t; S.tab = b.dataset.t; keptTab = null; showProg = showPlan = showOpen = false; progBack = planBack = false; questBack = null;
       if (same) { if (S.tab === 'collection') openCat = null; if (S.tab === 'materials') matCat = matOpen = null; } save(); render(); $('#pane').scrollTop = 0; });
     refreshCounts = () => {};
+    if ((S.ocat || null) !== (openCat || null)) { S.ocat = openCat; save(); }
     ({ route: renderRoute, bosses: renderBosses, collection: renderCollection, quests: renderQuests, materials: renderMaterials, settings: renderSettings }[S.tab] || renderRoute)();
-    placeMapButton();
+    applyListMap(); placeMapButton();
     const s = currentStep(); if (s && (S.tab === 'route' || !mapName)) drawStep(s, true);
   }
   // ---------- notices: something the player must be told once, above everything ----------
@@ -1325,6 +1402,7 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
     box.appendChild(n); return n; }
   // a veiled name anywhere (data-rv): one tap shows it, and the screen is drawn again where it stood
   document.addEventListener('click', e => { const v = e.target.closest ? e.target.closest('[data-rv]') : null; if (!v) return; e.preventDefault(); e.stopPropagation(); revealed.add(v.dataset.rv);
+    if (v.closest('#sheet')) { const sh = $('#sheet'), cm = M[+sh.dataset.card]; if (cm && !sh.hidden) openCard(cm); return; }   /* a note revealed inside an open card: the card is drawn again */
     if (v.closest('.leaflet-popup')) { map.closePopup(); const s = currentStep(); if (s) drawStep(s, false); if (S.all) drawAll(); return; }
     const box = () => $('#pane .list') || $('#pane .body'), y = box() ? box().scrollTop : 0, opened = [...document.querySelectorAll('#pane details')].map(d => d.open);
     if (S.tab === 'quests') renderQuests(true); else ({ route: renderRoute, bosses: renderBosses, collection: renderCollection, materials: renderMaterials, settings: renderSettings }[S.tab] || renderRoute)();
@@ -1335,7 +1413,7 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
   // closed a layer the history is brought in line with it (one entry per open layer, hSync). A layer closed by its
   // own button gives its entry back, so entries never pile up; Back (popstate) closes layers down to the entry's depth.
   const layersNow = () => { const l = [];
-    if (S.tab === 'route') { if (showProg) l.push('prog'); if (showPlan) { if (planBack) l.push('prog'); l.push('plan'); } if (showOpen) l.push('open'); }
+    if (S.tab === 'route') { if (questBack) l.push('qback'); if (showProg) l.push('prog'); if (showPlan) { if (planBack) l.push('prog'); l.push('plan'); } if (showOpen) l.push('open'); }
     else if (S.tab === 'collection') { if (openCat) { if (progBack) l.push('prog'); l.push('cat'); } }
     else if (S.tab === 'materials') { if (matCat) l.push('mat'); if (matOpen) l.push('matopen'); }
     else if (S.tab === 'quests') { if (openQuest) l.push('quest'); }
@@ -1348,7 +1426,7 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
     else if (t === 'plan') { showPlan = false; if (planBack) { planBack = false; openProgress(); } else toStep(); }
     else if (t === 'cat') { openCat = null; if (progBack) { progBack = false; openProgress(); } else renderCollection(); }
     else if (t === 'matopen') { matOpen = null; renderMaterials(); } else if (t === 'mat') { matCat = null; renderMaterials(); }
-    else if (t === 'quest') { openQuest = null; renderQuests(); } };
+    else if (t === 'quest') { openQuest = null; renderQuests(); } else if (t === 'qback') backToQuest(); };
   let hDepth = history.state && history.state.tr || 0, hSkip = 0, hT1 = 0, hT2 = 0, hGuard = 0, leaving = false;
   const hSync = () => { if (hSkip || leaving) return; const want = layersNow().length;
     if (want > hDepth) while (hDepth < want) history.pushState({ tr: ++hDepth }, '');
@@ -1358,7 +1436,95 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
     hDepth = d; for (let n = 0; n < 12 && layersNow().length > d; n++) closeTop(); hSync(); });
   const hLater = () => { clearTimeout(hT1); clearTimeout(hT2); hT1 = setTimeout(hSync, 0); hT2 = setTimeout(hSync, 350); };
   document.addEventListener('click', hLater, true); document.addEventListener('keydown', hLater, true); dialog.addEventListener('close', hLater); document.addEventListener('toggle', hLater, true);
-  render(); hSync();
+  // ---------- late data: asked for after the first screen, drawn in when it arrives ----------
+  const cardWait = [];
+  const redrawKeep = () => { const a = document.activeElement; if (a && a.closest && a.closest('#pane') && a.matches('input,textarea,select')) return;
+    if (S.tab === 'route' && !showProg && !showPlan && !showOpen) return renderRoute();
+    const box = () => $('#pane .list') || $('#pane .body'), y = box() ? box().scrollTop : 0, opened = [...document.querySelectorAll('#pane details')].map(d => d.open);
+    if (S.tab === 'route') renderRoute(); else if (S.tab === 'quests') renderQuests(true); else if (S.tab === 'bosses' || S.tab === 'collection' && openCat) refreshCounts(); else if (S.tab === 'collection') renderCollection();
+    document.querySelectorAll('#pane details').forEach((d, n) => { if (opened[n] != null && d.open !== opened[n]) d.open = opened[n]; }); if (box()) box().scrollTop = y; };
+  function startLate() {
+    json('data/cards.json', null).then(v => { if (v) Object.assign(CARDS, v); READY.cards = 1; redrawKeep(); cardWait.splice(0).forEach(f => f()); });
+    json('data/trackers.json', null).then(v => { if (v) Object.assign(TRACK, v); READY.track = 1; if (S.tab === 'route' && showProg) redrawKeep(); });
+    json('data/farm.json', null).then(v => { if (v && Array.isArray(v.enemies)) Object.assign(FARM, v); FARM.enemies.forEach(e => e.things.forEach(t => FTHING.set(t.i, t))); READY.farm = 1; if (S.tab === 'collection' && (!openCat || openCat === '@farm')) renderCollection(); });
+    json('data/materials.json', null).then(v => { if (v) Object.assign(MAT, v); MATDROP.clear(); for (const i of MAT.drop || []) MATDROP.add(i); MATS.splice(0, MATS.length, ...M.filter(m => m.kind === 'x' && !MATDROP.has(m.i))); READY.mat = 1; if (S.tab === 'materials') renderMaterials(); });
+  }
+  // ---------- toasts: a short word about something that just happened, gone by itself ----------
+  let toastEl = null, toastT = 0;
+  function toast(text, btns) { if (toastEl) toastEl.remove(); clearTimeout(toastT); const n = toastEl = notice(text, btns, 'toast'); toastT = setTimeout(() => { n.remove(); if (toastEl === n) toastEl = null; }, 8000); return n; }
+  // A boss and its drops are ticked as one. When a tap changes more than the row that was tapped, say what else changed and offer to take it back.
+  function linkedNote(m, t, was) { const others = [t, ...dropOf.keys()].filter(i => i !== m.i && M[i] && M[i].alias == null && owner(i) === t);
+    if (!others.length) return;
+    const name = i => hidM(M[i]) ? (M[i].cat === 'Bosses' ? 'a hidden boss' : 'a hidden item') : M[i].title, list = others.slice(0, 3).map(name).join(', ') + (others.length > 3 ? ' and ' + (others.length - 3) + ' more' : '');
+    toast((was ? 'Also unticked: ' : 'Also ticked: ') + list + '. A boss and its drops are ticked together.', [['Undo', () => { toggle(m, true); markerOf.get(t)?.setIcon(symIcon(M[t])); if (S.tab === 'route') renderRoute(); else refreshCounts(); }], ['OK']]).dataset.toast = 'linked'; }
+  // ---------- which map, and which markers: two controls ----------
+  // The map button names the map and lets you look at another one; the markers button says what is drawn on it. Looking at another
+  // map by hand never moves the step: the next step you open (or the re-centre button) brings the map back to the route.
+  const layersB = document.createElement('button'); layersB.id = 'layersb'; layersB.setAttribute('aria-label', 'Markers shown on the map'); $('#layer').after(layersB); layersB.onclick = openLayers;
+  function layersLabel() { const b = $('#layersb'); if (b) { b.textContent = 'Markers: ' + (S.all ? (S.layer || 'all nearby') : 'this step') + '  ▾'; b.classList.toggle('on', !!S.all); } }
+  function placeLayers() { const b = $('#layersb'); if (!b) return; const r = $('#layer').getBoundingClientRect(), a = $('#app').getBoundingClientRect(); b.style.left = (r.left - a.left) + 'px'; b.style.top = (r.bottom - a.top + 6) + 'px'; b.style.maxWidth = $('#layer').style.maxWidth;
+    const lg = $('#legend'); if (lg.style.width === '') { lg.style.top = (r.bottom - a.top + 6 + (b.offsetHeight || 28) + 8) + 'px'; lg.style.maxHeight = Math.max(80, $('#map').getBoundingClientRect().height - 100) + 'px'; } }
+  function lookAt(name) { const s = currentStep(); openListMap();
+    if (s && s.map === name) return drawStep(s, true);
+    stepLayer.clearLayers(); pathLayer.clearLayers(); markerOf.clear(); spot.clearLayers(); map.closePopup(); setMap(name);
+    map.invalidateSize(); map.fitBounds(L.latLngBounds(ll(0.02, 0.02), ll(0.98, 0.98)), { animate: false }); drawAll(); }
+  function openMaps() { const s = currentStep(); dialog.className = '';
+    dialog.innerHTML = '<header><h2>Which map</h2><button id="close" aria-label="Close">×</button></header><div id="results"><p>Look at another map. The route stays where it is: the next step you open, or the re-centre button, brings the map back to it.</p>' +
+      MK.maps.map(k => '<button class="result" data-map="' + esc(k) + '"><span>' + esc(MAPNAME[k] || k) + (s && s.map === k ? '<small>This step is on this map</small>' : '') + '</span><b>' + (mapName === k ? '✓' : '') + '</b></button>').join('') + '</div>';
+    dialog.onclick = null; $('#close').onclick = () => dialog.close();
+    dialog.querySelectorAll('[data-map]').forEach(b => b.onclick = () => { dialog.close(); lookAt(b.dataset.map); });
+    dialog.showModal(); }
+  $('#layer').setAttribute('aria-label', 'Choose the map'); $('#layer').onclick = openMaps;
+  // ---------- the fit keeps clear of the controls ----------
+  // After a step is fitted: its own things must not lie under a button, nor may the previous / next stop where it is on screen. The view
+  // is moved by the smallest shift that clears them all; if no shift does, it zooms out a notch and tries again.
+  function ctrlRects() { const mr = $('#map').getBoundingClientRect(); return ['#layer', '#layersb', '#full', '#legendb', '#addpin', '#zin', '#zout', '#recentre', '#maphandle', '#mapoff'].map(q => $(q)).filter(b => b && !b.hidden && b.offsetWidth).map(b => { const r = b.getBoundingClientRect(); return { l: r.left - mr.left - 3, t: r.top - mr.top - 3, r: r.right - mr.left + 3, b: r.bottom - mr.top + 3 }; }); }
+  function clearControls(pts) { const half = SIZE / 2 + 2, step = map.options.zoomSnap || 1;
+    for (let tries = 0; tries < 4; tries++) { const rects = ctrlRects(), sz = map.getSize(), P = pts.map(p => map.latLngToContainerPoint(p)), stops = [];
+      pathLayer.eachLayer(k => { if (k.options && k.options.stop && k.getLatLng) { const q = map.latLngToContainerPoint(k.getLatLng()); if (q.x > -14 && q.y > -14 && q.x < sz.x + 14 && q.y < sz.y + 14) stops.push(q); } });
+      const hit = (q, dx, dy, h) => rects.some(r => q.x + dx + h > r.l && q.x + dx - h < r.r && q.y + dy + h > r.t && q.y + dy - h < r.b);
+      const bad = (dx, dy) => P.some(q => hit(q, dx, dy, half) || q.x + dx < half || q.y + dy < half || q.x + dx > sz.x - half || q.y + dy > sz.y - half) || stops.some(q => { const x = q.x + dx, y = q.y + dy; return x > -14 && y > -14 && x < sz.x + 14 && y < sz.y + 14 && hit(q, dx, dy, 14); });
+      if (!bad(0, 0)) return; let best = null;
+      for (let r = 6; r <= 120 && !best; r += 6) for (const [ux, uy] of [[-1, 0], [0, 1], [1, 0], [0, -1], [-1, 1], [1, 1], [-1, -1], [1, -1]]) if (!bad(ux * r, uy * r)) { best = [ux * r, uy * r]; break; }
+      if (best) return void map.panBy([-best[0], -best[1]], { animate: false });
+      if (map.getZoom() - step < map.getMinZoom()) return; map.setZoom(map.getZoom() - step, { animate: false }); } }
+  // ---------- phones: on the list tabs the map can be put away, so the list has the room (kept for this device) ----------
+  const mapHandle = document.createElement('button'); mapHandle.id = 'maphandle'; mapHandle.hidden = true; $('#app').appendChild(mapHandle);
+  let isStacked = false;
+  const listMapShut = () => isStacked && S.tab !== 'route' && !$('#app').classList.contains('mapfull') && LOOK.listmap !== 'open';
+  function applyListMap(again) { const app = $('#app'); app.style.gridTemplateRows = ''; app.classList.remove('mapshut');
+    const m = $('#map').getBoundingClientRect(), p = $('#pane').getBoundingClientRect(); isStacked = p.top >= m.bottom - 2 && p.left < m.right - 2;
+    if (listMapShut()) { const rows = getComputedStyle(app).gridTemplateRows.split(' '); app.classList.add('mapshut'); if (rows.length === 3) app.style.gridTemplateRows = '40px minmax(0,1fr) ' + rows[2]; }
+    map.invalidateSize({ animate: false }); if (again) placeMapButton(); }
+  function placeHandle() { const h = $('#maphandle'); if (!h) return; const app = $('#app'), shut = app.classList.contains('mapshut'), on = isStacked && S.tab !== 'route' && !app.classList.contains('mapfull'); h.hidden = !on; if (!on) return;
+    const r = $('#map').getBoundingClientRect(), a = app.getBoundingClientRect(); h.classList.toggle('bar', shut); h.style.top = (shut ? 0 : r.bottom - a.top - 42) + 'px'; h.setAttribute('aria-expanded', !shut);
+    h.innerHTML = '<img src="icons/tab-' + (shut ? 'full' : 'unfull') + '.png" alt="">' + (shut ? 'Show the map' : 'Hide the map'); }
+  mapHandle.onclick = () => { LOOK.listmap = listMapShut() ? 'open' : 'shut'; saveLook(); applyListMap(true); };
+  function openListMap() { if (listMapShut()) { LOOK.listmap = 'open'; saveLook(); applyListMap(true); } }
+  addEventListener('resize', () => applyListMap(true));
+  // ---------- small helpers of the lists ----------
+  function chipHas(k, m) { const f = factsOf(); return k === 'base' ? !f.dlc.has(m.i) : !!f[k] && f[k].has(m.i); }   // would this filter chip show this thing
+  // a warning that already opens with the name it stands under ("Crimson Hood: ...") is shown without that opening
+  function unSubj(title, text) { const t = String(text || ''); for (const n of [title, ...title.split(' · ')]) { const k = n.replace(/ \+\d+$/, '').trim(); if (k.length > 3 && t.toLowerCase().startsWith(k.toLowerCase())) { const m = t.slice(k.length).match(/^\s*[:—–-]\s+/); if (m) return t.slice(k.length + m[0].length); } } return t; }
+  // a quest deadline says what it is that closes (the stop and its step), unless the warning names it already
+  function qSubj(c) { const why = normalize(c.why || ''), l = (c.by || []).map(id => routeIx.get(id)).filter(k => k != null && !why.includes(normalize(ROUTE[k].title.split(' · ').pop().replace(/^Boss: /, '').replace(/ \+\d+$/, ''))));
+    return l.length ? '<small class="q2subj">What closes: ' + l.slice(0, 3).map(k => stHTML(k) + ' &middot; step ' + (k + 1)).join('; ') + '</small>' : ''; }
+  function backToQuest() { const n = questBack; questBack = null; if (!n) return; S.tab = 'quests'; openQuest = n; save(); render(); const d = [...document.querySelectorAll('#pane .qline')].find(x => x.dataset.n === n); if (d) d.scrollIntoView({ block: 'start' }); }
+  // ---------- first run: how this works (a new save only; again from Settings) ----------
+  const TMP = 'tarnished-route-tmp:'; try { const gone = []; for (let n = 0; n < localStorage.length; n++) { const k = localStorage.key(n); if (k.startsWith(TMP)) gone.push(k); } gone.forEach(k => localStorage.removeItem(k)); } catch {}
+  if (rawSave == null && CHARS.list.length === 1 && S.intro == null && !Object.keys(S.st).length) S.intro = 0;   // 0: not seen yet; set to 1 by "Got it" or the first Done
+  const introHTML = () => '<ul class="introl"><li><b>Tick what you pick up.</b> Tap a name for its picture and where it is.</li>' +
+    '<li><b>Done moves on.</b> With something unticked the stop is “left open”: it waits under the “open” chip and at the end of the route.</li>' +
+    '<li><b>Later</b> marks a stop to come back to. <b>Jump to</b> opens any chapter or step.</li>' +
+    '<li><b>Settings:</b> profiles (Story, Achievements, Completionist), spoilers, and backups. Progress is kept on this device only.</li></ul>';
+  function openIntro() { dialog.className = 'small'; dialog.onclick = null; dialog.innerHTML = '<header><h2>How this works</h2><button type="button" id="close" aria-label="Close">×</button></header><div id="results" class="introd">' + introHTML() + '</div>'; $('#close').onclick = () => dialog.close(); if (!dialog.open) dialog.showModal(); }
+  // what a step shows on top of its own text: the way back to a quest, and the first-run card
+  function afterStep(s) { const pane = $('#pane'), head = $('.head', pane), body = $('.body', pane); if (!head || !body) return;
+    const was = $('#qback', pane); if (was) was.remove();
+    if (questBack) { const b = document.createElement('button'); b.className = 'qbackb'; b.id = 'qback'; b.textContent = '‹ Back to the quest · ' + questBack; b.onclick = backToQuest; head.prepend(b); }
+    if (S.intro === 0 && !$('#intro', body)) { body.insertAdjacentHTML('afterbegin', '<aside class="intro" id="intro"><strong>How this works</strong>' + introHTML() + '<button class="btn" id="introok">Got it</button></aside>');
+      $('#introok', body).onclick = () => { S.intro = 1; save(); $('#intro', body).remove(); }; } }
+  booted = true; render(); hSync(); startLate();
   for (const [text, btns, cls] of startNotes) notice(text, btns && btns.length ? [...btns, ['OK']] : null, cls);
   // a note typed just before the app is closed or put away is written at once
   const flushNote = () => { if (noteTimer) { clearTimeout(noteTimer); noteTimer = 0; save(); } };
@@ -1379,10 +1545,46 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
     const hadWorker = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
     navigator.serviceWorker.ready.then(() => setTimeout(() => { if (!navigator.serviceWorker.controller) return;
-      const files = ['data/cards.json', 'tiles/meta.json', ...TABS.map(t => `icons/tab-${t[0]}.png`), 'icons/tab-recentre.png', ...Object.values(MK.cats).map(c => `icons/${c.f}.png`)];
+      const files = ['data/cards.json', 'tiles/meta.json', ...TABS.map(t => `icons/tab-${t[0]}.png`), 'icons/tab-recentre.png', ...['pin', 'legend', 'full', 'unfull', 'plus', 'minus', 'jump', 'guides', 'bookmark', 'later', 'undo'].map(n => `icons/tab-${n}.png`), ...Object.values(MK.cats).map(c => `icons/${c.f}.png`)];
       files.forEach(u => fetch(u).catch(() => {})); }, 2500));
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadWorker) reload(); });   // a new worker took over
   }
+  /* ---- Dungeon floor maps: the wiki's own floor pictures (data/dmaps.json, built by tools/build-dungeon-maps.mjs; pictures in dmaps/). ----
+     A dungeon belongs to a step when the step's area or place title matches its pattern, else when the step's region is one of its regions.
+     The viewer lives in #sheet, so Back, Escape and the layer history treat it like the picture zoom. Nothing here is kept in the save. */
+  function dmapOf(s) { if (!s || !DMAPS.dungeons || !DMAPS.dungeons.length) return null; const t = [s.area, s.place && s.place.title].filter(Boolean);
+    return DMAPS.dungeons.find(d => d.area && t.some(x => (d._re || (d._re = new RegExp(d.area))).test(x))) || DMAPS.dungeons.find(d => d.regions.includes(s.region) && (!d.at || (s.map === d.at.map && Math.hypot(s.x - d.at.x, s.y - d.at.y) <= d.at.r)) && !(d.except && t.some(x => (d._ex || (d._ex = new RegExp(d.except))).test(x)))) || null; }
+  function dmapBtn(s) { const d = dmapOf(s); if (!d) return '';   /* only the stop on screen offers its dungeon's map, and that stop is never a veiled one */
+    return '<button class="link wide dmapb" data-dmap="' + esc(d.key) + '">Dungeon map · ' + esc(d.name) + (d.images.length > 1 ? ' · ' + d.images.length + ' maps' : '') + ' ›</button>'; }
+  function openDmap(key) { const d = (DMAPS.dungeons || []).find(x => x.key === key); if (!d) return; const sh = $('#sheet'); sh.onclick = null; sh.hidden = false;
+    sh.innerHTML = '<div class="dmv" role="dialog" aria-label="Dungeon map"><header><div><b>' + esc(d.name) + '</b><small id="dmcap"></small></div><button id="dmclose" aria-label="Close">×</button></header>' +
+      (d.images.length > 1 ? '<div class="dmtabs">' + d.images.map((im, i) => '<button data-i="' + i + '">' + esc(im.caption) + '</button>').join('') + '</div>' : '') +
+      '<div class="dmstage"><img id="dmimg" data-np="1" alt="" draggable="false"><p id="dmmsg" hidden></p></div>' +
+      '<footer><span>Source: ' + (d.source ? '<a href="' + esc(d.source) + '" target="_blank" rel="noopener">Fextralife wiki</a>' : 'Fextralife wiki') + '</span><span class="dmz"><button id="dmout" aria-label="Zoom out">−</button><button id="dmfit">Fit</button><button id="dmin" aria-label="Zoom in">+</button></span></footer></div>';
+    const st = $('.dmstage', sh), img = $('#dmimg', sh), msg = $('#dmmsg', sh); let im, z = 1, x = 0, y = 0, fit = 1;
+    const box = () => st.getBoundingClientRect();
+    const put = () => { const b = box(), w = im.w * z, h = im.h * z; x = w <= b.width ? (b.width - w) / 2 : Math.min(0, Math.max(b.width - w, x)); y = h <= b.height ? (b.height - h) / 2 : Math.min(0, Math.max(b.height - h, y));
+      img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')'; st.dataset.z = (z / fit).toFixed(2); };
+    const zoomAt = (nz, px, py) => { const b = box(); if (px == null) { px = b.width / 2; py = b.height / 2; } nz = Math.min(Math.max(nz, fit), Math.max(fit * 6, 2)); x = px - (px - x) * nz / z; y = py - (py - y) * nz / z; z = nz; put(); };
+    const toFit = () => { const b = box(); fit = Math.min(b.width / im.w, b.height / im.h); z = fit; put(); };
+    const show = i => { i = Math.min(Math.max(i, 0), d.images.length - 1); d._i = i; im = d.images[i]; msg.hidden = true; img.hidden = false; img.style.width = im.w + 'px'; img.style.height = im.h + 'px';
+      img.src = 'dmaps/' + im.file; $('#dmcap', sh).textContent = d.images.length > 1 ? im.caption + ' · ' + (i + 1) + ' of ' + d.images.length : ''; sh.querySelectorAll('.dmtabs button').forEach(b => { const on = +b.dataset.i === i; b.setAttribute('aria-pressed', on); if (on && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' }); }); toFit(); };
+    img.onerror = () => { img.hidden = true; msg.hidden = false; msg.textContent = navigator.onLine === false ? 'This map is not saved for offline. Open it once with a connection and it stays on this device.' : 'This map could not be loaded.'; };
+    sh.querySelectorAll('.dmtabs button').forEach(b => b.onclick = () => show(+b.dataset.i));
+    $('#dmclose', sh).onclick = () => { sh.hidden = true; sh.innerHTML = ''; };
+    $('#dmin', sh).onclick = () => zoomAt(z * 1.5); $('#dmout', sh).onclick = () => zoomAt(z / 1.5); $('#dmfit', sh).onclick = toFit;
+    st.addEventListener('wheel', e => { e.preventDefault(); const b = box(); zoomAt(z * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX - b.left, e.clientY - b.top); }, { passive: false });
+    st.addEventListener('dblclick', e => { const b = box(); if (z > fit * 1.05) toFit(); else zoomAt(fit * 2.5, e.clientX - b.left, e.clientY - b.top); });
+    const pts = new Map(); let d0 = 0, z0 = 1;
+    const two = () => { const [a, b] = [...pts.values()]; return { len: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; };
+    st.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; try { st.setPointerCapture(e.pointerId); } catch {} pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pts.size === 2) { d0 = two().len || 1; z0 = z; } });
+    st.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+      if (pts.size === 1) { x += dx; y += dy; put(); } else if (pts.size === 2) { const t = two(), b = box(); x += dx / 2; y += dy / 2; zoomAt(z0 * t.len / d0, t.mx - b.left, t.my - b.top); } });
+    const up = e => { pts.delete(e.pointerId); if (pts.size === 1) { d0 = 0; } };
+    st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
+    show(d._i || 0); }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-dmap]'); if (b) openDmap(b.dataset.dmap); });
+  addEventListener('resize', () => { const f = document.querySelector('#sheet:not([hidden]) #dmfit'); if (f) f.click(); });
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   checkVersion(); setInterval(checkVersion, 5 * 60 * 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(); });

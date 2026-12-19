@@ -85,7 +85,10 @@ report.push(`A. Acquisition text: ${A.with} objectives have a line from the wiki
 report.push('   without: ' + A.without.slice(0, 60).map(i => L[i][4]).join(' | ') + (A.without.length > 60 ? ' | ...' : ''));
 report.push(`\nB. How it is obtained, by the wiki's wording: ${Object.entries(count).map(([k, v]) => k + ' ' + v).join(', ')}`);
 report.push(`   listed differently in the route: ${B.length}`, ...B.sort().map(l => '   ' + l));
-report.push(`\nC. "After defeating ...": ${gates.length} orders read from the wiki, ${Cv.length} not kept by the route`, ...Cv.sort().map(l => '   ' + l));
+// an order a person has read and found to be about another enemy or another copy: data/validation-accepted.json, check "reconcile C"
+const ACC = fs.existsSync('data/validation-accepted.json') ? JSON.parse(fs.readFileSync('data/validation-accepted.json', 'utf8')).accepted.filter(a => a.check === 'reconcile C') : [];
+const Cok = [], Copen = []; for (const l of Cv.sort()) { const a = ACC.find(a => l.includes(a.match)); if (a) Cok.push('   ' + l + '\n        explained: ' + a.why); else Copen.push('   ' + l); }
+report.push(`\nC. "After defeating ...": ${gates.length} orders read from the wiki, ${Copen.length} not kept by the route and not explained, ${Cok.length} explained`, ...Copen, ...(Cok.length ? ['   explained:', ...Cok] : []), ...ACC.filter(a => !Cv.some(l => l.includes(a.match))).map(a => '   entry of data/validation-accepted.json that matches no row of C any more: ' + a.match));
 report.push(`\nD. Conditions the wiki states that the step does not say: ${D.length}`, ...D.sort().map(l => '   ' + l));
 fs.writeFileSync('data/reconcile-report.txt', report.join('\n') + '\n');
 fs.writeFileSync('data/gates-auto.json', JSON.stringify(gates, null, 1));

@@ -16,7 +16,9 @@ ok(things.length > 100 && things.every(t => L[t.i] && inFarm.has(t.i) && MK.cats
 ok(new Set(things.map(t => t.i)).size === things.length, 'data: no thing is listed under two enemies');
 ok([...inFarm.keys()].filter(i => MK.cats[L[i][3]].kind === 'g').every(i => things.some(t => t.i === i)), 'data: every farmed objective of the route is covered');
 ok(things.filter(t => t.rate != null).every(t => t.rate > 0 && t.rate <= 1 && t.rateQuote && t.rateQuote.includes(String(+(t.rate * 100).toFixed(2)).replace(/\.0+$/, '').split('.')[0])), `data: every rate (${things.filter(t => t.rate != null).length}) is a percentage quoted from the text`);
-ok(things.filter(t => t.enemy !== 'Unknown enemy').every(t => t.quote.toLowerCase().includes(t.enemy.toLowerCase().split(' ')[0].replace(/-/g, ' ').split(' ')[0])), 'data: every named enemy is named in the sentence kept with the thing');
+// the wiki's lower-case words for an enemy the builder names: build-farm.mjs LOWER and ALIAS
+const SAID = { Celebrant: /celebrant|dancers|celebrating enemies/i };
+ok(things.filter(t => t.enemy !== 'Unknown enemy').every(t => SAID[t.enemy] ? SAID[t.enemy].test(t.quote) : t.quote.toLowerCase().includes(t.enemy.toLowerCase().split(' ')[0].replace(/-/g, ' ').split(' ')[0])), 'data: every named enemy is named in the sentence kept with the thing');
 ok(FARM.formula && /BD \/ \(1 . B \+ BD\)/.test(FARM.formula.quote) && FARM.formula.min === 100, 'data: the discovery formula is the one quoted from the saved wiki page');
 
 const browser = await chromium.launch();

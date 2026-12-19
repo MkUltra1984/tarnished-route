@@ -291,6 +291,30 @@
    "afterCat": "Bosses",
    "sure": true,
    "source": "markers.json description: \"Appears in spectral form by the lift on the first floor after speaking to Ranni for the first time.\" Ranni's Rise lies in Three Sisters, behind Loretta (row \"Ranni's Rise\")."
+  },
+  {
+   "thing": "Ruins Greatsword",
+   "cat": "Weapons",
+   "after": "Starscourge Radahn",
+   "afterCat": "Bosses",
+   "sure": true,
+   "source": "app/data/cards.json [Ruins Greatsword, where]: \"Ruins Greatsword can be acquried by defeating Misbegotten Warrior + Crucible Knight at Redmane Castle Plaza. [...] This boss fight is only accessible before the festival OR after defeating Starscourge Radahn and exhausting Witch-Hunter Jerren's subsequent dialogue.\" The route reaches Redmane Castle with the festival running (it fights Radahn there), so the plaza fight comes after him."
+  },
+  {
+   "thing": "Message from Leda",
+   "cat": "Key Items",
+   "after": "Messmer the Impaler",
+   "afterCat": "Bosses",
+   "sure": true,
+   "source": "app/data/cards.json [Message from Leda, where]: \"Left near the any of Miquella's Crosses, after defeating Messmer the Impaler\"; marker line of the second copy: \"Left near the Highroad Cross site of grace after defeating Messmer the Impaler\""
+  },
+  {
+   "thing": "Lord's Divine Fortification",
+   "cat": "Spells",
+   "after": "Malenia, Blade of Miquella",
+   "afterCat": "Bosses",
+   "sure": true,
+   "source": "app/data/cards.json [Lord's Divine Fortification, where]: \"After defeating Malenia, Blade of Miquella, talk to Gideon Ofnir about the Haligtree roots.\""
   }
  ]
 }

@@ -89,5 +89,23 @@ for (const [name, w, h] of [['phone', 412, 915], ['tablet', 1180, 820]]) {
   ok(errors.length === 0, `${name}: no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   await ctx.close();
 }
+// ---- a sweep: on a phone no marker of the step (its numbered things, its pin, the stop before and after) lies under a control ----
+{ const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, hasTouch: true }); const page = await ctx.newPage();
+  await page.goto(base, { waitUntil: 'networkidle' }); await page.evaluate(() => { localStorage.clear(); localStorage.setItem('tarnished-route-v2', JSON.stringify({ st: {}, got: {}, hist: [], tab: 'route', intro: 1 })); });
+  const castle = route.findIndex(s => /Castle Morne/.test(s.title) && /Claymore/.test(s.title)), pick = [...new Set([castle, kWalk, kJump, kMap, ...route.map((s, k) => k).filter(k => k % 29 === 7)])].filter(k => k >= 0);
+  const bad = []; let seen = 0, stops = 0;
+  for (const k of pick) { await page.goto(base + '?step=' + k + '&tab=route', { waitUntil: 'domcontentloaded' }); await page.waitForSelector('#pane .head'); await page.waitForTimeout(900);
+    const r = await page.evaluate(() => { const mp = document.querySelector('#map').getBoundingClientRect(), ctrl = [...document.querySelectorAll('#layer, #layersb, #full, #legendb, #addpin, #zin, #zout, #recentre, #maphandle')].filter(e => e.offsetParent !== null && getComputedStyle(e).visibility !== 'hidden').map(e => [e.id, e.getBoundingClientRect()]);
+      const out = { under: [], n: 0, stops: 0, off: 0 };
+      for (const e of document.querySelectorAll('#map .numsym, #map .leaflet-marker-icon.sym:not(.far), #map .stopmk, #map svg.pin')) { const b = e.getBoundingClientRect(), x = b.left + b.width / 2, y = e.matches('svg.pin') ? b.bottom - 2 : b.top + b.height / 2, own = !e.matches('.stopmk');
+        const inside = x >= mp.left && x <= mp.right && y >= mp.top && y <= mp.bottom; if (!inside) { if (own) out.off++; continue; } out.n++; if (!own) out.stops++;
+        const c = ctrl.find(([, q]) => x >= q.left - 2 && x <= q.right + 2 && y >= q.top - 2 && y <= q.bottom + 2); if (c) out.under.push((e.className.baseVal || e.className) + ' under #' + c[0]); }
+      return out; });
+    seen += r.n; stops += r.stops; if (r.under.length || r.off) bad.push('step ' + (k + 1) + ': ' + [...r.under, r.off ? r.off + ' of its own markers outside the map' : ''].filter(Boolean).join(', '));
+    if (k === castle) { await page.screenshot({ path: path.join(dir, 'map2-sweep-castle.png') });
+      if (await page.locator('.stopmk.tonext').count()) { await page.locator('.stopmk.tonext').click({ timeout: 5000 }).catch(() => bad.push('step ' + (k + 1) + ': the next stop cannot be tapped')); await page.waitForTimeout(300);
+        ok(/Next stop/.test(await page.locator('.leaflet-popup-content').innerText().catch(() => '')), 'sweep: at ' + route[k].title + ' the next stop can be tapped without force and says what it is'); } } }
+  ok(bad.length === 0 && seen > pick.length, 'sweep: on ' + pick.length + ' steps of a 412 px phone, none of ' + seen + ' markers (' + stops + ' of them stops before or after) lies under a map control' + (bad.length ? ' (' + bad.slice(0, 4).join(' | ') + ')' : ''));
+  await ctx.close(); }
 await browser.close();
 console.log(fails ? `${fails} FAILED` : 'ALL PASSED'); process.exit(fails ? 1 : 0);

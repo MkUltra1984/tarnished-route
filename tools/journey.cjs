@@ -255,8 +255,17 @@
     for(const i of [1886,1898,5750]) MK.list[i].splice(0,3,...MK.list[802].slice(0,3));
     step('rm:w15-63').text[0]="Return to the Dung Eater tied to the chair in the sewer cell. Choose Seluvis’s Potion instead of giving him Seedbed Curses.";
     // Two map records describe the same unique sword. The invasion is the planned source.
-    for (const s of steps) for (const k of ['m','n']) s[k]=s[k].filter(i=>i!==994);
-    MK.alias={994:836};
+    MK.alias={994:836,
+      // One item, two map records. Each row: the saved item page (app/data/cards.json "where") gives one source, or says the two exclude each other.
+      2342:3146, // Twinned Set: "Earliest location: Limgrave East upon killing D, Hunter of the Dead" / "Obtained at end of D, Hunter of the Dead's questline": the route keeps D alive
+      3643:3210, // Ash of War: Golden Land: one place on its page ("Can be found in Deeproot Depths, from the Great Waterfall Crest site of grace"); 3643 is the same spot drawn on the Ashen Capital map
+      3642:3208, // Staff of the Avatar: one place on its page (the Erdtree Avatar of Deeproot Depths); 3642 is the same spot drawn on the Ashen Capital map
+      3632:1254, // Ritual Shield Talisman: one place on its page (in front of the Colosseum door); 3632 is the same corpse on the Ashen Capital map
+      3614:1268, // Crucible Scale Talisman: one place on its page (Leyndell Catacombs); 3614 is the same altar on the Ashen Capital map
+      5641:2323, // Gold Scarab / Golden Scarab: the sheet's own line "You'll need to kill the duo boss in Abandoned Cave in Caelid to obtain it" is the drop of marker 2323 ("Dropped by Cleanrot Knight (Sickle) & Cleanrot Knight (Spear) boss found in Abandoned Cave")
+      3953:4278  // Message from Leda: "Left near the any of Miquella's Crosses, after defeating Messmer the Impaler": one message, read at whichever cross
+    };
+    { const gone=new Set(Object.keys(MK.alias).map(Number)); for (const s of steps) for (const k of ['m','n']) s[k]=s[k].filter(i=>!gone.has(i)); }
     step('rm:w49-6').text[1]="Open the Roundtable checklist below. Spend your remembrances before starting Journey 2. Check the ten duplications and remaining exchanges.";
     // Map sightings are references. A route visit needs an authored action or inventory.
     const visits = new Set([1895,2232,3715,4465]);

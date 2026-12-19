@@ -80,6 +80,42 @@ for (const q of EXTRA.quests) {
     if (isHead(k) && p >= 0) { const sib = []; for (let j = k; j < q.lines.length && q.lines[j].d >= l.d; j++) if (q.lines[j].d === l.d && isHead(j)) sib.push(j); if (sib.length >= 2) { add(p, sib); continue; } }
     if (/\b(options?|choose)\b[^.]*:$/i.test(l.text)) { const direct = kids(k).filter(x => q.lines[x].d === l.d + 1 && !/^note\b/i.test(q.lines[x].text)); if (direct.length >= 2 && !direct.some(isHead)) add(k, direct); } }
 }
+// People the map has no marker for under their own name. Where they are is read from their saved wiki page
+// (raw/gaps/, fetched by tools/fetch-gaps.mjs); the sentence must be on the page or the build stops.
+//   marker  another marker that is this person (the map's own name for them), named with the page line that says so
+//   grace   the person has no place of their own: they appear at the grace a line names (Melina)
+//   hold    the person is at Roundtable Hold, which the wiki says is not on the map: "where" is text only
+const PEOPLE = {
+  'D, Beholder of Death': { page: 'd-beholder-of-death', quote: 'D, Beholder of Death can be found at Nokron, Eternal City, east of the Great Waterfall Basin grace', marker: /^D's Twin Brother/ },
+  'Melina': { page: 'melina', quote: 'When activating a Site of Grace on the overland', grace: true },
+  'Smithing Master Hewg': { page: 'smithing-master-hewg', quote: 'Smithing Master Hewg can be found at the Roundtable Hold.', hold: true },
+  'Ensha of the Royal Remains': { page: 'ensha-of-the-royal-remains', quote: "Ensha of the Royal Remains can be found at Roundtable Hold, directly to the right of the entrance of Gideon Ofnir's room.", hold: true },
+  // Enia: the map's other "Finger Reader" markers are other people. Fia: at the hold until her champions are beaten, then her marker in Deeproot Depths.
+  'Finger Reader Enia': { page: 'finger-reader-enia', quote: 'Enia can be found at Roundtable Hold as a merchant.', hold: true, none: true },
+  'Fia, Deathbed Companion': { page: 'fia', quote: "Fia can be found at the Roundtable Hold and later again after defeating Fia's champions in Deeproot Depths.", hold: true, later: /Fia's Champions/ },
+  'Sir Gideon Ofnir, the All-Knowing': { page: 'sir-gideon-ofnir-the-all-knowing', quote: 'He is found in the Erdtree Sanctuary building.', hold: true, boss: /^Sir Gideon Ofnir/ },
+};
+const HOLD = { page: 'roundtable-hold', dir: 'raw/places', quote: 'Roundtable Hold cannot be found in the Lands Between, as it can only be accessed via fast travel.' };
+const pageText = (dir, slug) => { const f = dir + '/' + slug + '.html'; if (!fs.existsSync(f)) throw new Error('page not saved: ' + f + ' (run node tools/fetch-gaps.mjs)'); const $p = cheerio.load(fs.readFileSync(f, 'utf8')); return ($p('#wiki-content-block').length ? $p('#wiki-content-block') : $p('body')).text().replace(/[‘’]/g, "'").replace(/\s+/g, ' '); };
+const holdText = pageText(HOLD.dir, HOLD.page); if (!holdText.includes(HOLD.quote)) throw new Error('Roundtable Hold page no longer says: ' + HOLD.quote);
+for (const [name, P] of Object.entries(PEOPLE)) { const Q = out.quests[name], q = EXTRA.quests.find(x => x.name === name); if (!Q || !q) continue;
+  if (!pageText('raw/gaps', P.page).includes(P.quote)) throw new Error(name + ': the saved page no longer says: ' + P.quote);
+  const src = 'https://eldenring.wiki.fextralife.com/' + encodeURIComponent(name).replace(/%20/g, '+');
+  if (P.none) Q.npc = [];
+  if (P.later) { let on = false; for (const l of q.lines) { if (P.later.test(l.text)) on = true; if (on && Q.npc.length) { const R = Q.lines[l.id] ??= {}; if (R.at == null) { R.at = Q.npc[0]; stats.at++; } } } }
+  if (P.marker) { Q.npc = L.flatMap((a, i) => a[3] === 'NPCs' && P.marker.test(a[4]) ? [i] : []).sort((a, b) => /\(Second/.test(L[a][4]) - /\(Second/.test(L[b][4]));
+    // each line: the person's marker nearest to a place or thing the line names, else their first one
+    for (const l of q.lines) { const R = Q.lines[l.id] ??= {}; const refs = [...(R.place || []), ...(R.gives || [])].filter(i => L[i][1] != null); let best = null, bd = 1e9;
+      for (const r of refs) for (const i of Q.npc) if (L[i][0] === L[r][0]) { const d = Math.hypot(L[i][1] - L[r][1], L[i][2] - L[r][2]); if (d < bd) { bd = d; best = i; } }
+      if (R.at == null) { R.at = best ?? Q.npc[0]; stats.at++; } } }
+  if (P.grace) for (const l of q.lines) { const R = Q.lines[l.id]; if (!R || R.at != null) continue; const g = (R.place || []).find(i => L[i][3] === 'Sites of Grace'); if (g != null) { R.at = g; stats.at++; } }
+  if (P.boss) { const b = L.flatMap((a, i) => a[3] === 'Bosses' && P.boss.test(a[4]) ? [i] : []); Q.npc = b;
+    for (const l of q.lines) if (/\bboss\b/i.test(l.text) && b.length) { const R = Q.lines[l.id] ??= {}; R.at = b[0]; R.boss = [...new Set([...(R.boss || []), b[0]])]; stats.at++; } }
+  Q.where = { quote: P.quote, source: src }; if (P.hold) { Q.where.text = 'Roundtable Hold'; Q.where.offMap = HOLD.quote; } }
+// a person with a marker of their own but no line that names a place near it: the first line is where their marker is
+for (const q of EXTRA.quests) { const Q = out.quests[q.name]; if (!Q.npc.length || (Q.where && Q.where.offMap) || Object.values(Q.lines).some(r => r.at != null) || !q.lines.length) continue;
+  const first = [...Q.npc].filter(i => L[i][3] === 'NPCs').sort((a, b) => route.findIndex(s => s.m.includes(a) || s.n.includes(a)) - route.findIndex(s => s.m.includes(b) || s.n.includes(b)))[0]; if (first != null) { (Q.lines[q.lines[0].id] ??= {}).at = first; stats.at++; } }
+
 // deadlines and the later journey, from the route: a point of no return closes earlier stops; where such a stop's
 // warning names the person, or the stop is the person's own marker, that point is a deadline of the quest.
 const byId = new Map(route.map(s => [s.id, s])), full = EXTRA.quests.map(q => nrm(q.name));
@@ -92,4 +128,6 @@ for (const q of EXTRA.quests) { const Q = out.quests[q.name], qn = nrm(q.name), 
 for (const [i, by] of givenBy) { if (by.length !== 1) continue; const n = nrm(base(L[i][4])); if ((names.thing.get(n) || []).length !== 1) continue; const [qn, id] = by[0], R = out.quests[qn].lines[id]; if (R.auto == null) { R.auto = i; stats.auto++; } }
 fs.writeFileSync('app/data/quests.json', JSON.stringify(out));
 console.log(Object.entries(stats).map(([k, v]) => k + ' ' + v).join(' | '));
-console.log('quests without a marker of their person:', Object.entries(out.quests).filter(([, q]) => !q.npc.length).map(([n]) => n).join(' | ') || 'none');
+console.log('quests without a marker of their person:', Object.entries(out.quests).filter(([, q]) => !q.npc.length && !q.where).map(([n]) => n).join(' | ') || 'none');
+console.log('people at Roundtable Hold (not on the map, says the wiki):', Object.entries(out.quests).filter(([, q]) => q.where && q.where.offMap).map(([n]) => n).join(' | '));
+console.log('quests no line of which has a place on the map:', Object.entries(out.quests).filter(([, q]) => !Object.values(q.lines).some(r => r.at != null)).map(([n]) => n).join(' | ') || 'none');

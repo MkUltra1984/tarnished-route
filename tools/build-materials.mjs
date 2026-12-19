@@ -72,12 +72,23 @@ for (const a of names) for (const b of names) {
 }
 for (const r of rows) { let n = r.name, k = 0; while (spell.has(n) && k++ < 5) n = spell.get(n); r.name = n; }
 
+// What the map data cannot settle is read from the item's own saved wiki page (raw/gaps/, tools/fetch-gaps.mjs);
+// the sentence must be on the page or the build stops.
+//   a name the wiki has no page for, and the page that is the same thing
+//   the category of a material the map files half and half
+const gap = (slug, must) => { const f = 'raw/gaps/' + slug + '.html'; if (!fs.existsSync(f)) throw new Error('page not saved: ' + f + ' (run node tools/fetch-gaps.mjs)'); if (!fs.readFileSync(f, 'utf8').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').includes(must)) throw new Error(f + ' no longer says: ' + must); };
+const PAGE_NAME = { 'Ghosflame Bloom': ['Ghostflame Bloom', 'ghostflame-bloom', 'Ghostflame Bloom is a Crafting Material'],   // no page "Ghosflame Bloom"
+  'Immunized Meat': ['Immunizing Cured Meat', 'immunizing-cured-meat', 'Siofra River Well'] };                                 // no page "Immunized Meat"; the marker is a corpse in Siofra River, a place that page lists
+const PAGE_CAT = { 'Root Resin': ['Crafting Materials', 'root-resin', 'Root Resin is a Crafting Material'], 'Immunizing Cured Meat': ['Consumables', 'immunizing-cured-meat', 'Immunizing Cured Meat is a Consumable Item'] };
+for (const [from, [to, slug, must]] of Object.entries(PAGE_NAME)) { if (!rows.some(r => r.name === from)) continue; gap(slug, must); for (const r of rows) if (r.name === from) r.name = to; merged.push(`${from} -> ${to} (the wiki's page)`); }
+
 // category: where most of a material's places are
 const moved = [];
 const byName = new Map(); for (const r of rows) { if (!byName.has(r.name)) byName.set(r.name, []); byName.get(r.name).push(r); }
 for (const [n, l] of byName) {
   const per = {}; for (const r of l) per[r.cat] = (per[r.cat] || 0) + 1;
   const top = Object.entries(per).sort((a, b) => b[1] - a[1]);
+  if (PAGE_CAT[n]) { const [to, slug, must] = PAGE_CAT[n]; gap(slug, must); for (const r of l) if (r.cat !== to) r.to = to; if (l.some(r => r.to)) moved.push(`${n}: ${top.map(x => x.join(' ')).join(', ')} -> ${to} (the wiki's page: "${must}")`); continue; }
   if (top.length < 2) continue;
   if (top[0][1] === top[1][1]) { moved.push(`${n}: split stays (${top.map(x => x.join(' ')).join(', ')})`); continue; }
   for (const r of l) if (r.cat !== top[0][0]) r.to = top[0][0];

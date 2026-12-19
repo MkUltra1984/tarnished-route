@@ -18,14 +18,34 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { planJourney, radius } = require('./journey.cjs');
 import { scrub, scrubList, spaces, sentences, plainName, paraKey } from './debris.mjs';
+// does a text say the walk reaches this grace? "... the Stagefront site of grace" yes; a sentence about a fight that
+// unlocks it ("upon killing the Dancing Lion, you can activate the ... Site of Grace") no: that grace comes with the boss
+export const reachesGrace = (text, g) => sentences(text).some(t => { const w = t.toLowerCase(); return (w.includes(g + ' site of grace') || w.includes(g + ' grace')) && !new RegExp('\\b(below|beneath|under|above)\\s+(the\\s+)?' + g.replace(/[.*+?^$()|[\]\\{}]/g, '\\$&')).test(w) && !/\b(defeat|defeated|defeating|kill|killed|killing|unlock|unlocked|unlocks|beating|beaten)\b/.test(w); });
 
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const steps = read('data/route-redmaw.json'), MK = read('data/markers-base.json'), FX = read('data/route-fextra.json');
 const L = MK.list, before = L.map(a => a.slice(0, 3).join('_'));
+// Names as the saved wiki writes them. The map has two bosses titled "Golden Hippopotamus"; the one in the Fog Rift
+// Catacombs is, by its own line, "the lesser Golden Hippopotamus", and under the shared name it showed the Shadow Keep
+// boss's card (200,000 runes, Aspects of the Crucible: Thorns). The walkthrough writes "Charo's Hidden Grave" throughout.
+const wikiName = t => typeof t === 'string' ? t.replace(/Charon['’]s Hidden Grave/g, "Charo's Hidden Grave") : t;
+for (const a of L) { a[4] = wikiName(a[4]); a[5] = wikiName(a[5]); if (a[3] === 'Bosses' && !/^Lesser /.test(a[4]) && (a[5] || '').toLowerCase().includes('the lesser ' + a[4].toLowerCase())) a[4] = 'Lesser ' + a[4]; }
+for (const s of steps) { s.title = wikiName(s.title); s.region = wikiName(s.region); s.text = s.text.map(wikiName); if (s.miss) s.miss = wikiName(s.miss); for (const e of s.missBy || []) e.t = wikiName(e.t); }
 const SHEET = steps.filter(s => s.missBy);   // the sheet's steps that carry a warning, and which things each warning is about
+// A warning says what it is about. The sheet writes them under the thing's own line ("Must be obtained before burning
+// the Erdtree"), so shown at a stop with other things, or on a quest's card, "it" was anyone's guess. A warning that
+// does not name its thing is given the name in front: "Curtsy: Must be obtained before ...".
+{ const nm = i => L[i][4].replace(/\s*\((?!Gesture)[^)]*\)\s*$/, '').replace(/\s*\(Gesture\)\s*$/, '').replace(/\s+-\s+.*$/, '').replace(/\s+[A-Z]$/, '').trim(); let n = 0;
+  for (const x of SHEET) { for (const e of x.missBy) { const low = e.t.toLowerCase(), things = [...new Set(e.m.filter(i => MK.cats[L[i][3]].kind === 'g' || L[i][3] === 'NPCs').map(nm))];
+      const subject = things.length ? (things.some(t => low.includes(t.toLowerCase())) ? null : things.slice(0, 2).join(' and ') + (things.length > 2 ? ' (and ' + (things.length - 2) + ' more)' : '')) : (low.includes(x.title.toLowerCase()) ? null : x.title);
+      if (subject && !/[:.]$/.test(subject)) { e.t = subject + ': ' + e.t; n++; } }
+    x.miss = x.missBy.map(e => e.t).join(' '); }
+  var namedWarnings = n; }
+const SHEETM = new Set(steps.flatMap(s => s.m));   // what the sheet itself lists as a step's own thing (before the journey plan moves anything)
 const report = [];
 
 const refs = planJourney(steps, MK);
+report.push(namedWarnings + ' warnings of the sheet that did not say what they are about now name their thing');
 // what the map's own line calls a chance drop is something to farm, not a pickup (found by tools/reconcile.mjs)
 { let n = 0; for (const s of steps) { if (s.journey) continue; for (const k of ['m', 'n']) for (const i of [...s[k]]) if (MK.cats[L[i][3]].kind === 'g' && /\b(chance to drop|may drop this|chance of dropping)\b/i.test(L[i][5] || '') && !/boss|invader/i.test(L[i][5])) { s[k] = s[k].filter(j => j !== i); (s.farm ??= []).push(i); n++; }
     if (!s.m.length && s.n.some(i => MK.cats[L[i][3]].kind === 'g')) { const g = s.n.find(i => MK.cats[L[i][3]].kind === 'g'); s.m = [g]; s.n = s.n.filter(i => i !== g); }
@@ -139,6 +159,9 @@ for (const P of PILOT) {
     for (const im of f.imgs || []) { const at = (WALKAT[GAME] || {})[im];
       if (at) { let k = texts.findIndex(a => has(a, at.prev)); if (k < 0 && !has(skipped, at.prev)) k = texts.findIndex(a => has(a, at.next)); if (k >= 0) { merged[k].imgs.push(im); continue; } if (has(skipped, at.prev) || has(skipped, at.next)) continue; }
       const w = words(im); let best = merged[0], top = 1; for (const a of merged) { const hay = (a.text.join(' ') + ' ' + a.ids.map(i => L[i][4]).join(' ')).toLowerCase(), n = w.filter(x => hay.includes(x)).length; if (n > top) { top = n; best = a; } } best.imgs.push(im); }
+    // the first picture is the one a reader sees large: a picture that sits at a paragraph naming the stop's own things
+    // comes before one that sits at a paragraph of the way there or of a note on something else
+    merged.forEach(a => { const core = a.core.map(nrm), tied = im => { const at = (WALKAT[GAME] || {})[im]; return at && (has(core, at.prev) || has(core, at.next)) ? 0 : 1; }; a.imgs = a.imgs.map((im, k) => [tied(im), k, im]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map(x => x[2]); });
     merged.forEach((a, k) => stops.push({ f, k, of: merged.length, ...a, spot: spot(a) }));
   }
 
@@ -151,10 +174,22 @@ for (const P of PILOT) {
       const host = stops.filter(t => !side(t) && names.some(n => t.text.join(' ').toLowerCase().includes(n))).reduce((a, b) => !a || px(...b.spot, ...s.spot) <= px(...a.spot, ...s.spot) ? b : a, null);
       if (host && stops.indexOf(host) > stops.indexOf(s)) { stops.splice(stops.indexOf(s), 1); let at = stops.indexOf(host) + 1; while (moved.includes(stops[at])) at++; stops.splice(at, 0, s); moved.push(s); } }
     if (moved.length) report.push(`${P.name}: ${moved.length} side entries moved behind the stop that names them: ${moved.map(s => s.f.title).join(', ')}`); }
-  // what the wiki sections did not claim: the nearest stop if it is really close, otherwise the sheet's own step stays
-  const taken = new Set(stops.flatMap(s => s.ids)), left = new Map();
   const fxAt = f => FX.indexOf(f);
   const dist = (i, s) => Math.min(px(L[i][1], L[i][2], ...s.spot), ...s.ids.filter(j => L[j][0] === L[i][0]).map(j => px(L[i][1], L[i][2], L[j][1], L[j][2])));
+  // a grace is rested at where the walk first reaches it: if an earlier stop, no further from it than a stop's reach,
+  // says "... <name> site of grace", the grace is listed there and not at the later stop whose section it was filed under
+  { let n = 0; const which = [], BOSSN = L.filter(a => a[3] === 'Bosses').map(a => base(a[4]).toLowerCase()).filter(n => n.length > 5); const graceName = i => base(L[i][4]).replace(/\s*Site of Grace$/i, '').replace(/\.$/, '').toLowerCase();
+    stops.forEach((t, b) => { for (const i of [...t.ids]) { if (L[i][3] !== 'Sites of Grace') continue; const g = graceName(i); if (g.length < 8 || BOSSN.some(n => n.startsWith(g) || g.startsWith(n))) continue;   // a boss's own grace appears with the boss
+      const e = stops.slice(0, b).find(e => !/(^|:)side:/.test(e.f.id) && e.f.map === MK.maps[L[i][0]] && px(L[i][1], L[i][2], ...e.spot) <= radius && reachesGrace(e.text.join(' '), g));
+      if (!e) continue; t.ids = t.ids.filter(j => j !== i); if (t.att) t.att = t.att.filter(j => j !== i); e.ids.push(i); n++; which.push(L[i][4] + ' (' + t.f.title + ' -> ' + e.f.title + ')'); } });
+    if (n) report.push(P.name + ': ' + n + ' graces listed at the earlier stop that speaks of them: ' + which.join('; ')); }
+  // what the wiki sections did not claim: the nearest stop if it is really close, otherwise the sheet's own step stays
+  const taken = new Set(stops.flatMap(s => s.ids)), left = new Map();
+  // what a dungeon's opening section held without naming it goes to the stop whose own words name it (of several, the
+  // nearest): the Stormveil Main Gate grace belongs to "The Castle's Entrance", which says so, not to a stop ten rooms on
+  for (const i of opened.keys()) { if (taken.has(i) || !goal(i)) continue; const n = base(L[i][4]).toLowerCase(); if (n.length <= 5) continue;
+    const host = stops.filter(t => !/(^|:)side:/.test(t.f.id) && !t.f.intro && MK.maps[L[i][0]] === t.f.map && t.text.join(' ').toLowerCase().includes(n)).reduce((a, b) => !a || dist(i, b) < dist(i, a) ? b : a, null);
+    if (host && dist(i, host) <= 2 * REACH) { host.ids.push(i); taken.add(i); } }
   for (const [i, [s]] of from) { if (taken.has(i)) continue;
     const near = stops.filter(t => MK.maps[L[i][0]] === t.f.map).reduce((a, b) => !a || dist(i, b) < dist(i, a) ? b : a, null);
     if (near && dist(i, near) <= REACH) { near.ids.push(i); near.att.push(i); taken.add(i); }
@@ -202,8 +237,9 @@ for (const P of PILOT) {
     const s = { id: 'fx:' + (P.steps ? P.key + '/' + st.f.id.replace(/^base:/, '') : st.f.id.replace(/^dlc:/, '').replace(/:shadow:\d+$/, '')) + (sub ? ':' + sub : st.of > 1 ? ':' + (st.k + 1) : ''), game: GAME, region: regionOf(st.f), area: title1(st.f.title),
       title: ttl, map: MK.maps[L[lead][0]], x: L[lead][1], y: L[lead][2], text, miss: [...new Set(src.map(s => s.miss).filter(Boolean))].join(' ') || null,
       boss: own.some(i => L[i][3] === 'Bosses'), m: [], n: [], imgs: sub ? [] : st.imgs || [], place: !sub && st.k === 0 ? st.f.place : null, card: lead };
-    for (const i of ids) { const k = keyOf(i); if (k === 'sell' || k === 'farm') (s[k] ??= []).push(i); else (goal(i) && (k === 'm' || st.f.m.includes(i) || POI.has(i)) ? s.m : s.n).push(i); }
+    for (const i of ids) { const k = keyOf(i); if (k === 'sell' || k === 'farm') (s[k] ??= []).push(i); else (goal(i) && (k === 'm' || st.f.m.includes(i) || POI.has(i) || SHEETM.has(i) || L[i][3] === 'Sites of Grace' && d2(i, lead) <= 40) ? s.m : s.n).push(i); }   // the sheet's own things and the grace at the very spot are "here", not "nearby"
     if (!s.m.length && s.n.some(goal)) { const g = pick(s.n.filter(goal)); s.m = [g]; s.n = s.n.filter(i => i !== g); }
+    if (s.n.includes(lead) && goal(lead)) { s.n = s.n.filter(i => i !== lead); s.m.unshift(lead); }   // what the stop is named after is its own thing
     if (!s.m.includes(s.card)) { if (s.m.length) s.card = s.m[0]; else delete s.card; }
     // long wiki text: the paragraphs that name this stop's things show, with what fits around them; "show" = [from, to)
     if (text.length && text === st.text && text.join('').length > FOLD) { const len = p => p.length; let a = text.findIndex(p => st.core.includes(p)), b = text.findLastIndex(p => st.core.includes(p)); if (a < 0) a = b = 0;
@@ -274,6 +310,27 @@ for (const P of PILOT) {
   report.unshift(`${P.name}: ${whole.length} sheet steps -> ${out.length} wiki-led stops + ${left.size} kept sheet steps + ${hand.length} hand-placed${split ? `, ${split} oversized stops split` : ''}; ${from.size} things, ${[...from.keys()].filter(i => kindOf(i) === 'g').length} objectives`);
 }
 
+// the same for a grace a step kept from the sheet holds (the Stagefront grace sat in the Dancing Lion's step, five stops
+// after the stop that climbs to it)
+{ let n = 0; const BOSSN = L.filter(a => a[3] === 'Bosses').map(a => base(a[4]).toLowerCase()).filter(x => x.length > 5);
+  for (const s of [...steps]) { if (s.journey) continue; const k = steps.indexOf(s);
+    for (const key of ['m', 'n']) for (const i of [...s[key]]) { if (L[i][3] !== 'Sites of Grace' || (key === 'm' && s.m[0] === i)) continue; const g = base(L[i][4]).replace(/\s*Site of Grace$/i, '').replace(/\.$/, '').toLowerCase(); if (g.length < 8 || BOSSN.some(x => x.startsWith(g) || g.startsWith(x))) continue;
+      const e = steps.slice(Math.max(0, k - 12), k).find(e => !e.journey && chapterOf(e) === chapterOf(s) && e.map === MK.maps[L[i][0]] && px(L[i][1], L[i][2], e.x, e.y) <= radius && reachesGrace(e.text.join(' '), g)); if (!e) continue;
+      s[key] = s[key].filter(j => j !== i); e.m.push(i); if (s.card === i) { if (s.m.length) s.card = s.m[0]; else delete s.card; } n++; } }
+  report.push(n + ' graces listed late (in a step kept from the sheet, or after the stops were split) moved to the earlier stop that reaches them'); }
+
+// ---------- there and straight back ----------
+// A rebuilt stop that lies far from the stops before and after it, while those two are next to each other, was put
+// there by the order of the wiki's paragraphs. It moves behind the later stop of its chapter it lies next to (within
+// 150 px). Only ever later, so nothing comes before what leads to it; the gates below are applied after this.
+{ let n = 0; const far = (a, b) => a.map !== b.map ? Infinity : px(a.x, a.y, b.x, b.y);
+  for (let pass = 0; pass < 3; pass++) for (let k = 1; k < steps.length - 1; k++) { const a = steps[k - 1], b = steps[k], c = steps[k + 1];
+    if (b.journey || a.journey || c.journey || !/^fx:/.test(b.id) || b.advice || b.hand || chapterOf(a) !== chapterOf(c) || chapterOf(a) !== chapterOf(b)) continue;
+    if (!(far(a, b) > 250 && far(b, c) > 250 && far(a, c) < 100)) continue;
+    let best = null; for (let j = k + 2; j < steps.length && chapterOf(steps[j]) === chapterOf(b) && !steps[j].journey; j++) { const d = far(steps[j], b); if (d <= 150 && (!best || d < best[0])) best = [d, j]; }
+    if (!best) continue; const host = steps[best[1]]; steps.splice(k, 1); steps.splice(steps.indexOf(host) + 1, 0, b); n++; k--; }
+  report.push(n + ' stops that lay far between two neighbouring stops moved behind the later stop they lie next to'); }
+
 // ---------- 2b. nothing comes before what opens the way to it ----------
 // Two tables say what must come first. data/gates-auto.json (tools/reconcile.mjs): every "after defeating <boss>" and
 // "dropped by <boss>" the wiki states for a thing. data/gates.json (kept by hand, each row with its wiki sentence):
@@ -302,22 +359,29 @@ for (const P of PILOT) {
       retitle(s, i);
       if (!s.m.length && s.n.some(j => kindOf(j) === 'g')) { const h = s.n.find(j => kindOf(j) === 'g'); s.m = [h]; s.n = s.n.filter(j => j !== h); }
       if (s.card === i) { if (s.m.length) s.card = s.m[0]; else delete s.card; }
-      const empty = !KEYS.some(k => (s[k] || []).some(j => kindOf(j) === 'g' || L[j][3] === 'NPCs' && k === 'm')) && /^fx:/.test(s.id);
+      const bare = !KEYS.some(k => (s[k] || []).some(j => kindOf(j) === 'g' || L[j][3] === 'NPCs' && k === 'm')), empty = bare && /^fx:/.test(s.id), sheetGone = bare && !empty && !s.advice && !s.hand && !s.journey && /^rm:/.test(s.id);
       const host = steps.slice(bi).find(t => !t.journey && t.game === s.game && t.map === MK.maps[L[i][0]] && px(L[i][1], L[i][2], t.x, t.y) <= radius);
       if (host) { (host[key] ??= []).push(i);   // an objective stays an objective at the stop it moves to
-        if (empty) host.was = [...new Set([...(host.was || [host.id]), ...(s.was || [s.id])])]; }
+        if (empty || sheetGone) host.was = [...new Set([...(host.was || [host.id]), ...(s.was || [s.id])])]; if (sheetGone && s.text.length) (host.tips ??= []).push({ title: s.title, text: s.text }); }
       else { let at = bi + 1; while (steps[at] && steps[at].after === b.id) at++;
-        steps.splice(at, 0, { id: 'after:' + L[i].slice(0, 5).join('|'), game: b.game, region: b.region, area: b.area, title: (L[i][3] === 'NPCs' ? 'Talk to ' : '') + base(L[i][4]), map: MK.maps[L[i][0]], x: L[i][1], y: L[i][2], text: L[i][5] ? [L[i][5]] : [], miss: null, boss: L[i][3] === 'Bosses', m: [i], n: [], imgs: [], place: null, card: i, was: s.was || [s.id], after: b.id }); }
-      if (empty) { for (const k of KEYS) for (const j of s[k] || []) refs.push(j); steps.splice(steps.indexOf(s), 1); }
+        steps.splice(at, 0, { id: 'after:' + L[i].slice(0, 5).join('|'), game: b.game, region: b.region, area: b.area, title: (L[i][3] === 'NPCs' ? 'Talk to ' : '') + base(L[i][4]), map: MK.maps[L[i][0]], x: L[i][1], y: L[i][2], text: sheetGone && s.text.length ? s.text : L[i][5] ? [L[i][5]] : [], miss: null, boss: L[i][3] === 'Bosses', m: [i], n: [], imgs: sheetGone ? s.imgs || [] : [], place: null, card: i, was: s.was || [s.id], after: b.id, ...(sheetGone && s.links ? { links: s.links } : {}) }); }
+      if (empty || sheetGone) { for (const k of KEYS) for (const j of s[k] || []) refs.push(j); steps.splice(steps.indexOf(s), 1); }
       moved++; again = true; } }
   for (const s of steps) delete s.after;
   report.push(`${moved} things moved behind the boss, key or quest step the wiki says they come after`); }
 
 // nearest grace for a stop far from the one before (the same rule journey.cjs uses, for the rebuilt chapters)
-const graces = L.flatMap((a, i) => a[3] === 'Sites of Grace' ? [i] : []);
-steps.forEach((s, k) => { const p = steps[k - 1]; delete s.travel; if (!p || (s.map === p.map && px(s.x, s.y, p.x, p.y) <= 320)) return;
-  const near = graces.filter(i => MK.maps[L[i][0]] === s.map).reduce((a, b) => a == null || px(s.x, s.y, L[b][1], L[b][2]) < px(s.x, s.y, L[a][1], L[a][2]) ? b : a, null);
+// The app prints the line as "Nearest grace". A grace the route has reached by then comes first. Where none is within
+// 410 px the stop is a first arrival and the nearest grace of all is named. (Listing every grace within reach of such a
+// stop at the stop was tried: 23 moved, nine of them wrongly, onto stops of another floor or before the boss that
+// unlocks them. Only the text can tell, see reachesGrace.)
+const graces = L.flatMap((a, i) => a[3] === 'Sites of Grace' ? [i] : []), reached = new Set(); let unreached = 0;
+steps.forEach((s, k) => { const p = steps[k - 1]; delete s.travel; for (const i of [...s.m, ...s.n]) if (L[i][3] === 'Sites of Grace') reached.add(i); if (!p || (s.map === p.map && px(s.x, s.y, p.x, p.y) <= 320)) return;
+  let pool = graces.filter(i => MK.maps[L[i][0]] === s.map && reached.has(i) && px(s.x, s.y, L[i][1], L[i][2]) < 410);
+  if (!pool.length) { pool = graces.filter(i => MK.maps[L[i][0]] === s.map); unreached++; }
+  const near = pool.reduce((a, b) => a == null || px(s.x, s.y, L[b][1], L[b][2]) < px(s.x, s.y, L[a][1], L[a][2]) ? b : a, null);
   if (near != null && px(s.x, s.y, L[near][1], L[near][2]) < 410) s.travel = L[near][4]; });
+report.push(unreached + ' far stops are a first arrival: no grace reached before lies within 410 px, the nearest grace of all is named');
 
 // ---------- a warning stands where its thing is ----------
 // The sheet warns line by line ("this Grace Mimic is missable if ..."). A rebuilt stop used to take every warning of
@@ -359,6 +423,8 @@ steps.forEach((s, k) => { const p = steps[k - 1]; delete s.travel; if (!p || (s.
   report.push(`${steps.filter(s => s.closes).length} points of no return carry the ${n} stops that close there`); }
 
 // ---------- 3. write ----------
+// a painting's solution is where its reward is picked up: the step's own thing, not something nearby
+for (const s of steps) for (const i of [...s.n]) if (/Painting Solution$/.test(L[i][4])) { s.n = s.n.filter(j => j !== i); s.m.push(i); }
 for (const s of steps) { delete s.hand; delete s.missBy; }
 // a stop made of several sheet steps does not say the same warning once per step
 for (const s of steps) if (s.miss) s.miss = [...new Set(sentences(spaces(s.miss)))].join(' ');
@@ -386,11 +452,61 @@ for (const s of steps) if (s.miss) s.miss = [...new Set(sentences(spaces(s.miss)
     delete s.full;
   }
   report.push(`page furniture taken out of the written text: ${gone} paragraphs; ${bare} stops left without wiki text say what the sheet and the map say, ${back} keep a repeated text for want of any other`); }
+// A screenshot of the world map ("...-map-elden-ring-wiki-guide") is dim and says less than the live map every step
+// has: it is never the first picture. With other pictures it goes last; alone, it is left out.
+{ const isMap = f => /(^|-)(full-|location-)?map-(elden|guides)|^map-location-/.test(f); let last = 0, out = 0;
+  for (const s of steps) { const maps = (s.imgs || []).filter(isMap); if (!maps.length) continue; const rest = s.imgs.filter(f => !isMap(f));
+    if (rest.length) { if (isMap(s.imgs[0])) last++; s.imgs = [...rest, ...maps]; } else { s.imgs = []; out += maps.length; } }
+  report.push('world-map screenshots: ' + last + ' no longer the first picture of their stop, ' + out + ' left out where they were the only picture'); }
 // a legacy dungeon's title banner (800 x 80) is no picture of a place: cut to the picture box it shows four letters
 { const sharp = (await import('sharp')).default, wide = new Set(), files = new Set(steps.flatMap(s => [...(s.imgs || []), ...(s.place && s.place.img ? [s.place.img] : [])]));
   for (const f of files) { try { const m = await sharp('app/walk/' + f).metadata(); if (m.width > m.height * 5) wide.add(f); } catch { } }
   let n = 0; for (const s of steps) { const k = (s.imgs || []).length; if (k) { s.imgs = s.imgs.filter(f => !wide.has(f)); n += k - s.imgs.length; } if (s.place && wide.has(s.place.img)) { delete s.place.img; n++; } }
   report.push(`title banners (wider than 5:1) not shown as pictures: ${wide.size} files, ${n} uses`); }
+// ---------- titles a reader can tell apart ----------
+// Jump to lists stops by title. (a) A stop that holds only a grace the section's words do not speak of is named after
+// that grace and says the map's line for it first. (b) A title does not name a map location the stop is far from when
+// another one is right there. (c) No two stops share a title: the thing's own place ("Golden Seed (Dragonbarrow)"),
+// then what the stop is for, then the chapter, then the visit.
+// First: a step kept from the sheet that is named after a thing another step holds now (its own copy was an alias, or
+// moved behind a gate) is named after what it still holds.
+{ const holder = new Map(); steps.forEach(s => { for (const i of [...s.m, ...s.n]) holder.set(L[i][4], s); });
+  for (const s of steps) { if (/^fx:/.test(s.id) || !s.m.length) continue; const h = holder.get(s.title); if (h && h !== s && ![...s.m, ...s.n, ...(s.sell || []), ...(s.farm || [])].some(i => L[i][4].startsWith(s.title))) s.title = L[s.m[0]][4]; } }
+{ const everything = s => KEYS.flatMap(k => s[k] || []), LOCN = LOCS.filter(i => nrm(base(L[i][4])).length > 7);
+  const dTo = (i, s) => MK.maps[L[i][0]] === s.map ? px(L[i][1], L[i][2], s.x, s.y) : Infinity;
+  const nameOf = j => (L[j][3] === 'Bosses' ? 'Boss: ' : L[j][3] === 'NPCs' ? 'Talk to ' : '') + base(L[j][4]);
+  const suffix = j => { const m = L[j][4].match(/\s+-\s+(.*)$/) || L[j][4].match(/\(([^)]*)\)\s*$/); return m ? m[1].replace(/[()]/g, '').replace(/^\d+x\s+/, '').trim() : null; };
+  const goalsOf = s => [...s.m, ...s.n].filter(i => kindOf(i) === 'g' || L[i][3] === 'NPCs' && s.m.includes(i));
+  const lead = s => { const g = s.m.filter(i => kindOf(i) === 'g' || L[i][3] === 'NPCs'); return g.find(i => L[i][3] === 'Bosses') ?? g.find(i => L[i][3] !== 'Sites of Grace') ?? g[0]; };
+  let nGrace = 0, nFar = 0, nSame = 0;
+  for (const s of steps) { if (!s.id.startsWith('fx:') || s.journey) continue;
+    const goals = goalsOf(s), words = s.text.join(' ').toLowerCase();
+    if (goals.length && goals.every(i => L[i][3] === 'Sites of Grace') && !goals.some(i => nrm(s.title).includes(nrm(base(L[i][4])))) && !goals.some(i => words.includes(base(L[i][4]).toLowerCase()))) {
+      const g = s.m.find(i => L[i][3] === 'Sites of Grace') ?? goals[0], at = s.title.indexOf(' · '), tail = at >= 0 && /^ · (Farm|Buy): /.test(s.title.slice(at)) ? s.title.slice(at) : '';
+      s.title = base(L[g][4]).replace(/\.$/, '') + tail; nGrace++;
+      const line = goals.filter(i => L[i][5]).map(i => base(L[i][4]).replace(/\.$/, '') + ': ' + L[i][5]); if (line.length) { s.text = [...line, ...s.text]; if (s.show) s.show = [0, s.show[1] + line.length]; } }
+    const t = nrm(s.title), mine = everything(s).flatMap(i => [nrm(L[i][4]), nrm(base(L[i][4]))]).filter(m => t.includes(m)), where = nrm(chapterOf(s) + ' ' + s.region);
+    const named = LOCN.filter(i => { const n = nrm(base(L[i][4])); return t.includes(n) && !where.includes(n) && !mine.some(m => m.includes(n) && m !== n); });
+    if (!named.length || named.some(i => dTo(i, s) <= 2 * radius)) continue;
+    const near = LOCN.filter(i => !named.includes(i) && dTo(i, s) <= radius).sort((a, b) => dTo(a, s) - dTo(b, s))[0]; if (near == null) continue;
+    const said = nrm(s.text.join(' ')).includes(nrm(base(L[near][4]))), at = s.title.indexOf(' · '), l = lead(s), what = l != null ? nameOf(l) : null;
+    if (at < 0) { if (said) s.title = base(L[near][4]) + (what && !nrm(base(L[near][4])).includes(nrm(what)) ? ' · ' + what : ''); else if (what) s.title = what; else continue; }
+    else if (named.some(i => nrm(s.title.slice(0, at)).includes(nrm(base(L[i][4]))))) s.title = said ? base(L[near][4]) + s.title.slice(at) : s.title.slice(at + 3); else continue;
+    nFar++; }
+  const groups = () => { const g = new Map(); for (const s of steps) (g.get(s.title) || g.set(s.title, []).get(s.title)).push(s); return [...g.values()].filter(l => l.length > 1); };
+  nSame = groups().reduce((n, l) => n + l.length, 0);
+  const place = () => { for (const l of groups()) for (const s of l) { const c = [...s.m, ...s.n, ...(s.sell || []), ...(s.farm || [])].filter(i => suffix(i) && s.title.includes(base(L[i][4]))).sort((a, b) => base(L[b][4]).length - base(L[a][4]).length)[0]; if (c == null) continue;
+    const b = base(L[c][4]); let sf = suffix(c); if (!sf || nrm(s.title).includes(nrm(sf))) continue; const at = s.title.lastIndexOf(b);
+    { const w = sf.split(' '); let k = w.length; while (k > 0 && !nrm(s.title).includes(nrm(w.slice(0, k).join(' ')))) k--; if (k && k < w.length && nrm(w.slice(0, k).join(' ')).length > 5) sf = w.slice(k).join(' '); } s.title = s.title.slice(0, at + b.length) + ' (' + sf + ')' + s.title.slice(at + b.length); } };
+  const tag = (t, x) => { const m = t.match(/^(.*?)( \+\d+)?$/); return m[1] + ' (' + x + ')' + (m[2] || ''); };   // the count stays last
+  place();
+  for (const l of groups()) for (const s of l) { if (s.title.includes(' · ')) continue; const p = lead(s); if (p == null || nrm(s.title).includes(nrm(base(L[p][4])))) continue; const more = goalsOf(s).filter(i => s.m.includes(i) && i !== p && L[i][3] !== 'Sites of Grace').length; s.title += ' · ' + nameOf(p) + (more ? ' +' + more : ''); }
+  place();
+  for (const l of groups()) { const ch = new Set(l.map(chapterOf)); if (ch.size < 2) continue; for (const s of l) if (!nrm(s.title).includes(nrm(chapterOf(s))) && l.filter(x => chapterOf(x) === chapterOf(s)).length < l.length) s.title = tag(s.title, chapterOf(s).replace(/\s*\(([^)]*)\)/g, ', $1')); }
+  // still the same (two Ulcerated Tree Spirits in one chapter): the named place on the map each one is nearest to
+  for (const l of groups()) { const nearest = s => LOCS.filter(i => dTo(i, s) <= 400 && !nrm(s.title).includes(nrm(base(L[i][4])))).sort((a, b) => dTo(a, s) - dTo(b, s))[0], n = l.map(nearest); if (new Set(n.map(i => i == null ? '' : base(L[i][4]))).size < l.length) continue; l.forEach((s, k) => { s.title = tag(s.title, 'near ' + base(L[n[k]][4])); }); }
+  for (const l of groups()) l.forEach((s, k) => { if (k) s.title = tag(s.title, String(k + 1)); });   // two different things of one name at one place: numbered
+  report.push('titles: ' + nGrace + ' grace-only stops named after their grace, ' + nFar + ' no longer name a far location, ' + nSame + ' stops shared a title and ' + groups().reduce((n, l) => n + l.length, 0) + ' do now'); }
 const ids = new Set(); for (const s of steps) { if (ids.has(s.id)) throw Error('step id twice: ' + s.id); ids.add(s.id); }
 MK.key = {}; L.forEach((a, i) => { if (a.slice(0, 3).join('_') !== before[i]) MK.key[i] = before[i]; });
 // a marker an earlier builder placed elsewhere than last time (a thing of the sheet that follows the marker it comes with)

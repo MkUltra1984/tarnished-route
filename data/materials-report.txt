@@ -1,4 +1,4 @@
-Materials: 2048 places, Upgrade Materials 39, Consumables 144, Crafting Materials 92
+Materials: 2048 places, Upgrade Materials 39, Consumables 143, Crafting Materials 91
 
 Spelling:
   Hefty Beast Bones -> Hefty Beast Bone
@@ -9,13 +9,16 @@ Spelling:
   Shatthershard Arrow (Fletched) -> Shattershard Arrow (Fletched)
   Glintstab Firefly -> Glintslab Firefly
   Spirit Caculus -> Spirit Calculus
+  Ghosflame Bloom -> Ghostflame Bloom (the wiki's page)
+  Immunized Meat -> Immunizing Cured Meat (the wiki's page)
 
 Category:
   Ghost Glovewort [9]: Crafting Materials 1 -> Upgrade Materials
   Smithing Stone [7]: Crafting Materials 1 -> Upgrade Materials
   Lump of Flesh: Consumables 1 -> Crafting Materials
-  Root Resin: split stays (Consumables 2, Crafting Materials 2)
+  Root Resin: Consumables 2, Crafting Materials 2 -> Crafting Materials (the wiki's page: "Root Resin is a Crafting Material")
   Gravel Stone: Upgrade Materials 1 -> Crafting Materials
+  Immunizing Cured Meat: Consumables 3, Crafting Materials 1 -> Consumables (the wiki's page: "Immunizing Cured Meat is a Consumable Item")
   Bloodrose: Consumables 1 -> Crafting Materials
   Smithing Stone [2]: Crafting Materials 1 -> Upgrade Materials
   Large Glintstone Scrap: Crafting Materials 1 -> Consumables
@@ -65,7 +68,7 @@ Titles read as one material:
   Consumables / Great Arrow  <=  Great Arrow | Great Arrow x10
   Consumables / Hero's Rune [5]  <=  Hero's Rune [5] | Hero's Rune [5] B
   Consumables / Holy Grease  <=  Holy Grease | Holy Grease 2x D | Holy Grease C | Holy Grease B
-  Consumables / Immunizing Cured Meat  <=  Immunizing Cured Meat | Immunizing Cured Meat x3
+  Consumables / Immunizing Cured Meat  <=  Immunizing Cured Meat | Immunized Meat | Immunizing Cured Meat x3
   Consumables / Innard Meat  <=  Innard Meat | Innard Meat x2
   Consumables / Invigorating White Cured Meat  <=  Invigorating White Cured Meat | Invigorating White Cured Meat 2x
   Consumables / Kukri  <=  Kukri | Kukri x6 | Kukri x5

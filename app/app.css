@@ -535,3 +535,61 @@ html[data-text=l]{--ts:1.1875}
 #mapoff{position:absolute;left:12px;bottom:12px;z-index:450;max-width:calc(100% - 24px);padding:5px 10px;border-radius:8px;background:rgba(14,13,10,.82);color:var(--text-2);font-size:calc(12px*var(--ts));line-height:calc(16px*var(--ts));pointer-events:none}
 #mapoff[hidden]{display:none}
 img.nopic{object-fit:cover;background:#2A2720;opacity:1}
+
+/* painted toolbar emblems in place of the line glyphs */
+.tools img{width:22px;height:22px;flex:none;object-fit:contain}
+#mark img{opacity:.5;filter:grayscale(.7)}#mark[aria-pressed=true] img{opacity:1;filter:none}#mark[aria-pressed=true]{border-color:var(--gold)}
+.later img,#undo img{width:18px;height:18px;object-fit:contain;vertical-align:-3px;margin-right:6px}
+.later[aria-pressed=true] img{filter:none}.later img{opacity:.85}
+.mapbtn img{object-fit:contain}
+@media (max-width:420px){.tools img{width:19px;height:19px}}
+
+/* ---- dungeon floor map viewer (inside #sheet) ---- */
+.dmapb{display:block}
+.dmv{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;background:#0E0D0A;color:var(--text);padding-bottom:env(safe-area-inset-bottom)}
+.dmv header{display:flex;align-items:center;gap:10px;padding:8px 8px 8px var(--pad);border-bottom:1px solid var(--divider);flex:none}
+.dmv header div{flex:1;min-width:0;display:flex;flex-direction:column}
+.dmv header b{font-family:Marcellus,Georgia,serif;font-size:calc(19px*var(--ts));font-weight:400;line-height:1.25;overflow-wrap:anywhere}
+.dmv header small{font-size:calc(13px*var(--ts));color:var(--text-3);min-height:1.2em}
+.dmv #dmclose{flex:none;width:44px;height:44px;border:1px solid #eac98842;border-radius:8px;color:var(--gold);font-size:calc(26px*var(--ts));line-height:1}
+.dmtabs{display:flex;gap:6px;overflow-x:auto;padding:8px var(--pad);border-bottom:1px solid var(--divider);flex:none;scrollbar-width:none}
+.dmtabs::-webkit-scrollbar{display:none}
+.dmtabs button{flex:none;min-height:38px;padding:0 12px;border:1px solid #eac98842;border-radius:19px;font-size:calc(14px*var(--ts));font-weight:600;color:var(--text-2,var(--text));white-space:nowrap}
+.dmtabs button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#16130c}
+.dmstage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;cursor:grab;background:#14120d;user-select:none;-webkit-user-select:none}
+.dmstage:active{cursor:grabbing}
+.dmstage img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform;pointer-events:none;-webkit-user-drag:none}
+.dmstage p{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center;color:var(--text-3);font-size:calc(15px*var(--ts));line-height:1.45}
+.dmstage p[hidden]{display:none}
+.dmv footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px var(--pad);border-top:1px solid var(--divider);flex:none;font-size:calc(13px*var(--ts));color:var(--text-3)}
+.dmv footer a{color:var(--gold);text-decoration:underline}
+.dmz{display:flex;gap:6px}
+.dmz button{min-width:44px;min-height:40px;padding:0 10px;border:1px solid #eac98842;border-radius:8px;color:var(--gold);font-size:calc(15px*var(--ts));font-weight:600}
+.dmz #dmin,.dmz #dmout{font-size:calc(22px*var(--ts));font-weight:400}
+
+/* the markers button (what is drawn on the map), next to the map button (which map) */
+#layersb{position:absolute;z-index:480;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#111612e8;color:var(--text-2);border:1px solid var(--outline);border-radius:6px;font-size:calc(12px*var(--ts));font-weight:600;line-height:calc(16px*var(--ts));padding:5px 10px}
+#layersb.on{color:var(--gold);border-color:#ac915c88}
+/* phones, list tabs: the map put away, and the handle that brings it back */
+#maphandle{position:absolute;z-index:480;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 14px;border-radius:17px;background:rgba(14,13,10,.92);border:1px solid var(--outline);color:var(--text-2);font-size:calc(13px*var(--ts));font-weight:600;white-space:nowrap}
+#maphandle img{width:18px;height:18px}
+#maphandle.bar{left:0;right:0;transform:none;width:100%;height:40px;border-radius:0;border:0;border-bottom:1px solid var(--divider);background:var(--bg);color:var(--gold)}
+#maphandle[hidden]{display:none}
+#app.mapshut>#map{visibility:hidden}
+#app.mapshut>:is(#layer,#layersb,.mapbtn,#legend,#maphint){display:none!important}
+/* toasts are the small kind of notice */
+.notice.toast{padding:10px 12px}.notice.toast p{margin-bottom:8px;font-size:calc(14px*var(--ts));line-height:1.4}.notice.toast .btn{min-height:36px;padding:6px 14px}
+.cwait{font-style:italic}
+
+/* fix round B3, part 2: first-run card, way back to a quest, what a deadline is about, long names */
+.intro{margin:0 0 14px;padding:12px 14px;border:1px solid var(--divider);border-radius:10px;background:var(--surface)}
+.intro strong{display:block;margin-bottom:6px;font-size:1.05em}
+.introl{margin:0 0 10px;padding-left:18px;display:grid;gap:6px;font-size:calc(14px*var(--ts));line-height:1.4;color:var(--text-2)}.introl b{color:var(--text)}
+.introd .introl{margin:4px 4px 12px}
+.qbackb{display:block;margin:0 0 8px;padding:8px 0;min-height:40px;text-align:left;font:inherit;color:var(--gold);font-weight:600;font-size:calc(14px*var(--ts));background:none;border:0;cursor:pointer;overflow-wrap:anywhere;white-space:normal}
+.q2subj{display:block;margin:2px 0 4px;opacity:.95}
+.pgfigs button small{display:block;font-size:calc(11px*var(--ts));line-height:calc(15px*var(--ts));color:var(--text-3);margin-top:3px}
+
+.q2off{display:block;color:var(--text-3);margin-top:2px}
+/* the second line of a list row (step and chapter) wraps instead of being cut */
+.row .cat{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
