@@ -3,7 +3,7 @@
 map locations: 313; 236 have their own step, 25 are named inside another step, 52 only attached to the nearest step
 place pages: 296; used 282; with a walkthrough but unused: none
 moved behind the point where their region opens: 21 places, 7 objectives
-steps without text: none
+steps without text: Altus Plateau, Consecrated Snowfield
 titles used twice: Belurat Tower Settlement Section
 steps with no objective: 18; largest step: 25 objectives
 jumps over 1500 px between consecutive steps: 10
@@ -429,7 +429,6 @@ folded into "Stormhill Shack": A Knight at Arms
 folded into "Warmaster's Shack": Potboy Needs Help!
 folded into "Liberate Fort Haight": Fight Against the First of Many Dragons
 folded into "Liberate Castle Morne": An Invitation to the Roundtable Hold
-folded into "Stormveil Castle": Full Stormveil Castle Walkthrough
 folded into "Courtyard Stock Room": An Extra Stonesword Key
 folded into "Facing Godrick the Grafted": Godrick the Grafted's Throne Room
 folded into "Facing Godrick the Grafted": Using Godrick's Great Rune
@@ -447,7 +446,6 @@ kept for the next step: Speak to Boc the Seamster
 kept for the next step: The Wandering Maiden
 folded into "Malefactor's Evergaol": Exploring the South Section
 folded into "Find the Academy Glintstone Key": The Magical Dragon
-folded into "Raya Lucaria Academy": Full Academy of Raya Lucaria Walkthrough
 folded into "Raya Lucaria Academy": How to Unlock the Academy of Raya Lucaria
 folded into "Academy Gate Town": Entering the Academy of Raya Lucaria
 dropped: Raya Lucaria Academy Bosses
@@ -463,7 +461,6 @@ folded into "Complete Caria Manor of Liurnia": Meeting Renna and her Allies
 kept for the next step: Elden Ring Walkthrough - Caelid
 kept for the next step: Elden Ring Walkthrough - Nosktella, Eternal City & Lake of Rot
 kept for the next step: Elden Ring Walkthrough - Mt. Gelmir
-folded into "The Volcano Manor": Full Volcano Manor Walkthrough
 folded into "Prison Town Church": Guest Hall
 dropped: Volcano Manor Bosses
 dropped: All Items in Volcano Manor
@@ -480,7 +477,6 @@ dropped (speed run): West Capital Rampart to Spectral Godfrey
 dropped (speed run): Erdtree Sanctuary to Morgott
 kept for the next step: Elden Ring Walkthrough - Mountaintops of the Giants
 folded into "Cave of the Forlorn": Exploring Ordina Liturgical Town
-folded into "Explore Miquella's Haligtree": Full Miquella's Haligtree Walkthrough
 folded into "Explore Miquella's Haligtree": How to get to Miquella's Haligtree
 dropped: Speed Run Walkthrough
 dropped: General Information
@@ -488,7 +484,6 @@ dropped: Bosses
 dropped: Items
 dropped: Enemies
 dropped: Notes
-folded into "Complete Elphael, Brace of the Haligtree": Full Elphael, Brace of the Haligtree Walkthrough
 folded into "Complete Elphael, Brace of the Haligtree": How to get to Elphael, Brace of the Haligtree
 dropped: Speed Run Walkthrough
 dropped: General Information
@@ -497,7 +492,6 @@ dropped: Items
 dropped: Enemies
 dropped: Notes
 folded into "Crumbling Farum Azula": Nearing the End - Crumbling Farum Azula
-folded into "Crumbling Farum Azula": Full Crumbling Farum Azula Walkthrough
 folded into "Crumbling Farum Azula": Getting to Crumbling Farum Azula
 folded into "Completing the dungeon": Beast Clergyman/Maliketh, the Black Blade
 dropped: Speed Run Walkthrough
@@ -512,7 +506,6 @@ folded into "Unveiling Shadow of the Erdtree": How to Enter the Shadow Realm
 folded into "Starscourge Radahn": Mohg, Lord of Blood
 folded into "Clearing Belurat Gaol": BELURAT GAOL UPPER AREA
 folded into "DESCENDING THE GAOL": BELURAT GAOL BOSS: DEMI-HUMAN SWORDMASTER ONZE
-folded into "Belurat Tower Settlement": Full Belurat Tower Settlement Walkthrough
 folded into "The Tower's Main Gate": Belurat Tower Settlement Site of Grace
 folded into "Belurat Tower Settlement: Stagefront": Boss: Divine Beast Dancing Lion
 folded into "Belurat Tower Settlement: Stagefront": Return to Hornsent Grandam
@@ -524,7 +517,6 @@ dropped: Bosses
 dropped: Items
 dropped: Enemies
 dropped: Notes
-folded into "Castle Ensis": Full Castle Ensis Walkthrough
 folded into "The Entrance to Castle Ensis": Loot Detour
 folded into "Find the Castle Ensis Checkpoint Site of Grace": Finding A Way Inside
 folded into "Loot Behind Castle Ensis": Castle Ensis Entrance
@@ -555,7 +547,6 @@ folded into "SPECIMEN STOREHOUSE, FOURTH FLOOR": SPECIMEN STOREHOUSE, FIFTH FLOO
 folded into "SPECIMEN STOREHOUSE, FOURTH FLOOR": SPECIMEN STOREHOUSE, SIXTH FLOOR
 folded into "SPECIMEN STOREHOUSE, FOURTH FLOOR": SPECIMEN STOREHOUSE, SEVENTH FLOOR
 folded into "The Western Section Part 2": Fight Romina in the Church of the Bud
-folded into "Enir-Ilim": Full Enir-Ilim Walkthrough
 folded into "Enir-Ilim": Gaining Access to Enir-Ilim
 folded into "Enir-Ilim": Arrival in Enir-Ilim
 folded into "Enir-Ilim": Exploring Around First Rise

@@ -27,6 +27,23 @@ function levels(page, dealtRe, takenRe) { const $ = load(page); if (!$) return n
 out.scadu = levels('Scadutree Fragment', /^Damage Dealt$/i, /^Damage Rec(ie|ei)ved$/i);
 out.ash = levels('Revered Spirit Ash', /^Damage Dealt ?\(Melee\)$/i, /^Damage Taken$/i);
 
+// How many pieces one map marker stands for. The page's own location lines say it ("x2 Scadutree Fragments can be found
+// at the Church of Consolation ..."); a marker is matched to its line by the words the two share, because the marker's
+// text is that same line without a reliable "x2". Several markers on one line (the five at the Scadutree Chalice) share
+// its number. A marker without a line counts what its own text says, else 1. Only numbers above 1 are written.
+function pieces(page, titleRe, nameRe) { const $ = load(page); if (!$ || !fs.existsSync('app/data/markers.json')) return null;
+  const MK = JSON.parse(fs.readFileSync('app/data/markers.json', 'utf8')), words = t => new Set(clean(t).toLowerCase().replace(nameRe, ' ').replace(/[^a-z' ]+/g, ' ').split(' ').filter(w => w.length > 3 && !/^(elden|ring|link|video|location|shadow|erdtree|from|that|this|with|will|your|found|looted|site|grace)$/.test(w)));
+  const lines = $('li').get().filter(e => !$(e).find('li').length).map(e => clean($(e).text())).map(t => { const q = t.match(new RegExp('x(\\d+) (?:' + nameRe.source + ')', 'i')) || t.match(/^x(\d+)\b/); return q ? { t, q: +q[1], w: words(t), ms: [] } : null; }).filter(Boolean);
+  const own = a => +((a[4].match(/ x(\d+)\b/) || (a[5] || '').match(new RegExp('(?:x|^)(\\d+) (?:' + nameRe.source + ')', 'i')) || [0, 1])[1]);
+  const set = MK.list.map((a, i) => ({ a, i })).filter(x => titleRe.test(x.a[4]) && MK.cats[x.a[3]].kind === 'g' && !(MK.alias && x.i in MK.alias)), qty = {}, log = [];
+  for (const m of set) { const w = words(m.a[5] || ''); let best = null, bs = 0; for (const l of lines) { const sh = [...w].filter(x => l.w.has(x)).length, s = sh / Math.max(1, Math.min(w.size, l.w.size)); if (sh >= 4 && s > bs) { bs = s; best = l; } } if (best && bs >= 0.6) best.ms.push(m); else m.q = own(m.a); }
+  for (const l of lines) for (const m of l.ms) m.q = l.ms.length === 1 ? l.q : Number.isInteger(l.q / l.ms.length) ? l.q / l.ms.length : own(m.a);
+  for (const m of set) if (m.q > 1) { qty[m.i] = m.q; log.push(m.a[4] + ' x' + m.q); }
+  return { qty, markers: set.length, pieces: set.reduce((n, m) => n + m.q, 0), log }; }
+for (const [k, page, re, nm] of [['scadu', 'Scadutree Fragment', /^Scadutree Fragment/, /scadutree fragments?|fragments?/], ['ash', 'Revered Spirit Ash', /^Revered Spirit Ash/, /revered spirit ash(?:es)?/]]) { const p = out[k] && pieces(page, re, nm); if (!p) continue;
+  out[k].qty = p.qty; out[k].pieces = p.pieces; const max = out[k].levels.at(-1).total;
+  console.log(k + ':', p.markers, 'markers,', p.pieces, 'pieces, the level table ends at', max, p.pieces === max ? '(agree)' : '(DISAGREE)', '|', p.log.join('; ')); }
+
 // Golden Seeds: "You start with 4 Flask charges. You need 1 Seed for upgrades increasing to 6 total Flasks. (Subtotal 2 Seeds.) ..."
 { const $ = load('Golden Seed'), t = $ ? clean($('body').text()) : '', start = t.match(/You start with (\d+) Flask charges/), tiers = [...t.matchAll(/You need (\d+) Seeds? for upgrades increasing to (\d+) total Flasks\. \((?:Subtotal|Total) (\d+) Seeds?\.\)/g)];
   if (start && tiers.length) { const steps = []; let charges = +start[1], seeds = 0;

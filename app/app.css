@@ -511,3 +511,24 @@ html.oled .tab.on{background:none}
 .q2hist{margin:8px 0 0;padding:0 0 0 20px;font-size:13px;line-height:18px;color:var(--text-3)}.q2hist li{margin:4px 0;overflow-wrap:anywhere}.q2hist li.u{text-decoration:line-through}
 .chk.ql.q2off{opacity:.45}
 #atlas.q2dlg{height:fit-content;max-height:94dvh}#atlas.q2dlg .q2ask{margin:0;color:var(--text-2);line-height:1.5}#atlas.q2dlg .q2pick{margin:0;font:600 18px/24px Inter,sans-serif;color:var(--gold)}
+
+/* notices: told once, above everything (app.js notice()) */
+#notices{position:fixed;left:0;right:0;top:0;z-index:5000;display:flex;flex-direction:column;gap:8px;padding:10px;pointer-events:none}
+.notice{pointer-events:auto;max-width:560px;width:100%;margin:0 auto;background:#0E0D0A;border:1px solid var(--gold,#E0C27A);border-radius:12px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.notice p{margin:0 0 10px;line-height:1.45}
+.notice .cbtns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* long names wrap to two lines instead of being cut (checklist rows, list rows); the Boss badge of "Next:" always shows */
+.chk:not(.ql) .cn:not(:has(small)),.chk:not(.ql) .cn .nm,.row .name{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-overflow:clip;overflow-wrap:anywhere}
+.chk:not(.ql){padding-top:4px;padding-bottom:4px}
+.undo .next{display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden}
+.undo .next b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.undo .next em{flex:none;margin-left:0}
+.undo .next .veil{flex:none}
+
+/* a veiled name inside another row keeps the look of the veil, not of the row's tags */
+.veil[data-rv]{cursor:pointer;text-decoration:underline;text-decoration-style:dotted}
+.j2main small i.veil,.j2main b i.veil,.j2grp i.veil,.q2p i.veil,.q2due i.veil,.pgrow i.veil,.fplace i.veil,.nr i.veil{display:inline;font-style:italic;font-size:inherit;line-height:inherit;font-weight:inherit;border:0;border-radius:0;padding:0;margin:0;background:none;color:var(--text-3);text-transform:none;letter-spacing:0}
+
+/* italic veil text is not cut at the end of a clipped line */
+.j2main small i.veil{padding-right:4px}

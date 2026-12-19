@@ -1,0 +1,167 @@
+Materials: 2052 places, Upgrade Materials 40, Consumables 147, Crafting Materials 92
+
+Spelling:
+  Hefty Beast Bones -> Hefty Beast Bone
+  Beast blood -> Beast Blood
+  Arteria Lea -> Arteria Leaf
+  Rainbow Stones -> Rainbow Stone
+  Thin Best Bones -> Thin Beast Bones
+  Shatthershard Arrow (Fletched) -> Shattershard Arrow (Fletched)
+  Glintstab Firefly -> Glintslab Firefly
+  Spirit Caculus -> Spirit Calculus
+
+Category:
+  Ghost Glovewort [9]: Crafting Materials 1 -> Upgrade Materials
+  Smithing Stone [7]: Crafting Materials 1 -> Upgrade Materials
+  Lump of Flesh: Consumables 1 -> Crafting Materials
+  Root Resin: split stays (Consumables 2, Crafting Materials 2)
+  Gravel Stone: Upgrade Materials 1 -> Crafting Materials
+  Bloodrose: Consumables 1 -> Crafting Materials
+  Smithing Stone [2]: Crafting Materials 1 -> Upgrade Materials
+  Large Glintstone Scrap: Crafting Materials 1 -> Consumables
+  Ghost Glovewort [2]: Crafting Materials 1 -> Upgrade Materials
+  Glowstone: Crafting Materials 1 -> Consumables
+  Rainbow Stone: Crafting Materials 1 -> Consumables
+  Blessed Bone Shard: Consumables 1 -> Crafting Materials
+  Beast Horn: Consumables 2 -> Crafting Materials
+  Gas Stone: Crafting Materials 2 -> Consumables
+  Spirit Calculus: Consumables 1 -> Crafting Materials
+  Sanguine Amaryllis: Consumables 1 -> Crafting Materials
+  Rauh Burrow: Consumables 1 -> Crafting Materials
+  Silver Horn Tender: Crafting Materials 2 -> Consumables
+
+Dropped: Dueling Shield
+
+Titles read as one material:
+  Consumables / Arrow  <=  Arrow | Arrow x10
+  Consumables / Ballista Bolt  <=  Ballista Bolt | Ballista Bolt x5
+  Consumables / Bolt  <=  Bolt x5 | Bolt x10
+  Consumables / Clarifying Boluses  <=  Clarifying Boluses | Clarifying Boluses x3 | Clarifying Boluses x2
+  Consumables / Crystal Dart  <=  Crystal Dart 4x | Crystal Dart
+  Consumables / Cuckoo Glintstone  <=  Cuckoo Glintstone (C) | Cuckoo Glintstone (E) | Cuckoo Glintstone
+  Consumables / Dappled White Cured Meat  <=  Dappled White Cured Meat | Dappled White Cured Meat x2
+  Consumables / Dragon Heart  <=  Dragon Heart (Borealis the Freezing Fog) | Dragon Heart (Great Wyrm Theodorix) | Dragon Heart (Magma Wyrm | Dragon Heart (Magma Wyrm Makar) | Dragon Heart (Glintstone Dragon Smarag) | Dragon Heart (Flying Dragon Greyll) | Dragon Heart (Glintstone Dragon Adula) | Dragon Heart (Moonlight Altar Dragons) | Dragon Heart (Elder Dragon Greyoll) | Dragon Heart (Decaying Ekzykes) | Dragon Heart (Flying Dragon Agheel) | Dragon Heart
+  Consumables / Dragonbolt Grease  <=  Dragonbolt Grease x2 | Dragonbolt Grease
+  Consumables / Dragonwound Grease  <=  Dragonwound Grease | Dragonwound Grease (B) | Dragonwound Grease (C) | Dragonwound Grease (A)
+  Consumables / Drawstring Fire Grease  <=  Drawstring Fire Grease | Drawstring Fire Grease (B)
+  Consumables / Drawstring Holy Grease  <=  Drawstring Holy Grease | Drawstring Holy Grease x2
+  Consumables / Festive Grease  <=  Festive Grease | Festive Grease x2
+  Consumables / Fire Arrow  <=  Fire Arrow | Fire Arrow x10
+  Consumables / Fire Coil  <=  Fire Coil | Fire Coil x2 | Fire Coil x3
+  Consumables / Fireproof Dried Liver  <=  Fireproof Dried Liver | Fireproof Dried Liver (A) | Fireproof Dried Liver (B)
+  Consumables / Golden Horn Tender  <=  Golden Horn Tender | Golden Horn Tender x2
+  Consumables / Golden Rune [10]  <=  Golden Rune [10] | Golden Rune [10] C | Golden Rune [10] B | Golden Rune [10] A
+  Consumables / Golden Rune [11]  <=  Golden Rune [11] | Golden Rune [11] B | Golden Rune [11] A
+  Consumables / Golden Rune [12]  <=  Golden Rune [12] | Golden Rune [12] B | Golden Rune [12] H | Golden Rune [12] E | Golden Rune [12] G | Golden Rune [12] D | Golden Rune [12] C | Golden Rune [12] F | Golden Rune [12] A
+  Consumables / Golden Rune [1]  <=  Golden Rune [1] | Golden Rune [1] B | Golden Rune [1] D | Golden Rune [1] C | Golden Rune [1] A | Golden Rune [1] I | Golden Rune [1] E | Golden Rune [1] H | Golden Rune [1] K | Golden Rune [1] J
+  Consumables / Golden Rune [2]  <=  Golden Rune [2] | Golden Rune [2] I | Golden Rune [2] H | Golden Rune [2] G | Golden Rune [2] F | Golden Rune [2] E | Golden Rune [2] D | Golden Rune [2] C | Golden Rune [2] A | Golden Rune [2] B | Golden Rune [2] (A) | Golden Rune [2] (D)
+  Consumables / Golden Rune [3]  <=  Golden Rune [3] | Golden Rune [3] D | Golden Rune [3] C | Golden Rune [3] E
+  Consumables / Golden Rune [4]  <=  Golden Rune [4] | Golden Rune [4] C | Golden Rune [4] B | Golden Rune [4] A
+  Consumables / Golden Rune [5]  <=  Golden Rune [5] | Golden Rune [5] B | Golden Rune [5] A
+  Consumables / Golden Rune [6]  <=  Golden Rune [6] | Golden Rune [6] B | Golden Rune [6] C | Golden Rune [6] A | Golden Rune [6] (A)
+  Consumables / Golden Rune [7]  <=  Golden Rune [7] | Golden Rune [7] B
+  Consumables / Golden Rune [8]  <=  Golden Rune [8] | Golden Rune [8] D | Golden Rune [8] E | Golden Rune [8] C | Golden Rune [8] B
+  Consumables / Golden Rune [9]  <=  Golden Rune [9] | Golden Rune [9] D | Golden Rune [9] B | Golden Rune [9] C | Golden Rune [9] A
+  Consumables / Great Arrow  <=  Great Arrow | Great Arrow x10
+  Consumables / Hero's Rune [5]  <=  Hero's Rune [5] | Hero's Rune [5] B
+  Consumables / Holy Grease  <=  Holy Grease | Holy Grease 2x D | Holy Grease C | Holy Grease B
+  Consumables / Immunizing Cured Meat  <=  Immunizing Cured Meat | Immunizing Cured Meat x3
+  Consumables / Innard Meat  <=  Innard Meat | Innard Meat x2
+  Consumables / Invigorating White Cured Meat  <=  Invigorating White Cured Meat | Invigorating White Cured Meat 2x
+  Consumables / Kukri  <=  Kukri | Kukri x6 | Kukri x5
+  Consumables / Lightningproof Pickled Liver  <=  Lightningproof Pickled Liver | Lightningproof Pickled Liver x2
+  Consumables / Neutralizing Boluses  <=  Neutralizing Boluses | Neutralizing Boluses x2
+  Consumables / Poisonbone Dart  <=  Poisonbone Dart | Poisonbone Dart x8
+  Consumables / Preserving Boluses  <=  Preserving Boluses | Preserving Boluses x2
+  Consumables / Rainbow Stone  <=  Rainbow Stone | Rainbow Stone (B) | Rainbow Stones
+  Consumables / Rejuvenating Boluses  <=  Rejuvenating Boluses | Rejuvenating Boluses x3 | Rejuvenating Boluses x2
+  Consumables / Rot Grease  <=  Rot Grease | Rot Grease x1
+  Consumables / Rune Arc  <=  Rune Arc | Rune Arc M | Rune Arc N | Rune Arc E
+  Consumables / Sacred Bloody Flesh  <=  Sacred Bloody Flesh | Sacred Bloody Flesh x3
+  Consumables / Serpent Arrow  <=  Serpent Arrow | Serpent Arrow x8
+  Consumables / Shadow Realm Rune [2]  <=  Shadow Realm Rune [2] | Shadow Realm Rune (2)
+  Consumables / Shadow Realm Rune [3]  <=  Shadow Realm Rune [3] | Shadow Realm Rune (3)
+  Consumables / Shadow Realm Rune [4]  <=  Shadow Realm Rune (4) | Shadow Realm Rune [4]
+  Consumables / Shattershard Arrow (Fletched)  <=  Shatthershard Arrow (Fletched) | Shattershard Arrow (Fletched)
+  Consumables / Shield Grease  <=  Shield Grease x2 | Shield Grease
+  Consumables / Silver-Pickled Fowl Foot  <=  Silver-Pickled Fowl Foot | Silver-Pickled Fowl Foot (B)
+  Consumables / Soap  <=  Soap | Soap x3
+  Consumables / Soporific Grease  <=  Soporific Grease (B) | Soporific Grease (C) | Soporific Grease
+  Consumables / Starlight Shards  <=  Starlight Shards C | Starlight Shards D | Starlight Shards | Starlight Shards E | Starlight Shards B
+  Consumables / Stimulating Boluses  <=  Stimulating Boluses | Stimulating Boluses x1
+  Consumables / Throwing Dagger  <=  Throwing Dagger | Throwing Dagger x5 | Throwing Dagger x3 | Throwing Dagger x8
+  Consumables / Warming Stone  <=  Warming Stone | Warming Stone (Church of Irith Graveyard)
+  Crafting Materials / Aeonian Butterfly  <=  Aeonian Butterfly | Aeonian Butterfly x1
+  Crafting Materials / Arteria Leaf  <=  Arteria Leaf | Arteria Lea | Arteria Leaf 4x
+  Crafting Materials / Beast Blood  <=  Beast Blood | Beast Blood x2 | Beast blood x3 | Beast Blood x3
+  Crafting Materials / Beast Horn  <=  Beast Horn x4 | Beast Horn | Beast Horn x2 | Beast Horn x3
+  Crafting Materials / Beast Liver  <=  Beast Liver | Beast Liver x3
+  Crafting Materials / Black Pyrefly  <=  Black Pyrefly x4 | Black Pyrefly x5 | Black Pyrefly x3 | Black Pyrefly | Black Pyrefly x2
+  Crafting Materials / Bloodrose  <=  Bloodrose | Bloodrose x5
+  Crafting Materials / Budding Horn  <=  Budding Horn | Budding Horn x4
+  Crafting Materials / Congealed Putrescence  <=  Congealed Putrescence | Congealed Putrescence x5
+  Crafting Materials / Crab Eggs  <=  Crab Eggs | Crab Eggs x2
+  Crafting Materials / Deep-Purple Lily  <=  Deep-Purple Lily | Deep-Purple Lily x3 | Deep-Purple Lily x2
+  Crafting Materials / Dewgem  <=  Dewgem x2 | Dewgem | Dewgem x3 | Dewgem x4
+  Crafting Materials / Ember of Messmer  <=  Ember of Messmer x3 | Ember of Messmer x5 | Ember of Messmer x2 | Ember of Messmer x6
+  Crafting Materials / Flight Pinion  <=  Flight Pinion x2 | Flight Pinion | Flight Pinion x4
+  Crafting Materials / Fly Mold  <=  Fly Mold x4 | Fly Mold | Fly Mold x3
+  Crafting Materials / Four-Toed Fowl Foot  <=  Four-Toed Fowl Foot x4 | Four-Toed Fowl Foot
+  Crafting Materials / Frozen Maggot  <=  Frozen Maggot | Frozen Maggot x8
+  Crafting Materials / Fulgurbloom  <=  Fulgurbloom | Fulgurbloom (B) | Fulgurbloom (A)
+  Crafting Materials / Furnace Visage  <=  Furnace Visage | Furnace Visage x2 | Furnace Visage x3
+  Crafting Materials / Glintslab Firefly  <=  Glintslab Firefly x3 | Glintslab Firefly | Glintstab Firefly
+  Crafting Materials / Gravel Stone  <=  Gravel Stone | Gravel Stone (B)
+  Crafting Materials / Hefty Beast Bone  <=  Hefty Beast Bone | Hefty Beast Bone x3 | Hefty Beast Bones x2
+  Crafting Materials / Human Bone Shard  <=  Human Bone Shard | Human Bone Shard 5x | Human Bone Shard x3 | Human Bone Shard x2
+  Crafting Materials / Knot Resin  <=  Knot Resin x3 | Knot Resin | Knot Resin x5
+  Crafting Materials / Land Octopus Ovary  <=  Land Octopus Ovary (B) | Land Octopus Ovary
+  Crafting Materials / Living Jar Shard  <=  Living Jar Shard | Living Jar Shard x2 | Living Jar Shard x3 | Living Jar Shard x6
+  Crafting Materials / Lump of Flesh  <=  Lump of Flesh | Lump of Flesh x3 | Lump of Flesh x2
+  Crafting Materials / Nascent Butterfly  <=  Nascent Butterfly | Nascent Butterfly (D)
+  Crafting Materials / Nectarblood Burgeon  <=  Nectarblood Burgeon | Nectarblood Burgeon x6
+  Crafting Materials / Rada Fruit  <=  Rada Fruit x4 | Rada Fruit
+  Crafting Materials / Rauh Burrow  <=  Rauh Burrow x5 | Rauh Burrow | Rauh Burrow x4
+  Crafting Materials / Red Fulgurbloom  <=  Red Fulgurbloom x8 | Red Fulgurbloom x3
+  Crafting Materials / Redflesh Mushroom  <=  Redflesh Mushroom x5 | Redflesh Mushroom x7 | Redflesh Mushroom | Redflesh Mushroom x8 | Redflesh Mushroom x4
+  Crafting Materials / Sacramental Bud  <=  Sacramental Bud | Sacramental Bud (A) | Sacramental Bud (B) | Sacramental Bud (D)
+  Crafting Materials / Sanguine Amaryllis  <=  Sanguine Amaryllis | Sanguine Amaryllis x6
+  Crafting Materials / Scorpion Liver  <=  Scorpion Liver x3 | Scorpion Liver x4
+  Crafting Materials / Shadow Sunflower  <=  Shadow Sunflower x3 | Shadow Sunflower x6 | Shadow Sunflower | Shadow Sunflower x2 | Shadow Sunflower x4
+  Crafting Materials / Sliver of Meat  <=  Sliver of Meat | Sliver of Meat x2 | Sliver of Meat x3
+  Crafting Materials / Smoldering Butterfly  <=  Smoldering Butterfly | Smoldering Butterfly (B)
+  Crafting Materials / Spirit Calculus  <=  Spirit Calculus | Spirit Caculus x3
+  Crafting Materials / Spiritgrave Stone  <=  Spiritgrave Stone x2 | Spiritgrave Stone x3 | Spiritgrave Stone
+  Crafting Materials / Stormhawk Feather  <=  Stormhawk Feather | Stormhawk Feather x3
+  Crafting Materials / String  <=  String | String x6 | String x4 | String x3
+  Crafting Materials / Strip of White Flesh  <=  Strip of White Flesh | Strip of White Flesh x2
+  Crafting Materials / Swollen Grape  <=  Swollen Grape | Swollen Grape x2
+  Crafting Materials / Tarnished Golden Sunflower  <=  Tarnished Golden Sunflower | Tarnished Golden Sunflower 10x
+  Crafting Materials / Thin Beast Bones  <=  Thin Beast Bones | Thin Beast Bones x7 | Thin Beast Bones x4 | Thin Beast Bones x8 | Thin Beast Bones x5 | Thin Best Bones | Thin Beast Bones x6
+  Crafting Materials / Trina's Lily  <=  Trina's Lily | Trina's Lily (D) | Trina's Lily (A) | Trina's Lily (B) | Trina's Lily (C)
+  Crafting Materials / Whiteflesh Mushroom  <=  Whiteflesh Mushroom x3 | Whiteflesh Mushroom x6 | Whiteflesh Mushroom x4 | Whiteflesh Mushroom
+  Crafting Materials / Yellow Fulgurbloom  <=  Yellow Fulgurbloom | Yellow Fulgurbloom x6 | Yellow Fulgurbloom x5 | Yellow Fulgurbloom x3
+  Upgrade Materials / Ancient Dragon Smithing Stone  <=  Ancient Dragon Smithing Stone | Ancient Dragon Smithing Stone (Consecrated Snowfield Boss Drop) | Ancient Dragon Smithing Stone (B) | Ancient Dragon Smithing Stone (C) | Ancient Dragon Smithing Stone (A)
+  Upgrade Materials / Grave Glovewort [1]  <=  Grave Glovewort [1] | Grave Glovewort (1)
+  Upgrade Materials / Grave Glovewort [4]  <=  Grave Glovewort [4] | Grave Glovewort (4)
+  Upgrade Materials / Grave Glovewort [5]  <=  Grave Glovewort [5] | Grave Glovewort (5)
+  Upgrade Materials / Grave Glovewort [8]  <=  Grave Glovewort [8] | Grave Glovewort (8)
+  Upgrade Materials / Grave Glovewort [9]  <=  Grave Glovewort [9] | Grave Glovewort (9)
+  Upgrade Materials / Smithing Stone [1]  <=  Smithing Stone [1] | Smithing Stone [1] C | Smithing Stone [1] B | Smithing Stone [1] A | Smithing Stone (1) | Smithing Stone [1] x6
+  Upgrade Materials / Smithing Stone [2]  <=  Smithing Stone [2] | Smithing Stone [2] C | Smithing Stone [2] F | Smithing Stone [2] D | Smithing Stone [2] E | Smithing Stone [2] B | Smithing Stone [2] A | Smithing Stone [2] x8 | Smithing Stone (2) | Smithing Stone [2] x6
+  Upgrade Materials / Smithing Stone [3]  <=  Smithing Stone [3] | Smithing Stone [3] A | Smithing Stone [3] B | Smithing Stone [3] x2 | Smithing Stone [3] x3 | Smithing Stone (3)
+  Upgrade Materials / Smithing Stone [4]  <=  Smithing Stone [4] B | Smithing Stone [4] A | Smithing Stone [4] I | Smithing Stone [4] | Smithing Stone [4] G | Smithing Stone (4) | Smithing Stone [4] x4 | Smithing Stone [4] x2
+  Upgrade Materials / Smithing Stone [5]  <=  Smithing Stone [5] | Smithing Stone [5] E | Smithing Stone [5] C | Smithing Stone [5] D | Smithing Stone [5] B | Smithing Stone [5] A | Smithing Stone (5) | Smithing Stone [5] x3
+  Upgrade Materials / Smithing Stone [6]  <=  Smithing Stone [6] | Smithing Stone [6] A | Smithing Stone [6] B | Smithing Stone [6] 5x | Smithing Stone [6] C | Smithing Stone [6] D | Smithing Stone [6] E | Smithing Stone (6) | Smithing Stone [6] x8 | Smithing Stone [6] x3 | Smithing Stone [6] x2
+  Upgrade Materials / Smithing Stone [7]  <=  Smithing Stone [7] | Smithing Stone [7] x3 | Smithing Stone [7] B | Smithing Stone [7] E | Smithing Stone [7] C | Smithing Stone [7] D | Smithing Stone [7] A | Smithing Stone [7] x2 | Smithing Stone [7] x5 | Smithing Stone [7] x4 | Smithing Stone [7] x8
+  Upgrade Materials / Smithing Stone [8]  <=  Smithing Stone [8] | Smithing Stone [8] J | Smithing Stone [8] H | Smithing Stone [8] G | Smithing Stone [8] I | Smithing Stone [8] F | Smithing Stone [8] C | Smithing Stone [8] B | Smithing Stone [8] A | Smithing Stone [8] D | Smithing Stone [8] E | Smithing Stone (8) | Smithing Stone [8] x2 | Smithing Stone [8] x3 | Smithing Stone [8] x4
+  Upgrade Materials / Somber Ancient Dragon Smithing Stone  <=  Somber Ancient Dragon Smithing Stone | Somber Ancient Dragon Smithing Stone (Ashen Capital)
+  Upgrade Materials / Somber Smithing Stone [1]  <=  Somber Smithing Stone [1] | Somber Smithing Stone [1] A
+  Upgrade Materials / Somber Smithing Stone [2]  <=  Somber Smithing Stone [2] | Somber Smithing Stone (2)
+  Upgrade Materials / Somber Smithing Stone [3]  <=  Somber Smithing Stone [3] F | Somber Smithing Stone [3] | Somber Smithing Stone [3] B | Somber Smithing Stone [3] A
+  Upgrade Materials / Somber Smithing Stone [4]  <=  Somber Smithing Stone [4] | Somber Smithing Stone [4] A
+  Upgrade Materials / Somber Smithing Stone [5]  <=  Somber Smithing Stone [5] | Somber Smithing Stone [5] A | Somber Smithing Stone [5] B
+  Upgrade Materials / Somber Smithing Stone [6]  <=  Somber Smithing Stone [6] | Somber Smithing Stone [6] A | Somber Smithing Stone [6] B
+  Upgrade Materials / Somber Smithing Stone [7]  <=  Somber Smithing Stone [7] | Somber Smithing Stone [7] B | Somber Smithing Stone [7] A
+  Upgrade Materials / Somber Smithing Stone [8]  <=  Somber Smithing Stone [8] | Somber Smithing Stone [8] (A) | Somber Smithing Stone [8] B | Somber Smithing Stone [8] A
+  Upgrade Materials / Somber Smithing Stone [9]  <=  Somber Smithing Stone [9] | Somber Smithing Stone [9] A | Somber Smithing Stone [9] D | Somber Smithing Stone [9] B | Somber Smithing Stone [9] C

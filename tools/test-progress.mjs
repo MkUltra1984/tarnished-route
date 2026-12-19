@@ -19,7 +19,8 @@ const grab = s => [...new Set([...s.m, ...s.n])].map(i => M[i]).filter(m => m.ki
 const chapter = s => s.region.split(' · meeting')[0], phase = s => s.journey === 2 ? 'Journey 2' : s.game === 'dlc' ? 'Shadow of the Erdtree' : 'Lands Between';
 const chapters = []; ROUTE.forEach((s, i) => { const label = chapter(s); if (chapters.at(-1)?.label !== label) chapters.push({ label, start: i, phase: phase(s) }); chapters.at(-1).end = i; });
 const stepOf = new Map(); ROUTE.forEach((s, k) => [...s.m, ...s.n, ...(s.sell || []), ...(s.farm || [])].forEach(i => { if (!stepOf.has(i)) stepOf.set(i, k); }));
-const qty = m => +((m.title.match(/ x(\d+)\b/) || m.desc.match(/x(\d+) (?:Scadutree Fragment|Revered Spirit Ash|Golden Seed|Larval Tear|Sacred Tear)/) || [0, 1])[1]);
+// fragments and ashes: the number the wiki page gives per marker (trackers.json qty), one where it gives none
+const qty = m => /^Scadutree Fragment/.test(m.title) ? TRACK.scadu.qty[m.i] || 1 : /^Revered Spirit Ash/.test(m.title) ? TRACK.ash.qty[m.i] || 1 : +((m.title.match(/ x(\d+)\b/) || m.desc.match(/x(\d+) (?:Scadutree Fragment|Revered Spirit Ash|Golden Seed|Larval Tear|Sacred Tear)/) || [0, 1])[1]);
 const setOf = re => M.filter(m => m.alias == null && re.test(m.title) && m.kind === 'g' && stepOf.has(m.i)).sort((a, b) => stepOf.get(a.i) - stepOf.get(b.i));
 const GEAR = Object.keys(MK.cats).filter(c => MK.cats[c].kind === 'g' && !['Bosses', 'NPCs', 'NPC Invaders'].includes(c));
 const levelAt = (table, n) => table.levels.filter(x => x.total <= n).at(-1);
@@ -90,6 +91,8 @@ for (const [name, w, h] of [['phone', 412, 915], ['tablet', 1180, 820]]) {
   const third = +(figs[2].match(/\d+/) || ['-1'])[0];
   await page.locator('#pgplan').click(); await page.waitForTimeout(250);
   ok(await h1() === 'Journey 2 plan', `${name}: the plan link opens the Journey 2 plan`);
+  ok((await page.locator('#pane .back').innerText()).includes('Back to Progress'), `${name}: opened from Progress, the plan's back button says so`);
+  await page.locator('#pane .back').click(); await page.waitForTimeout(250); ok(await h1() === 'Progress', `${name}: … and returns to Progress`);
   await page.locator('#pane .back').click(); await page.locator('#browse').click(); await page.waitForTimeout(250);
   const planRow = await page.locator('dialog [data-plan]').innerText(); ok(+planRow.match(/(\d+) for another journey/)[1] === third, `${name}: "need another journey" (${third}) equals the plan's own count`);
   await page.locator('dialog [data-prog]').click(); await page.waitForTimeout(250);
@@ -176,6 +179,14 @@ for (const [name, w, h] of [['phone', 412, 915], ['tablet', 1180, 820]]) {
   // ---- the screen never changes ticks or steps ----
   const end = await saved();
   ok(Object.keys(end.st).length === done && Object.keys(end.got).length === before + more.length + ashes.length && Object.keys(got).length === gotBefore + more.length + ashes.length, `${name}: steps and ticks are exactly what was set (${Object.keys(end.st).length} steps)`);
+  // everything ticked: both blessings reach the wiki's highest level, and the wording tells pieces from pickups
+  { const all = [...FRAG, ...ASH].map(m => m.i), owners = Object.entries(MK.drops || {}).filter(([, l]) => l.some(i => all.includes(i))).map(([b]) => +b);   /* a boss's drop is ticked with its boss */
+    await inject([...all, ...owners]); await openFromHeader(); }
+  t = (await card('Scadutree Blessing').innerText()).replace(/\s+/g, ' '); const ta = (await card('Revered Spirit Ash Blessing').innerText()).replace(/\s+/g, ' ');
+  ok(total(FRAG) === TRACK.scadu.levels.at(-1).total && t.includes('Level 20 of 20') && t.includes(`${total(FRAG)} of ${total(FRAG)} Scadutree Fragments, from ${FRAG.length} of ${FRAG.length} pickups`) && t.includes('Highest level') && !/more\)/.test(t), `${name}: every fragment ticked -> level 20 of 20, ${total(FRAG)} pieces from ${FRAG.length} pickups (${t.slice(0, 110)})`);
+  ok(total(ASH) === TRACK.ash.levels.at(-1).total && ta.includes('Level 10 of 10') && ta.includes(`${total(ASH)} of ${total(ASH)} Revered Spirit Ashes, from ${ASH.length} of ${ASH.length} pickups`) && ta.includes('Highest level'), `${name}: every ash ticked -> level 10 of 10, ${total(ASH)} pieces from ${ASH.length} pickups`);
+  ok((await text('.pgfigs')).includes('Collection items missing'), `${name}: the dashboard figure is named after the Collection`);
+  await card('Scadutree Blessing').scrollIntoViewIfNeeded(); await shot('trackers-full');
   ok(errors.length === 0, `${name}: no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   await ctx.close();
 }

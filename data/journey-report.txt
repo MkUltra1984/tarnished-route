@@ -11,14 +11,14 @@ West Mountaintops: 29 sheet steps -> 26 wiki-led stops + 1 kept sheet steps + 0 
 Forbidden Lands: 10 sheet steps -> 11 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 26 things, 19 objectives
 Subterranean Shunning-Grounds: 17 sheet steps -> 17 wiki-led stops + 1 kept sheet steps + 0 hand-placed, 1 oversized stops split; 39 things, 27 objectives
 Leyndell, Royal Capital (2): 1 sheet steps -> 1 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 2 things, 2 objectives
-Leyndell, Royal Capital: 49 sheet steps -> 27 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 140 things, 87 objectives
+Leyndell, Royal Capital: 49 sheet steps -> 26 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 140 things, 87 objectives
 Capital Outskirts: 35 sheet steps -> 34 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 108 things, 66 objectives
 Volcano Manor: 39 sheet steps -> 27 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 89 things, 59 objectives
 Mt. Gelmir: 45 sheet steps -> 33 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 194 things, 80 objectives
 East Altus: 25 sheet steps -> 19 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 58 things, 33 objectives
 Central Altus: 23 sheet steps -> 23 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 84 things, 47 objectives
 The Shaded Castle: 7 sheet steps -> 7 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 38 things, 15 objectives
-West Altus: 36 sheet steps -> 32 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 113 things, 63 objectives
+West Altus: 36 sheet steps -> 31 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 113 things, 63 objectives
 Moonlight Altar: 10 sheet steps -> 11 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 30 things, 17 objectives
 Lake of Rot: 9 sheet steps -> 6 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 44 things, 11 objectives
 Nokstella: 17 sheet steps -> 16 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 82 things, 30 objectives
@@ -31,7 +31,7 @@ Siofra River: 17 sheet steps -> 14 wiki-led stops + 0 kept sheet steps + 0 hand-
 Ainsel River: 6 sheet steps -> 5 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 45 things, 10 objectives
 Ruin-Strewn Precipice: 5 sheet steps -> 5 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 15 things, 7 objectives
 Caria Manor: 23 sheet steps -> 21 wiki-led stops + 3 kept sheet steps + 1 hand-placed, 1 oversized stops split; 87 things, 52 objectives
-East Liurnia: 36 sheet steps -> 37 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 2 oversized stops split; 142 things, 74 objectives
+East Liurnia: 36 sheet steps -> 36 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 2 oversized stops split; 142 things, 74 objectives
 Academy of Raya Lucaria: 34 sheet steps -> 32 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 104 things, 59 objectives
 Central Liurnia: 26 sheet steps -> 28 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 101 things, 59 objectives
 West Liurnia: 25 sheet steps -> 21 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 94 things, 54 objectives
@@ -48,7 +48,7 @@ Enir-Ilim: 13 sheet steps -> 10 wiki-led stops + 1 kept sheet steps + 0 hand-pla
 Belurat: 13 sheet steps -> 12 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 72 things, 23 objectives
 Ancient Ruins of Rauh: 25 sheet steps -> 21 wiki-led stops + 1 kept sheet steps + 1 hand-placed; 82 things, 37 objectives
 Abyss: 15 sheet steps -> 12 wiki-led stops + 3 kept sheet steps + 0 hand-placed; 41 things, 25 objectives
-Shadow Keep: 63 sheet steps -> 59 wiki-led stops + 2 kept sheet steps + 1 hand-placed, 2 oversized stops split; 286 things, 125 objectives
+Shadow Keep: 63 sheet steps -> 58 wiki-led stops + 2 kept sheet steps + 1 hand-placed, 2 oversized stops split; 286 things, 125 objectives
 Scaduview: 16 sheet steps -> 16 wiki-led stops + 1 kept sheet steps + 0 hand-placed, 1 oversized stops split; 43 things, 29 objectives
 Charo's Hidden Grave: 19 sheet steps -> 15 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 65 things, 35 objectives
 Cerulean Coast: 22 sheet steps -> 23 wiki-led stops + 2 kept sheet steps + 1 hand-placed, 2 oversized stops split; 77 things, 36 objectives
@@ -131,6 +131,7 @@ wiki section without anything of this chapter, left out: Boss: Promised Consort 
 wiki section without anything of this chapter, left out: Invader: Dryleaf Dane
 wiki section without anything of this chapter, left out: Invader: Needle Knight Leda
 kept from the sheet (no wiki stop within 160 px): Spiraltree Seal [Spiraltree Seal, Sanguine Amaryllis, Sliver of Meat x3, The Sacred Tower Painting Solution, Sacred Bloody Flesh, Silver Horn Tender] -> after "Heading up the Spiral Rise · Revered Spirit Ash"
+wiki paragraph with materials only, kept as map references: Limgrave - Church of Elleh
 wiki paragraph with materials only, kept as map references: Waypoint Ruins
 wiki paragraph with materials only, kept as map references: Forlorn Hound Evergaol
 wiki paragraph with materials only, kept as map references: Dragon-Burnt Ruins
@@ -163,6 +164,7 @@ Academy of Raya Lucaria: 1 side entries moved behind the stop that names them: B
 wiki paragraph with materials only, kept as map references: Academy Graveyard
 wiki paragraph with materials only, kept as map references: Malefactor's Evergaol
 wiki paragraph with materials only, kept as map references: Academy Gate Town
+wiki paragraph with materials only, kept as map references: Cliffbottom Catacombs in Liurnia
 wiki paragraph with materials only, kept as map references: Frenzy-Flaming Tower
 kept from the sheet (no wiki stop within 160 px): Crepus's Black-Key Crossbow [Crepus's Black-Key Crossbow] -> after "Royal Grave Evergaol"
 kept from the sheet (no wiki stop within 160 px): Assassin's Prayerbook [Assassin's Prayerbook] -> after "Royal Grave Evergaol"
@@ -212,4 +214,8 @@ wiki paragraph with materials only, kept as map references: Miquella's Haligtree
 wiki paragraph with materials only, kept as map references: Complete Elphael, Brace of the Haligtree
 kept from the sheet (no wiki stop within 160 px): Pearldrake Talisman [Pearldrake Talisman] -> after "Forge of the Giants"
 85 things moved behind the boss, key or quest step the wiki says they come after
-11 points of no return carry the 78 stops that close there
+warnings of the sheet at the stop of their own thing: 120 rebuilt stops carried one, 104 do now
+11 points of no return carry the 68 stops that close there
+walkthrough paragraphs an earlier stop already shows, not repeated: 365 at 122 stops
+page furniture taken out of the written text: 0 paragraphs; 32 stops left without wiki text say what the sheet and the map say, 1 keep a repeated text for want of any other
+title banners (wider than 5:1) not shown as pictures: 18 files, 20 uses

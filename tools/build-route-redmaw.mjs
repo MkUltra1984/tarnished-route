@@ -93,9 +93,11 @@ for (const [file, game, maps] of [['walkthrough', 'base', ['overland', 'undergro
       for (const l of pending) { const notes = l.marks.filter(i => kind(i) !== 'p' && plain(L[i][5] || '').length > 12).map(i => { const d = plain(L[i][5]); return `${nameOf(i)}: ${d}`; }).filter(d => !said.has(d));
         notes.forEach(d => said.add(d)); if (notes.length) text.push(...notes); else if (!l.marks.some(i => kind(i) === 'g')) text.push(l.text); else if (!l.marks.some(i => plain(L[i][5] || '').length > 12)) text.push(l.text); }
       const miss = pending.filter(l => l.miss).map(l => l.miss).join(' ') || null;
+      // which things each warning is about: tools/build-journey.mjs puts it at the stop that holds them
+      const missBy = pending.filter(l => l.miss).map(l => ({ t: l.miss, m: l.marks }));
       let place = null; for (const i of marks) if (L[i][3] === 'Locations') { const p = placeByTitle.get(norm(short(L[i][4]))); if (p && !p.taken && (p.walk.length || p.notes.length)) { p.taken = true; place = { title: p.title, walk: p.walk, notes: p.notes, img: p.img || null }; break; } }
       const at = lead != null ? { map: mapOf(lead), x: L[lead][1], y: L[lead][2] } : (steps.length ? { map: steps[steps.length - 1].map, x: steps[steps.length - 1].x, y: steps[steps.length - 1].y } : { map: maps[0], x: 0.5, y: 0.5 });
-      const st = { id: `rm:${pending[pending.length - 1].id}`, game, region, title, ...at, text, miss, boss: g.some(i => L[i][3] === 'Bosses'), m: marks, n: [], imgs: [], place, card: g[0] ?? null, optional: pending.every(l => l.optional) || undefined, lines: pending.map(l => ({ text: l.text, marks: l.marks })), links: pending.flatMap(l => l.links || []) };
+      const st = { id: `rm:${pending[pending.length - 1].id}`, game, region, title, ...at, text, miss, missBy: missBy.length ? missBy : undefined, boss: g.some(i => L[i][3] === 'Bosses'), m: marks, n: [], imgs: [], place, card: g[0] ?? null, optional: pending.every(l => l.optional) || undefined, lines: pending.map(l => ({ text: l.text, marks: l.marks })), links: pending.flatMap(l => l.links || []) };
       if (!st.links.length) delete st.links;
       for (const l of pending) { l.step = st; allLines.push(l); }
       steps.push(st); sectionSteps.push(st); pending = [];
@@ -172,7 +174,7 @@ for (const [file, game, maps] of [['walkthrough', 'base', ['overland', 'undergro
       if (marks.some(i => kind(i) === 'g') || fresh.length) close();
     });
     // what is left at the end of a section belongs to its last step
-    if (pending.length && sectionSteps.length) { const last = sectionSteps[sectionSteps.length - 1]; for (const l of pending) { l.step = last; allLines.push(l); last.lines.push({ text: l.text, marks: l.marks }); if ((l.links || []).length) last.links = [...(last.links || []), ...l.links]; last.text.push(l.text); for (const i of l.marks) if (!last.m.includes(i)) last.m.push(i); if (l.miss) last.miss = (last.miss ? last.miss + ' ' : '') + l.miss; } pending = []; } else close();
+    if (pending.length && sectionSteps.length) { const last = sectionSteps[sectionSteps.length - 1]; for (const l of pending) { l.step = last; allLines.push(l); last.lines.push({ text: l.text, marks: l.marks }); if ((l.links || []).length) last.links = [...(last.links || []), ...l.links]; last.text.push(l.text); for (const i of l.marks) if (!last.m.includes(i)) last.m.push(i); if (l.miss) { last.miss = (last.miss ? last.miss + ' ' : '') + l.miss; (last.missBy ||= []).push({ t: l.miss, m: l.marks }); } } pending = []; } else close();
   });
 }
 

@@ -17,10 +17,12 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { planJourney, radius } = require('./journey.cjs');
+import { scrub, scrubList, spaces, sentences, plainName, paraKey } from './debris.mjs';
 
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const steps = read('data/route-redmaw.json'), MK = read('data/markers-base.json'), FX = read('data/route-fextra.json');
 const L = MK.list, before = L.map(a => a.slice(0, 3).join('_'));
+const SHEET = steps.filter(s => s.missBy);   // the sheet's steps that carry a warning, and which things each warning is about
 const report = [];
 
 const refs = planJourney(steps, MK);
@@ -278,6 +280,21 @@ steps.forEach((s, k) => { const p = steps[k - 1]; delete s.travel; if (!p || (s.
   const near = graces.filter(i => MK.maps[L[i][0]] === s.map).reduce((a, b) => a == null || px(s.x, s.y, L[b][1], L[b][2]) < px(s.x, s.y, L[a][1], L[a][2]) ? b : a, null);
   if (near != null && px(s.x, s.y, L[near][1], L[near][2]) < 410) s.travel = L[near][4]; });
 
+// ---------- a warning stands where its thing is ----------
+// The sheet warns line by line ("this Grace Mimic is missable if ..."). A rebuilt stop used to take every warning of
+// every sheet step it drew a thing from, so four Stormveil stops warned about one Grace Mimic. Now a warning goes to
+// the stop that holds a thing of its line; one whose things are in no stop stays with the first stop of its sheet step.
+{ const sheet = new Map(SHEET.filter(s => s.miss).map(s => [s.id, s])), all = s => KEYS.flatMap(k => s[k] || []), placed = new Set(), mine = new Map();
+  const built = steps.filter(s => /^(fx|after):/.test(s.id) && (s.was || []).some(id => sheet.has(id)));
+  for (const s of built) { const have = new Set(all(s)), l = [];
+    for (const id of s.was) for (const e of (sheet.get(id) || {}).missBy || []) if (!e.m.length || e.m.some(i => have.has(i))) { l.push(e.t); placed.add(id + '|' + e.t); }
+    mine.set(s, l); }
+  for (const [id, x] of sheet) for (const e of x.missBy) if (!placed.has(id + '|' + e.t)) { const host = built.find(s => s.was.includes(id)); if (host) mine.get(host).push(e.t); }
+  let was = 0, now = 0; for (const s of built) { if (s.miss) was++; s.miss = [...new Set(mine.get(s))].join(' ') || null; if (s.miss) now++; }
+  // a thing that moved behind its gate into a stop of its own takes its warning along
+  for (const s of steps) if (s.id.startsWith('after:') && !s.miss) { const have = new Set(all(s)), l = [...sheet.values()].flatMap(x => x.missBy.filter(e => e.m.some(i => have.has(i))).map(e => e.t)); if (l.length) s.miss = [...new Set(l)].join(' '); }
+  report.push(`warnings of the sheet at the stop of their own thing: ${was} rebuilt stops carried one, ${now} do now`); }
+
 // ---------- 2c. points of no return ----------
 // The sheet says of 150 steps what closes them ("... before killing Maliketh"). Each such moment that is a step of the
 // route gets "closes": the ids of the earlier stops whose note names it. The app warns there and counts what is still open.
@@ -301,9 +318,38 @@ steps.forEach((s, k) => { const p = steps[k - 1]; delete s.travel; if (!p || (s.
   report.push(`${steps.filter(s => s.closes).length} points of no return carry the ${n} stops that close there`); }
 
 // ---------- 3. write ----------
-for (const s of steps) delete s.hand;
+for (const s of steps) { delete s.hand; delete s.missBy; }
 // a stop made of several sheet steps does not say the same warning once per step
-for (const s of steps) if (s.miss) s.miss = [...new Set(s.miss.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g).map(x => x.trim()).filter(Boolean))].join(' ');
+for (const s of steps) if (s.miss) s.miss = [...new Set(sentences(spaces(s.miss)))].join(' ');
+// A wiki section that serves two chapters was written out in full at both visits (Warmaster's Shack at step 17 and
+// again at 137). The later visit keeps the paragraphs that name its own things; what the earlier stop already said is
+// not said again. A stop left with nothing says what the sheet and the map say (below).
+{ const key = paraKey, seen = new Set(), nm = i => plainName(L[i][4]); let n = 0, at = 0;
+  for (const s of steps) { if (!s.id.startsWith('fx:')) continue; const own = ['m', 'sell', 'farm'].flatMap(k => s[k] || []).map(nm).filter(x => x.length > 3), full = s.text; let d = 0;
+    s.text = s.text.map(p => { if (p.length <= 80 || p.startsWith('## ')) return p; const k = key(p); if (!seen.has(k)) { seen.add(k); return p; } if (own.some(x => p.toLowerCase().includes(x))) return p; d++; return ''; });
+    if (d) { n += d; at++; s.full = full; } }
+  report.push(`walkthrough paragraphs an earlier stop already shows, not repeated: ${n} at ${at} stops`); }
+// What the saved pages carry besides the walkthrough (tools/debris.mjs) is in no text that is written, and nothing
+// has a space before its full stop. "show" (the fold) is counted in paragraphs, so it follows what was taken out.
+{ let gone = 0, bare = 0, back = 0; const fill = s => { const tip = [...new Set((s.tips || []).flatMap(x => x.text))].slice(0, 6); return tip.length ? tip : KEYS.flatMap(k => s[k] || []).filter(i => L[i][5]).slice(0, 6).map(i => L[i][4] + ': ' + L[i][5]); };
+  for (const a of L) if (typeof a[5] === 'string') a[5] = a[5].replace(/[ \t]+([,.;:!?])(?=\s|$)/g, '$1');
+  for (const s of steps) {
+    let t = s.text.map(p => p && scrub(p)); t = t.map((p, i) => p && p.startsWith('## ') && (t.slice(i + 1).find(Boolean) || '## ').startsWith('## ') ? '' : p);
+    gone += t.filter((p, i) => !p && s.text[i]).length;
+    if (s.show) { const at = k => t.slice(0, k).filter(Boolean).length, a = at(s.show[0]), b = at(s.show[1]), n = t.filter(Boolean).length; if (a === 0 && b >= n || a >= b) delete s.show; else s.show = [a, b]; }
+    s.text = t.filter(Boolean);
+    if (s.tips) { s.tips = s.tips.map(x => ({ title: x.title, text: scrubList(x.text) })).filter(x => x.text.length); if (!s.tips.length) delete s.tips; }
+    if (s.place) { s.place.walk = scrubList(s.place.walk); s.place.notes = scrubList(s.place.notes); }
+    if (s.advice) s.advice = spaces(s.advice);
+    if (!s.text.length) { s.text = fill(s).map(scrub).filter(Boolean); delete s.show; if (s.text.length) bare++; else if (s.full) { s.text = scrubList(s.full); back++; } }   // nothing else to read: the repeated text stays
+    delete s.full;
+  }
+  report.push(`page furniture taken out of the written text: ${gone} paragraphs; ${bare} stops left without wiki text say what the sheet and the map say, ${back} keep a repeated text for want of any other`); }
+// a legacy dungeon's title banner (800 x 80) is no picture of a place: cut to the picture box it shows four letters
+{ const sharp = (await import('sharp')).default, wide = new Set(), files = new Set(steps.flatMap(s => [...(s.imgs || []), ...(s.place && s.place.img ? [s.place.img] : [])]));
+  for (const f of files) { try { const m = await sharp('app/walk/' + f).metadata(); if (m.width > m.height * 5) wide.add(f); } catch { } }
+  let n = 0; for (const s of steps) { const k = (s.imgs || []).length; if (k) { s.imgs = s.imgs.filter(f => !wide.has(f)); n += k - s.imgs.length; } if (s.place && wide.has(s.place.img)) { delete s.place.img; n++; } }
+  report.push(`title banners (wider than 5:1) not shown as pictures: ${wide.size} files, ${n} uses`); }
 const ids = new Set(); for (const s of steps) { if (ids.has(s.id)) throw Error('step id twice: ' + s.id); ids.add(s.id); }
 MK.key = {}; L.forEach((a, i) => { if (a.slice(0, 3).join('_') !== before[i]) MK.key[i] = before[i]; });
 MK.refs = refs; MK.radius = radius;

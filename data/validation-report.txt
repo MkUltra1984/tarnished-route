@@ -1,4 +1,4 @@
-Route validation — 1412 steps, 5895 markers, 40 hand-kept gates. 2026-12-19
+Route validation — 1408 steps, 5895 markers, 40 hand-kept gates. 2026-12-19
 
 Summary
   HARD      0  step id used twice
@@ -18,6 +18,11 @@ Summary
   HARD      0  category icon missing in app/icons
   HARD      0  card picture named in cards.json but missing in app/cards
   HARD      0  step with nothing to do and nothing to read
+  HARD      0  wiki page furniture in a text
+  HARD      0  warning or text that starts in the middle of a sentence
+  HARD      0  space before a full stop or comma
+  HARD      0  title banner (wider than 5:1) used as a step picture
+  HARD      0  walkthrough paragraph repeated at a later step that it names nothing of
   SOFT      0  "was" id that is no step of the sheet
   SOFT     20  step without an objective or a person
   SOFT      3  objective without its own picture (49 things; the app falls back to the category icon)
@@ -81,6 +86,20 @@ HARD — the files contradict themselves (these fail npm test)
 
 --- step with nothing to do and nothing to read: 0
 
+--- wiki page furniture in a text: 0
+    Table of contents, infobox lines, speed-run and interactive-map links of the saved pages (tools/debris.mjs).
+
+--- warning or text that starts in the middle of a sentence: 0
+    A sentence splitter cut at an abbreviation ("e.g.").
+
+--- space before a full stop or comma: 0
+
+--- title banner (wider than 5:1) used as a step picture: 0
+    An 800 x 80 banner cut to the picture box shows four letters.
+
+--- walkthrough paragraph repeated at a later step that it names nothing of: 0
+    A wiki section that serves two chapters: the later visit shows only the paragraphs about its own things.
+
 ====================================================================================================
 SOFT — worth a look
 ====================================================================================================
@@ -91,25 +110,25 @@ SOFT — worth a look
 --- step without an objective or a person: 20
     Only things to buy, farm or gather, or a note.
   step    1 "Character creation" [Starting Out]: no objective and no person (1 other things, 542 characters of text)
-  step   19 "Warmaster's Shack · Buy: Ash of War: Quickstep" [First steps in Limgrave]: no objective and no person (6 other things, 1316 characters of text)
-  step   24 "Summonwater Village · Farm: Grave Scythe" [First steps in Limgrave]: no objective and no person (2 other things, 710 characters of text)
+  step   19 "Warmaster's Shack · Buy: Ash of War: Quickstep" [First steps in Limgrave]: no objective and no person (6 other things, 1311 characters of text)
+  step   24 "Summonwater Village · Farm: Grave Scythe" [First steps in Limgrave]: no objective and no person (2 other things, 709 characters of text)
   step   38 "Tower of Return" [First steps in Limgrave]: no objective and no person (3 other things, 588 characters of text)
-  step  184 "Castle Morne · Farm: Golem Greatbow" [Castle Morne]: no objective and no person (2 other things, 779 characters of text)
+  step  184 "Castle Morne · Farm: Golem Greatbow" [Castle Morne]: no objective and no person (2 other things, 778 characters of text)
   step  306 "Travel to the Church of Vows" [Central Liurnia]: no objective and no person (1 other things, 124 characters of text)
-  step  316 "Find the Academy Glintstone Key" [Academy of Raya Lucaria]: no objective and no person (10 other things, 2589 characters of text)
-  step  375 "Frenzied Flame Village · Farm: Great Horned Headband +2" [East Liurnia]: no objective and no person (4 other things, 1384 characters of text)
-  step  376 "Frenzied Flame Village · Farm: Jawbone Axe" [East Liurnia]: no objective and no person (2 other things, 984 characters of text)
-  step  383 "Complete Caria Manor of Liurnia" [Caria Manor]: no objective and no person (4 other things, 6331 characters of text)
-  step  492 "Farm: Leontiel's Hat +3" [Redmane Castle]: no objective and no person (4 other things, 1589 characters of text)
-  step  559 "Ainsel River Main" [Deeproot Depths]: no objective and no person (5 other things, 200 characters of text)
-  step  578 "Uhl Palace Ruins · Farm: Clayman's Harpoon" [Nokstella]: no objective and no person (8 other things, 1932 characters of text)
-  step  583 "Nokstella, Eternal City · Farm: Nox Monk Hood +2" [Nokstella]: no objective and no person (8 other things, 1940 characters of text)
-  step  642 "The Shaded Castle · Farm: Depraved Perfumer Headscarf +2" [The Shaded Castle]: no objective and no person (12 other things, 5204 characters of text)
-  step  920 "Ordina, Liturgical Town · Farm: Albinauric Bow" [Consecrated Snowfield]: no objective and no person (5 other things, 2943 characters of text)
-  step  952 "Mohgwyn Dynasty Mausoleum · Farm: Ripple Crescent Halberd" [Mohgwyn Palace]: no objective and no person (2 other things, 528 characters of text)
-  step 1034 "Suppressing Pillar · Farm: Executioner's Greataxe" [Gravesite Plain (Eastern)]: no objective and no person (2 other things, 1165 characters of text)
-  step 1129 "Crimson Seed Talisman +1" [Scadu Altus]: no objective and no person (1 other things, 474 characters of text)
-  step 1340 "Getting to Elphael, Brace of the Haligtree" [Miquella's Haligtree]: no objective and no person (4 other things, 3242 characters of text)
+  step  316 "Find the Academy Glintstone Key" [Academy of Raya Lucaria]: no objective and no person (10 other things, 2193 characters of text)
+  step  374 "Frenzied Flame Village · Farm: Great Horned Headband +2" [East Liurnia]: no objective and no person (4 other things, 1384 characters of text)
+  step  375 "Frenzied Flame Village · Farm: Jawbone Axe" [East Liurnia]: no objective and no person (2 other things, 984 characters of text)
+  step  382 "Complete Caria Manor of Liurnia" [Caria Manor]: no objective and no person (4 other things, 1855 characters of text)
+  step  491 "Farm: Leontiel's Hat +3" [Redmane Castle]: no objective and no person (4 other things, 1589 characters of text)
+  step  558 "Ainsel River Main" [Deeproot Depths]: no objective and no person (5 other things, 624 characters of text)
+  step  577 "Uhl Palace Ruins · Farm: Clayman's Harpoon" [Nokstella]: no objective and no person (8 other things, 1926 characters of text)
+  step  582 "Nokstella, Eternal City · Farm: Nox Monk Hood +2" [Nokstella]: no objective and no person (8 other things, 1936 characters of text)
+  step  640 "The Shaded Castle · Farm: Depraved Perfumer Headscarf +2" [The Shaded Castle]: no objective and no person (12 other things, 5201 characters of text)
+  step  917 "Consecrated Snowfield · Farm: Albinauric Bow" [Consecrated Snowfield]: no objective and no person (5 other things, 2940 characters of text)
+  step  949 "Mohgwyn Dynasty Mausoleum · Farm: Ripple Crescent Halberd" [Mohgwyn Palace]: no objective and no person (2 other things, 528 characters of text)
+  step 1031 "Suppressing Pillar · Farm: Executioner's Greataxe" [Gravesite Plain (Eastern)]: no objective and no person (2 other things, 1163 characters of text)
+  step 1126 "Crimson Seed Talisman +1" [Scadu Altus]: no objective and no person (1 other things, 474 characters of text)
+  step 1336 "Getting to Elphael, Brace of the Haligtree" [Miquella's Haligtree]: no objective and no person (4 other things, 3233 characters of text)
 
 --- objective without its own picture (49 things; the app falls back to the category icon): 3
     Sites of Grace, maps, fragments, crosses and flask upgrades are not counted.
@@ -119,80 +138,80 @@ SOFT — worth a look
 
 --- long jump without a grace to travel to: 1
     More than 320 map px from the step before and no "travel" line (the build names a grace only if one lies within 410 px of the step).
-  step 1244 "Finger Ruins of Dheo" [Hinterlands]: 709 px from the step before ("Boss: Tree Sentinel"), no grace to travel to is named
+  step 1240 "Finger Ruins of Dheo" [Hinterlands]: 709 px from the step before ("Boss: Tree Sentinel"), no grace to travel to is named
 
 --- change of map without a grace to travel to: 0
 
 --- chapter left and entered again: 3
     An unexplained change of region back and forth. Deliberate returns (Carian Study Hall, Leyndell, Roundtable) appear here too; the short detours come first.
-  Leyndell, Royal Capital: left after step 807, entered again at step 810 ("Windmill Village") — 2 steps away in Stormveil revisited   <- short detour, suspicious
-  Carian Study Hall: left after step 541, entered again at step 546 ("Magic Scorpion Charm") — 4 steps away in Seluvis · Leyndell detour   <- short detour, suspicious
-  Mohgwyn Palace: left after step 963, entered again at step 1332 ("Return to the Lands Between") — 368 steps away in Gravesite Plain (Central), Gravesite Plain (Western), Belurat, Tower Settlement, Gravesite Plain (Eastern), Ellac River, Cerulean Coast/Southern Shore, Finger Ruins of Rhia, Dragon's Pit Path to Charo's Hidden Grave, Castle Ensis, Scadu Altus, Rauh Base, Shadow Keep (Church District and Scadutree Base), Shadow Keep Depths (Main Gate to Recluse River), Shadow Keep (Main), Hinterlands, Abyss, Jagged Peak, Ancient Ruins of Rauh, Enir-Ilim
+  Leyndell, Royal Capital: left after step 804, entered again at step 807 ("Windmill Village") — 2 steps away in Stormveil revisited   <- short detour, suspicious
+  Carian Study Hall: left after step 540, entered again at step 545 ("Magic Scorpion Charm") — 4 steps away in Seluvis · Leyndell detour   <- short detour, suspicious
+  Mohgwyn Palace: left after step 960, entered again at step 1328 ("Return to the Lands Between") — 367 steps away in Gravesite Plain (Central), Gravesite Plain (Western), Belurat, Tower Settlement, Gravesite Plain (Eastern), Ellac River, Cerulean Coast/Southern Shore, Finger Ruins of Rhia, Dragon's Pit Path to Charo's Hidden Grave, Castle Ensis, Scadu Altus, Rauh Base, Shadow Keep (Church District and Scadutree Base), Shadow Keep Depths (Main Gate to Recluse River), Shadow Keep (Main), Hinterlands, Abyss, Jagged Peak, Ancient Ruins of Rauh, Enir-Ilim
 
 --- there and straight back: 19
     A step far from the one before, followed by a step back where the player just was.
-  step 1351 "Flock's Canvas Talisman" [Elphael, Brace of the Haligtree]: 4518 px away from "Rotten Winged Sword Insignia", and the next step "Taking a detour for more loot · Marika's Soreseal +1" is back within 52 px of it
-  step  846 "Fancy Spin" [West Mountaintops]: 2096 px away from "Facing Rykard, Lord of Blasphemy · Remembrance of the Blasphemous +2", and the next step "Returning to the Inhabitants of the Volcano Manor" is back within 30 px of it
-  step 1303 "Soiled Loincloth" [Ancient Ruins of Rauh]: 1010 px away from "Hornsent’s invasion", and the next step "Church of the Bud, Main Entrance · Pest-Thread Spears" is back within 24 px of it
-  step 1145 "Crimson Seed Talisman +1" [Scadu Altus]: 978 px away from "Cathedral of Manus Metyr · Hole-Laden Necklace +3", and the next step "Cathedral of Manus Metyr · Greater Potentate's Cookbook [4]" is back within 84 px of it
-  step  532 "Golden Seed" [Carian Study Hall]: 686 px away from "Ash of War: Through and Through", and the next step "Map (Mt. Gelmir)" is back within 78 px of it
-  step 1151 "Boss: Rugalea the Great Red Bear" [Rauh Base]: 624 px away from "Rivermouth Cave", and the next step "How to Reach Rauh Base from Moorth Ruins" is back within 85 px of it
-  step  733 "Invader: Great Horned Tragoth" [Volcano Manor]: 581 px away from "Talk to Tanith", and the next step "Volcano Manor · Nomadic Warrior's Cookbook [21] +3" is back within 52 px of it
-  step  844 "Dancer's Castanets" [West Mountaintops]: 535 px away from "Audience Pathway · Boss: Rykard, Lord of Blasphemy", and the next step "Facing Rykard, Lord of Blasphemy · Remembrance of the Blasphemous +2" is back within 24 px of it
-  step 1164 "Rivermouth Cave Exploration" [Rauh Base]: 473 px away from "Temple Town Ruins · Revered Spirit Ash", and the next step "Scorpion River Catacombs · Farm: Lizard Greatsword +1" is back within 51 px of it
-  step 1156 "Temple Town Ruins · Larval Tear" [Rauh Base]: 436 px away from "Temple Town Ruins · Two-Handed Sword Talisman", and the next step "Temple Town Ruins" is back within 30 px of it
-  step  492 "Farm: Leontiel's Hat +3" [Redmane Castle]: 425 px away from "Redmane Castle · Red-Hot Whetblade", and the next step "Redmane Castle · Armorer's Cookbook [4]" is back within 28 px of it
-  step  674 "Rampartside Path · Boss: Ancient Dragon Lansseax +2" [East Altus]: 403 px away from "Golden Seed", and the next step "Radiant Gold Mask" is back within 46 px of it
-  step  640 "Corpse-Stench Shack" [West Altus]: 402 px away from "Seethwater Cave", and the next step "Hermit Village" is back within 93 px of it
-  step 1070 "Boss: Ghostflame Dragon (Cerulean Coast)" [Cerulean Coast/Southern Shore]: 360 px away from "Southern Nameless Mausoleum · Dancer's Set +1", and the next step "Boss: Dancer of Ranah" is back within 16 px of it
-  step 1176 "Forager Brood Cookbook" [Rauh Base]: 354 px away from "Taylew's Ruined Forge · Smithscript Shield", and the next step "Taylew's Ruined Forge · Taylew the Golem Smith +1" is back within 43 px of it
+  step 1347 "Flock's Canvas Talisman" [Elphael, Brace of the Haligtree]: 4518 px away from "Rotten Winged Sword Insignia", and the next step "Taking a detour for more loot · Marika's Soreseal +1" is back within 52 px of it
+  step  843 "Fancy Spin" [West Mountaintops]: 2096 px away from "Facing Rykard, Lord of Blasphemy · Remembrance of the Blasphemous +2", and the next step "Returning to the Inhabitants of the Volcano Manor" is back within 30 px of it
+  step 1299 "Soiled Loincloth" [Ancient Ruins of Rauh]: 1010 px away from "Hornsent’s invasion", and the next step "Church of the Bud, Main Entrance · Pest-Thread Spears" is back within 24 px of it
+  step 1142 "Crimson Seed Talisman +1" [Scadu Altus]: 978 px away from "Cathedral of Manus Metyr · Hole-Laden Necklace +3", and the next step "Cathedral of Manus Metyr · Greater Potentate's Cookbook [4]" is back within 84 px of it
+  step  531 "Golden Seed" [Carian Study Hall]: 686 px away from "Ash of War: Through and Through", and the next step "Map (Mt. Gelmir)" is back within 78 px of it
+  step 1148 "Boss: Rugalea the Great Red Bear" [Rauh Base]: 624 px away from "Rivermouth Cave", and the next step "How to Reach Rauh Base from Moorth Ruins" is back within 85 px of it
+  step  731 "Invader: Great Horned Tragoth" [Volcano Manor]: 581 px away from "Talk to Tanith", and the next step "Volcano Manor · Nomadic Warrior's Cookbook [21] +3" is back within 52 px of it
+  step  841 "Dancer's Castanets" [West Mountaintops]: 535 px away from "Audience Pathway · Boss: Rykard, Lord of Blasphemy", and the next step "Facing Rykard, Lord of Blasphemy · Remembrance of the Blasphemous +2" is back within 24 px of it
+  step 1161 "Rivermouth Cave Exploration" [Rauh Base]: 473 px away from "Temple Town Ruins · Revered Spirit Ash", and the next step "Scorpion River Catacombs · Farm: Lizard Greatsword +1" is back within 51 px of it
+  step 1153 "Temple Town Ruins · Larval Tear" [Rauh Base]: 436 px away from "Temple Town Ruins · Two-Handed Sword Talisman", and the next step "Temple Town Ruins" is back within 30 px of it
+  step  491 "Farm: Leontiel's Hat +3" [Redmane Castle]: 425 px away from "Redmane Castle · Red-Hot Whetblade", and the next step "Redmane Castle · Armorer's Cookbook [4]" is back within 28 px of it
+  step  672 "Rampartside Path · Boss: Ancient Dragon Lansseax +2" [East Altus]: 403 px away from "Golden Seed", and the next step "Radiant Gold Mask" is back within 46 px of it
+  step  638 "Corpse-Stench Shack" [West Altus]: 402 px away from "Seethwater Cave", and the next step "Hermit Village" is back within 93 px of it
+  step 1067 "Boss: Ghostflame Dragon (Cerulean Coast)" [Cerulean Coast/Southern Shore]: 360 px away from "Southern Nameless Mausoleum · Dancer's Set +1", and the next step "Boss: Dancer of Ranah" is back within 16 px of it
+  step 1173 "Forager Brood Cookbook" [Rauh Base]: 354 px away from "Taylew's Ruined Forge · Smithscript Shield", and the next step "Taylew's Ruined Forge · Taylew the Golem Smith +1" is back within 43 px of it
   step  318 "Academy Gate Town" [Academy of Raya Lucaria]: 344 px away from "Raya Lucaria Academy", and the next step "Academy Graveyard · Marionette Soldier Ashes" is back within 52 px of it
-  step  877 "First Church of Marika" [East Mountaintops]: 307 px away from "Spiritcaller Cave · Boss: Godskin Apostle and Godskin Noble +2", and the next step "Boss: Borealis the Freezing Fog" is back within 93 px of it
-  step 1080 "Lamenter's Gaol · Boss: Furnace Golem +2" [Dragon's Pit Path to Charo's Hidden Grave]: 275 px away from "Lamenter's Gaol · Boss: Lamenter +1", and the next step "Lamenter's Gaol · Chilling Perfume Bottle" is back within 22 px of it
-  step  507 "Furlcalling Finger Remedy" [Nokron]: 261 px away from "Mimic Tear · Farm: Inverted Hawk Towershield", and the next step "Boss: Mimic Tear" is back within 16 px of it
+  step  874 "First Church of Marika" [East Mountaintops]: 307 px away from "Spiritcaller Cave · Boss: Godskin Apostle and Godskin Noble +2", and the next step "Boss: Borealis the Freezing Fog" is back within 93 px of it
+  step 1077 "Lamenter's Gaol · Boss: Furnace Golem +2" [Dragon's Pit Path to Charo's Hidden Grave]: 275 px away from "Lamenter's Gaol · Boss: Lamenter +1", and the next step "Lamenter's Gaol · Chilling Perfume Bottle" is back within 22 px of it
+  step  506 "Furlcalling Finger Remedy" [Nokron]: 261 px away from "Mimic Tear · Farm: Inverted Hawk Towershield", and the next step "Boss: Mimic Tear" is back within 16 px of it
 
 --- place interrupted by a short visit elsewhere: 7
     Inside one chapter: place A, then one or two steps of place B more than 200 px away, then place A again.
-  Caelid: "Minor Erdtree - Caelid" (to step 432) is interrupted by "Talk to Nomadic Merchant Caelid South" (step 433, 817 px away) and resumes at step 434
-  Subterranean Shunning-Grounds: "Avenue Balcony Site" (to step 812) is interrupted by "Bloodsoaked Set" (step 813, 781 px away) and resumes at step 814
-  Scadu Altus: "Fog Rift Fort" (to step 1104) is interrupted by "Forager Brood Cookbook" (step 1105, 598 px away) and resumes at step 1106
-  Scadu Altus: "Cathedral of Manus Metyr and Rabbath's Rise" (to step 1142) is interrupted by "Scadutree Fragment" (step 1143, 302 px away) and resumes at step 1144
-  Rauh Base: "Taylew's Ruined Forge" (to step 1175) is interrupted by "Forager Brood Cookbook" (step 1176, 354 px away) and resumes at step 1177
-  Shadow Keep Depths (Main Gate to Recluse River): "Shadow Keep (Entering through the Main Gate)" (to step 1199) is interrupted by "Scadutree Fragment - Moorth Ruins Encampment" (step 1200, 278 px away) and resumes at step 1201
-  Shadow Keep Depths (Main Gate to Recluse River): "Shadow Keep (Entering through the Main Gate)" (to step 1202) is interrupted by "Message from Leda" (step 1203, 358 px away) and resumes at step 1204
+  Caelid: "Minor Erdtree - Caelid" (to step 431) is interrupted by "Talk to Nomadic Merchant Caelid South" (step 432, 817 px away) and resumes at step 433
+  Subterranean Shunning-Grounds: "Avenue Balcony Site" (to step 809) is interrupted by "Bloodsoaked Set" (step 810, 781 px away) and resumes at step 811
+  Scadu Altus: "Fog Rift Fort" (to step 1101) is interrupted by "Forager Brood Cookbook" (step 1102, 598 px away) and resumes at step 1103
+  Scadu Altus: "Cathedral of Manus Metyr and Rabbath's Rise" (to step 1139) is interrupted by "Scadutree Fragment" (step 1140, 302 px away) and resumes at step 1141
+  Rauh Base: "Taylew's Ruined Forge" (to step 1172) is interrupted by "Forager Brood Cookbook" (step 1173, 354 px away) and resumes at step 1174
+  Shadow Keep Depths (Main Gate to Recluse River): "Shadow Keep (Entering through the Main Gate)" (to step 1195) is interrupted by "Scadutree Fragment - Moorth Ruins Encampment" (step 1196, 278 px away) and resumes at step 1197
+  Shadow Keep Depths (Main Gate to Recluse River): "Shadow Keep (Entering through the Main Gate)" (to step 1198) is interrupted by "Message from Leda" (step 1199, 358 px away) and resumes at step 1200
 
 --- chapter with three or more jumps over 400 px: 30
     Not wrong by itself; the chapters where the order is most worth a look.
-  West Mountaintops                            steps  839-865   18746 px walked, 14 jumps over 400 px
+  West Mountaintops                            steps  836-862   18746 px walked, 14 jumps over 400 px
   First steps in Limgrave                      steps    8-56    14644 px walked, 11 jumps over 400 px
   Early Liurnia and Caelid                     steps   57-87    14184 px walked, 9 jumps over 400 px
-  Consecrated Snowfield                        steps  918-950   15161 px walked, 9 jumps over 400 px
-  Scadu Altus                                  steps 1094-1148  12533 px walked, 9 jumps over 400 px
-  Volcano Manor                                steps  723-747   11397 px walked, 8 jumps over 400 px
-  Rauh Base                                    steps 1149-1178   7769 px walked, 8 jumps over 400 px
+  Consecrated Snowfield                        steps  915-947   15161 px walked, 9 jumps over 400 px
+  Scadu Altus                                  steps 1091-1145  12533 px walked, 9 jumps over 400 px
+  Volcano Manor                                steps  721-745   11397 px walked, 8 jumps over 400 px
+  Rauh Base                                    steps 1146-1175   7769 px walked, 8 jumps over 400 px
   West Limgrave                                steps   88-126    8737 px walked, 7 jumps over 400 px
-  West Altus                                   steps  610-641    6243 px walked, 7 jumps over 400 px
-  East Altus                                   steps  671-689    6822 px walked, 7 jumps over 400 px
+  West Altus                                   steps  609-639    6236 px walked, 7 jumps over 400 px
+  East Altus                                   steps  669-687    6822 px walked, 7 jumps over 400 px
   North Limgrave                               steps  127-150    6458 px walked, 6 jumps over 400 px
-  Caelid                                       steps  430-465    8391 px walked, 6 jumps over 400 px
-  Redmane Castle                               steps  490-504   10621 px walked, 5 jumps over 400 px
-  Central Altus                                steps  649-670    4923 px walked, 5 jumps over 400 px
-  Subterranean Shunning-Grounds                steps  811-828    4976 px walked, 5 jumps over 400 px
-  East Mountaintops                            steps  871-897    7147 px walked, 5 jumps over 400 px
-  Leyndell, Ashen Capital                      steps 1380-1399   4857 px walked, 5 jumps over 400 px
+  Caelid                                       steps  429-464    8391 px walked, 6 jumps over 400 px
+  Redmane Castle                               steps  489-503   10621 px walked, 5 jumps over 400 px
+  Central Altus                                steps  647-668    4923 px walked, 5 jumps over 400 px
+  Subterranean Shunning-Grounds                steps  808-825    4976 px walked, 5 jumps over 400 px
+  East Mountaintops                            steps  868-894    7147 px walked, 5 jumps over 400 px
+  Leyndell, Ashen Capital                      steps 1376-1395   4857 px walked, 5 jumps over 400 px
   West Liurnia                                 steps  265-285    8551 px walked, 4 jumps over 400 px
   Central Liurnia                              steps  286-313    6012 px walked, 4 jumps over 400 px
-  Carian Study Hall                            steps  527-541    5209 px walked, 4 jumps over 400 px
-  Moonlight Altar                              steps  599-609    5076 px walked, 4 jumps over 400 px
-  Mt. Gelmir                                   steps  690-722   11800 px walked, 4 jumps over 400 px
-  Greyoll's Dragonbarrow                       steps  898-917    4866 px walked, 4 jumps over 400 px
-  Ancient Ruins of Rauh                        steps 1284-1305   5977 px walked, 4 jumps over 400 px
+  Carian Study Hall                            steps  526-540    5209 px walked, 4 jumps over 400 px
+  Moonlight Altar                              steps  598-608    5076 px walked, 4 jumps over 400 px
+  Mt. Gelmir                                   steps  688-720   11800 px walked, 4 jumps over 400 px
+  Greyoll's Dragonbarrow                       steps  895-914    4866 px walked, 4 jumps over 400 px
+  Ancient Ruins of Rauh                        steps 1280-1301   5977 px walked, 4 jumps over 400 px
   Weeping Peninsula                            steps  151-183   11823 px walked, 3 jumps over 400 px
   South Liurnia                                steps  240-264    5597 px walked, 3 jumps over 400 px
-  Nokstella                                    steps  575-591    2228 px walked, 3 jumps over 400 px
-  Leyndell, Royal Capital                      steps  781-807    5316 px walked, 3 jumps over 400 px
-  Gravesite Plain (Eastern)                    steps 1018-1034   3974 px walked, 3 jumps over 400 px
-  Elphael, Brace of the Haligtree              steps 1343-1358  13021 px walked, 3 jumps over 400 px
+  Nokstella                                    steps  574-590    2228 px walked, 3 jumps over 400 px
+  Leyndell, Royal Capital                      steps  779-804    5269 px walked, 3 jumps over 400 px
+  Gravesite Plain (Eastern)                    steps 1015-1031   3974 px walked, 3 jumps over 400 px
+  Elphael, Brace of the Haligtree              steps 1339-1354  13021 px walked, 3 jumps over 400 px
 
 --- thing listed before what opens the way to it — data/gates.json (40 rows, 39 in order): 0
     Each row is a sentence of the saved wiki text. A thing in the same step as its gate is in order.
@@ -210,68 +229,68 @@ CHECK — needs a look in the game
 
 --- one name, two objectives in the first journey: 21
     Either the item really has two sources (then one is an alias and should be hidden) or the game hands it out twice. Uncertain match: by name only.
-  Armor | Twinned Set: 22 (Twinned Set), 570 (Twinned Set)
-  Talismans | Sacrificial Twig: 32 (Sacrificial Twig - Mistwood Ruins), 64 (Sacrificial Twig), 632 (Sacrificial Twig - Altus Plateau)
+  Armor | Twinned Set: 22 (Twinned Set), 569 (Twinned Set)
+  Talismans | Sacrificial Twig: 32 (Sacrificial Twig - Mistwood Ruins), 64 (Sacrificial Twig), 630 (Sacrificial Twig - Altus Plateau)
   Key Items | Dectus Medallion: 81 (Dectus Medallion (Right)), 118 (Dectus Medallion (Left))
-  Weapons | Erdsteel Dagger: 119 (Erdsteel Dagger), 792 (Erdsteel Dagger)
-  Armor | Imp Head: 165 (Imp Head (Cat)), 435 (Imp Head (Wolf)), 788 (Imp Head (Corpse)), 927 (Imp Head (Elder))
-  Weapons | Iron Cleaver: 188 (Iron Cleaver - Castle Morne), 823 (Iron Cleaver)
+  Weapons | Erdsteel Dagger: 119 (Erdsteel Dagger), 789 (Erdsteel Dagger)
+  Armor | Imp Head: 165 (Imp Head (Cat)), 434 (Imp Head (Wolf)), 785 (Imp Head (Corpse)), 924 (Imp Head (Elder))
+  Weapons | Iron Cleaver: 188 (Iron Cleaver - Castle Morne), 820 (Iron Cleaver)
   Key Items | Festering Bloody Finger: 206 (Festering Bloody Finger), 249 (Festering Bloody Finger)
-  Key Items | Shabriri Grape: 218 (Shabriri Grape - Stormveil Castle), 273 (Shabriri Grape - Revenger's Shack), 352 (Shabriri Grape - Purified Ruins)
-  Weapons | Stormhawk Axe: 260 (Stormhawk Axe), 797 (Stormhawk Axe), 867 (Stormhawk Axe)
-  Key Items | Haligtree Secret Medallion: 261 (Haligtree Secret Medallion (Right)), 870 (Haligtree Secret Medallion (Left))
+  Key Items | Shabriri Grape: 218 (Shabriri Grape - Stormveil Castle), 273 (Shabriri Grape - Revenger's Shack), 351 (Shabriri Grape - Purified Ruins)
+  Weapons | Stormhawk Axe: 260 (Stormhawk Axe), 794 (Stormhawk Axe), 864 (Stormhawk Axe)
+  Key Items | Haligtree Secret Medallion: 261 (Haligtree Secret Medallion (Right)), 867 (Haligtree Secret Medallion (Left))
   Key Items | Academy Glintstone Key: 288 (Academy Glintstone Key (A)), 342 (Academy Glintstone Key (B))
-  Ashes of War | Ash of War: Golden Land: 561 (Ash of War: Golden Land), 1393 (Ash of War: Golden Land)
-  Weapons | Staff of the Avatar: 572 (Staff of the Avatar), 1393 (Staff of the Avatar)
-  Key Items | Nomadic Warrior's Cookbook: 595 (Nomadic Warrior's Cookbook (22)), 957 (Nomadic Warrior's Cookbook (24))
-  Key Items | Lord of Blood's Favor: 671 (Lord of Blood's Favor), 672 (Lord of Blood's Favor - Church of Inhibition)
-  Talismans | Ritual Shield Talisman: 794 (Ritual Shield Talisman), 1387 (Ritual Shield Talisman)
-  Talismans | Crucible Scale Talisman: 816 (Crucible Scale Talisman), 1391 (Crucible Scale Talisman)
-  Key Items | Forager Brood Cookbook: 1000 (Forager Brood Cookbook (2)), 1044 (Forager Brood Cookbook (3)), 1099 (Forager Brood Cookbook (4)), 1105 (Forager Brood Cookbook (7)), 1130 (Forager Brood Cookbook (1)), 1173 (Forager Brood Cookbook (5)), 1176 (Forager Brood Cookbook (6))
-  Armor | Leather Leg Wraps: 1161 (Leather Leg Wraps), 1172 (Leather Leg Wraps)
-  Armor | Leather Arm Wraps: 1161 (Leather Arm Wraps), 1172 (Leather Arm Wraps)
-  Key Items | Message from Leda: 1203 (Message from Leda), 1238 (Message from Leda)
+  Ashes of War | Ash of War: Golden Land: 560 (Ash of War: Golden Land), 1389 (Ash of War: Golden Land)
+  Weapons | Staff of the Avatar: 571 (Staff of the Avatar), 1389 (Staff of the Avatar)
+  Key Items | Nomadic Warrior's Cookbook: 594 (Nomadic Warrior's Cookbook (22)), 954 (Nomadic Warrior's Cookbook (24))
+  Key Items | Lord of Blood's Favor: 669 (Lord of Blood's Favor), 670 (Lord of Blood's Favor - Church of Inhibition)
+  Talismans | Ritual Shield Talisman: 791 (Ritual Shield Talisman), 1383 (Ritual Shield Talisman)
+  Talismans | Crucible Scale Talisman: 813 (Crucible Scale Talisman), 1387 (Crucible Scale Talisman)
+  Key Items | Forager Brood Cookbook: 997 (Forager Brood Cookbook (2)), 1041 (Forager Brood Cookbook (3)), 1096 (Forager Brood Cookbook (4)), 1102 (Forager Brood Cookbook (7)), 1127 (Forager Brood Cookbook (1)), 1170 (Forager Brood Cookbook (5)), 1173 (Forager Brood Cookbook (6))
+  Armor | Leather Leg Wraps: 1158 (Leather Leg Wraps), 1169 (Leather Leg Wraps)
+  Armor | Leather Arm Wraps: 1158 (Leather Arm Wraps), 1169 (Leather Arm Wraps)
+  Key Items | Message from Leda: 1199 (Message from Leda), 1234 (Message from Leda)
 
 --- gate the saved text does not state outright ("sure": false) and the route breaks: 0
     Needs a look in the game.
 
 --- drop whose boss could not be told apart: 35
     The name in the marker text matches a boss, but none of that name lies within 300 px: another enemy of the same name, or a reward handed over elsewhere.
-  Rotten Staff (Weapons), step 1349: "Colossal Weapon . Dropped by the Erdtree Avatar patrolling the ring walkway in the east." — 7 bosses are called Erdtree Avatar, none within 300 px on the same map: not checked
-  Golden Seed - Elphael, Brace of the Haligtree (Flask Upgrades), step 1354: "Flask Upgrade Material. Dropped by the Ulcerated Tree Spirit lurking beneath the second lake of rot, past a se" — 9 bosses are called Ulcerated Tree Spirit, none within 300 px on the same map: not checked
-  Larval Tear (Key Items), step 929: "Dropped by a Runebear disguised as a pilgrim in the Consecrated Snowfield . The disguised pilgrim is half-buri" — the boss called Runebear, none within 300 px on the same map: not checked
-  Dancer's Castanets (Key Items), step 844: "Key Item. Given by Patches in Shaded Castle , before the boss room, after killing Rykard, Lord of Blasphemy an" — the boss called Rykard, Lord of Blasphemy, none within 300 px on the same map: not checked
-  Bloodhound Knight Set (Armor), step 709: "Dropped by the Bloodhound Knight guarding the Gelmir Knight Set pickup inside the Gelmir Hero's Grave . To fin" — the boss called Bloodhound Knight, none within 300 px on the same map: not checked
-  Bloodhound Claws (Weapons), step 736: "Claw. Dropped by the Bloodhound Knight in the secret passage of Volcano Manor ." — the boss called Bloodhound Knight, none within 300 px on the same map: not checked
-  Somberstone Miner's Bell Bearing [2] (Key Items), step 662: "Bell Bearing Key Item. Obtained by defeating the Crystalian Duo Bosses inside the Altus Tunnel ." — the boss called Crystalian, none within 300 px on the same map: not checked
-  Ordovis's Greatsword (Weapons), step 769: "Greatsword . Obtained by defeating Crucible Knight Ordovis and his regular Crucible Knight companion in their " — the boss called Crucible Knight, none within 300 px on the same map: not checked
-  Omenkiller Set (No Helm) (Armor), step 620: "The Omenkiller Robe , Long Gloves and Boots drops from Omenkiller after defeating in Perfumer's Ruins ." — 2 bosses are called Omenkiller, none within 300 px on the same map: not checked
-  Crucible Axe Set (Armor), step 769: "Armor Set comprised of the Crucible Axe Helm , Crucible Axe Armor , Crucible Gauntlets and the Crucible Greave" — the boss called Crucible Knight, none within 300 px on the same map: not checked
-  Golden Seed - Capital Outskirts (Ulcerated Tree Spirit Drop) (Flask Upgrades), step 783: "Flask Upgrade Material. Dropped by a Lesser Ulcerated Tree Spirit enemy in an unmarked military camp directly " — the boss called Lesser Ulcerated Tree Spirit, none within 300 px on the same map: not checked
-  Gargoyle's Halberd (Weapons), step 793: "Dropped by the Lesser Black Blade Kindred." — 2 bosses are called Black Blade Kindred, none within 300 px on the same map: not checked
+  Rotten Staff (Weapons), step 1345: "Colossal Weapon. Dropped by the Erdtree Avatar patrolling the ring walkway in the east." — 7 bosses are called Erdtree Avatar, none within 300 px on the same map: not checked
+  Golden Seed - Elphael, Brace of the Haligtree (Flask Upgrades), step 1350: "Flask Upgrade Material. Dropped by the Ulcerated Tree Spirit lurking beneath the second lake of rot, past a se" — 9 bosses are called Ulcerated Tree Spirit, none within 300 px on the same map: not checked
+  Larval Tear (Key Items), step 926: "Dropped by a Runebear disguised as a pilgrim in the Consecrated Snowfield. The disguised pilgrim is half-burie" — the boss called Runebear, none within 300 px on the same map: not checked
+  Dancer's Castanets (Key Items), step 841: "Key Item. Given by Patches in Shaded Castle, before the boss room, after killing Rykard, Lord of Blasphemy and" — the boss called Rykard, Lord of Blasphemy, none within 300 px on the same map: not checked
+  Bloodhound Knight Set (Armor), step 707: "Dropped by the Bloodhound Knight guarding the Gelmir Knight Set pickup inside the Gelmir Hero's Grave. To find" — the boss called Bloodhound Knight, none within 300 px on the same map: not checked
+  Bloodhound Claws (Weapons), step 734: "Claw. Dropped by the Bloodhound Knight in the secret passage of Volcano Manor." — the boss called Bloodhound Knight, none within 300 px on the same map: not checked
+  Somberstone Miner's Bell Bearing [2] (Key Items), step 660: "Bell Bearing Key Item. Obtained by defeating the Crystalian Duo Bosses inside the Altus Tunnel." — the boss called Crystalian, none within 300 px on the same map: not checked
+  Ordovis's Greatsword (Weapons), step 767: "Greatsword. Obtained by defeating Crucible Knight Ordovis and his regular Crucible Knight companion in their D" — the boss called Crucible Knight, none within 300 px on the same map: not checked
+  Omenkiller Set (No Helm) (Armor), step 619: "The Omenkiller Robe, Long Gloves and Boots drops from Omenkiller after defeating in Perfumer's Ruins." — 2 bosses are called Omenkiller, none within 300 px on the same map: not checked
+  Crucible Axe Set (Armor), step 767: "Armor Set comprised of the Crucible Axe Helm, Crucible Axe Armor, Crucible Gauntlets and the Crucible Greaves." — the boss called Crucible Knight, none within 300 px on the same map: not checked
+  Golden Seed - Capital Outskirts (Ulcerated Tree Spirit Drop) (Flask Upgrades), step 781: "Flask Upgrade Material. Dropped by a Lesser Ulcerated Tree Spirit enemy in an unmarked military camp directly " — the boss called Lesser Ulcerated Tree Spirit, none within 300 px on the same map: not checked
+  Gargoyle's Halberd (Weapons), step 790: "Dropped by the Lesser Black Blade Kindred." — 2 bosses are called Black Blade Kindred, none within 300 px on the same map: not checked
   Larval Tear - Liurnia of the Lakes (Key Items), step 247: "Key item used for Rebirth. Dropped by a Grafted Scion disguised as a Giant Lobster when defeated. Located betw" — 3 bosses are called Grafted Scion, none within 300 px on the same map: not checked
-  Golden Scarab (Talismans), step 445: "Dropped by Cleanrot Knight (Sickle) & Cleanrot Knight (Spear) boss found in Abandoned Cave . It can be accesse" — the boss called Cleanrot Knight, none within 300 px on the same map: not checked
+  Golden Scarab (Talismans), step 444: "Dropped by Cleanrot Knight (Sickle) & Cleanrot Knight (Spear) boss found in Abandoned Cave. It can be accessed" — the boss called Cleanrot Knight, none within 300 px on the same map: not checked
   Golden Seed (B) - Stormveil Castle (Flask Upgrades), step 213: "Obtained by defeating a Lesser Ulcerated Tree Spirit in the underground area of Stormveil Castle. This area ca" — the boss called Lesser Ulcerated Tree Spirit, none within 300 px on the same map: not checked
   Aspects of the Crucible: Horns (Spells), step 223: "Incantation. Dropped by Crucible Knight found at the bottom floor of the Rampart Tower" — the boss called Crucible Knight, none within 300 px on the same map: not checked
-  Prince of Death's Cyst (Talismans), step 568: "Dropped by a Runebear, fiound in a cave behind a waterfall" — the boss called Runebear, none within 300 px on the same map: not checked
-  Golden Seed - Grand Cloister (Flask Upgrades), step 596: "Flask Upgrade Material. Dropped by a non-boss Ulcerated Tree Spirit hiding behind the waterfall at the bottom " — 9 bosses are called Ulcerated Tree Spirit, none within 300 px on the same map: not checked
-  Crucible Hornshield (Shields), step 519: "Shield. Dropped by the Lesser Crucible Knight patrolling the bridges of the Siofra Aqueduct ." — the boss called Crucible Knight, none within 300 px on the same map: not checked
-  Staff of the Avatar (Weapons), step 1393: "Staff dropped by a Lesser Erdtree Avatar." — 7 bosses are called Erdtree Avatar, none within 300 px on the same map: not checked
-  Message from Leda (Key Items), step 1238: "Left near the Highroad Cross site of grace after defeating Messmer the Impaler" — the boss called Messmer the Impaler, none within 300 px on the same map: not checked
-  Scadutree Fragment - Recluses' River Downstream (Scadutree Fragments), step 1215: "x1 Scadutree Fragment drops from one of the two Hippopotamus enemies in the area. This area can only be access" — the boss called Hippopotamus, none within 300 px on the same map: not checked
-  Scadutree Fragment - Recluses' River Downstream (Scadutree Fragments), step 1215: "x1 Scadutree Fragment drops from one of the two Hippopotamus enemies in the area. This area can only be access" — the boss called Hippopotamus, none within 300 px on the same map: not checked
-  Horned Bairn (Key Items), step 1036: "Dropped by the Ulcerated Tree Spirit found under the Ellac Greatbridge." — 9 bosses are called Ulcerated Tree Spirit, none within 300 px on the same map: not checked
-  Iris of Occultation (Key Items), step 1126: "This item drops from a Lesser Omenkiller. Drop down the well in the main arena. The enemy will ambush you ther" — 2 bosses are called Omenkiller, none within 300 px on the same map: not checked
-  Bloodfiend's Arm (Weapons), step 1041: "Colossal Weapon. Guaranteed drop from the chief Bloodfiend at the top of Prospect Town. One time only." — the boss called Chief Bloodfiend, none within 300 px on the same map: not checked
-  Igon's Bell Bearing (Key Items), step 1282: "After defeating Bayle the Dread while Igon is summoned, Igon will drop this item at his last location at the F" — the boss called Bayle the Dread, none within 300 px on the same map: not checked
-  Igon's Set (Armor), step 1282: "Igon will drop the following items at his last location in the Foot of the Jagged Peak Drake after defeating B" — the boss called Bayle the Dread, none within 300 px on the same map: not checked
-  Igon's Greatbow (Weapons), step 1282: "After defeating Bayle the Dread while Igon is summoned, Igon will drop this item at his last location at the F" — the boss called Bayle the Dread, none within 300 px on the same map: not checked
-  Flowerstone Gavel (Weapons), step 1280: "The Dragon Communion Priestess drops this item at the Grand Altar of Dragon Communion after defeating Bayle Th" — the boss called Bayle the Dread, none within 300 px on the same map: not checked
-  Igon's Helm (Armor), step 1282: "Part of the Igon's Set. Loot Igon after defeating Bayle The Dread" — the boss called Bayle the Dread, none within 300 px on the same map: not checked
-  Igon's Armor (Armor), step 1282: "Part of the Igon's Set. Loot Igon after defeating Bayle The Dread" — the boss called Bayle the Dread, none within 300 px on the same map: not checked
-  Igon's Gauntlets (Armor), step 1282: "Part of the Igon's Set. Loot Igon after defeating Bayle The Dread" — the boss called Bayle the Dread, none within 300 px on the same map: not checked
-  Soiled Loincloth (Armor), step 1303: "Soiled Loincloth is dropped by Hornsent when he is killed: If you summoned him to fight Messmer the Impaler, h" — the boss called Hornsent, none within 300 px on the same map: not checked
-  Igon's Loincloth (Armor), step 1282: "Part of the Igon's Set. Loot Igon after defeating Bayle The Dread" — the boss called Bayle the Dread, none within 300 px on the same map: not checked
+  Prince of Death's Cyst (Talismans), step 567: "Dropped by a Runebear, fiound in a cave behind a waterfall" — the boss called Runebear, none within 300 px on the same map: not checked
+  Golden Seed - Grand Cloister (Flask Upgrades), step 595: "Flask Upgrade Material. Dropped by a non-boss Ulcerated Tree Spirit hiding behind the waterfall at the bottom " — 9 bosses are called Ulcerated Tree Spirit, none within 300 px on the same map: not checked
+  Crucible Hornshield (Shields), step 518: "Shield. Dropped by the Lesser Crucible Knight patrolling the bridges of the Siofra Aqueduct." — the boss called Crucible Knight, none within 300 px on the same map: not checked
+  Staff of the Avatar (Weapons), step 1389: "Staff dropped by a Lesser Erdtree Avatar." — 7 bosses are called Erdtree Avatar, none within 300 px on the same map: not checked
+  Message from Leda (Key Items), step 1234: "Left near the Highroad Cross site of grace after defeating Messmer the Impaler" — the boss called Messmer the Impaler, none within 300 px on the same map: not checked
+  Scadutree Fragment - Recluses' River Downstream (Scadutree Fragments), step 1211: "x1 Scadutree Fragment drops from one of the two Hippopotamus enemies in the area. This area can only be access" — the boss called Hippopotamus, none within 300 px on the same map: not checked
+  Scadutree Fragment - Recluses' River Downstream (Scadutree Fragments), step 1211: "x1 Scadutree Fragment drops from one of the two Hippopotamus enemies in the area. This area can only be access" — the boss called Hippopotamus, none within 300 px on the same map: not checked
+  Horned Bairn (Key Items), step 1033: "Dropped by the Ulcerated Tree Spirit found under the Ellac Greatbridge." — 9 bosses are called Ulcerated Tree Spirit, none within 300 px on the same map: not checked
+  Iris of Occultation (Key Items), step 1123: "This item drops from a Lesser Omenkiller. Drop down the well in the main arena. The enemy will ambush you ther" — 2 bosses are called Omenkiller, none within 300 px on the same map: not checked
+  Bloodfiend's Arm (Weapons), step 1038: "Colossal Weapon. Guaranteed drop from the chief Bloodfiend at the top of Prospect Town. One time only." — the boss called Chief Bloodfiend, none within 300 px on the same map: not checked
+  Igon's Bell Bearing (Key Items), step 1278: "After defeating Bayle the Dread while Igon is summoned, Igon will drop this item at his last location at the F" — the boss called Bayle the Dread, none within 300 px on the same map: not checked
+  Igon's Set (Armor), step 1278: "Igon will drop the following items at his last location in the Foot of the Jagged Peak Drake after defeating B" — the boss called Bayle the Dread, none within 300 px on the same map: not checked
+  Igon's Greatbow (Weapons), step 1278: "After defeating Bayle the Dread while Igon is summoned, Igon will drop this item at his last location at the F" — the boss called Bayle the Dread, none within 300 px on the same map: not checked
+  Flowerstone Gavel (Weapons), step 1276: "The Dragon Communion Priestess drops this item at the Grand Altar of Dragon Communion after defeating Bayle Th" — the boss called Bayle the Dread, none within 300 px on the same map: not checked
+  Igon's Helm (Armor), step 1278: "Part of the Igon's Set. Loot Igon after defeating Bayle The Dread" — the boss called Bayle the Dread, none within 300 px on the same map: not checked
+  Igon's Armor (Armor), step 1278: "Part of the Igon's Set. Loot Igon after defeating Bayle The Dread" — the boss called Bayle the Dread, none within 300 px on the same map: not checked
+  Igon's Gauntlets (Armor), step 1278: "Part of the Igon's Set. Loot Igon after defeating Bayle The Dread" — the boss called Bayle the Dread, none within 300 px on the same map: not checked
+  Soiled Loincloth (Armor), step 1299: "Soiled Loincloth is dropped by Hornsent when he is killed: If you summoned him to fight Messmer the Impaler, h" — the boss called Hornsent, none within 300 px on the same map: not checked
+  Igon's Loincloth (Armor), step 1278: "Part of the Igon's Set. Loot Igon after defeating Bayle The Dread" — the boss called Bayle the Dread, none within 300 px on the same map: not checked
 
 --- Stonesword Keys: seals named in marker texts (22) against keys picked up before them (54 in the first journey, bought ones not counted): 0
     Only seals whose marker text says so are counted, so the true need is higher. A row here means: even by this count the keys run out.
@@ -291,40 +310,40 @@ INFO
   chapter /^Academy of Raya Lucaria/ after Academy Glintstone Key (A): step 314 / gate at step 288
   Academy Glintstone Staff (Weapons) after Academy Glintstone Key (B): step 343 / gate at step 342
   Thop's Barrier (Spells) after Academy Glintstone Key (B): step 343 / gate at step 342
-  Ranni's Rise after Royal Knight Loretta: step 396, 396 / gate at step 392
-  Seluvis's Rise after Royal Knight Loretta: step 490 / gate at step 392
-  Renna's Rise after Royal Knight Loretta: step 579 / gate at step 392
-  Glintstone Dragon Adula (Three Sisters) (Bosses) after Royal Knight Loretta: step 550 / gate at step 392
-  Carian Inverted Statue (Key Items) after Fingerslayer Blade: step 548 / gate at step 511
-  Godskin Noble (Divine Tower of Liurnia) (Bosses) after Carian Inverted Statue: step 557 / gate at step 548
-  Mask of Confidence (Armor) after Carian Inverted Statue: step 556 / gate at step 548
-  Lucidity (Spells) after Carian Inverted Statue: step 555 / gate at step 548
-  Cursemark of Death (Key Items) after Carian Inverted Statue: step 558 / gate at step 548
-  Radiant Baldachin's Blessing (Key Items) after Cursemark of Death: step 574 / gate at step 558
-  Discarded Palace Key (Key Items) after Baleful Shadow: step 590 / gate at step 589
-  Dark Moon Ring (Key Items) after Discarded Palace Key: step 591 / gate at step 590
-  Moonlight Altar (Sites of Grace) after Astel, Naturalborn of the Void: step 599 / gate at step 598
-  Blaidd's Set (No helmet) (Armor) after Dark Moon Ring: step 601 / gate at step 591
-  Red Letter (Key Items) after Drawing-Room Key: step 732 / gate at step 732
-  Letter from Volcano Manor (Key Items) after Drawing-Room Key: step 732 / gate at step 732
-  Rold Medallion (Key Items) after Morgott, The Omen King: step 803 / gate at step 802
-  Grand Lift of Rold (Site of Grace) (Sites of Grace) after Rold Medallion: step 857 / gate at step 803
-  Haligtree Secret Medallion (Left) (Key Items) after Commander Niall: step 870 / gate at step 870
-  chapter /^Consecrated Snowfield/ after Haligtree Secret Medallion (Left) + Haligtree Secret Medallion (Right): step 918 / gate at step 870
-  Dung Eater (Royal Capital Moat) (NPC Invaders) after Dung Eater (Subterranean Shunning-Grounds): step 543 / gate at step 542
-  Hornsent Grandam - Belurat Tower Settlement (NPCs) after Storeroom Key - Belurat Tower Settlement: step 1017 / gate at step 1009
-  Lamenting Visage - Lamenter's Gaol (Weapons) after Gaol Lower Level Key - Lamenter's Gaol: step 1084 / gate at step 1083
-  Lamenter - Lamenter's Gaol (Bosses) after Gaol Lower Level Key - Lamenter's Gaol: step 1083 / gate at step 1083
-  Gaol Lower Level Key - Lamenter's Gaol (Key Items) after Gaol Upper Level Key - Lamenter's Gaol: step 1083 / gate at step 1079
-  Crimson Seed Talisman +1 (Talismans) after Hole-Laden Necklace: step 1145 / gate at step 1144
-  Metyr, Mother of Fingers (Bosses) after Hole-Laden Necklace: step 1249 / gate at step 1144
-  Prayer Room Key (Key Items) after Fire Knight Queelign: step 1102 / gate at step 1102
-  Fire Knight Queelign (NPC) (NPCs) after Prayer Room Key: step 1181 / gate at step 1102
-  Fire Knight Queelign (Spirit Ashes) after Prayer Room Key: step 1181 / gate at step 1102
-  Messmer's Kindling (Key Items) after Messmer the Impaler: step 1237 / gate at step 1237
-  chapter /^Enir-Ilim/ after Messmer's Kindling + Romina, Saint of the Bud: step 1306 / gate at step 1305
-  Golden Braid (Talismans) after O Mother (Gesture): step 1242 / gate at step 1115
-  chapter /^Hinterlands/ after O Mother (Gesture): step 1239 / gate at step 1115
-  Letter for Freyja (Key Items) after Secret Rite Scroll: step 1230 / gate at step 1228
-  Smithing Master Iji (Spectral) (NPCs) after Royal Knight Loretta: step 396 / gate at step 392
+  Ranni's Rise after Royal Knight Loretta: step 395, 395 / gate at step 391
+  Seluvis's Rise after Royal Knight Loretta: step 489 / gate at step 391
+  Renna's Rise after Royal Knight Loretta: step 578 / gate at step 391
+  Glintstone Dragon Adula (Three Sisters) (Bosses) after Royal Knight Loretta: step 549 / gate at step 391
+  Carian Inverted Statue (Key Items) after Fingerslayer Blade: step 547 / gate at step 510
+  Godskin Noble (Divine Tower of Liurnia) (Bosses) after Carian Inverted Statue: step 556 / gate at step 547
+  Mask of Confidence (Armor) after Carian Inverted Statue: step 555 / gate at step 547
+  Lucidity (Spells) after Carian Inverted Statue: step 554 / gate at step 547
+  Cursemark of Death (Key Items) after Carian Inverted Statue: step 557 / gate at step 547
+  Radiant Baldachin's Blessing (Key Items) after Cursemark of Death: step 573 / gate at step 557
+  Discarded Palace Key (Key Items) after Baleful Shadow: step 589 / gate at step 588
+  Dark Moon Ring (Key Items) after Discarded Palace Key: step 590 / gate at step 589
+  Moonlight Altar (Sites of Grace) after Astel, Naturalborn of the Void: step 598 / gate at step 597
+  Blaidd's Set (No helmet) (Armor) after Dark Moon Ring: step 600 / gate at step 590
+  Red Letter (Key Items) after Drawing-Room Key: step 730 / gate at step 730
+  Letter from Volcano Manor (Key Items) after Drawing-Room Key: step 730 / gate at step 730
+  Rold Medallion (Key Items) after Morgott, The Omen King: step 800 / gate at step 799
+  Grand Lift of Rold (Site of Grace) (Sites of Grace) after Rold Medallion: step 854 / gate at step 800
+  Haligtree Secret Medallion (Left) (Key Items) after Commander Niall: step 867 / gate at step 867
+  chapter /^Consecrated Snowfield/ after Haligtree Secret Medallion (Left) + Haligtree Secret Medallion (Right): step 915 / gate at step 867
+  Dung Eater (Royal Capital Moat) (NPC Invaders) after Dung Eater (Subterranean Shunning-Grounds): step 542 / gate at step 541
+  Hornsent Grandam - Belurat Tower Settlement (NPCs) after Storeroom Key - Belurat Tower Settlement: step 1014 / gate at step 1006
+  Lamenting Visage - Lamenter's Gaol (Weapons) after Gaol Lower Level Key - Lamenter's Gaol: step 1081 / gate at step 1080
+  Lamenter - Lamenter's Gaol (Bosses) after Gaol Lower Level Key - Lamenter's Gaol: step 1080 / gate at step 1080
+  Gaol Lower Level Key - Lamenter's Gaol (Key Items) after Gaol Upper Level Key - Lamenter's Gaol: step 1080 / gate at step 1076
+  Crimson Seed Talisman +1 (Talismans) after Hole-Laden Necklace: step 1142 / gate at step 1141
+  Metyr, Mother of Fingers (Bosses) after Hole-Laden Necklace: step 1245 / gate at step 1141
+  Prayer Room Key (Key Items) after Fire Knight Queelign: step 1099 / gate at step 1099
+  Fire Knight Queelign (NPC) (NPCs) after Prayer Room Key: step 1178 / gate at step 1099
+  Fire Knight Queelign (Spirit Ashes) after Prayer Room Key: step 1178 / gate at step 1099
+  Messmer's Kindling (Key Items) after Messmer the Impaler: step 1233 / gate at step 1233
+  chapter /^Enir-Ilim/ after Messmer's Kindling + Romina, Saint of the Bud: step 1302 / gate at step 1301
+  Golden Braid (Talismans) after O Mother (Gesture): step 1238 / gate at step 1112
+  chapter /^Hinterlands/ after O Mother (Gesture): step 1235 / gate at step 1112
+  Letter for Freyja (Key Items) after Secret Rite Scroll: step 1226 / gate at step 1224
+  Smithing Master Iji (Spectral) (NPCs) after Royal Knight Loretta: step 395 / gate at step 391
 

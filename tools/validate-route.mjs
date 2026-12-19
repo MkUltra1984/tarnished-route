@@ -11,6 +11,7 @@
 // Gates come from two places: data/gates.json (kept by hand, each row with the saved wiki text it was read from) and
 // the marker descriptions themselves ("Dropped by <boss>", "unlocked using the <key>"), matched by name: "derived".
 import fs from 'node:fs';
+import { CHECKS as DEBRIS, plainName, paraKey } from './debris.mjs';
 
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const route = read('app/data/route.json'), MK = read('app/data/markers.json'), sheet = read('data/route-redmaw.json');
@@ -25,6 +26,9 @@ const base = t => t.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+-\s+.*$/, '').tr
 const chapter = s => s.region.split(' · meeting')[0];
 const no = k => String(k + 1).padStart(4);
 const label = k => `step ${no(k)} "${route[k].title}" [${chapter(route[k])}]`;
+
+// width and height of a JPEG, read from its header (no image library needed here)
+const jpegSize = f => { let b; try { b = fs.readFileSync(f); } catch { return null; } let i = 2; while (i + 9 < b.length) { if (b[i] !== 0xFF) { i++; continue; } const m = b[i + 1]; if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; if (m === 0xD8 || m === 0x01 || m >= 0xD0 && m <= 0xD7) { i += 2; continue; } i += 2 + b.readUInt16BE(i + 2); } return null; };
 
 const checks = [];   // { level, name, why, rows }
 const add = (level, name, why, rows) => checks.push({ level, name, why, rows });
@@ -159,6 +163,28 @@ const at = i => { for (let n = 0; n < 6 && i != null; n++) { if (stepOf.has(i)) 
 const inFirst = k => k != null && route[k].journey !== 2;
 const named = (t, cat) => L.flatMap((a, i) => (a[4] === t || base(a[4]) === t) && (!cat || a[3] === cat) ? [i] : []);
 const exact = (t, cat) => { const l = L.flatMap((a, i) => a[4] === t && (!cat || a[3] === cat) ? [i] : []); return l.length ? l : named(t, cat); };
+// ---------------------------------------------------------------- 2b. what is written (tools/debris.mjs)
+{ const furniture = [], cut = [], space = [], banner = [], twice = [];
+  const texts = s => [...s.text, ...(s.tips || []).flatMap(t => t.text), ...(s.place ? [...(s.place.walk || []), ...(s.place.notes || [])] : []), ...(s.miss ? [s.miss] : []), ...(s.advice ? [s.advice] : [])];
+  const seen = new Map();
+  route.forEach((s, k) => {
+    if (s.id.startsWith('fx:')) { const own = ['m', 'sell', 'farm'].flatMap(q => s[q] || []).map(i => plainName(L[i][4])).filter(x => x.length > 3);
+      const rep = []; let fresh = 0;
+      for (const p of s.text) { if (p.length <= 80) { fresh++; continue; } const key = paraKey(p); if (!seen.has(key)) { seen.set(key, k); fresh++; } else if (own.some(x => p.toLowerCase().includes(x))) fresh++; else rep.push(`${label(k)}: said at step ${no(seen.get(key))} already: ${p.slice(0, 70)}…`); }
+      if (fresh) twice.push(...rep); }   // a stop with nothing else to read keeps the repeated text
+    for (const p of texts(s)) { const show = p.length > 90 ? p.slice(0, 90) + '…' : p;
+      if (DEBRIS.furniture(p)) furniture.push(`${label(k)}: ${show}`);
+      if (DEBRIS.spaces(p)) space.push(`${label(k)}: ${(p.match(/.{0,30} [,.;!?](?=\s|$)/) || [show])[0]}`); }
+    for (const p of [...(s.miss ? [s.miss] : []), ...s.text]) if (DEBRIS.cut(p)) cut.push(`${label(k)}: ${p.slice(0, 90)}`);
+    for (const f of [...s.imgs, ...(s.place && s.place.img ? [s.place.img] : [])]) { const d = jpegSize('app/walk/' + f); if (d && d[0] > d[1] * 5) banner.push(`${label(k)}: ${f} is ${d[0]} x ${d[1]}`); }
+  });
+  add('HARD', 'wiki page furniture in a text', 'Table of contents, infobox lines, speed-run and interactive-map links of the saved pages (tools/debris.mjs).', furniture);
+  add('HARD', 'warning or text that starts in the middle of a sentence', 'A sentence splitter cut at an abbreviation ("e.g.").', cut);
+  add('HARD', 'space before a full stop or comma', '', space);
+  add('HARD', 'title banner (wider than 5:1) used as a step picture', 'An 800 x 80 banner cut to the picture box shows four letters.', banner);
+  add('HARD', 'walkthrough paragraph repeated at a later step that it names nothing of', 'A wiki section that serves two chapters: the later visit shows only the paragraphs about its own things.', twice);
+}
+
 const hardGate = [], softGate = [], unmatched = [], okRows = [];
 for (const g of GATES) {
   const what = g.thing ? `${g.thing}${g.cat ? ' (' + g.cat + ')' : ''}` : `chapter /${g.region}/`;

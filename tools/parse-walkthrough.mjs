@@ -19,9 +19,14 @@ for (const n of maps) {
 }
 
 const STOP = /^(search|popular wikis|follow us|.* videos?|video walkthrough|.* trivia|.* maps?|.* guide|.* lore video|npcs in .*|bosses in .*|items in .*|enemies in .*|.* helpful links|.* route map|.* legacy dungeons walkthrough)$/i;
+// Not walkthrough prose: a legacy dungeon's infobox (name, region, recommended levels, bosses) and the table of
+// contents under "Main Quest Guide - ... Points of Interest". Their words are left out; their links still count, and a
+// section that holds nothing else is kept (empty), so section numbers stay what tools/walk-images.mjs counts.
+root.find('aside.portable-infobox, .er-legacy-dungeon-infobox').find('p, li').attr('data-skip', '1');
+root.find('p').each((_, p) => { if (/Main Quest Guide\s*-.*Points of Interest\s*$/i.test($(p).text().replace(/\s+/g, ' ').trim())) { $(p).attr('data-skip', '1'); $(p).next('ul').find('li').attr('data-skip', '1'); } });
 const sections = [];
 let cur = null;
-const flush = () => { if (cur && (cur.text.length || cur.links.length)) sections.push(cur); cur = null; };
+const flush = () => { if (cur && (cur.text.length || cur.links.length || cur.skipped)) { delete cur.skipped; sections.push(cur); } cur = null; };
 root.find('h2, h3, p, li').each((_, el) => {
   const $el = $(el), name = el.tagName.toLowerCase();
   if (name === 'h2' || name === 'h3') {
@@ -35,7 +40,7 @@ root.find('h2, h3, p, li').each((_, el) => {
   if (name === 'p' && $el.parents('li').length) return;
   if (name === 'li' && $el.find('li').length) return;
   const t = $el.text().replace(/\s+/g, ' ').trim();
-  if (t.length > 2) cur.text.push(t);
+  if (t.length > 2) { if ($el.attr('data-skip')) cur.skipped = true; else cur.text.push(t); }
   $el.find('a.wiki_link, a[href^="/"]').each((__, a) => {
     const text = $(a).text().replace(/\s+/g, ' ').trim(), href = $(a).attr('href') || '';
     if (!text || /^(file|#)/i.test(href)) return;

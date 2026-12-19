@@ -534,3 +534,40 @@ Not done: nobody has started the game with it yet. The Gauntlet tab in the app s
 - Checked: npm test, thirteen browser suites (adds test-progress, test-quests, test-characters), sweep of all 1,412
   steps (0 mismatches, 0 page errors), old saves 300/700. Not run: test-offline, test-update (live only).
 - Not built: dungeon floor maps (no floor data or art in the saved sources). Release to main is the owner's call.
+
+## UPDATE 29 - independent check and its fixes (2026-12-19)
+
+Three fresh testers (no notes from the builder) went through the app by hand; everything they found that is listed
+here was fixed, the rest is under "Open".
+- Route content (tools/parse-walkthrough.mjs, new tools/debris.mjs, build-route*, build-journey, walk-image-places):
+  wiki page furniture stripped (infobox, "Points of Interest" contents, speed-run and map link lines; 103 steps),
+  sentence splitter no longer breaks at e.g./i.e./Mt./St., no space before punctuation, banners wider than 5:1 are not
+  pictures, a warning goes only to the stop holding the thing its sheet line names (stops with a warning 150 -> 134,
+  no-return stops 78 -> 68), a later visit to a wiki section keeps only the paragraphs naming its own things.
+  Route is 1,408 steps (was 1,412). Five new hard checks in validate-route.mjs.
+- Trackers: build-trackers.mjs matches each marker to its wiki location line and writes qty/pieces; 50 fragments from
+  46 pickups, 25 ashes from 23. Run it after every data rebuild (depends on marker numbers).
+- Materials: new tools/build-materials.mjs -> app/data/materials.json {name, qty, cat, drop} keyed by marker index,
+  report in data/materials-report.txt; run after build-journey. 448 entries -> 279 materials.
+- App: labels (pieces vs pickups, "Collection items missing" vs "Route objectives left in Journey 1"), NG+ "Coming
+  soon" rows filtered, same-named rows told apart, names wrap, forget counters agree, tab taps close sub-screens,
+  Back to Progress.
+- Saves: corrupt or wrong-typed saves no longer stop the app; raw text kept under tarnished-route-rescue (last three).
+  A stale second window no longer overwrites another character (re-read before every write, storage listener, notice
+  with Reload). Restore of an all-characters file validates entries and keeps the previous set under
+  tarnished-route-before-restore. Notes flush on pagehide. One-time upgrade notice (field upNote) for saves written
+  by the old version; sessionStorage tarnished-route-msg carries notices across a reload.
+- Back button: one history entry per open layer (card, picture, dialog, full-screen map, legend, Progress, plan,
+  Collection group, material, quest); Back closes the top layer, leaves the app only at a tab's top level.
+- Spoilers: one rule on every screen (stop ahead, boss ahead, unticked thing that is a veiled boss's drop or carries
+  its name). Not veiled: the current step's own text, chapter names. Boss name matching uses a pattern list in app.js.
+- sw.js: cache tarnished-shell-v10, data/materials.json in the shell.
+- New suites: test-back, test-saves, test-spoilers, test-polish (17 browser suites in all).
+- Checked on the merged tree: npm test, 17 browser suites, sweep of all 1,408 steps (0 mismatches, 0 page errors),
+  old saves 300/700. Upgrade from the live version's save was tested by a tester before the fixes (all ticks kept).
+- Open: dungeon intro stops still hold things from deeper in the dungeon (Margit on "Stormveil Castle"); the clean
+  fix reorders 77 steps, parser variant saved outside the repo, not applied. "How to get to Volcano Manor" follows
+  "The Volcano Manor". Some titles no longer match text now taken from the sheet (step 88). Offline: unvisited map
+  areas are black. Large text only enlarges reading text. Text size/OLED/spoilers are per character. First load
+  about 7.4 MB uncompressed. Dueling Shield marker 3804 is in no Collection list. Linked boss drops untick together
+  (app.js syncDrops/toggle), left as is.

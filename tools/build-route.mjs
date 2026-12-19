@@ -14,6 +14,7 @@
 // Usage: node tools/build-route.mjs
 import fs from 'node:fs';
 import { ENTRY, SPECIAL, canonRegion } from './regions.mjs';
+import { scrub } from './debris.mjs';
 
 const MAPS = ['overland', 'underground', 'ashen', 'shadow'];
 const CAT = { // wiki category -> [symbol file, singular label, kind]   kind: g = objective, x = material, p = place
@@ -31,8 +32,10 @@ const NOISE = /^notes$|^enemies$|general information|creatures|all items|^items 
 const HEADER = /walkthrough\s*-\s*(.+)$/i;
 const SPEEDRUN = new Set(['Entry to Cliffside', 'Cliffside to Rampart Tower', 'Rampart Towers to Liftside Chamber', 'Liftside Chamber to the Courtyard and Godrick', 'East Capital Rampart to Avenue Balcony', 'Avenue Balcony to West Capital Rampart', 'West Capital Rampart to Spectral Godfrey', 'Erdtree Sanctuary to Morgott']);
 const clean = s => (s || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
-const tidy = t => t.replace(/^[^.]*Click on the image above to enlarge it\.\s*/i, '').replace(/(You can )?click HERE for the map'?s coordinates\.?\s*/gi, '')
+const tidy0 = t => t.replace(/^[^.]*Click on the image above to enlarge it\.\s*/i, '').replace(/(You can )?click HERE for the map'?s coordinates\.?\s*/gi, '')
   .replace(/\[\s*(Elden Ring )?Map (Coordinates|Link)[^\]]*\]/gi, '').replace(/\[\s*Map\s*\]/gi, '').replace(/\(\s*(Elden Ring )?(Interactive )?Map (Coordinates|Link)[^)]*\)/gi, '').replace(/(Elden Ring )?(Interactive )?Map (Coordinates|Link)( Here| for [^.)]{0,40})?\.?/gi, '').replace(/,?\s*\(?\s*(you can |please )?click here\b\s*\)?/gi, '').replace(/\(\s*\)/g, '').replace(/\s+([.,;:!?])/g, '$1').replace(/\s{2,}/g, ' ').trim();
+// ... and what tools/debris.mjs knows as page furniture: the speed-run and video links, links to the interactive map
+const tidy = t => scrub(tidy0(t));
 const norm = s => clean(s).toLowerCase().replace(/[‘’`]/g, "'").trim();
 // a marker's plain name: without "(First Location)", "[2]", " - Crumbling Farum Azula" and the like, so it can be found in the text
 const bare = s => { let t = s.replace(/[‘’]/g, "'"), p; do { p = t; t = t.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s*\[\d+\]\s*$/, '').replace(/\s+-\s+.*$/, '').trim(); } while (t !== p && t); return t || p; };
@@ -207,8 +210,9 @@ for (const [game, file] of [['base', 'walkthrough-base.json'], ['dlc', 'walkthro
       if (before && before.src === 'walk' && before.game === game && before.title === niceTitle && before.map === map) {
         before.text.push(...(pending ? pending.text : []), ...paras); if (pending) before.imgs.push(...pending.imgs); pending = null; before.m.push(...mine.filter(k => !before.m.includes(k))); before.imgs.push(...takeImgs(game, s.title)); log.push(`joined with the section before it (same title): ${title}`);
       } else { steps.push({ listed: primary && ppin ? new Set(primary.links.map(norm)) : null, own: primary && ppin ? { p: primary, pin: ppin } : null, header: !!h || /walkthrough$/i.test(title), game, region, title: niceTitle, map, text: pending ? [...pending.text, '## ' + niceTitle, ...paras] : paras, miss: null, m: mine, pin, imgs: [...(pending ? pending.imgs : []), ...takeImgs(game, s.title)], place, src: 'walk' }); pending = null; }
-    } else if (paras.length && (pending || h)) {
+    } else if ((paras.length || h) && (pending || h)) {
       // the introduction of a new area belongs to the first step in that area, not to the last step of the area before
+      // (an area's heading opens this even when all it held was the table of contents tools/parse-walkthrough.mjs leaves out)
       pending ||= { text: [], imgs: [] }; pending.text.push('## ' + niceTitle, ...paras); if (primary) pending.text.push(...placeText(primary), ...primary.notes.map(tidy).filter(Boolean)); pending.imgs.push(...takeImgs(game, s.title)); log.push(`kept for the next step: ${title}`);
     } else if (paras.length && steps.length && steps[steps.length - 1].game === game) {
       // nothing to pin on the map: keep the text with the step it follows

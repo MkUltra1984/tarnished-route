@@ -6,6 +6,8 @@
   const json = (u, fallback) => fetch(u).then(r => r.ok ? r.json() : Promise.reject()).catch(() => fallback);
 
   const [ROUTE, MK, TILES, CARDS, EXTRA] = await Promise.all([json('data/route.json'), json('data/markers.json'), json('tiles/meta.json', {}), json('data/cards.json', { by: {}, pages: {} }), json('data/extra.json', { quests: [], achievements: [], ngplus: [], reference: [] })]);
+  // rows the sheet left as a placeholder ("Coming soon...") are not things to tick: they and their empty sections stay out
+  for (const k of ['ngplus', 'achievements']) if (Array.isArray(EXTRA[k])) EXTRA[k] = EXTRA[k].map(sec => ({ ...sec, lines: (sec.lines || []).filter(l => !/^coming soon\b/i.test(l.text || '')) })).filter(sec => sec.lines.length);
   const TRACK = await json('data/trackers.json', {}) || {};   // blessing levels, flask thresholds, bell bearings: tools/build-trackers.mjs
   const FARM = await json('data/farm.json', { enemies: [] }) || { enemies: [] };   // farming assistant: tools/build-farm.mjs
   const PROF = await json('data/profiles.json', {}) || {};   // completion profiles: tools/build-profiles.mjs
@@ -50,20 +52,57 @@
   // in between is finished on the next load. AKEY + id holds that character's automatic backups.
   const CHARS_KEY = 'tarnished-route-chars', CKEY = 'tarnished-route-char:', AKEY = 'tarnished-route-auto:';
   const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
-  let CHARS; try { CHARS = JSON.parse(lsGet(CHARS_KEY) || 'null'); } catch { CHARS = null; }
-  if (!CHARS || !Array.isArray(CHARS.list) || !CHARS.list.length) CHARS = { active: 'c1', list: [{ id: 'c1', name: 'Tarnished' }] };
-  if (!CHARS.list.some(c => c.id === CHARS.active)) CHARS.active = CHARS.list[0].id;
-  const saveChars = () => { try { localStorage.setItem(CHARS_KEY, JSON.stringify(CHARS)); } catch {} };
-  if (CHARS.swap) { const t = lsGet(CKEY + CHARS.swap); if (t != null && CHARS.list.some(c => c.id === CHARS.swap)) { localStorage.setItem(KEY, t); CHARS.active = CHARS.swap; } delete CHARS.swap; saveChars(); }
+  // Whatever cannot be read is set aside whole under RESCUE (the last three), never thrown away; the app then starts
+  // from what it can read and says so (startNotes are shown once the page is drawn).
+  const RESCUE = 'tarnished-route-rescue', UNDO_ALL = 'tarnished-route-before-restore', MSG = 'tarnished-route-msg', startNotes = [];
+  const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+  const rescue = (what, raw) => { try { let a = JSON.parse(lsGet(RESCUE) || '[]'); if (!Array.isArray(a)) a = []; if (a.some(x => x && x.raw === raw)) return; a.push({ t: Date.now(), what, raw }); localStorage.setItem(RESCUE, JSON.stringify(a.slice(-3))); } catch {} };
+  // a save is an object; a field of the wrong kind is dropped, so its default stands in ("bad" tells that one was)
+  const readSave = (t, tell) => { let v; try { v = JSON.parse(t); } catch { return null; } if (!isObj(v)) return null; let bad = false;
+    for (const k of ['st', 'got', 'skip', 'chk', 'marks', 'notes', 'later', 'pcur', 'cf', 'qchoice', 'qoff', 'qfail']) if (k in v && !isObj(v[k])) { delete v[k]; bad = true; }
+    for (const k of ['hist', 'pins', 'recent', 'pcats', 'qhist', 'fsess']) if (k in v && !Array.isArray(v[k])) { delete v[k]; bad = true; }
+    if ('size' in v && typeof v.size !== 'number') { delete v.size; bad = true; }
+    if (v.hist) v.hist = v.hist.filter(x => typeof x === 'string'); if (v.qhist) v.qhist = v.qhist.filter(isObj); if (v.pins) v.pins = v.pins.filter(isObj);
+    if (v.st) for (const k in v.st) if (typeof v.st[k] !== 'string') delete v.st[k];
+    if (v.notes) for (const k in v.notes) if (typeof v.notes[k] !== 'string') delete v.notes[k];
+    if (bad && tell) tell(); return v; };
+  // the index: entries that are not { id, name } are left out, a missing name gets one
+  const readChars = () => { let c; try { c = JSON.parse(lsGet(CHARS_KEY) || 'null'); } catch { return null; } if (!isObj(c) || !Array.isArray(c.list)) return null;
+    const seen = new Set(), list = c.list.filter(x => isObj(x) && typeof x.id === 'string' && x.id && !seen.has(x.id) && seen.add(x.id)).map(x => ({ ...x, name: typeof x.name === 'string' && x.name.trim() ? x.name : 'Tarnished' }));
+    if (!list.length) return null; const r = { active: list.some(x => x.id === c.active) ? c.active : list[0].id, list }; if (typeof c.swap === 'string') r.swap = c.swap; if (list.length !== c.list.length) r.bad = true; return r; };
+  const rawChars = lsGet(CHARS_KEY); let CHARS = readChars();
+  if (rawChars != null && (!CHARS || CHARS.bad)) { rescue('characters', rawChars); const lost = !CHARS; if (!CHARS) CHARS = { active: 'c1', list: [{ id: 'c1', name: 'Tarnished' }] }; delete CHARS.bad;
+    // parked saves the damaged list no longer names are picked up again, so no character disappears with it
+    try { for (let n = 0; n < localStorage.length; n++) { const k = localStorage.key(n); if (!k.startsWith(CKEY)) continue; const id = k.slice(CKEY.length); if (id && !CHARS.list.some(c => c.id === id) && readSave(lsGet(k))) CHARS.list.push({ id, name: 'Recovered character' }); } } catch {}
+    startNotes.push(['The list of characters on this device was damaged' + (lost ? ' and has been rebuilt' : ': entries that could not be read were left out') + '. The damaged list was set aside, not deleted. Check Settings > Characters.']); }
+  if (!CHARS) CHARS = { active: 'c1', list: [{ id: 'c1', name: 'Tarnished' }] };
+  // Two windows: before anything is written the stored index is read again. If another window has switched to a
+  // different character, or changed this one's save, this window stops writing ("dead") and asks to be reloaded.
+  let dead = false;
+  const staleNote = () => { if (document.querySelector('#notices .stale')) return; notice('This character was changed in another window. Nothing more is saved from this window: reload it to carry on from there.', [['Reload', () => location.reload()]], 'stale'); };
+  const pull = () => { if (dead) return false; const c = readChars(); if (c) { if (c.active !== CHARS.active) { dead = true; staleNote(); return false; } CHARS.list = c.list; } return true; };
+  addEventListener('storage', e => { if (dead || e.storageArea !== localStorage || e.key !== KEY && e.key !== CHARS_KEY) return;
+    if (e.key === CHARS_KEY) { const c = readChars(); if (c && c.active === CHARS.active) return; }   /* a time stamp or another character's name: not ours to worry about */
+    dead = true; staleNote(); });
+  document.addEventListener('visibilitychange', () => { if (dead && !document.hidden) location.reload(); });
+  const saveChars = () => { if (dead) return; try { localStorage.setItem(CHARS_KEY, JSON.stringify({ active: CHARS.active, list: CHARS.list, ...(CHARS.swap ? { swap: CHARS.swap } : {}) })); } catch {} };
+  if (CHARS.swap) { const t = lsGet(CKEY + CHARS.swap); if (t != null && readSave(t) && CHARS.list.some(c => c.id === CHARS.swap)) { localStorage.setItem(KEY, t); CHARS.active = CHARS.swap; } delete CHARS.swap; saveChars(); }
+  { let m = null; try { m = sessionStorage.getItem(MSG); sessionStorage.removeItem(MSG); } catch {} if (m) startNotes.push([m]); }
   // automatic backups: before the first save of a day the save as it stood is kept, the last five per character
-  const autosOf = id => { try { const a = JSON.parse(lsGet(AKEY + id) || '[]'); return Array.isArray(a) ? a.filter(x => x && typeof x.data === 'string') : []; } catch { return []; } };
+  // (autosRaw: everything that is kept; autosOf: the ones that can still be read, which are the ones offered)
+  const autosRaw = id => { try { const a = JSON.parse(lsGet(AKEY + id) || '[]'); return Array.isArray(a) ? a.filter(x => x && typeof x.data === 'string') : []; } catch { return []; } };
+  const autosOf = id => autosRaw(id).filter(x => readSave(x.data));
   let autoDay = null;
   const autoBackup = (why) => { const d = new Date().toISOString().slice(0, 10); if (!why && autoDay === d) return; autoDay = d;
-    try { const cur = lsGet(KEY); if (!cur || cur.length < 80) return; let a = autosOf(CHARS.active); if (!why && a.some(x => x.day === d)) return;
+    try { const cur = lsGet(KEY); if (!cur || cur.length < 80) return; let a = autosRaw(CHARS.active); if (!why && a.some(x => x.day === d)) return;
       a.push({ day: d, t: Date.now(), why: why || '', data: cur }); a = a.slice(-5); while (a.length > 1 && a.reduce((n, x) => n + x.data.length, 0) > 1200000) a.shift();
       localStorage.setItem(AKEY + CHARS.active, JSON.stringify(a)); } catch { try { localStorage.removeItem(AKEY + CHARS.active); } catch {} } };
   let touched = 0; const touch = () => { const now = Date.now(); if (now - touched < 60000) return; touched = now; const c = CHARS.list.find(c => c.id === CHARS.active); if (c) { c.last = now; saveChars(); } };
-  const S = Object.assign({ st: {}, got: {}, hist: [], size: 18, extras: false, all: false, tab: 'route' }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+  const rawSave = lsGet(KEY); let loaded = rawSave == null ? {} : readSave(rawSave, () => rescue('save', rawSave));
+  if (!loaded) { rescue('save', rawSave); loaded = {};
+    startNotes.push(['The saved progress of “' + CHARS.list.find(c => c.id === CHARS.active).name + '” could not be read, so the route starts fresh. The damaged save was set aside on this device, not deleted.' + (autosOf(CHARS.active).length ? ' Settings > Automatic backups has earlier copies you can go back to.' : '')]); }
+  const fromOld = rawSave != null && !('profile' in loaded) && !loaded.upNote && isObj(loaded.st) && Object.keys(loaded.st).length > 0;   /* written by the version before profiles existed */
+  const S = Object.assign({ st: {}, got: {}, hist: [], size: 18, extras: false, all: false, tab: 'route' }, loaded);
   // Ticks are saved under a name that does not move when the marker list is rebuilt: map, position, kind and name.
   // (gotV 3. gotV 2 had map and position only, which two things at one spot shared; without gotV: by number.)
   // a marker the route build moved keeps the name it was saved under (markers.json "key")
@@ -79,11 +118,37 @@
   else if (S.gotV === 2) { const at = new Map(); MK.list.forEach((a, i) => { const k = spotKey(a); if (!at.has(k)) at.set(k, []); at.get(k).push(i); }); const g = {}; for (const k in S.got) for (const i of at.get(k) || []) g[i] = 1; S.got = g; }
   const stored = () => { const g = {}, k = {}; for (const i in S.got) if (S.got[i] && MK.list[i]) g[tickKey(MK.list[i])] = 1; for (const i in S.skip) if (S.skip[i] && MK.list[i]) k[tickKey(MK.list[i])] = 1; return { ...S, got: g, skip: k, gotV: 3, tab: keptTab == null ? S.tab : keptTab }; };
   let keptTab = null;   // the tab to remember while a tab from the address (?tab=) is only being looked at
-  const save = () => { syncDrops(); const v = JSON.stringify(stored()); autoBackup();
+  const save = () => { if (!pull()) return; spoilMemo = null; syncDrops(); const v = JSON.stringify(stored()); autoBackup();
     try { localStorage.setItem(KEY, v); } catch { try { localStorage.removeItem(AKEY + CHARS.active); localStorage.setItem(KEY, v); } catch {} }   /* a full store gives up the backups, never the save */
     touch(); };
   // spoilers (Settings): what lies beyond the current step keeps its name until reached or tapped
-  const revealed = new Set();
+  const revealed = new Set(); { const add = revealed.add.bind(revealed); revealed.add = k => { spoilMemo = null; return add(k); }; }
+  // The same rule for every screen. A stop ahead of you is veiled (veiled). A boss is veiled while its stop is. A thing
+  // is veiled while it is not ticked, its own stop is not reached, and it is the drop of a veiled boss or its name
+  // carries the name of one (hidM). A text is veiled while it carries the name of a veiled boss (hidText). The names
+  // a boss goes by are read from its marker title: the whole name, the part before a comma, "X" of "X the Y", and the
+  // name after a rank ("Starscourge Radahn" -> "Radahn"). A name two bosses share only counts while both are ahead.
+  const BOSSKEYS = new Map(), RANKED = /^(?:Starscourge|Dragonlord|Lichdragon|Commander|(?:Ancient|Glintstone|Flying|Elder|Ghostflame) Dragon|(?:Great|Magma) Wyrm|(?:Royal|Crucible|Black|Bloodhound|Roundtable) Knight|Perfumer|Necromancer|Battlemage|Demi-Human (?:Queen|Swordmaster)|Decaying|Promised Consort|Curseblade|Count|Sir) ([A-Z][A-Za-z'’-]{3,})\b/;
+  for (const m of M) if (m.cat === 'Bosses') for (const part of m.title.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+-\s+.*$/, '').split(/\s+(?:\/|&|and)\s+/)) { const ks = new Set([part.trim()]), c = part.split(',')[0].trim(), t = c.match(/^(\S{4,}) the /i), e = c.match(RANKED);
+    if (c.length > 3) ks.add(c); if (t) ks.add(t[1]); if (e) ks.add(e[1]);
+    for (const k of ks) { const l = k.toLowerCase(); if (l.length < 4) continue; if (!BOSSKEYS.has(l)) BOSSKEYS.set(l, []); BOSSKEYS.get(l).push(m.i); } }
+  let spoilMemo = null;
+  const bossHid = i => !S.got[i] && veiled(stepOf.get(i), 'm' + i);
+  const spoilRe = () => { if (spoilMemo) return spoilMemo.re; const ks = []; for (const [k, l] of BOSSKEYS) if (l.every(bossHid)) ks.push(k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    spoilMemo = { re: ks.length ? new RegExp('(?:^|[^a-z])(?:' + ks.sort((a, b) => b.length - a.length).join('|') + ')(?![a-z])', 'i') : null }; return spoilMemo.re; };
+  const textKey = t => { let h = 0; for (let n = 0; n < t.length; n++) h = (h * 31 + t.charCodeAt(n)) | 0; return 'x' + h; };
+  const TITLED = new Map(M.map(m => [m.title, m]));
+  const hidM = m => { if (!S.spoil || S.got[m.i] || revealed.has('m' + m.i)) return false; const o = owner(m.i);
+    if (m.cat === 'Bosses') return veiled(stepOf.get(o), 'm' + m.i);
+    const k = stepOf.get(o); if (k != null && !veiled(k)) return false;
+    if (o !== m.i && M[o].cat === 'Bosses') return bossHid(o);
+    const re = spoilRe(); return !!re && re.test(m.title); };
+  const hidText = t => { if (!S.spoil || !t || revealed.has(textKey(t))) return false; const m = TITLED.get(t); if (m && hidM(m)) return true; const re = spoilRe(); return !!re && re.test(t); };
+  const vHTML = (label, key) => '<i class="veil" data-rv="' + esc(key) + '">' + label + ' · tap to reveal</i>';
+  const stHTML = k => veiled(k) ? vHTML('Hidden stop', 's' + k) : esc(ROUTE[k].title);                    // a stop's name
+  const txHTML = (t, label) => hidText(t) ? vHTML(label || 'Hidden', textKey(t)) : esc(t);                 // any text
+  const mTitle = m => hidM(m) ? 'Hidden' : m.title;
+  const mHTML = m => hidM(m) ? vHTML(m.cat === 'Bosses' ? 'Hidden boss' : 'Hidden item', 'm' + m.i) : esc(m.title);   // a thing's name
   const veiled = (k, key) => { if (!S.spoil || k == null || k < 0 || !ROUTE[k] || S.st[ROUTE[k].id] === 'd' || revealed.has(key ?? 's' + k)) return false; const c = currentStep(); return k > (c ? ROUTE.indexOf(c) : ROUTE.length); };
   for (const [old,i] of Object.entries(MK.alias)) if (S.got[old]) { S.got[i]=1; delete S.got[old]; }
   if (!S.startGiven) giveStart();
@@ -148,8 +213,9 @@
   }
   for(const id of stale) delete S.st[id];
   S.hist=S.hist.filter(id=>knownIds.has(id));
+  let remapped = false;   // a save made for another route order was fitted to this one
   if (S.routeV!==ROUTE.length || stale.length) {
-    const had=Object.keys(S.st).length+stale.length>0;
+    const had=Object.keys(S.st).length+stale.length>0; remapped = had;
     for(const s of ROUTE) if(S.st[s.id]) S.st[s.id]=dueOf(s).some(m=>!S.got[m.i]&&!S.skip[m.i])?'l':'d';
     // The route was rebuilt. Stops that are new but whose things are all ticked are done; and you carry on where
     // you were (the end of the stretch you have walked; a few stops the rebuild moved far ahead do not count),
@@ -160,6 +226,11 @@
     }
     S.routeV=ROUTE.length; save();
   }
+  // The first time a save of the earlier version is opened: say that the route was reordered and what that means here.
+  if (fromOld && remapped) { const at = ROUTE.findIndex(s => s.id === S.cursor), upto = at < 0 ? ROUTE.findIndex(s => !S.st[s.id]) : at, open = ROUTE.filter((s, k) => k < upto && S.st[s.id] !== 'd' && inP(s)).length;
+    startNotes.push(['This version puts the route in a new order. Every tick, note and bookmark you had is kept, and you carry on at step ' + (upto + 1) + '.' + (open ? ' ' + open + (open === 1 ? ' stop' : ' stops') + ' before this point ' + (open === 1 ? 'is' : 'are') + ' still open: the new order put them earlier than you had them.' : ''), open ? [['Show the open stops', () => atlas('Unfinished')]] : [], 'upnote']);
+    S.upNote = 1; save(); }
+  else if (fromOld) { S.upNote = 1; }
 
   // ---------- map ----------
   const SIZE = Math.min(innerWidth, innerHeight) < 600 ? 30 : 40, MAXZOOM = 7, FITZOOM = 5;   // symbols have one fixed size; each step zooms in until its objectives are spread out
@@ -237,8 +308,8 @@
   function drawPath(s) {
     pathLayer.clearLayers(); const at = ROUTE.indexOf(s), prev = ROUTE[at - 1], next = ROUTE[at + 1];
     const tip = { className: 'tip', closeButton: false, offset: [0, -8], maxWidth: 260, autoPanPaddingTopLeft: [12, 60], autoPanPaddingBottomRight: [60, 12] };
-    const stop = (t, k, kind, label) => L.marker(ll(t.x, t.y), { icon: stopIcon(kind), zIndexOffset: 600, title: label + ': ' + t.title, stop: kind }).addTo(pathLayer)
-      .bindPopup(`<b>${esc(t.title)}</b><i>${label} &middot; step ${k + 1}</i><button class="link unpin" data-goto="${k}">Go to this step</button>`, tip);
+    const stop = (t, k, kind, label) => L.marker(ll(t.x, t.y), { icon: stopIcon(kind), zIndexOffset: 600, title: label + (veiled(k) ? '' : ': ' + t.title), stop: kind }).addTo(pathLayer)
+      .bindPopup(`<b>${stHTML(k)}</b><i>${label} &middot; step ${k + 1}</i><button class="link unpin" data-goto="${k}">Go to this step</button>`, tip);
     const line = (a, b, cls) => L.polyline([ll(a.x, a.y), ll(b.x, b.y)], { className: 'way ' + cls, color: '#E3C27A', weight: 4, opacity: cls === 'to' ? 0.95 : 0.55, dashArray: cls === 'to' ? '2 9' : '1 10', lineCap: 'round', interactive: false }).addTo(pathLayer);
     const apart = (a, b) => 8192 * Math.hypot(a.x - b.x, a.y - b.y) > 14;   // a stop at the same spot needs no marker of its own
     if (prev && prev.map === s.map && apart(prev, s)) { if (walkable(prev, s)) line(prev, s, 'from'); stop(prev, at - 1, 'prev', 'Previous stop'); }
@@ -249,15 +320,15 @@
   }
   map.on('popupopen', e => { const b = e.popup.getElement()?.querySelector('[data-goto]'); if (b) b.onclick = () => { map.closePopup(); go(+b.dataset.goto); }; });
   // hovering shows the name; tapping opens the wiki note that says what to do there
-  const tipHTML = m => `<b>${esc(m.title)}</b><i>${esc(m.label)}</i>${m.desc ? `<span>${esc(m.desc)}</span>` : ''}`;
-  const explain = mk => mk.bindTooltip(esc(mk.options.title), { direction: 'top', offset: [0, -SIZE / 2], className: 'tt' }).bindPopup(tipHTML(mk.options.m), { className: 'tip', closeButton: false, offset: [0, -SIZE / 2 + 4], maxWidth: 280, autoPanPaddingTopLeft: [12, 60], autoPanPaddingBottomRight: [60, 12] });   // clear of the layer chip and the map buttons
+  const tipHTML = m => hidM(m) ? `<b>${mHTML(m)}</b><i>${esc(m.label)}</i>` : `<b>${esc(m.title)}</b><i>${esc(m.label)}</i>${m.desc ? `<span>${hidText(m.desc) ? vHTML('Hidden note', textKey(m.desc)) : esc(m.desc)}</span>` : ''}`;
+  const explain = mk => mk.bindTooltip(esc(hidM(mk.options.m) ? 'Hidden' : mk.options.title), { direction: 'top', offset: [0, -SIZE / 2], className: 'tt' }).bindPopup(tipHTML(mk.options.m), { className: 'tip', closeButton: false, offset: [0, -SIZE / 2 + 4], maxWidth: 280, autoPanPaddingTopLeft: [12, 60], autoPanPaddingBottomRight: [60, 12] });   // clear of the layer chip and the map buttons
   function drawStep(s, fit) {
     map.closePopup(); setMap(s.map); stepLayer.clearLayers(); markerOf.clear(); spot.clearLayers();
     const show = [...new Set([...s.m, ...s.n])].map(i => M[i]).filter(m => !dropOf.has(m.i) && (s.m.includes(m.i) ? true : m.kind === 'g' || (m.kind === 'x' && S.extras)));
     const order = grabOf(s).filter(m => s.m.includes(m.i)).map(m => m.i), numbered = order.length > 1; $('#app').classList.toggle('numbered', numbered);
     numOf.clear(); if (numbered) order.forEach((i, k) => numOf.set(i, k + 1));
-    for (const m of show) { const mk = L.marker(ll(m.x, m.y), { icon: symIcon(m), zIndexOffset: m.kind === 'g' ? 200 : 0, title: m.title, m }).addTo(stepLayer); explain(mk); mk.on('click', () => focusRow(m.i)); markerOf.set(m.i, mk); }
-    for (const m of nearbyLeft(s)) { if (markerOf.has(m.i)) continue; const mk = L.marker(ll(m.x, m.y), { icon: symIcon(m), zIndexOffset: 150, title: m.title, m }).addTo(stepLayer); explain(mk); mk.on('click', () => focusRow(m.i)); markerOf.set(m.i, mk); }
+    for (const m of show) { const mk = L.marker(ll(m.x, m.y), { icon: symIcon(m), zIndexOffset: m.kind === 'g' ? 200 : 0, title: mTitle(m), m }).addTo(stepLayer); explain(mk); mk.on('click', () => focusRow(m.i)); markerOf.set(m.i, mk); }
+    for (const m of nearbyLeft(s)) { if (markerOf.has(m.i)) continue; const mk = L.marker(ll(m.x, m.y), { icon: symIcon(m), zIndexOffset: 150, title: mTitle(m), m }).addTo(stepLayer); explain(mk); mk.on('click', () => focusRow(m.i)); markerOf.set(m.i, mk); }
     // The anchor often coincides with the pickup. Keep the icon and its hit area clear.
     if (!show.some(m=>Math.hypot(m.x-s.x,m.y-s.y)<0.0015))
       L.marker(ll(s.x, s.y), { icon: pinIcon, zIndexOffset: 1000, interactive: false }).addTo(stepLayer);
@@ -289,14 +360,14 @@
       for (let dx = -1; dx <= 1 && !g; dx++) for (let dy = -1; dy <= 1 && !g; dy++) g = (grid.get((cx + dx) + ':' + (cy + dy)) || []).find(c => Math.hypot(c.p.x - p.x, c.p.y - p.y) < reach) || null;
       if (g) g.ms.push(m); else { g = { p, ms: [m] }; groups.push(g); const k = cell(p); if (!grid.has(k)) grid.set(k, []); grid.get(k).push(g); } }
     for (const g of groups.slice(0, 350)) { const m = g.ms[0];
-      if (g.ms.length === 1) { explain(L.marker(ll(m.x, m.y), { icon: symIcon(m, true), title: m.title, m, zIndexOffset: -500 }).addTo(allLayer)); continue; }
+      if (g.ms.length === 1) { explain(L.marker(ll(m.x, m.y), { icon: symIcon(m, true), title: mTitle(m), m, zIndexOffset: -500 }).addTo(allLayer)); continue; }
       const at = L.latLngBounds(g.ms.map(m => ll(m.x, m.y))), n = g.ms.length;
       L.marker(map.containerPointToLatLng(g.p), { icon: L.divIcon({ className: 'cluster', iconSize: [SIZE, SIZE], html: `<b>${n}</b>` }), title: n + ' markers', ms: g.ms, zIndexOffset: -400 }).addTo(allLayer)
         .on('click', e => { // zoom in until they come apart; at the deepest zoom, or when they share one spot, list them
           const z = map.getBoundsZoom(at.pad(0.5), false), tight = map.project(at.getNorthEast(), MAXZOOM).distanceTo(map.project(at.getSouthWest(), MAXZOOM)) < reach;
           if (map.getZoom() < MAXZOOM && !tight) return map.setView(at.getCenter(), Math.min(MAXZOOM, Math.max(map.getZoom() + 1, z)), { animate: true });
           L.popup({ className: 'tip', closeButton: false, offset: [0, -SIZE / 2 + 4], maxWidth: 280, autoPanPaddingTopLeft: [12, 60], autoPanPaddingBottomRight: [60, 12] }).setLatLng(e.latlng)
-            .setContent(`<b>${n} here</b>` + g.ms.slice(0, 12).map(m => `<span class="cl"><img src="icons/${m.f}.png" alt="">${esc(m.title)}</span>`).join('') + (n > 12 ? `<i>and ${n - 12} more</i>` : '')).openOn(map); }); }
+            .setContent(`<b>${n} here</b>` + g.ms.slice(0, 12).map(m => `<span class="cl"><img src="icons/${m.f}.png" alt="">${mHTML(m)}</span>`).join('') + (n > 12 ? `<i>and ${n - 12} more</i>` : '')).openOn(map); }); }
     drawLegend();
   }
   map.on('moveend', drawAll);
@@ -308,7 +379,7 @@
       setMap(m.map); drawAll();
     }
     let mk = markerOf.get(m.i);
-    if (!mk) { spot.clearLayers(); mk = explain(L.marker(ll(m.x, m.y), { icon: symIcon(m), zIndexOffset: 900, title: m.title, m }).addTo(spot)); }
+    if (!mk) { spot.clearLayers(); mk = explain(L.marker(ll(m.x, m.y), { icon: symIcon(m), zIndexOffset: 900, title: mTitle(m), m }).addTo(spot)); }
     if (pan) map.setView(ll(m.x, m.y), Math.max(map.getZoom(), 5), { animate: true });
     setTimeout(() => pulse(mk), 300); drawLegend();
   }
@@ -343,9 +414,10 @@
 
   // ---------- rows ----------
   const artOf = m => { const c = CARDS.pages[CARDS.by[m.title]]; return c && c.img; };
-  function rowHTML(m, sub, name) {
-    const art = artOf(m), reference=m.cat==='NPCs';
-    return `<button class="row${!reference && S.got[m.i] ? ' got' : ''}" data-i="${m.i}"><span class="tile" ${reference?'':'data-tick="'+m.i+'"'}><img ${art ? `class="art${/jpg$/.test(art) ? ' ph' : ''}" src="cards/${esc(art)}?v=${CARDS.v || 1}" loading="lazy"` : `src="icons/${m.f}.png"`} alt=""><span class="tick">&#10003;</span></span><span class="txt"><span class="name">${esc(name || m.title)}</span><span class="cat">${esc(sub || m.label)}</span></span></button>`;
+  function rowHTML(m, sub, name, nameHTML) {
+    if (hidM(m)) return '<button class="veilrow" data-rv="m' + m.i + '"><b>Hidden ' + (m.cat === 'Bosses' ? 'boss' : m.cat === 'NPCs' || m.cat === 'NPC Invaders' ? 'person' : 'item') + '</b><small>' + esc(m.label) + ' · tap to reveal</small></button>';
+    const art = artOf(m), reference=m.cat==='NPCs'; if (sub && hidText(sub)) sub = m.label; if (name && !nameHTML && hidText(name)) nameHTML = vHTML('Hidden', textKey(name));
+    return `<button class="row${!reference && S.got[m.i] ? ' got' : ''}" data-i="${m.i}"><span class="tile" ${reference?'':'data-tick="'+m.i+'"'}><img ${art ? `class="art${/jpg$/.test(art) ? ' ph' : ''}" src="cards/${esc(art)}?v=${CARDS.v || 1}" loading="lazy"` : `src="icons/${m.f}.png"`} alt=""><span class="tick">&#10003;</span></span><span class="txt"><span class="name">${nameHTML || esc(name || m.title)}</span><span class="cat">${esc(sub || m.label)}</span></span></button>`;
   }
   function wireRows(root) {
     root.querySelectorAll('.row').forEach(r => r.onclick = e => {
@@ -456,17 +528,17 @@
   const planCount = () => { const d = planData(); return d.alts.length + d.rem.later + d.closed; };
   function renderPlan() {
     const d = planData(), cur = currentStep(), at = cur ? ROUTE.indexOf(cur) + 1 : ROUTE.length, another = d.alts.length + d.rem.later + d.closed;
-    const row = (m, sub, k, tag) => '<div class="j2row"><button class="j2main" data-j2i="' + m.i + '"><img src="icons/' + m.f + '.png" alt=""><span><b>' + esc(m.title) + '</b>' + (tag ? '<i>' + esc(tag) + '</i>' : '') + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></button>' + (k != null && k >= 0 ? '<button class="j2go" data-j2go="' + k + '" aria-label="Go to step ' + (k + 1) + '">Step ' + (k + 1) + ' &rsaquo;</button>' : '') + '</div>';
-    const head = '<div class="j2figs"><div><b>' + at + ' <small>of ' + ROUTE.length + '</small></b><span>Walkthrough &middot; ' + Math.round(doneCount() / (profTotal() || 1) * 100) + '% of ' + esc(profName()) + '</span></div><div><b>' + d.total + '</b><span>Things missing' + (d.closed ? ' &middot; ' + d.closed + ' closed' : '') + '</span></div><div><b>' + another + '</b><span>Need another journey</span></div></div>';
+    const row = (m, sub, k, tag) => '<div class="j2row"><button class="j2main" data-j2i="' + m.i + '"><img src="icons/' + m.f + '.png" alt=""><span><b>' + mHTML(m) + '</b>' + (tag ? '<i>' + txHTML(tag) + '</i>' : '') + (sub && !hidM(m) ? '<small>' + (k != null && k >= 0 && veiled(k) ? vHTML('Hidden stop', 's' + k) : txHTML(sub, 'Hidden note')) + '</small>' : '') + '</span></button>' + (k != null && k >= 0 ? '<button class="j2go" data-j2go="' + k + '" aria-label="Go to step ' + (k + 1) + '">Step ' + (k + 1) + ' &rsaquo;</button>' : '') + '</div>';
+    const head = '<div class="j2figs"><div><b>' + at + ' <small>of ' + ROUTE.length + '</small></b><span>Walkthrough &middot; ' + Math.round(doneCount() / (profTotal() || 1) * 100) + '% of ' + esc(profName()) + '</span></div><div><b>' + d.total + '</b><span>Route objectives left in Journey 1' + (d.closed ? ' &middot; ' + d.closed + ' closed' : '') + '</span></div><div><b>' + another + '</b><span>Need another journey</span></div></div>';
     const sec1 = '<div class="over sec qh"><span>Still missing from Journey 1</span><span>' + d.total + '</span></div>' + (d.total ? '<p class="credit">Of the ' + esc(profName()) + ' profile, in route order. ' + (d.closed ? d.closed + ' can no longer be had this journey: they move to Journey 2. ' : '') + (d.doubt ? d.doubt + ' sit in a stop with a warning that you moved past: check its note. ' : '') + 'Open a chapter to see its things.</p>' +
       d.missing.map((c, n) => '<details class="guide j2ch" data-j2c="' + n + '"><summary>' + esc(c.name) + ' &middot; ' + c.rows.length + (c.closed ? ' &middot; <em>' + c.closed + ' closed</em>' : '') + '</summary><div class="j2list"></div></details>').join('') : '<p class="lead">Nothing is missing. Every objective of the ' + esc(profName()) + ' profile in the first journey is ticked.</p>');
     const sec2 = '<div class="over sec qh"><span>Alternate rewards</span><span>' + d.alts.length + '</span></div>' + (d.alts.length ? '<p class="credit">One choice per journey. These are the ones your first journey leaves' + (d.have.length ? '; ' + d.have.length + ' you already hold' : '') + '.</p>' +
       d.alts.map(a => row(a.m, a.swap ? 'You took ' + a.swap.title + ' this journey, so this is the one left for the next.' : (a.s.text[0] || a.s.miss || '') , a.k, a.swap ? 'Swapped' : a.instead ? 'Instead of ' + a.instead.title : '')).join('') : '<p class="lead">You hold every alternate reward. No second journey is needed for them.</p>');
     const r = d.rem, sec3 = '<div class="over sec qh"><span>Remembrance rewards</span><span>' + r.open + '</span></div>' + (r.open ? '<p class="credit">' + r.open + ' of 51 not taken. A boss gives one reward per journey; every further one costs a duplication. ' + r.dupsLeft + ' of ' + r.DUPS + ' duplications are still free by your ticks, so ' + r.now + ' more fit into this journey and ' + r.later + ' wait for Journey 2.' + (r.third ? ' ' + r.third + (r.third > 1 ? ' bosses keep' : ' boss keeps') + ' more than one reward open: the second journey gives one of them, the other needs a duplication there or a third journey.' : '') + ' The count assumes all ten duplications of the Roundtable checklist can be reached.</p>' +
-      r.groups.filter(g => g.open.length).map(g => '<div class="j2grp"><span>' + esc(g.name) + '</span><span>' + (g.later ? 'Journey 2: ' + g.later : 'This journey') + (g.dup ? ' &middot; duplicate ' + (g.dup === 1 ? 'once' : g.dup + ' times') : '') + '</span></div>' + g.open.map((m, n) => row(m, n < g.now + g.dup ? (n < g.now ? 'This journey, with the remembrance' : 'This journey, with a duplication') : 'One reward per journey without a duplication', null, n < g.now + g.dup ? '' : 'Journey 2')).join('')).join('') +
+      r.groups.filter(g => g.open.length).map(g => '<div class="j2grp"><span>' + txHTML(g.name, 'Hidden boss') + '</span><span>' + (g.later ? 'Journey 2: ' + g.later : 'This journey') + (g.dup ? ' &middot; duplicate ' + (g.dup === 1 ? 'once' : g.dup + ' times') : '') + '</span></div>' + g.open.map((m, n) => row(m, n < g.now + g.dup ? (n < g.now ? 'This journey, with the remembrance' : 'This journey, with a duplication') : 'One reward per journey without a duplication', null, n < g.now + g.dup ? '' : 'Journey 2')).join('')).join('') +
       '<button class="link wide" id="j2hold">Roundtable checklist &rsaquo;</button>' : '<p class="lead">All 51 remembrance rewards are taken.</p>');
-    listPage('Journey 2 plan', 'Worked out from your ticks. Nothing here changes them.', '<button class="back">&lsaquo; Back to the route</button>' + head + sec2 + sec3 + sec1);
-    const pane = $('#pane'), back = () => { showPlan = false; renderRoute(); const s = currentStep(); if (s) drawStep(s, true); };
+    listPage('Journey 2 plan', 'Worked out from your ticks. Nothing here changes them.', '<button class="back">&lsaquo; ' + (planBack ? 'Back to Progress' : 'Back to the route') + '</button>' + head + sec2 + sec3 + sec1);
+    const pane = $('#pane'), back = () => { showPlan = false; if (planBack) { planBack = false; return openProgress(); } renderRoute(); const s = currentStep(); if (s) drawStep(s, true); };
     $('.back', pane).onclick = back;
     const wire = root => { root.querySelectorAll('[data-j2i]').forEach(b => b.onclick = () => showSpot(M[+b.dataset.j2i], true)); root.querySelectorAll('[data-j2go]').forEach(b => b.onclick = () => go(+b.dataset.j2go)); };
     wire(pane);
@@ -515,22 +587,24 @@
   document.body.append(dialog);
   S.marks ||= {};
   // ---------- progress: dashboard, areas, recently visited, trackers (tables: tools/build-trackers.mjs) ----------
-  let showProg = false;
+  let showProg = false, progBack = false, planBack = false;   // progBack: a Collection list opened from Progress goes back there; planBack: so does the plan
   if (!Array.isArray(S.recent)) S.recent = [];
   const noteRecent = s => { if (!s || S.recent[0] === s.id) return; S.recent = [s.id, ...S.recent.filter(id => id !== s.id)].slice(0, 10); save(); };
   const openProgress = () => { dialog.close(); S.tab = 'route'; keptTab = null; showOpen = false; showPlan = false; showProg = true; save(); render(); $('#pane').scrollTop = 0; };
   const wireProg = () => document.querySelectorAll('#pane .steprow .meta, #pane .head .bar').forEach(e => { e.classList.add('toprog'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', 'Progress'); e.onclick = openProgress; });
   // one map marker can stand for several pieces ("x2 Scadutree Fragment ..."): its own text says how many
-  const pgQty = m => +((m.title.match(/ x(\d+)\b/) || (m.desc || '').match(/x(\d+) (?:Scadutree Fragment|Revered Spirit Ash|Golden Seed|Larval Tear|Sacred Tear)/) || [0, 1])[1]);
+  // (trackers.json carries the wiki page's own number per marker where it read one: table.qty)
+  const pgQty = (m, table) => table && table.qty ? table.qty[m.i] || 1 : +((m.title.match(/ x(\d+)\b/) || (m.desc || '').match(/x(\d+) (?:Scadutree Fragment|Revered Spirit Ash|Golden Seed|Larval Tear|Sacred Tear)/) || [0, 1])[1]);
   const pgSet = re => M.filter(m => m.alias == null && re.test(m.title) && m.kind === 'g' && stepOf.has(m.i)).sort((a, b) => stepOf.get(a.i) - stepOf.get(b.i));
   function progressData() {
     const cur = currentStep(), at = cur ? ROUTE.indexOf(cur) + 1 : ROUTE.length;
     /* the same lists the Collection tab counts, so the figures agree and the link lands on the same rows */
     const cats = GCATS.filter(c => !['Bosses', 'NPCs', 'NPC Invaders'].includes(c)).map(c => { const l = M.filter(m => m.alias == null && m.cat === c); return { c, f: MK.cats[c].f, own: l.filter(m => S.got[m.i]).length, n: l.length }; }).filter(x => x.n);
     const areas = chapters.map((c, k) => { const st = ROUTE.slice(c.start, c.end + 1), ob = st.flatMap(grabOf); return { k, label: c.label, phase: c.phase, start: c.start, done: st.filter(s => S.st[s.id] === 'd').length, stops: st.length, got: ob.filter(m => S.got[m.i]).length, things: ob.length }; });
-    const track = (re, table) => { const l = pgSet(re), have = l.filter(m => S.got[m.i]).reduce((n, m) => n + pgQty(m), 0), all = l.reduce((n, m) => n + pgQty(m), 0);
+    { const seen = new Map(); for (const a of areas) { const n = (seen.get(a.label) || 0) + 1; seen.set(a.label, n); if (n > 1) a.label += ' (visit ' + n + ')'; } }
+    const track = (re, table) => { const l = pgSet(re), have = l.filter(m => S.got[m.i]).reduce((n, m) => n + pgQty(m, table), 0), all = l.reduce((n, m) => n + pgQty(m, table), 0);
       const lv = table ? table.levels.filter(x => x.total <= have).at(-1) : null, nx = table && lv ? table.levels.find(x => x.level === lv.level + 1) : null;
-      return { have, all, lv, nx, max: table ? table.levels.at(-1) : null, next: l.filter(m => !S.got[m.i]).slice(0, 3), src: table && table.source }; };
+      return { have, all, picks: l.filter(m => S.got[m.i]).length, places: l.length, lv, nx, max: table ? table.levels.at(-1) : null, next: l.filter(m => !S.got[m.i]).slice(0, 3), src: table && table.source }; };
     const seeds = track(/^Golden Seed/), tears = track(/^Sacred Tear/);
     if (TRACK.seeds) { const st = TRACK.seeds.steps.filter(x => x.seeds <= seeds.have).at(-1); seeds.charges = st ? st.charges : TRACK.seeds.start; seeds.nextAt = TRACK.seeds.steps.find(x => x.seeds > seeds.have) || null; seeds.maxCharges = TRACK.seeds.steps.at(-1).charges; }
     if (TRACK.tears) tears.potency = Math.min(tears.have, TRACK.tears.max);
@@ -544,26 +618,26 @@
     const next = t => t.next.length ? '<div class="pgnext"><span>Next on the route</span>' + t.next.map(m => '<button data-pgo="' + stepOf.get(m.i) + '">Step ' + (stepOf.get(m.i) + 1) + ' &middot; ' + esc(chapter(ROUTE[stepOf.get(m.i)])) + ' &rsaquo;</button>').join('') + '</div>' : '';
     const x = n => String(n).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
     const level = (name, t, unit) => '<div class="pgcard" data-pgt="' + name + '"><div class="pgtop"><b>' + esc(name) + '</b><span>' + (t.lv ? 'Level ' + t.lv.level + (t.max ? ' of ' + t.max.level : '') : t.have + ' of ' + t.all) + '</span></div>' + bar(t.have, t.all) +
-      '<p>' + t.have + ' of ' + t.all + ' ' + unit + ' ticked.' + (t.lv && t.lv.dealt ? ' Damage dealt ' + x(t.lv.dealt) + 'x, damage taken ' + x(t.lv.taken) + 'x.' : '') + (t.nx ? ' Level ' + t.nx.level + ' at ' + t.nx.total + ' (' + (t.nx.total - t.have) + ' more).' : t.lv && t.max && t.lv.level === t.max.level ? ' Highest level.' : '') + (t.lv ? '' : ' The wiki page gave no level table.') + '</p>' + next(t) + '</div>';
-    const figs = '<div class="j2figs pgfigs"><button data-pg="route"><b>' + d.at + ' <small>of ' + ROUTE.length + '</small></b><span>Walkthrough &middot; ' + pct(dn, pt) + '% of ' + esc(profName()) + '</span></button><button data-pg="gear"><b>' + (all - own) + '</b><span>Things missing &middot; ' + own + ' of ' + all + ' owned</span></button><button data-pg="plan"><b>' + another + '</b><span>Need another journey</span></button></div>';
+      '<p>' + t.have + ' of ' + t.all + ' ' + unit + (t.places !== t.all ? ', from ' + t.picks + ' of ' + t.places + ' pickups ticked (some pickups give more than one).' : ' ticked.') + (t.lv && t.lv.dealt ? ' Damage dealt ' + x(t.lv.dealt) + 'x, damage taken ' + x(t.lv.taken) + 'x.' : '') + (t.nx ? ' Level ' + t.nx.level + ' at ' + t.nx.total + ' (' + (t.nx.total - t.have) + ' more).' : t.lv && t.max && t.lv.level === t.max.level ? ' Highest level.' : '') + (t.lv ? '' : ' The wiki page gave no level table.') + '</p>' + next(t) + '</div>';
+    const figs = '<div class="j2figs pgfigs"><button data-pg="route"><b>' + d.at + ' <small>of ' + ROUTE.length + '</small></b><span>Walkthrough &middot; ' + pct(dn, pt) + '% of ' + esc(profName()) + '</span></button><button data-pg="gear"><b>' + (all - own) + '</b><span>Collection items missing &middot; ' + own + ' of ' + all + ' owned</span></button><button data-pg="plan"><b>' + another + '</b><span>Need another journey</span></button></div>';
     const walk = sec('Where am I', pct(dn, pt) + '%') + '<p class="credit">Step ' + d.at + ' of ' + ROUTE.length + '. ' + dn + ' of ' + pt + ' stops of the ' + esc(profName()) + ' profile are done.</p>' + bar(dn, pt);
     const gear = sec('What gear am I missing', (all - own)) + '<div id="pggear">' + d.cats.map(c => '<button class="pgrow" data-pgc="' + esc(c.c) + '"><img src="icons/' + c.f + '.png" alt=""><span><b>' + esc(c.c) + '</b>' + bar(c.own, c.n) + '</span><em>' + c.own + ' / ' + c.n + '</em></button>').join('') + '</div>';
     const plan = sec('What needs another journey', another) + '<button class="link wide" id="pgplan">Journey 2 plan &middot; ' + another + ' for another journey &rsaquo;</button>';
     const area = ph => { const l = d.areas.filter(a => a.phase === ph); return l.length ? '<details class="guide pgarea" data-pgph="' + esc(ph) + '"' + (ph === phase(currentStep() || ROUTE[0]) ? ' open' : '') + '><summary>' + esc(ph) + ' &middot; ' + l.reduce((n, a) => n + a.done, 0) + ' of ' + l.reduce((n, a) => n + a.stops, 0) + ' stops</summary>' + l.map(a => '<button class="pgrow" data-pgo="' + a.start + '" data-pga="' + a.k + '"><span><b>' + esc(a.label) + '</b>' + bar(a.done, a.stops) + '<small>' + a.done + ' of ' + a.stops + ' stops &middot; ' + a.got + ' of ' + a.things + ' things</small></span><em>' + pct(a.done, a.stops) + '%</em></button>').join('') + '</details>' : ''; };
     const areas = sec('Areas', d.areas.filter(a => a.done === a.stops).length + ' of ' + d.areas.length + ' complete') + area('Lands Between') + area('Shadow of the Erdtree') + area('Journey 2');
-    const recent = sec('Recently visited', d.recent.length) + (d.recent.length ? d.recent.map(k => '<button class="pgrow pgrec" data-pgo="' + k + '"><em>' + (k + 1) + '</em><span><b>' + esc(ROUTE[k].title) + '</b><small>' + esc(chapter(ROUTE[k])) + '</small></span><i>&rsaquo;</i></button>').join('') : '<p class="credit">Steps you open show up here.</p>');
+    const recent = sec('Recently visited', d.recent.length) + (d.recent.length ? d.recent.map(k => '<button class="pgrow pgrec" data-pgo="' + k + '"><em>' + (k + 1) + '</em><span><b>' + stHTML(k) + '</b><small>' + esc(chapter(ROUTE[k])) + '</small></span><i>&rsaquo;</i></button>').join('') : '<p class="credit">Steps you open show up here.</p>');
     const s = d.seeds, t = d.tears;
-    const flask = '<div class="pgcard" data-pgt="Golden Seeds"><div class="pgtop"><b>Golden Seeds</b><span>' + (s.charges != null ? s.charges + ' of ' + s.maxCharges + ' flask charges' : s.have + ' of ' + s.all) + '</span></div>' + bar(s.have, s.all) + '<p>' + s.have + ' of ' + s.all + ' ticked.' + (s.charges != null ? (s.nextAt ? ' Charge ' + s.nextAt.charges + ' at ' + s.nextAt.seeds + ' seeds (' + (s.nextAt.seeds - s.have) + ' more).' : ' Every charge is paid for.') + ' Counts seeds found on the map, not the ones you start with or spend.' : '') + '</p>' + next(s) + '</div>' +
+    const flask = '<div class="pgcard" data-pgt="Golden Seeds"><div class="pgtop"><b>Golden Seeds</b><span>' + (s.charges != null ? s.charges + ' of ' + s.maxCharges + ' flask charges' : s.have + ' of ' + s.all) + '</span></div>' + bar(s.have, s.all) + '<p>' + s.have + ' of ' + s.all + ' ticked.' + (s.charges != null ? (s.nextAt ? ' Flask charge ' + s.nextAt.charges + ' comes at ' + s.nextAt.seeds + (s.nextAt.seeds === 1 ? ' seed' : ' seeds') + ' (' + (s.nextAt.seeds - s.have) + ' more).' : ' Every charge is paid for.') + ' Counts seeds found on the map, not the ones you start with or spend.' : '') + '</p>' + next(s) + '</div>' +
       '<div class="pgcard" data-pgt="Sacred Tears"><div class="pgtop"><b>Sacred Tears</b><span>' + (t.potency != null ? 'Flask +' + t.potency + ' of +' + TRACK.tears.max : t.have + ' of ' + t.all) + '</span></div>' + bar(t.have, t.all) + '<p>' + t.have + ' of ' + t.all + ' ticked.' + (TRACK.tears ? ' The wiki: ' + TRACK.tears.total + ' tears exist and take the flask to +' + TRACK.tears.max + '.' : '') + '</p>' + next(t) + '</div>';
-    const l = d.larval, larval = '<div class="pgcard" data-pgt="Larval Tears"><div class="pgtop"><b>Larval Tears</b><span>' + l.have + ' of ' + l.all + '</span></div>' + bar(l.have, l.all) + '<p>One rebirth at Rennala each.</p>' + next(l) + '</div>';
-    const bg = d.bells.filter(b => S.got[b.m.i]).length, bells = '<details class="guide pgbells"><summary>Bell bearings &middot; ' + bg + ' of ' + d.bells.length + '</summary>' + d.bells.map(b => '<div class="pgbell' + (S.got[b.m.i] ? ' got' : '') + '"><button data-pgo="' + stepOf.get(b.m.i) + '"><b>' + (S.got[b.m.i] ? '&#10003; ' : '') + esc(b.m.title) + '</b><small>' + (b.info && b.info.unlocks.length ? 'Unlocks: ' + esc(b.info.unlocks.slice(0, 8).join(', ')) + (b.info.unlocks.length > 8 ? ' +' + (b.info.unlocks.length - 8) : '') : 'Not in the wiki\'s bell bearing table') + '</small></button></div>').join('') + '</details>';
+    const l = d.larval, larval = '<div class="pgcard" data-pgt="Larval Tears"><div class="pgtop"><b>Larval Tears</b><span>' + l.have + ' of ' + l.all + '</span></div>' + bar(l.have, l.all) + '<p>' + txHTML('One rebirth at Rennala each.', 'Hidden note') + '</p>' + next(l) + '</div>';
+    const bg = d.bells.filter(b => S.got[b.m.i]).length, bells = '<details class="guide pgbells"><summary>Bell bearings &middot; ' + bg + ' of ' + d.bells.length + '</summary>' + d.bells.map(b => '<div class="pgbell' + (S.got[b.m.i] ? ' got' : '') + '"><button data-pgo="' + stepOf.get(b.m.i) + '"><b>' + (S.got[b.m.i] ? '&#10003; ' : '') + mHTML(b.m) + '</b><small>' + (hidM(b.m) ? '' : b.info && b.info.unlocks.length ? 'Unlocks: ' + esc(b.info.unlocks.slice(0, 8).join(', ')) + (b.info.unlocks.length > 8 ? ' +' + (b.info.unlocks.length - 8) : '') : 'Not in the wiki\'s bell bearing table') + '</small></button></div>').join('') + '</details>';
     const trackers = sec('Trackers', '') + level('Scadutree Blessing', d.scadu, 'Scadutree Fragments') + level('Revered Spirit Ash Blessing', d.ash, 'Revered Spirit Ashes') + flask + larval + bells + '<p class="credit">Levels and thresholds are the wiki\'s tables. The trackers count what you ticked in this app; pieces already spent or not yet spent are the same to them.</p>';
     listPage('Progress', 'Worked out from your ticks. Nothing here changes them.', '<button class="back">&lsaquo; Back to the route</button>' + figs + walk + gear + plan + areas + recent + trackers);
     const pane = $('#pane'); $('.back', pane).onclick = () => { showProg = false; renderRoute(); const s = currentStep(); if (s) drawStep(s, true); };
     pane.querySelectorAll('[data-pgo]').forEach(b => b.onclick = () => { showProg = false; go(+b.dataset.pgo); });
-    const toCat = c => { showProg = false; S.tab = 'collection'; openCat = c; S.cfs = 'missing'; S.cf = {}; save(); render(); $('#pane').scrollTop = 0; };
+    const toCat = c => { showProg = false; progBack = true; S.tab = 'collection'; openCat = c; S.cfs = 'missing'; S.cf = {}; save(); render(); $('#pane').scrollTop = 0; };
     pane.querySelectorAll('[data-pgc]').forEach(b => b.onclick = () => toCat(b.dataset.pgc));
-    const toPlan = () => { showProg = false; showPlan = true; renderRoute(); $('#pane').scrollTop = 0; };
+    const toPlan = () => { showProg = false; showPlan = true; planBack = true; renderRoute(); $('#pane').scrollTop = 0; };
     $('#pgplan', pane).onclick = toPlan;
     pane.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => { const k = b.dataset.pg; if (k === 'plan') toPlan(); else if (k === 'gear') $('#pggear', pane).scrollIntoView({ block: 'start' }); else { showProg = false; renderRoute(); const s = currentStep(); if (s) drawStep(s, true); } });
   }
@@ -571,10 +645,10 @@
     if (!ROUTE[i]) return;
     dialog.close();
     S.cursor=ROUTE[i].id;
-    S.tab='route'; keptTab=null; showOpen=false; showPlan=false; showProg=false; openInfo=null; peek=null;
+    S.tab='route'; keptTab=null; showOpen=false; showPlan=false; showProg=false; progBack=planBack=false; openInfo=null; peek=null;
     const url=new URL(location.href);
     url.searchParams.delete('step'); url.searchParams.delete('tab');
-    history.replaceState(null,'',url);
+    history.replaceState(history.state,'',url);
     save(); render();
     $('#pane').scrollTop=0;
     $('.body').scrollTop=0;
@@ -622,7 +696,7 @@
         }
       } else if(mode==='Chapters' && !query) {
         const first=ROUTE.findIndex(s=>S.st[s.id]!=='d'&&inP(s));
-        if(first>=0) html='<button class="resume" data-go="'+first+'">First unfinished · '+(first+1)+' · '+esc(ROUTE[first].title)+'</button>';
+        if(first>=0) html='<button class="resume" data-go="'+first+'">First unfinished · '+(first+1)+(veiled(first)?'':' · '+esc(ROUTE[first].title))+'</button>';
         const back=ROUTE.filter(s=>S.later[s.id]).length;
         if(back) html+='<button class="resume" data-mode="Later">Return visits · '+back+'</button>';
         html='<button class="resume" data-prog="1">Progress · '+Math.round(doneCount()/(profTotal()||1)*100)+'% · areas, gear and trackers</button>'+html;
@@ -636,7 +710,7 @@
         }
       } else ROUTE.forEach((s,i)=>{
         if(mode==='Unfinished' && (S.st[s.id]==='d' || !inP(s)) || mode==='Saved' && !S.marks[s.id] || mode==='Later' && !S.later[s.id]) return;
-        const hay=S.notes[s.id]?index[i]+' '+normalize(S.notes[s.id]):index[i];   // your own notes are searched too
+        const hay=veiled(i)?normalize(chapter(s)):S.notes[s.id]?index[i]+' '+normalize(S.notes[s.id]):index[i];   // your own notes are searched too; a hidden stop only by its chapter
         if (/^#?\d+$/.test(query)? i+1===Number(query.replace('#','')) : terms.every(t=>hay.includes(t))) html+=row(i,s);
       });
       results.innerHTML=html||(mode==='Later'&&!query?'<p>No return visits. Tap Later on a step to come back to it; its ticks stay as they are.</p>':'<p>No matches. Try another search or tab.</p>');
@@ -661,7 +735,7 @@
       if (b.dataset.veil) { revealed.add('s'+b.dataset.go); const y=results.scrollTop; display(); results.scrollTop=y; return; }
       if (b.hasAttribute('data-go')) go(+b.dataset.go);
       if (b.hasAttribute('data-prog')) return openProgress();
-      if (b.hasAttribute('data-plan')) { dialog.close(); S.tab='route'; keptTab=null; showOpen=false; showPlan=true; save(); render(); $('#pane').scrollTop=0; }
+      if (b.hasAttribute('data-plan')) { dialog.close(); S.tab='route'; keptTab=null; showOpen=false; showProg=false; planBack=false; showPlan=true; save(); render(); $('#pane').scrollTop=0; }
       if (b.hasAttribute('data-page')) article(+b.dataset.page);
     };
     input.oninput=display;
@@ -686,6 +760,8 @@
     const pos = ROUTE.indexOf(s) + 1, grab = grabOf(s), extra = extraOf(s), nx = nextAfter(s), open = grab.filter(isOpen).length, dueP = dueOf(s), openP = dueP.filter(isOpen).length;
     // what the step is about, and what merely lies close to its path
     const own = new Set(s.m), here = grab.filter(m => own.has(m.i)), onway = grab.filter(m => !own.has(m.i)), got = l => l.filter(m => S.got[m.i]).length, due = l => l.filter(m => !S.skip[m.i] || S.got[m.i]).length;
+    const twins = new Map(); for (const m of grab) { if (!twins.has(m.title)) twins.set(m.title, []); twins.get(m.title).push(m); }
+    const twin = m => { const l = twins.get(m.title); if (!l || l.length < 2) return ''; return new Set(l.map(x => x.label)).size === l.length ? m.label : (m.label ? m.label + ' · ' : '') + (l.indexOf(m) + 1) + ' of ' + l.length + ' here'; };
     const para = s.text.length ? s.text : ['Explore this place and pick up everything listed below.'];
     // long wiki text: s.show = [from, to) is shown, the paragraphs before and after it are folded, never left out
     const show = s.show || [0, para.length], paras = l => l.map(p => p.startsWith('## ') ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join('');
@@ -693,7 +769,7 @@
     const back = nearbyLeft(s), openAll = leftOpen().length;
     /* point of no return: the earlier stops that close once this step is done (route.json "closes") */
     const closing = (s.closes || []).map(id => ROUTE.findIndex(x => x.id === id)).filter(i => i >= 0), unsafe = closing.filter(i => S.st[ROUTE[i].id] !== 'd');
-    const noReturn = closing.length ? `<details class="guide noreturn"${unsafe.length ? ' open' : ''}><summary>Point of no return &middot; ${closing.length - unsafe.length} of ${closing.length} secured</summary><p class="soldnote">${unsafe.length ? 'These stops close once you do this step. Finish them first, or go on knowingly.' : 'Every stop that closes here is done.'}</p>${unsafe.map(i => `<button class="nr" data-nr="${i}"><em>${i + 1}</em><span>${esc(ROUTE[i].title)}<small>${esc(ROUTE[i].miss || '')}</small></span><b>&rsaquo;</b></button>`).join('')}</details>` : '';
+    const noReturn = closing.length ? `<details class="guide noreturn"${unsafe.length ? ' open' : ''}><summary>Point of no return &middot; ${closing.length - unsafe.length} of ${closing.length} secured</summary><p class="soldnote">${unsafe.length ? 'These stops close once you do this step. Finish them first, or go on knowingly.' : 'Every stop that closes here is done.'}</p>${unsafe.map(i => `<button class="nr" data-nr="${i}"><em>${i + 1}</em><span>${stHTML(i)}<small>${veiled(i) ? '' : txHTML(ROUTE[i].miss || '', 'Hidden note')}</small></span><b>&rsaquo;</b></button>`).join('')}</details>` : '';
     pane.innerHTML = `
       ${toolbar(s)}<div class="head">
         <div class="steprow"><span class="over gold">Step ${pos} of ${total}${s.journey===2?' · NG+':''}</span><span style="display:flex;align-items:center">${openAll ? `<button class="chip" id="openb">${openAll} open</button>` : ''}<span class="meta">${Math.round(dn / ptotal * 100)}%</span></span></div>
@@ -707,7 +783,7 @@
         ${s.id==='rm:w49-6'||s.id==='rm:d20-64'||s.id==='rm:w15-72'?'<button class="link wide" id="hold">Roundtable checklist ›</button>':''}
         ${s.journey===2||/^(Endings|New Game Plus Preparation)$/.test(s.region)?'<button class="link wide" id="j2plan">Journey 2 plan ›</button>':''}
         ${s.travel ? `<div class="travel">Nearest grace · <b>${esc(s.travel)}</b></div>` : ''}
-        <div class="sechead"><span class="over">Walkthrough</span>${dueP.length ? `<button class="link" id="jump">To do &middot; ${dueP.length - openP} of ${dueP.length} &darr;</button>` : ''}</div>
+        <div class="sechead"><span class="over">Walkthrough</span>${dueP.length ? `<button class="link" id="jump">To do &middot; ${got(dueP)} of ${due(dueP)} &darr;</button>` : ''}</div>
         <div class="dir">${shot(s.imgs[0], 'lead')}${s.card != null && cardOf(M[s.card]) && cardOf(M[s.card]).img ? `<img class="shot lead cardlead${cardOf(M[s.card]).boss ? '' : ' item'}" data-card="${s.card}" loading="lazy" src="cards/${esc(cardOf(M[s.card]).img)}?v=${CARDS.v || 1}" alt="">` : ''}${fold(0, show[0], 'The way here')}${paras(para.slice(show[0], show[1]))}${fold(show[1], para.length, 'More from the wiki')}${s.imgs.length > 1 ? `<div class="strip">${s.imgs.slice(1).map(f => shot(f, 'thumb')).join('')}</div>` : ''}</div>
         ${s.place && (s.place.walk.length || s.place.notes.length || s.place.img) ? `<div class="over sechead">${esc(s.place.title)} in detail</div><div class="dir">${shot(s.place.img, 'lead')}${s.place.walk.map(p => p.startsWith('## ') ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join('')}${s.place.notes.length ? `<h3>Notes</h3><ul>${s.place.notes.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div>` : ''}
         ${(s.guide || []).map(g => `<details class="guide"><summary>Wiki walkthrough: ${esc(g.title)}</summary><div class="dir">${g.text.map(p => `<p>${esc(p)}</p>`).join('')}</div></details>`).join('')}
@@ -715,8 +791,8 @@
         ${(s.links || []).length ? `<div class="steplinks">${s.links.map(l => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.t)} &rsaquo;</a>`).join('')}</div>` : ''}
         ${s.miss ? `<div class="miss"><b>Missable:</b> ${esc(s.miss)}</div>` : ''}
         ${grab.length ? `<div class="sechead" id="todo"><span class="over">Here &middot; ${got(here)} of ${due(here)}</span>${grab.length > 1 ? `<button class="link" id="allb">${open ? 'Tick all' : 'Untick all'}</button>` : ''}</div>
-        ${here.map(checkHTML).join('')}` : ''}
-        ${onway.length ? `<div class="sechead"><span class="over">Nearby &middot; ${got(onway)} of ${due(onway)}</span></div>${onway.map(checkHTML).join('')}` : ''}
+        ${here.map(m => checkHTML(m, twin(m))).join('')}` : ''}
+        ${onway.length ? `<div class="sechead"><span class="over">Nearby &middot; ${got(onway)} of ${due(onway)}</span></div>${onway.map(m => checkHTML(m, twin(m))).join('')}` : ''}
         ${(s.sell || []).length ? `<details class="guide sold"${S.soldOpen ? ' open' : ''}><summary>Sold here &middot; ${s.sell.filter(i => S.got[i]).length} of ${s.sell.length} bought</summary><p class="soldnote">Buy these when you can afford them. They do not hold the step open.</p>${s.sell.map(i => checkHTML(M[i], M[i].desc.replace(/^Sold by .*? for /, '').replace(/.$/, ''))).join('')}</details>` : ''}
 ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : ''}><summary>Found or farmed around here &middot; ${s.farm.filter(i => S.got[i]).length} of ${s.farm.length}</summary><p class="soldnote">Mostly drops from ordinary enemies and class starting gear. They do not hold the step open.</p>${s.farm.map(i => checkHTML(M[i], M[i].desc.length > 70 ? M[i].desc.slice(0, 68).replace(/\s+\S*$/, '') + ' ...' : M[i].desc)).join('')}</details>` : ''}
         ${back.length ? `<div class="sechead"><span class="over warn">Left open nearby &middot; ${back.length}</span></div>${back.map(m => checkHTML(m, 'from ' + ROUTE[stepOf.get(m.i)].title)).join('')}` : ''}
@@ -729,7 +805,7 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
       </div>`;
     wireProg(); noteRecent(s);
     if ($('#hold')) $('#hold').onclick=()=>{S.tab='collection';openCat='@hold';save();render();};
-    if ($('#j2plan')) $('#j2plan').onclick=()=>{showPlan=true;renderRoute();$('#pane').scrollTop=0;};
+    if ($('#j2plan')) $('#j2plan').onclick=()=>{planBack=false;showPlan=true;renderRoute();$('#pane').scrollTop=0;};
     wireTools(s); $('.body', pane).scrollTop = keep;
     pane.querySelectorAll('.chk').forEach(r => r.onclick = e => {
       const m = M[+r.dataset.i];
@@ -757,14 +833,14 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
     // "Later": a return visit. Nothing is ticked or completed; the step waits under Jump to > Later.
     $('#later', pane).onclick = () => { if (S.later[s.id]) { delete S.later[s.id]; save(); renderRoute(); return; } S.later[s.id] = 1; const i = ROUTE.indexOf(s); if (ROUTE[i + 1]) go(i + 1); else { save(); renderRoute(); } };
     const nt = $('#note', pane), nd = $('#noted', pane);
-    nt.oninput = () => { if (nt.value.trim()) S.notes[s.id] = nt.value; else delete S.notes[s.id]; $('summary', nd).textContent = 'Your note' + (S.notes[s.id] ? ' · saved' : ''); clearTimeout(noteTimer); noteTimer = setTimeout(save, 400); };
-    nt.onblur = () => { clearTimeout(noteTimer); save(); };
+    nt.oninput = () => { if (nt.value.trim()) S.notes[s.id] = nt.value; else delete S.notes[s.id]; $('summary', nd).textContent = 'Your note' + (S.notes[s.id] ? ' · saved' : ''); clearTimeout(noteTimer); noteTimer = setTimeout(() => { noteTimer = 0; save(); }, 400); };
+    nt.onblur = () => { clearTimeout(noteTimer); noteTimer = 0; save(); };
     nd.ontoggle = () => { noteFor = nd.open ? s.id : null; };
     const u = $('#undo', pane); if (u) u.onclick = () => { const id = S.hist.pop(); delete S.st[id]; S.cursor=id; peek = null; openInfo = null; save(); renderRoute(); drawStep(currentStep(), true); };
   }
   function finish(s, how) {
     $('#pane').scrollTop = 0;
-    if (peek != null) { history.replaceState(null,'',location.pathname); keptTab=null; }
+    if (peek != null) { history.replaceState(history.state,'',location.pathname); keptTab=null; }
     S.cursor = nextAfter(s)?.id;
     S.hist = S.hist.filter(id=>id!==s.id);
     peek = null;
@@ -806,7 +882,10 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
       head.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', !!S.cf[x.dataset.f])); save(); paint(true); }); }
     const results=$('.list');
     const locationOf=m=>stepOf.get(owner(m.i));
-    const hid=m=>m.cat==='Bosses' && !S.got[m.i] && veiled(locationOf(m),'m'+m.i);   /* spoilers: a boss not yet reached */
+    const hid=m=>hidM(m);   /* spoilers: a boss not yet reached, and what is named after one */
+    const sameName = new Map(); for (const m of list) { if (!sameName.has(m.title)) sameName.set(m.title, []); sameName.get(m.title).push(m); }
+    const placeOf = m => { const s = ROUTE[locationOf(m)]; return s ? chapter(s).replace(/\s*\(.*\)$/, '') : MAPNAME[m.map] || ''; };
+    const fullName = m => { const l = sameName.get(m.title); if (l.length < 2) return m.title; const w = placeOf(m), k = locationOf(m); return m.title + ' (' + [w, l.filter(x => placeOf(x) === w).length > 1 && k != null ? 'step ' + (k + 1) : ''].filter(Boolean).join(', ') + ')'; };
     function paint(reset) {
       const term=normalize($('input',head).value);
       const status=$('select',head).value, world=$('#world').value, category=$('#category')?.value;
@@ -820,11 +899,11 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
       else visible.sort((a,b)=>(locationOf(a)??1e6)-(locationOf(b)??1e6));
       $('#cnt').textContent=count(list)+' complete · '+visible.length+' shown';
       const y=reset?0:results.scrollTop;
-      results.innerHTML=(back?'<button class="back">‹ All categories</button>':'')+(visible.map(m=>{
+      results.innerHTML=(back?'<button class="back">‹ '+(progBack&&S.tab==='collection'?'Back to Progress':'All categories')+'</button>':'')+(visible.map(m=>{
         const k=locationOf(m), s=ROUTE[k];
         const info=s?'Step '+(k+1)+' · '+chapter(s):MAPNAME[m.map]||(MK.hold.includes(m.i)?'Roundtable Hold':'Starting inventory');
-        if (hid(m)) return '<button class="veilrow" data-reveal="m'+m.i+'"><b>Hidden boss</b><small>'+esc(info)+' · tap to reveal</small></button>';
-        return rowHTML(m,info+(m.src==='farm'?' · Farm':m.src==='sold'?' · Shop':''));
+        if (hid(m)) return '<button class="veilrow" data-reveal="m'+m.i+'"><b>Hidden '+(m.cat==='Bosses'?'boss':'item')+'</b><small>'+esc(info)+' · tap to reveal</small></button>';
+        return rowHTML(m,info+(m.src==='farm'?' · Farm':m.src==='sold'?' · Shop':''),sameName.get(m.title).length>1?fullName(m):null);
       }).join('')||'<p>No matches for these filters.</p>');
       if(back) $('.back').onclick=back;
       wireRows(results);
@@ -837,7 +916,7 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
   }
   function renderBosses() { catalogue('Bosses',BOSSES); }
   // ---------- checklists that are not on the map (from Redmaw's sheets: questlines, achievements, New Game Plus) ----------
-  const lineHTML = l => `<button class="chk ql${S.chk[l.id] ? ' got' : ''}" data-q="${esc(l.id)}" style="padding-left:${(l.d || 0) * 18}px"><span class="cn">${l.opt ? '<em class="tag">Optional</em> ' : ''}${l.name ? `<b>${esc(l.name)}</b>: ` : ''}${esc(l.text)}${l.miss ? `<small class="qmiss">Missable${l.miss === 'Missable' ? '' : ': ' + esc(l.miss)}</small>` : ''}</span><span class="box" aria-hidden="true"></span></button>`;
+  const lineHTML = l => `<button class="chk ql${S.chk[l.id] ? ' got' : ''}" data-q="${esc(l.id)}" style="padding-left:${(l.d || 0) * 18}px"><span class="cn">${l.opt ? '<em class="tag">Optional</em> ' : ''}${l.name ? `<b>${esc(l.name)}</b>: ` : ''}${S.chk[l.id] ? esc(l.text) : txHTML(l.text, 'Hidden line')}${l.miss ? `<small class="qmiss">Missable${l.miss === 'Missable' ? '' : ': ' + (S.chk[l.id] ? esc(l.miss) : txHTML(l.miss, 'hidden'))}</small>` : ''}</span><span class="box" aria-hidden="true"></span></button>`;
   const doneOf = sec => sec.lines.filter(l => S.chk[l.id]).length, doneAll = list => list.reduce((n, s) => n + doneOf(s), 0), sizeAll = list => list.reduce((n, s) => n + s.lines.length, 0);
   function wireChecks(root, again) { root.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const id = b.dataset.q; if (S.chk[id]) delete S.chk[id]; else S.chk[id] = 1; save(); const list = $('.list'), y = list ? list.scrollTop : 0; again(); if ($('.list')) $('.list').scrollTop = y; }); }
   function checklistPage(title, list, back, lead) {
@@ -864,12 +943,13 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
     const remaining=groups.reduce((n,[,items])=>n+items.filter(m=>!S.got[m.i]).length,0);
     const body=groups.map(([name,items])=>{
       const copy=copies.get(items[0].i)||0;
-      return `<div class="over sec qh"><span>${esc(name)}</span><span>${count(items)}</span></div>
+      return `<div class="over sec qh"><span>${txHTML(name, 'Hidden boss')}</span><span>${count(items)}</span></div>
         <p class="credit">${copy?'Journey 1 · Duplicate '+(copy===2?'twice':'once'):'One reward per journey'}</p>`+
         items.map((m,i)=>rowHTML(m,copy?'Journey 1':'Journey '+(i+1))).join('');
     }).join('');
     listPage('Roundtable Hold',remaining+' of 51 remembrance rewards missing',
       '<button class="back">‹ Collection</button><details class="guide"><summary>How to spend ten duplications</summary>'+
+      (S.spoil && !revealed.has('xdup') ? '<p>' + vHTML('This names bosses', 'xdup') + '</p></details>' + '<details hidden>' : '') +
       '<p>Take one reward from each boss. Use the two bell-less mausoleums in Liurnia for Placidusax and Fortissax. Use the five with bells for Malenia, the Elden Beast, the Putrescent Knight, Midra and Gaius. Save the three DLC coffins for the Scadutree Avatar and two copies of the final DLC remembrance.</p>'+
       '<p>That gives 35 rewards in Journey 1. In Journey 2, earn the other 16 from the remaining bosses. If you already chose the second reward, take the first instead. This plan assumes all ten duplications are available.</p></details>'+
       '<details class="guide" id="stock"><summary>Shops & other rewards · '+count(other)+'</summary>'+other.map(m=>rowHTML(m,m.desc)).join('')+'</details>'+body);
@@ -890,7 +970,7 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
       if (openCat === '@achievements' || openCat === '@ngplus') { const ach = openCat === '@achievements'; goBack = () => { openCat = null; renderCollection(); };
         checklistPage(ach ? 'Achievements' : 'New Game Plus', ach ? EXTRA.achievements : EXTRA.ngplus, 'All categories', ach ? 'Every achievement and how to earn it.' : 'What is worth doing again in a later cycle, for the things one playthrough gives only once.'); $('.back').onclick = goBack; refreshCounts = () => {}; return; }
       const search=openCat==='@search';
-      return catalogue(search?'Find gear & items':openCat,search?all:all.filter(m=>m.cat===openCat),()=>{openCat=null; renderCollection();});
+      return catalogue(search?'Find gear & items':openCat,search?all:all.filter(m=>m.cat===openCat),()=>{openCat=null; if (progBack) { progBack=false; return openProgress(); } renderCollection();});
     }
     listPage('Collection', count(all) + ' collected',
       '<button class="group" data-c="@hold"><span><img src="icons/remembrance.png" alt="">Roundtable Hold</span><span class="meta">Remembrances ›</span></button>'+
@@ -948,26 +1028,27 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
     if (e.how === 'closed') delete S.qfail[q.name]; else if (e.how === 'reopen') S.qfail[q.name] = 1;
     else if (e.how === 'choice') { for (const id of e.set || []) delete S.chk[id]; for (const id of e.un || []) S.chk[id] = 1; back(e.c); }
     else { if (e.on) { delete S.chk[e.id]; if (e.how !== 'tap') S.qoff[e.id] = 1; } else S.chk[e.id] = 1; back(e.c); } }
-  const qThings = ids => { const g = new Map(); for (const i of ids || []) { if (!M[i]) continue; const n = baseName(M[i].title); g.set(n, g.get(n) || !!S.got[i]); } return [...g].map(([n, has]) => '<span class="q2it' + (has ? ' has' : '') + '">' + (has ? '&#10003; ' : '') + esc(n) + '</span>').join(''); };
+  const qThings = ids => { const g = new Map(); for (const i of ids || []) { if (!M[i]) continue; const n = baseName(M[i].title); g.set(n, g.get(n) || !!S.got[i]); } return [...g].map(([n, has]) => '<span class="q2it' + (has ? ' has' : '') + '">' + (has ? '&#10003; ' + esc(n) : txHTML(n, 'Hidden')) + '</span>').join(''); };
   const qStepBtn = k => '<button class="q2btn" data-qstep="' + k + '">Step ' + (k + 1) + ' &rsaquo;</button>';
   let qShown = null, qHistOpen = null;
   function qCard(q) { const D = QD(q.name), st = qStatus(q), n = qNext(q), sg = qStages(q), byId = new Map(q.lines.map(l => [l.id, l])), text = id => byId.has(id) ? byId.get(id).text.replace(/:$/, '') : '';
     const of = ids => ids.flatMap(id => (D.lines || {})[id] || []);
     let h = '<div class="q2top"><b class="q2tag q2-' + st + '">' + QST[st] + '</b><span>' + sg.done + ' of ' + sg.all + ' stages done</span></div>';
     for (const c of D.choices || []) { const pick = S.qchoice[qKey(c)]; if (pick) h += '<p class="q2p"><em>You chose</em>' + esc(text(pick)) + '</p>'; }
+    const vt = t => txHTML(t, 'Hidden line');
     const cur = n && (n.line || byId.get(n.choice.ask) || byId.get(n.choice.options[0].id));
-    if (n && n.line) h += '<p class="q2p q2next"><em>Next</em>' + esc(n.line.text) + '</p>';
-    if (n && n.choice) { h += '<p class="q2p q2next"><em>Your choice</em>' + esc(text(n.choice.ask) || 'Pick how this ends.') + '</p>';
+    if (n && n.line) h += '<p class="q2p q2next"><em>Next</em>' + vt(n.line.text) + '</p>';
+    if (n && n.choice) { h += '<p class="q2p q2next"><em>Your choice</em>' + vt(text(n.choice.ask) || 'Pick how this ends.') + '</p>';
       for (const o of n.choice.options) { const R = of([o.id, ...o.lines]), gives = qThings(R.flatMap(r => r.gives || [])), needs = qThings(R.flatMap(r => r.needs || []));
-        h += '<button class="q2opt" data-qopt="' + esc(o.id) + '"><b>' + esc(text(o.id)) + '</b>' + (gives ? '<small>Gives: ' + gives + '</small>' : '') + (needs ? '<small>Needs: ' + needs + '</small>' : '') + '</button>'; } }
+        h += '<button class="q2opt" data-qopt="' + esc(o.id) + '"><b>' + vt(text(o.id)) + '</b>' + (gives ? '<small>Gives: ' + gives + '</small>' : '') + (needs ? '<small>Needs: ' + needs + '</small>' : '') + '</button>'; } }
     if (cur) { let w = null; for (let j = q.lines.indexOf(cur); j >= 0 && !w; j--) { const a = qLine(q, q.lines[j]).at; if (a != null && M[a]) w = { m: M[a], here: q.lines[j] === cur, near: [...new Set((qLine(q, q.lines[j]).place || []).filter(i => M[i]).map(i => baseName(M[i].title)))].slice(0, 2).join(', ') }; }
       if (w) h += '<p class="q2p"><em>' + (w.here ? 'Where they are' : 'Last place named') + '</em>' + esc(w.m.title) + (w.near ? ' &middot; ' + esc(w.near) : '') + (w.m.map ? ' &middot; ' + esc(MAPNAME[w.m.map] || '') : '') + '<br><button class="q2btn" data-qmap="' + w.m.i + '">Show on map</button>' + (stepOf.has(w.m.i) ? qStepBtn(stepOf.get(w.m.i)) : '') + '</p>'; }
-    if (n && n.line) { const R = qLine(q, n.line), needs = qThings(R.needs), boss = qThings(R.boss) + (R.bossn || []).map(b => '<span class="q2it">' + esc(b) + '</span>').join(''), gives = qThings(R.gives);
+    if (n && n.line) { const R = qLine(q, n.line), needs = qThings(R.needs), boss = qThings(R.boss) + (R.bossn || []).map(b => '<span class="q2it">' + txHTML(b, 'Hidden boss') + '</span>').join(''), gives = qThings(R.gives);
       if (needs) h += '<p class="q2p"><em>Needs</em>' + needs + '</p>'; if (boss) h += '<p class="q2p"><em>Bosses named</em>' + boss + '</p>'; if (gives) h += '<p class="q2p"><em>Gives</em>' + gives + '</p>'; }
-    if (st !== 'done') { for (const c of qMissed(q)) h += '<p class="q2p q2dead"><em>Passed with a part left open</em>' + esc(ROUTE[routeIx.get(c.at)].title) + '<small>' + esc(c.why || '') + '</small></p>';
-      for (const c of qAhead(q).slice(0, 3)) h += '<p class="q2p q2dead"><em>Closes at</em>' + esc(ROUTE[routeIx.get(c.at)].title) + '<small>' + esc(c.why || '') + '</small>' + qStepBtn(routeIx.get(c.at)) + '</p>'; }
+    if (st !== 'done') { for (const c of qMissed(q)) h += '<p class="q2p q2dead"><em>Passed with a part left open</em>' + stHTML(routeIx.get(c.at)) + '<small>' + txHTML(c.why || '', 'Hidden note') + '</small></p>';
+      for (const c of qAhead(q).slice(0, 3)) h += '<p class="q2p q2dead"><em>Closes at</em>' + stHTML(routeIx.get(c.at)) + '<small>' + (veiled(routeIx.get(c.at)) ? '' : txHTML(c.why || '', 'Hidden note')) + '</small>' + qStepBtn(routeIx.get(c.at)) + '</p>'; }
     const j2 = (D.j2 || []).filter(id => routeIx.has(id)).slice(0, 4);
-    if (j2.length) h += '<p class="q2p"><em>Also on the Journey 2 route</em>' + j2.map(id => esc(ROUTE[routeIx.get(id)].title) + ' ' + qStepBtn(routeIx.get(id))).join('<br>') + '</p>';
+    if (j2.length) h += '<p class="q2p"><em>Also on the Journey 2 route</em>' + j2.map(id => stHTML(routeIx.get(id)) + ' ' + qStepBtn(routeIx.get(id))).join('<br>') + '</p>';
     const hist = S.qhist.filter(e => e.q === q.name), live = hist.filter(e => !e.u);
     const say = e => { const t = text(e.id), m = e.m != null && M[e.m] ? M[e.m].title : ''; return e.how === 'closed' ? 'Marked closed' : e.how === 'reopen' ? 'Reopened' : e.how === 'choice' ? 'Chose: ' + t : e.how === 'reward' ? 'Synced, you ticked ' + m + ': ' + t : e.how === 'step' ? 'Synced, the step with ' + m + ' is done: ' + t : (e.on ? 'Ticked: ' : 'Unticked: ') + t; };
     h += '<div class="q2acts"><button class="q2btn" data-qundo' + (live.length ? '' : ' disabled') + '>Undo last change</button><button class="q2btn" data-qfail>' + (S.qfail[q.name] ? 'Reopen quest' : 'Mark closed') + '</button>' + (hist.length ? '<button class="q2btn" data-qhist aria-expanded="' + (qHistOpen === q.name) + '">History &middot; ' + hist.length + '</button>' : '') + '</div>';
@@ -993,12 +1074,12 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
     for (const m of people) { const k = baseName(m.title); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(m); }
     const names = [...groups.keys()].sort((a, b) => a.localeCompare(b));
     const html = names.map(k => { const l = groups.get(k).sort(routeOrder), met = l.filter(m => m.cat==='NPCs').length;
-      return `<div class="over sec qh"><span>${esc(k)}</span><span>${met ? l.length+' locations' : count(l)}</span></div>` + l.map((m, j) => { const where = (m.title.match(/\(([^)]*)\)\s*$/) || [])[1], st = stepOf.has(m.i) ? ROUTE[stepOf.get(m.i)] : null; return rowHTML(m, m.desc || m.label, (l.length > 1 ? (j + 1) + '. ' : '') + (where || (st ? st.title : MAPNAME[m.map]))); }).join(''); }).join('');
+      return `<div class="over sec qh"><span>${esc(k)}</span><span>${met ? l.length+' locations' : count(l)}</span></div>` + l.map((m, j) => { const where = (m.title.match(/\(([^)]*)\)\s*$/) || [])[1], st = stepOf.has(m.i) ? ROUTE[stepOf.get(m.i)] : null; const k = st ? stepOf.get(m.i) : -1, n = l.length > 1 ? (j + 1) + '. ' : ''; return rowHTML(m, st && veiled(k) || hidText(m.desc || '') ? m.label : m.desc || m.label, n + (where || (st ? st.title : MAPNAME[m.map])), st && veiled(k) ? esc(n) + stHTML(k) : null); }).join(''); }).join('');
     const byName = new Map(EXTRA.quests.map(q => [q.name, q])), stOf = new Map(EXTRA.quests.map(q => [q.name, qStatus(q)])), tally = f => EXTRA.quests.filter(q => { const st = stOf.get(q.name); return f === 'all' || (f === 'closed' ? st === 'closed' || st === 'late' : st === f); }).length;
     const chips = '<div class="fchips q2f">' + [['all', 'All'], ['active', 'Active'], ['new', 'Not started'], ['done', 'Finished'], ['closed', 'Failed or closed']].map(([f, t]) => '<button class="fchip" data-qf="' + f + '" aria-pressed="' + (S.qf === f) + '">' + t + ' ' + tally(f) + '</button>').join('') + '</div>';
-    const lines = chips + (qShown.map(n => byName.get(n)).filter(Boolean).map(q => { const st = stOf.get(q.name), due = st === 'done' || st === 'closed' ? null : qAhead(q)[0]; return `<details class="guide qline"${openQuest === q.name ? ' open' : ''} data-n="${esc(q.name)}"><summary>${esc(q.name)} &middot; ${doneOf(q)} of ${q.lines.length}${st === 'new' ? '' : `<b class="q2tag q2-${st}">${QST[st]}</b>`}${due ? `<span class="q2due">Closes at ${esc(ROUTE[routeIx.get(due.at)].title)}</span>` : ''}</summary>${openQuest === q.name ? qCard(q) : ''}${q.lines.map(lineHTML).join('')}</details>`; }).join('') || '<p class="lead q2none">No quest in this list.</p>');
-    listPage('Quests', `${EXTRA.quests.length} questlines &middot; ${doneAll(EXTRA.quests)} of ${sizeAll(EXTRA.quests)} steps`, (lines ? `<p class="lead">Each person's quest, step by step. Open one to see where it stands, then tick as you go. Active quests come first, the nearest deadline on top.</p>${lines}<div class="over sec qh" style="margin-top:24px"><span>Where they stand on the map</span><span>${count(people)}</span></div><p class="lead">NPC locations are map references. Track conversations above. Invaders can be marked defeated.</p>` : '') + html);
-    const again = () => { const y = $('.list').scrollTop; renderQuests(true); $('.list').scrollTop = y; }, pane = $('#pane'), questOf = el => byName.get(el.closest('.qline').dataset.n);
+    const lines = chips + (qShown.map(n => byName.get(n)).filter(Boolean).map(q => { const st = stOf.get(q.name), due = st === 'done' || st === 'closed' ? null : qAhead(q)[0]; return `<details class="guide qline"${openQuest === q.name ? ' open' : ''} data-n="${esc(q.name)}"><summary>${esc(q.name)} &middot; ${doneOf(q)} of ${q.lines.length} lines${st === 'new' ? '' : `<b class="q2tag q2-${st}">${QST[st]}</b>`}${due ? `<span class="q2due">Closes at ${stHTML(routeIx.get(due.at))}</span>` : ''}</summary>${openQuest === q.name ? qCard(q) : ''}${q.lines.map(lineHTML).join('')}</details>`; }).join('') || '<p class="lead q2none">No quest in this list.</p>');
+    listPage('Quests', `${EXTRA.quests.length} questlines &middot; ${doneAll(EXTRA.quests)} of ${sizeAll(EXTRA.quests)} lines ticked`, (lines ? `<p class="lead">Each person's quest, step by step. Open one to see where it stands, then tick as you go. Active quests come first, the nearest deadline on top.</p>${lines}<div class="over sec qh" style="margin-top:24px"><span>Where they stand on the map</span><span>${count(people)}</span></div><p class="lead">NPC locations are map references. Track conversations above. Invaders can be marked defeated.</p>` : '') + html);
+    const again = () => { const y = $('.list').scrollTop, was = qShown.join('|'); renderQuests(qOrder().join('|') === was); if (qShown.join('|') === was) $('.list').scrollTop = y; else { const d = openQuest && [...document.querySelectorAll('#pane .qline')].find(x => x.dataset.n === openQuest); if (d) d.scrollIntoView({ block: 'start' }); else $('.list').scrollTop = y; } }, pane = $('#pane'), questOf = el => byName.get(el.closest('.qline').dataset.n);
     pane.querySelectorAll('.qline').forEach(d => d.ontoggle = () => { if (d.open) { if (openQuest !== d.dataset.n) { openQuest = d.dataset.n; again(); } } else if (openQuest === d.dataset.n) { openQuest = null; again(); } });
     for (const q of EXTRA.quests) for (const l of q.lines) if (qUntaken(q, l)) { const b = pane.querySelector('.qline [data-q="' + l.id + '"]'); if (b) b.classList.add('q2off'); }
     pane.querySelectorAll('.qline [data-q]').forEach(b => b.onclick = () => { const q = questOf(b), l = q.lines.find(x => x.id === b.dataset.q); if (l && qTap(q, l)) { save(); again(); } });
@@ -1028,12 +1109,12 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
     // who else can be farmed at the same stop: one trip, several drops
     const atStop = new Map(); FARM.enemies.forEach(e => live(e).forEach(t => { if (S.got[t.i]) return; const k = stepOf.get(t.i); if (!atStop.has(k)) atStop.set(k, new Map()); atStop.get(k).set(e.name, (atStop.get(k).get(e.name) || 0) + 1); }));
     const card = ({ e, things }) => { const open = things.filter(t => !S.got[t.i]), stops = [...new Set(things.map(t => stepOf.get(t.i)))].sort((a, b) => a - b), unknown = e.name === 'Unknown enemy', inS = S.fsess.includes(e.name);
-      return '<section class="fcard' + (open.length ? '' : ' fdone') + '" data-e="' + esc(e.name) + '"><div class="fhead"><h2>' + esc(unknown ? 'Enemy not named on the wiki' : e.name) + '</h2><button class="fchip fsess" aria-pressed="' + inS + '" data-sess="' + esc(e.name) + '">' + (inS ? 'In session \u2713' : 'Add to session') + '</button></div>'
+      return '<section class="fcard' + (open.length ? '' : ' fdone') + '" data-e="' + esc(e.name) + '"><div class="fhead"><h2>' + txHTML(unknown ? 'Enemy not named on the wiki' : e.name, 'Hidden enemy') + '</h2><button class="fchip fsess" aria-pressed="' + inS + '" data-sess="' + esc(e.name) + '">' + (inS ? 'In session \u2713' : 'Add to session') + '</button></div>'
         + '<div class="meta">' + (things.length - open.length) + ' of ' + things.length + ' owned' + (open.length > 1 && !unknown ? ' \u00b7 ' + open.length + ' still drop from this enemy' : '') + '</div>'
         + stops.map(k => { const s = ROUTE[k], here = things.filter(t => stepOf.get(t.i) === k).sort((a, b) => !!S.got[a.i] - !!S.got[b.i]), grace = s.travel || (markers(s).map(i => M[i]).find(m => m.cat === 'Sites of Grace') || {}).title;
             const also = [...(atStop.get(k) || [])].filter(([n]) => n !== e.name);
-            return '<div class="fplace"><span><b>' + esc(s.title.split(' \u00b7 ')[0]) + '</b><small>' + esc(s.region.split(' \u00b7 meeting')[0]) + (grace ? ' \u00b7 Grace: ' + esc(baseName(grace)) : '') + '</small></span><button class="link" data-fstep="' + k + '">Step ' + (k + 1) + ' \u203a</button></div>'
-              + (also.length ? '<p class="falso">Same stop: ' + also.map(([n, c]) => esc(n === 'Unknown enemy' ? 'other drops' : n) + ' (' + c + ' missing)').join(', ') + '</p>' : '')
+            return '<div class="fplace"><span><b>' + (veiled(k) ? vHTML('Hidden stop', 's' + k) : esc(s.title.split(' \u00b7 ')[0])) + '</b><small>' + esc(s.region.split(' \u00b7 meeting')[0]) + (grace && !veiled(k) && !hidText(baseName(grace)) ? ' \u00b7 Grace: ' + esc(baseName(grace)) : '') + '</small></span><button class="link" data-fstep="' + k + '">Step ' + (k + 1) + ' \u203a</button></div>'
+              + (also.length ? '<p class="falso">Same stop: ' + also.map(([n, c]) => txHTML(n === 'Unknown enemy' ? 'other drops' : n) + ' (' + c + ' missing)').join(', ') + '</p>' : '')
               + here.map(t => rowHTML(M[t.i], odds(t))).join(''); }).join('') + '</section>'; };
     const chip = (k, label, on) => '<button class="fchip" data-ff="' + k + '" aria-pressed="' + on + '">' + label + '</button>';
     listPage('Farming', (total.length - missing) + ' of ' + total.length + ' owned \u00b7 ' + cards.length + (cards.length === 1 ? ' enemy' : ' enemies') + ' shown',
@@ -1054,25 +1135,26 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
   }
 
   // ---------- Materials tab: where each material can be found ----------
-  const MATS = M.filter(m => m.kind === 'x'), matName = m => { let t = m.title, p; do { p = t; t = baseName(t).replace(/\s+[A-Z]$/, '').trim(); } while (t !== p); return t; }, matQty = m => +((m.title.match(/(\d+)x\b/) || [])[1] || 1);
+  const MAT = await json('data/materials.json', { name: {}, qty: {}, cat: {}, drop: [] }), MATDROP = new Set(MAT.drop || []);
+  const MATS = M.filter(m => m.kind === 'x' && !MATDROP.has(m.i)), matName0 = m => { let t = m.title, p; do { p = t; t = baseName(t).replace(/\s+[A-Z]$/, '').trim(); } while (t !== p); return t; }, matName = m => MAT.name[m.i] ?? matName0(m), matQty = m => MAT.qty[m.i] ?? +((m.title.match(/(\d+)x\b/) || [])[1] || 1), matCatOf = m => MAT.cat[m.i] || m.cat;
   let matCat = null, matOpen = null;
   function renderMaterials() {
     const cats = Object.keys(MK.cats).filter(c => MK.cats[c].kind === 'x');
     if (matOpen) {
-      const l = MATS.filter(m => m.cat === matCat && matName(m) === matOpen).sort(routeOrder);
+      const l = MATS.filter(m => matCatOf(m) === matCat && matName(m) === matOpen).sort(routeOrder);
       listPage(matOpen, `${l.length} ${l.length === 1 ? 'place' : 'places'} &middot; ${l.reduce((a, m) => a + matQty(m), 0)} pieces`, `<button class="back">&lsaquo; ${esc(matCat)}</button><p class="lead">In the order the route passes them. Tap a row to see the spot on the map, tap the picture once you have it.</p>` +
-        l.map(m => { const st = stepOf.has(m.i) ? ROUTE[stepOf.get(m.i)] : null; return rowHTML(m, m.desc || MAPNAME[m.map], (matQty(m) > 1 ? matQty(m) + 'x \u00b7 ' : '') + (st ? st.title : MAPNAME[m.map])); }).join(''));
+        l.map(m => { const st = stepOf.has(m.i) ? ROUTE[stepOf.get(m.i)] : null; const k = st ? stepOf.get(m.i) : -1; return rowHTML(m, st && veiled(k) || hidText(m.desc || '') ? MAPNAME[m.map] : m.desc || MAPNAME[m.map], (matQty(m) > 1 ? matQty(m) + 'x \u00b7 ' : '') + (st ? st.title : MAPNAME[m.map]), st && veiled(k) ? esc(matQty(m) > 1 ? matQty(m) + 'x \u00b7 ' : '') + stHTML(k) : null); }).join(''));
       $('.back').onclick = () => { matOpen = null; renderMaterials(); }; return;
     }
     if (matCat && matCat !== '@reference') {
-      const g = new Map(); for (const m of MATS) if (m.cat === matCat) { const k = matName(m); if (!g.has(k)) g.set(k, []); g.get(k).push(m); }
+      const g = new Map(); for (const m of MATS) if (matCatOf(m) === matCat) { const k = matName(m); if (!g.has(k)) g.set(k, []); g.get(k).push(m); }
       const names = [...g.keys()].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
       listPage(matCat, `${names.length} different materials`, `<button class="back">&lsaquo; All materials</button>` + names.map(k => `<button class="group" data-k="${esc(k)}"><span><img src="icons/${MK.cats[matCat].f}.png" alt="">${esc(k)}</span><span class="meta">${g.get(k).length} ${g.get(k).length === 1 ? 'place' : 'places'}</span></button>`).join(''));
       $('.back').onclick = () => { matCat = null; renderMaterials(); };
       document.querySelectorAll('.group').forEach(b => b.onclick = () => { matOpen = b.dataset.k; renderMaterials(); }); return;
     }
     if (matCat === '@reference') { listPage('Reference tables', 'Soft caps, upgrade materials, runes', `<button class="back">&lsaquo; All materials</button>` + EXTRA.reference.map(sec => `<h3 class="refh">${esc(sec.title)}</h3>` + sec.blocks.map(b => b.rows ? `<div class="reft"><table>${b.rows.map((r, k) => `<tr>${r.map(c => k ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>` : `<p class="lead">${esc(b.text)}</p>`).join('')).join('')); $('.back').onclick = () => { matCat = null; renderMaterials(); }; return; }
-    listPage('Materials', `${MATS.length} places on the map`, `<p class="lead">Every place the wiki's map marks for a material, grouped by material.</p>` + cats.map(c => `<button class="group" data-c="${esc(c)}"><span><img src="icons/${MK.cats[c].f}.png" alt="">${esc(c)}</span><span class="meta">${new Set(MATS.filter(m => m.cat === c).map(matName)).size}</span></button>`).join('') + (EXTRA.reference.length ? `<button class="group" data-c="@reference"><span><img src="icons/upgrade.png" alt="">Reference tables</span><span class="meta">${EXTRA.reference.length}</span></button>` : ''));
+    listPage('Materials', `${MATS.length} places on the map`, `<p class="lead">Every place the wiki's map marks for a material, grouped by material.</p>` + cats.map(c => `<button class="group" data-c="${esc(c)}"><span><img src="icons/${MK.cats[c].f}.png" alt="">${esc(c)}</span><span class="meta">${new Set(MATS.filter(m => matCatOf(m) === c).map(matName)).size}</span></button>`).join('') + (EXTRA.reference.length ? `<button class="group" data-c="@reference"><span><img src="icons/upgrade.png" alt="">Reference tables</span><span class="meta">${EXTRA.reference.length}</span></button>` : ''));
     document.querySelectorAll('.group').forEach(b => b.onclick = () => { matCat = b.dataset.c; renderMaterials(); });
   }
 
@@ -1083,10 +1165,12 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
   const stampActive = () => { const c = activeChar(); c.last = Date.now(); c.profile = profName(); c.pct = Math.round(doneCount() / Math.max(1, profTotal()) * 100); return c; };
   const parkActive = () => { save(); stampActive(); localStorage.setItem(CKEY + CHARS.active, localStorage.getItem(KEY)); saveChars(); };
   const enterChar = (id, data) => { CHARS.swap = id; saveChars(); localStorage.setItem(KEY, data); CHARS.active = id; delete CHARS.swap; saveChars(); location.replace(location.pathname); };
-  const switchChar = id => { parkActive(); const t = lsGet(CKEY + id); if (t != null) enterChar(id, t); };
+  const switchChar = id => { if (!pull()) return; const c = CHARS.list.find(c => c.id === id), t = lsGet(CKEY + id); if (!c) return;
+    if (t == null || !readSave(t)) return notice('The save of “' + c.name + '” on this device is damaged and cannot be opened. Nothing was changed; you are still playing “' + activeChar().name + '”.', [['OK']]);
+    parkActive(); enterChar(id, t); };
   const newId = () => 'c' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
-  const addChar = (name, note) => { parkActive(); const id = newId(), data = JSON.stringify(freshSave()); CHARS.list.push({ id, name, note, last: Date.now(), profile: profName(), pct: 0 }); localStorage.setItem(CKEY + id, data); enterChar(id, data); };
-  const copyChar = id => { if (id === CHARS.active) parkActive(); const src = CHARS.list.find(c => c.id === id), data = lsGet(CKEY + id); if (!src || data == null) return; const nid = newId(); localStorage.setItem(CKEY + nid, data); CHARS.list.splice(CHARS.list.indexOf(src) + 1, 0, { ...src, id: nid, name: (src.name + ' copy').slice(0, 30), last: Date.now() }); saveChars(); };
+  const addChar = (name, note) => { if (!pull()) return; parkActive(); const id = newId(), data = JSON.stringify(freshSave()); CHARS.list.push({ id, name, note, last: Date.now(), profile: profName(), pct: 0 }); localStorage.setItem(CKEY + id, data); enterChar(id, data); };
+  const copyChar = id => { if (!pull()) return; if (id === CHARS.active) parkActive(); const src = CHARS.list.find(c => c.id === id), data = lsGet(CKEY + id); if (!src || data == null) return; const nid = newId(); localStorage.setItem(CKEY + nid, data); CHARS.list.splice(CHARS.list.indexOf(src) + 1, 0, { ...src, id: nid, name: (src.name + ' copy').slice(0, 30), last: Date.now() }); saveChars(); };
   const downloadJSON = (name, obj) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj)], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
   const charState = id => { if (id === CHARS.active) { save(); return stored(); } try { return JSON.parse(lsGet(CKEY + id)); } catch { return null; } };
   const fileName = n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'character';
@@ -1100,25 +1184,47 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
           ${on ? '<p class="credit">To delete this character, switch to another one first.</p>' : charArm === c.id ? '<p class="credit">Deleting cannot be undone once you leave the app. Download the save first if in doubt.</p>' : ''}</div>` : ''}</div>`; }).join('')}
       ${charGone ? `<button class="btn" id="cundo">Undo: bring back “${esc(charGone.meta.name)}”</button>` : ''}
       ${charNew ? `<div class="cedit new"><input class="cin" id="nname" maxlength="30" placeholder="Name of the new character" aria-label="Name"><input class="cin" id="nnote" maxlength="60" placeholder="Note, for example the build" aria-label="Note"><div class="cbtns"><button class="btn gold" id="ncreate">Create and start at step 1</button><button class="btn" id="ncancel">Cancel</button></div></div>` : `<div class="cbtns"><button class="btn" id="cadd">New character</button>${CHARS.list.length > 1 ? '<button class="btn" id="call">Download all characters</button>' : ''}</div>`}
+      ${lsGet(UNDO_ALL) ? '<div class="cbtns"><button class="btn" id="cback">Bring back the characters from before the last restore</button></div>' : ''}
       <p class="credit">Each character has its own ticks, notes, pins, position and profile. Switching reloads the app with that character.</p></div>`; }
+  // every character in one file (the download, and the safety copy a restore of such a file takes first)
+  const allChars = () => { parkActive(); const saves = {}; for (const c of CHARS.list) saves[c.id] = charState(c.id); return { app: KEY + '-all', t: Date.now(), chars: { active: CHARS.active, list: CHARS.list }, saves }; };
+  // Replace every character with the ones of a file. Entries without an id, a name or a readable save are left out
+  // and counted; what is on the device is kept first as one copy (UNDO_ALL). Backups of characters that are gone
+  // are cleared only after everything was written.
+  function restoreAll(chars, saves, ask) { if (!pull()) return; if (!isObj(chars) || !Array.isArray(chars.list) || !isObj(saves)) throw Error();
+    const seen = new Set(), good = [], ok = {}; let skipped = 0;
+    for (const c of chars.list) { const fine = isObj(c) && typeof c.id === 'string' && /^[\w-]{1,40}$/.test(c.id) && !seen.has(c.id) && typeof c.name === 'string' && c.name.trim() && isObj(saves[c.id]), sv = fine ? readSave(JSON.stringify(saves[c.id])) : null;
+      if (!sv) { skipped++; continue; } seen.add(c.id); ok[c.id] = sv; good.push({ id: c.id, name: c.name.trim().slice(0, 30), note: typeof c.note === 'string' ? c.note.slice(0, 60) : '', last: +c.last || 0, profile: typeof c.profile === 'string' ? c.profile : 'Completionist', pct: +c.pct || 0 }); }
+    if (!good.length) throw Error();
+    if (!confirm((ask || 'Replace every character on this device with the ' + good.length + ' in this file?') + (skipped ? ' ' + skipped + (skipped === 1 ? ' entry' : ' entries') + ' in it cannot be read and will be left out.' : '') + ' The characters you have now are kept as one safety copy.')) return;
+    const before = allChars(); if (dead) return; autoBackup('before a restore');
+    let kept = true; try { localStorage.setItem(UNDO_ALL, JSON.stringify(before)); } catch { kept = false; }
+    if (!kept && !confirm('There is no room on this device for the safety copy. Replace the characters anyway?')) return;
+    const act = good.some(c => c.id === chars.active) ? chars.active : good[0].id;
+    for (const c of good) localStorage.setItem(CKEY + c.id, JSON.stringify(ok[c.id]));
+    localStorage.setItem(KEY, JSON.stringify(ok[act])); localStorage.setItem(CHARS_KEY, JSON.stringify({ active: act, list: good }));
+    try { const gone = []; for (let n = 0; n < localStorage.length; n++) { const k = localStorage.key(n); for (const pre of [CKEY, AKEY]) if (k.startsWith(pre) && !seen.has(k.slice(pre.length))) gone.push(k); } gone.forEach(k => localStorage.removeItem(k)); } catch {}
+    try { sessionStorage.setItem(MSG, good.length + (good.length === 1 ? ' character was' : ' characters were') + ' restored.' + (skipped ? ' ' + skipped + (skipped === 1 ? ' entry' : ' entries') + ' of the file could not be read and ' + (skipped === 1 ? 'was' : 'were') + ' left out.' : '') + (kept ? ' The characters from before are kept: Settings > Characters > “Bring back the characters from before the last restore”.' : '')); } catch {}
+    dead = true; location.replace(location.pathname); }
   function autosHTML() { const a = autosOf(CHARS.active).slice().reverse();
     return `<div class="opt">Automatic backups</div>${a.length ? `<div class="autos" id="autos">${a.map(x => { let st = 0; try { st = Object.values(JSON.parse(x.data).st || {}).filter(v => v === 'd').length; } catch {}
       return `<button class="btn" data-auto="${x.t}"><b>${esc(new Date(x.t).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}</b><small>${st} stops done${x.why ? ' · ' + esc(x.why) : ''} · restore</small></button>`; }).join('')}</div>` : ''}<p class="credit">On each day you play, the save as it stood before is kept on this device; the last five per character. They are gone if the browser's site data is cleared, so download a save now and then.</p>`; }
   function wireChars() { const again = () => { const y = $('.list').scrollTop; renderSettings(); $('.list').scrollTop = y; }, q = s => document.querySelectorAll('#chars ' + s);
     q('[data-edit]').forEach(b => b.onclick = () => { charEdit = charEdit === b.dataset.edit ? null : b.dataset.edit; charArm = null; again(); });
     q('[data-switch]').forEach(b => b.onclick = () => switchChar(b.dataset.switch));
-    q('[data-savec]').forEach(b => b.onclick = () => { const c = CHARS.list.find(c => c.id === b.dataset.savec), n = $('#cname').value.trim(); if (n) c.name = n; c.note = $('#cnote').value.trim(); saveChars(); charEdit = null; again(); });
+    q('[data-savec]').forEach(b => b.onclick = () => { if (!pull()) return; const c = CHARS.list.find(c => c.id === b.dataset.savec), n = $('#cname').value.trim(); if (n) c.name = n; c.note = $('#cnote').value.trim(); saveChars(); charEdit = null; again(); });
     q('[data-copy]').forEach(b => b.onclick = () => { copyChar(b.dataset.copy); charEdit = null; again(); });
     q('[data-dl]').forEach(b => b.onclick = () => { const c = CHARS.list.find(c => c.id === b.dataset.dl), state = charState(c.id); if (state) downloadJSON('tarnished-route-' + fileName(c.name) + '.json', { app: KEY, state }); });
-    q('[data-del]').forEach(b => b.onclick = () => { const id = b.dataset.del; if (id === CHARS.active) return; if (charArm !== id) { charArm = id; return again(); }
+    q('[data-del]').forEach(b => b.onclick = () => { const id = b.dataset.del; if (!pull() || id === CHARS.active || !CHARS.list.some(c => c.id === id)) return; if (charArm !== id) { charArm = id; return again(); }
       const meta = CHARS.list.find(c => c.id === id); charGone = { meta, at: CHARS.list.indexOf(meta), data: lsGet(CKEY + id), autos: lsGet(AKEY + id) }; CHARS.list.splice(charGone.at, 1); saveChars(); localStorage.removeItem(CKEY + id); localStorage.removeItem(AKEY + id); charArm = charEdit = null; again(); });
-    if ($('#cundo')) $('#cundo').onclick = () => { const g = charGone; charGone = null; if (g.data != null) localStorage.setItem(CKEY + g.meta.id, g.data); if (g.autos != null) localStorage.setItem(AKEY + g.meta.id, g.autos); CHARS.list.splice(Math.min(g.at, CHARS.list.length), 0, g.meta); saveChars(); again(); };
+    if ($('#cundo')) $('#cundo').onclick = () => { if (!pull()) return; const g = charGone; charGone = null; if (g.data != null) localStorage.setItem(CKEY + g.meta.id, g.data); if (g.autos != null) localStorage.setItem(AKEY + g.meta.id, g.autos); CHARS.list.splice(Math.min(g.at, CHARS.list.length), 0, g.meta); saveChars(); again(); };
     if ($('#cadd')) $('#cadd').onclick = () => { charNew = true; again(); $('#nname').focus(); };
     if ($('#ncancel')) $('#ncancel').onclick = () => { charNew = false; again(); };
     if ($('#ncreate')) $('#ncreate').onclick = () => addChar($('#nname').value.trim() || 'Character ' + (CHARS.list.length + 1), $('#nnote').value.trim());
-    if ($('#call')) $('#call').onclick = () => { parkActive(); const saves = {}; for (const c of CHARS.list) saves[c.id] = charState(c.id); downloadJSON('tarnished-route-all-characters.json', { app: KEY + '-all', chars: { active: CHARS.active, list: CHARS.list }, saves }); };
+    if ($('#call')) $('#call').onclick = () => { if (!pull()) return; downloadJSON('tarnished-route-all-characters.json', allChars()); };
+    if ($('#cback')) $('#cback').onclick = () => { let f = null; try { f = JSON.parse(lsGet(UNDO_ALL)); } catch {} try { if (!f) throw Error(); restoreAll(f.chars, f.saves, 'Bring back the characters as they stood before the last restore (' + new Date(f.t).toLocaleString() + ')?'); } catch { notice('That copy can no longer be read.', [['OK']]); } };
     document.querySelectorAll('#autos [data-auto]').forEach(b => b.onclick = () => { const x = autosOf(CHARS.active).find(x => String(x.t) === b.dataset.auto); if (!x) return;
-      if (confirm('Put “' + activeChar().name + '” back to how it stood on ' + new Date(x.t).toLocaleString() + '? What you did since is kept as another automatic backup.')) { save(); autoBackup('before going back'); localStorage.setItem(KEY, x.data); location.replace(location.pathname); } });
+      if (confirm('Put “' + activeChar().name + '” back to how it stood on ' + new Date(x.t).toLocaleString() + '? What you did since is kept as another automatic backup.')) { if (!pull()) return; save(); autoBackup('before going back'); localStorage.setItem(KEY, x.data); location.replace(location.pathname); } });
   }
 
   // ---------- Settings tab ----------
@@ -1155,20 +1261,16 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
       try {
         const file=e.target.files[0]; if(!file)return;
         const {app,state,chars,saves}=JSON.parse(await file.text());
-        if (app===KEY+'-all') { if (!chars || !Array.isArray(chars.list) || !chars.list.length || !saves || !chars.list.every(c => saves[c.id] && typeof saves[c.id]==='object')) throw Error();
-          if (confirm('Replace every character on this device with the '+chars.list.length+' in this file?')) { for (const c of CHARS.list) { localStorage.removeItem(CKEY+c.id); }
-            for (const c of chars.list) localStorage.setItem(CKEY+c.id, JSON.stringify(saves[c.id])); const act = chars.list.some(c => c.id===chars.active) ? chars.active : chars.list[0].id;
-            localStorage.setItem(CHARS_KEY, JSON.stringify({ active: act, list: chars.list })); localStorage.setItem(KEY, JSON.stringify(saves[act])); location.replace(location.pathname); }
-          return; }
+        if (app===KEY+'-all') { restoreAll(chars, saves); return; }
         if(app!==KEY || state.gotV!==3 || !Array.isArray(state.hist) ||
           !['st','got','skip','chk','marks'].every(k=>state[k] && typeof state[k]==='object' && !Array.isArray(state[k]))) throw Error();
         if(confirm('Replace the progress of “'+activeChar().name+'” with the selected backup?')){
-          autoBackup('before a restore'); localStorage.setItem(KEY,JSON.stringify(state)); location.replace(location.pathname);
+          if (!pull()) return; save(); autoBackup('before a restore'); localStorage.setItem(KEY,JSON.stringify(state)); location.replace(location.pathname);
         }
       }catch { $('#notice').textContent='Could not restore this file. Choose a Tarnished Route backup.'; }
     };
     let armed = false; $('#reset').onclick = e => { if (!armed) { armed = true; e.target.textContent = 'Tap again to erase all progress'; return; }
-      save(); autoBackup('before a new playthrough'); localStorage.setItem(KEY, JSON.stringify(freshSave())); location.replace(location.pathname); };
+      if (!pull()) return; save(); autoBackup('before a new playthrough'); localStorage.setItem(KEY, JSON.stringify(freshSave())); location.replace(location.pathname); };
   }
 
 
@@ -1184,13 +1286,58 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
   });
   function render() {
     $('#tabs').innerHTML = TABS.map(t => `<button class="tab${S.tab === t[0] ? ' on' : ''}" data-t="${t[0]}"><span><img src="icons/tab-${t[0]}.png" alt="">${t[1]}</span></button>`).join('');
-    document.querySelectorAll('.tab').forEach(b => b.onclick = () => { S.tab = b.dataset.t; keptTab = null; save(); render(); $('#pane').scrollTop = 0; });
+    document.querySelectorAll('.tab').forEach(b => b.onclick = () => { const same = S.tab === b.dataset.t; S.tab = b.dataset.t; keptTab = null; showProg = showPlan = showOpen = false; progBack = planBack = false;
+      if (same) { if (S.tab === 'collection') openCat = null; if (S.tab === 'materials') matCat = matOpen = null; } save(); render(); $('#pane').scrollTop = 0; });
     refreshCounts = () => {};
     ({ route: renderRoute, bosses: renderBosses, collection: renderCollection, quests: renderQuests, materials: renderMaterials, settings: renderSettings }[S.tab] || renderRoute)();
     placeMapButton();
     const s = currentStep(); if (s && (S.tab === 'route' || !mapName)) drawStep(s, true);
   }
-  render();
+  // ---------- notices: something the player must be told once, above everything ----------
+  function notice(text, btns, cls) { let box = $('#notices'); if (!box) { box = document.createElement('div'); box.id = 'notices'; document.body.appendChild(box); }
+    const n = document.createElement('div'); n.className = 'notice' + (cls ? ' ' + cls : ''); n.setAttribute('role', 'alert'); n.innerHTML = '<p>' + esc(text) + '</p><div class="cbtns"></div>';
+    for (const [label, fn] of btns && btns.length ? btns : [['OK']]) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = label; b.onclick = () => { n.remove(); if (fn) fn(); }; $('.cbtns', n).appendChild(b); }
+    box.appendChild(n); return n; }
+  // a veiled name anywhere (data-rv): one tap shows it, and the screen is drawn again where it stood
+  document.addEventListener('click', e => { const v = e.target.closest ? e.target.closest('[data-rv]') : null; if (!v) return; e.preventDefault(); e.stopPropagation(); revealed.add(v.dataset.rv);
+    if (v.closest('.leaflet-popup')) { map.closePopup(); const s = currentStep(); if (s) drawStep(s, false); if (S.all) drawAll(); return; }
+    const box = () => $('#pane .list') || $('#pane .body'), y = box() ? box().scrollTop : 0, opened = [...document.querySelectorAll('#pane details')].map(d => d.open);
+    if (S.tab === 'quests') renderQuests(true); else ({ route: renderRoute, bosses: renderBosses, collection: renderCollection, materials: renderMaterials, settings: renderSettings }[S.tab] || renderRoute)();
+    document.querySelectorAll('#pane details').forEach((d, n) => { if (opened[n] != null && d.open !== opened[n]) d.open = opened[n]; }); if (box()) box().scrollTop = y; }, true);
+  // ---------- the Back button (browser, Android) ----------
+  // Back closes what is open on top, one layer at a time, and leaves the app only from a tab's own first level.
+  // What is open is read from the page itself (layersNow), never recorded: after anything that may have opened or
+  // closed a layer the history is brought in line with it (one entry per open layer, hSync). A layer closed by its
+  // own button gives its entry back, so entries never pile up; Back (popstate) closes layers down to the entry's depth.
+  const layersNow = () => { const l = [];
+    if (S.tab === 'route') { if (showProg) l.push('prog'); if (showPlan) { if (planBack) l.push('prog'); l.push('plan'); } if (showOpen) l.push('open'); }
+    else if (S.tab === 'collection') { if (openCat) { if (progBack) l.push('prog'); l.push('cat'); } }
+    else if (S.tab === 'materials') { if (matCat) l.push('mat'); if (matOpen) l.push('matopen'); }
+    else if (S.tab === 'quests') { if (openQuest) l.push('quest'); }
+    if (legendOpen) l.push('legend'); if ($('#app').classList.contains('mapfull')) l.push('full'); if (dialog.open) l.push('dialog'); if (!$('#sheet').hidden) l.push('sheet');
+    return l; };
+  const toStep = () => { renderRoute(); const s = currentStep(); if (s) drawStep(s, true); };
+  const closeTop = () => { const t = layersNow().at(-1);
+    if (t === 'sheet') { $('#sheet').hidden = true; $('#sheet').innerHTML = ''; } else if (t === 'dialog') dialog.close(); else if (t === 'full') setFull(false); else if (t === 'legend') { legendOpen = false; drawLegend(); }
+    else if (t === 'open') { showOpen = false; toStep(); } else if (t === 'prog') { showProg = false; toStep(); }
+    else if (t === 'plan') { showPlan = false; if (planBack) { planBack = false; openProgress(); } else toStep(); }
+    else if (t === 'cat') { openCat = null; if (progBack) { progBack = false; openProgress(); } else renderCollection(); }
+    else if (t === 'matopen') { matOpen = null; renderMaterials(); } else if (t === 'mat') { matCat = null; renderMaterials(); }
+    else if (t === 'quest') { openQuest = null; renderQuests(); } };
+  let hDepth = history.state && history.state.tr || 0, hSkip = 0, hT1 = 0, hT2 = 0, hGuard = 0;
+  const hSync = () => { if (hSkip) return; const want = layersNow().length;
+    if (want > hDepth) while (hDepth < want) history.pushState({ tr: ++hDepth }, '');
+    else if (want < hDepth) { const n = hDepth - want; hDepth = want; hSkip = 1; clearTimeout(hGuard); hGuard = setTimeout(() => { hSkip = 0; hSync(); }, 600); history.go(-n); } };
+  addEventListener('popstate', e => { const d = e.state && e.state.tr || 0;
+    if (hSkip) { hSkip = 0; clearTimeout(hGuard); hDepth = d; return hSync(); }   /* our own step back after a layer was closed by its button */
+    hDepth = d; for (let n = 0; n < 12 && layersNow().length > d; n++) closeTop(); hSync(); });
+  const hLater = () => { clearTimeout(hT1); clearTimeout(hT2); hT1 = setTimeout(hSync, 0); hT2 = setTimeout(hSync, 350); };
+  document.addEventListener('click', hLater, true); document.addEventListener('keydown', hLater, true); dialog.addEventListener('close', hLater); document.addEventListener('toggle', hLater, true);
+  render(); hSync();
+  for (const [text, btns, cls] of startNotes) notice(text, btns && btns.length ? [...btns, ['OK']] : null, cls);
+  // a note typed just before the app is closed or put away is written at once
+  const flushNote = () => { if (noteTimer) { clearTimeout(noteTimer); noteTimer = 0; save(); } };
+  addEventListener('pagehide', flushNote); document.addEventListener('visibilitychange', () => { if (document.hidden) flushNote(); });
   // ---------- automatic updates ----------
   // Every deploy writes a new version.json. The app checks it when it opens, when it comes back to the foreground and
   // every few minutes; when the version changed it reloads itself and picks up the new files. Progress is kept.

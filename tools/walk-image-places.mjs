@@ -12,6 +12,9 @@ for (const [tag, file] of [['base', 'raw/walkthrough.html'], ['dlc', 'raw/Shadow
   const $ = cheerio.load(fs.readFileSync(file, 'utf8'));
   const root = $('#wiki-content-block').length ? $('#wiki-content-block') : $('body');
   wrapLoose($, root);
+  // the same two blocks tools/parse-walkthrough.mjs leaves out are no paragraph a picture could belong to
+  root.find('aside.portable-infobox, .er-legacy-dungeon-infobox').find('p, li').attr('data-skip', '1');
+  root.find('p').each((_, p) => { if (/Main Quest Guide\s*-.*Points of Interest\s*$/i.test($(p).text().replace(/\s+/g, ' ').trim())) { $(p).attr('data-skip', '1'); $(p).next('ul').find('li').attr('data-skip', '1'); } });
   const res = out[tag] = {}; let prev = '', waiting = [];
   root.find('h2, h3, p, li, img').each((_, el) => {
     const $el = $(el), name = el.tagName.toLowerCase();
@@ -23,7 +26,7 @@ for (const [tag, file] of [['base', 'raw/walkthrough.html'], ['dlc', 'raw/Shadow
       if (!fs.existsSync('app/walk/' + f) || res[f]) return;
       res[f] = { prev, next: '' }; waiting.push(res[f]); return;
     }
-    if (name === 'li' && $el.find('li').length) return;
+    if (name === 'li' && $el.find('li').length || $el.attr('data-skip')) return;
     const t = $el.text().replace(/\s+/g, ' ').trim(); if (t.length < 25 || /click on the image/i.test(t.slice(0, 80)) && t.length < 200) return;
     for (const w of waiting) w.next = t.slice(0, 400); waiting = [];
     prev = t.slice(0, 400);
