@@ -18,6 +18,7 @@ import { headingJudge } from './headings.mjs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { planJourney, radius } = require('./journey.cjs');
+const { progressPage, sentencesOf } = require('./progress-page.cjs');
 import { scrub, scrubList, spaces, sentences, plainName, paraKey } from './debris.mjs';
 // does a text say the walk reaches this grace? "... the Stagefront site of grace" yes; a sentence about a fight that
 // unlocks it ("upon killing the Dancing Lion, you can activate the ... Site of Grace") no: that grace comes with the boss
@@ -120,11 +121,114 @@ const REACH = 160;   // an objective the wiki text does not place joins a stop o
 // twice (Carian Study Hall, Leyndell) is two runs, each rebuilt on its own.
 const chapterOf = s => s.region.split(' · meeting')[0];
 // Carian Study Hall is Ranni's quest, step by step: the wiki sections that name its things walk other places.
-const SKIP = /^(Starting Out|Endings|New Game Plus Preparation|Seluvis · Leyndell detour|Stormveil revisited|Carian Study Hall)$/;
+const SKIP = /^(Starting Out|Endings|New Game Plus Preparation|Dung Eater · Seluvis's Potion|Stormveil revisited|Carian Study Hall|Roundtable Hold)$/;
 // Ranni hands over the Carian Inverted Statue in the step that says so (the sheet had its marker on the Nepheli puppet step)
 { const i = L.findIndex(a => a[4] === 'Carian Inverted Statue' && a[3] === 'Key Items'), to = steps.find(s => s.id === 'rm:w23-45');
   if (i >= 0 && to) { for (const s of steps) for (const k of ['m', 'n']) if (s[k].includes(i)) { s[k] = s[k].filter(j => j !== i); if (s.card === i) { if (s.m.length) s.card = s.m[0]; else delete s.card; } }
     steps.splice(steps.indexOf(to) + 1, 0, { id: 'rm:w23-45:statue', game: to.game, region: to.region, title: "Ranni's Rise · Carian Inverted Statue", map: MK.maps[L[i][0]], x: L[i][1], y: L[i][2], text: to.text.filter(p => /Inverted Statue/.test(p)), miss: null, boss: false, m: [i], n: [], imgs: [], place: null, card: i, was: [to.id], hand: true }); } }
+// ---------- 1b. the base game in the order of the wiki's Game Progress Route (data/stages.json) ----------
+// The owner's decision: every boss is fought in the stage the wiki's Game Progress Route puts its place in; only
+// Shadow of the Erdtree keeps its place right after Mohg. The completion sheet had other ideas: two opening tours
+// through Limgrave, Liurnia and Caelid for early flasks and gear, Greyoll at step 83 for her runes, a detour into
+// Leyndell from Liurnia, Rykard after Morgott, Dragonbarrow after the Mountaintops. Here:
+//  - advice to boost runes, overlevel or cheese a fight is taken out of every text (the pickups themselves stay);
+//  - every step of the two tours goes to the chapter its place belongs to (data/stages.json "steps");
+//  - a boss the page's own words put in another stage than its chapter moves there, with the steps at its spot;
+//  - the chapters are put in the page's order. Inside a chapter the order is the wiki walkthrough's, as before (2.).
+// data/boss-order.json (written at the end) says for every boss which stage it belongs to and why;
+// tools/validate-route.mjs fails if the bosses of the first journey do not come in that order.
+const STG = read('data/stages.json'), PAGE = progressPage(STG.page), stageOfChapter = new Map(), bossStage = new Map(), bossWhy = new Map();
+STG.stages.forEach((st, n) => { st.section = PAGE.find(p => p.name === st.heading && p.nth === st.nth); if (!st.section) throw Error('data/stages.json: the page has no section "' + st.heading + '" #' + st.nth); for (const c of st.chapters) stageOfChapter.set(c, n); });
+const ADVICE = STG.advice.map(p => new RegExp(p, 'i')), boost = t => ADVICE.some(r => r.test(t)), strippedAdvice = [];
+const TREE_SENTINEL = 'Fight him now, at level 1. Whoever skips the Tree Sentinel at level 1 is a pussy.';
+{ const J1 = s => s.game === 'base' && !s.journey, byId = id => steps.find(s => s.id === id), stageIx = k => { const n = STG.stages.findIndex(s => s.key === k); if (n < 0) throw Error('data/stages.json: no stage ' + k); return n; };
+  const qn = t => t.replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
+  // --- advice out: whole lines of the sheet, single sentences of the wiki's paragraphs
+  for (const s of steps) { const keep = s.text.filter(p => !boost(p)); if (keep.length !== s.text.length) { strippedAdvice.push(...s.text.filter(boost).map(p => s.id + ' | ' + p)); s.text = keep; }
+    if (s.links) { const l = s.links.filter(x => !boost(x.t || '')); if (l.length !== s.links.length) { strippedAdvice.push(...s.links.filter(x => boost(x.t || '')).map(x => s.id + ' | link: ' + x.t)); if (l.length) s.links = l; else delete s.links; } } }
+  for (const f of FX) f.text = f.text.map(p => { if (p.startsWith('## ') || !boost(p)) return p; const ss = sentences(p), keep = ss.filter(x => !boost(x)); strippedAdvice.push(...ss.filter(boost).map(x => f.id + ' | ' + x)); return keep.join(' '); }).filter(Boolean);
+  // a saved place page can carry a whole guide to it ("Rune Farming Guide" at Fort Faroth): from its heading to the end of the notes
+  const GUIDE = (STG.adviceBlocks || []).map(p => new RegExp(p, 'i'));
+  for (const f of [...FX, ...steps]) if (f.place) for (const k of ['walk', 'notes']) { let l = f.place[k]; if (!Array.isArray(l)) continue; const at = l.findIndex(p => GUIDE.some(r => r.test(p))); if (at >= 0) { strippedAdvice.push(...l.slice(at).map(p => f.id + ' | place ' + k + ': ' + p)); l = l.slice(0, at); }
+    f.place[k] = l.map(p => { if (!boost(p)) return p; const ss = sentences(p), keep = ss.filter(x => !boost(x)); strippedAdvice.push(...ss.filter(boost).map(x => f.id + ' | place ' + k + ': ' + x)); return keep.join(' '); }).filter(Boolean); }
+  // Greyoll: the sheet's Sellia chapter walks to Fort Faroth and kills her there; its lines about the fight go with the fight
+  { const fort = byId('rm:w20-58'), grey = byId('rm:w3-91'), heart = L.findIndex(a => a[4] === 'Dragon Heart (Elder Dragon Greyoll)'); if (!fort || !grey || heart < 0 || !fort.m.includes(heart)) throw Error('Fort Faroth or Greyoll changed in the sheet');
+    const hers = fort.text.filter(p => /Greyoll|^Dragon Heart: /.test(p)); fort.text = fort.text.filter(p => !hers.includes(p)); grey.text.unshift(...hers.map(p => p.replace(/^Return to the grace and kill/, 'Kill')));
+    if (px(grey.x, grey.y, L[heart][1], L[heart][2]) > radius) throw Error('the Dragon Heart is out of reach of Greyoll'); fort.m = fort.m.filter(i => i !== heart); grey.m.push(heart); }
+  for (const id of Object.keys(STG.drop)) { const s = byId(id); if (!s) throw Error('data/stages.json drop: no step ' + id); if (KEYS.some(k => (s[k] || []).length)) throw Error('data/stages.json drop: ' + id + ' holds things'); steps.splice(steps.indexOf(s), 1); }
+  for (const s of steps) if (s.region === 'Seluvis · Leyndell detour') s.region = "Dung Eater · Seluvis's Potion";
+  // --- the rows of data/stages.json "bosses": one boss each, their quote stands in the page's section
+  const baseBoss = i => L[i][3] === 'Bosses' && MK.maps[L[i][0]] !== 'shadow', over = new Map();
+  for (const b of STG.bosses) { const l = L.flatMap((a, i) => baseBoss(i) && a[4] === b.title ? [i] : []); if (l.length !== 1) throw Error('data/stages.json bosses: "' + b.title + '" names ' + l.length + ' bosses');
+    const st = STG.stages[stageIx(b.stage)]; if (b.quote) { const line = st.section.lines.find(x => qn(x).includes(qn(b.quote))); if (!line) throw Error('data/stages.json bosses: the section "' + st.heading + '" does not say "' + b.quote + '"'); } else if (!b.source) throw Error('data/stages.json bosses: "' + b.title + '" has neither quote nor source');
+    over.set(l[0], b); }
+  // a boss marker that only changes its step (Patches: fought in Murkwater Cave, killed at the very end)
+  for (const [i, b] of over) if (b.marker) { const to = byId(b.marker), from = steps.find(s => J1(s) && s.m.includes(i)); if (!to || !from) throw Error('data/stages.json bosses: ' + b.title + ' cannot move to ' + b.marker);
+    if (to.map !== MK.maps[L[i][0]] || px(to.x, to.y, L[i][1], L[i][2]) > radius) throw Error('data/stages.json bosses: ' + b.title + ' is out of reach of ' + b.marker);
+    from.m = from.m.filter(j => j !== i); if (from.card === i) { if (from.m.length) from.card = from.m[0]; else delete from.card; } from.boss = from.m.some(j => L[j][3] === 'Bosses'); to.m.push(i); report.push('boss order: the marker ' + b.title + ' is listed at "' + to.title + '" (' + to.region + '), not at "' + from.title + '"'); }
+  // --- the steps the table names
+  // A row names the chapter, or "@stage": the chapter of that stage whose own things lie nearest (the sheet's trip from Liurnia up to the Altus Plateau and Mt. Gelmir).
+  const placed = new Map();   // step -> 'head' | 'tail'
+  const anchors = []; for (const s of steps) if (J1(s) && !SKIP.test(chapterOf(s)) && !STG.steps[s.id]) for (const i of s.m) anchors.push([L[i][0], L[i][1], L[i][2], chapterOf(s)]);
+  const nearestChapter = (n, map, x, y) => { const list = STG.stages[n].chapters.filter(c => !SKIP.test(c)), a = anchors.filter(a => MK.maps[a[0]] === map && list.includes(a[3])).reduce((a, c) => !a || px(c[1], c[2], x, y) < px(a[1], a[2], x, y) ? c : a, null); return a ? a[3] : null; };
+  for (const [id, row] of Object.entries(STG.steps)) { const s = byId(id); if (!s) throw Error('data/stages.json steps: no step ' + id);
+    const c = row.chapter[0] === '@' ? nearestChapter(stageIx(row.chapter.slice(1)), s.map, s.x, s.y) : row.chapter; if (!c || !stageOfChapter.has(c)) throw Error('data/stages.json steps: no chapter ' + row.chapter + ' for ' + id);
+    if (row.chapter[0] === '@') report.push('page order: "' + s.title + '" (' + id + ') goes to "' + c + '"'); s.region = c; if (SKIP.test(c)) s.hand = true; placed.set(s, SKIP.test(c) ? 'tail' : 'head'); }
+  const tour = steps.filter(s => J1(s) && /^(First steps in Limgrave|Early Liurnia and Caelid)$/.test(chapterOf(s))); if (tour.length) throw Error('data/stages.json steps: no chapter for ' + tour.map(s => s.id).join(', '));
+  // --- bosses the page puts in another stage than their chapter: the step moves, and the steps of its chapter at the same spot
+  for (const s of steps.filter(J1)) for (const i of s.m) { const b = over.get(i); if (!b || b.marker) continue; const want = stageIx(b.stage), have = stageOfChapter.get(chapterOf(s)); if (have == null) throw Error('no stage for the chapter ' + chapterOf(s));
+    if (b.chapter ? b.chapter === chapterOf(s) : have === want) continue;
+    const list = STG.stages[want].chapters.filter(c => !SKIP.test(c)), target = b.chapter || nearestChapter(want, MK.maps[L[i][0]], L[i][1], L[i][2]) || list[want > have ? 0 : list.length - 1], from = chapterOf(s);
+    const group = steps.filter(t => t === s || J1(t) && !placed.has(t) && chapterOf(t) === from && !t.advice && t.map === s.map && px(t.x, t.y, L[i][1], L[i][2]) <= 60 && !t.m.some(j => j !== i && over.has(j)));
+    for (const t of group) { t.region = target; if (!SKIP.test(target)) delete t.hand; placed.set(t, want > have ? 'head' : 'tail'); }
+    report.push('boss order: ' + L[i][4] + ' moves from "' + from + '" to "' + target + '" (' + STG.stages[want].name + ') with ' + (group.length - 1) + ' more steps at its spot: ' + group.filter(t => t !== s).map(t => t.title).join('; ')); }
+  // --- the chapters in the page's order. A step of the expansion or of the second journey stays behind the step it follows.
+  const chap = new Map(), heads = new Map(), tails = new Map(); let unit = null; const lead = [];
+  for (const s of steps) { if (!J1(s)) { (unit || lead).push(s); continue; } const c = chapterOf(s); if (!stageOfChapter.has(c)) throw Error('data/stages.json: the chapter "' + c + '" is in no stage (' + s.id + ')');
+    unit = [s]; const where = placed.get(s), m = where === 'head' ? heads : where === 'tail' ? tails : chap; if (!m.has(c)) m.set(c, []); m.get(c).push(unit); }
+  // the table's own order for the steps it places
+  const rank = new Map(Object.keys(STG.steps).map((id, k) => [id, k])), byRank = l => l.sort((a, b) => (rank.get(a[0].id) ?? 1e9) - (rank.get(b[0].id) ?? 1e9));
+  const next = [...lead]; for (const st of STG.stages) for (const c of st.chapters) for (const u of [...byRank(heads.get(c) || []), ...(chap.get(c) || []), ...byRank(tails.get(c) || [])]) next.push(...u);
+  if (next.length !== steps.length || new Set(next).size !== steps.length) throw Error('the page order lost or doubled a step');
+  steps.length = 0; steps.push(...next);
+  for (const [id, row] of Object.entries(STG.steps)) if (row.before) { const s = byId(id), to = byId(row.before); if (!to || chapterOf(to) !== chapterOf(s)) throw Error('data/stages.json steps: ' + id + ' cannot stand before ' + row.before); steps.splice(steps.indexOf(s), 1); steps.splice(steps.indexOf(to), 0, s); }
+  // --- every boss of the first journey: its stage, and the words of the page (or the region) it rests on
+  const hintOf = i => { const m = L[i][4].match(/\s+-\s+(.+)$/) || L[i][4].match(/\(([^)]+)\)\s*$/); return m ? m[1].trim() : null; };
+  const GENERIC = /^(Minor Erdtree.*|Walking Mausoleum|Enemy Caravan.*|Limgrave|Liurnia.*|Caelid.*|Altus Plateau|Leyndell.*|Stormhill|Weeping Peninsula|Dragonbarrow.*|.*Mountaintops.*|Consecrated Snowfield|Forbidden Lands|Capital Outskirts|Mt\.? Gelmir.*|Volcano Manor|Stormveil Castle|Crumbling Farum Azula|Subterranean Shunning-Grounds|Tutorial|Bossfight|Twinblade|Golden Shade|Ring Blade|Trio.*|2x.*)$/;
+  const placeOf = i => { let b = null, d = 70; for (const j of LOCS) { if (L[j][0] !== L[i][0]) continue; const e = px(L[j][1], L[j][2], L[i][1], L[i][2]); if (e < d) { d = e; b = j; } } return b == null ? null : base(L[b][4]); };
+  for (const s of steps.filter(J1)) for (const i of KEYS.flatMap(k => s[k] || [])) { if (!baseBoss(i)) continue; const b = over.get(i), n = b ? stageIx(b.stage) : stageOfChapter.get(chapterOf(s)), st = STG.stages[n]; bossStage.set(i, n);
+    if (b) { bossWhy.set(i, b.quote ? { page: 'Game Progress Route, "' + st.heading + '"', line: sentencesOf(st.section.lines.find(x => qn(x).includes(qn(b.quote)))).find(x => qn(x).includes(qn(b.quote).slice(0, 40))) || b.quote, ...(b.note ? { note: b.note } : {}) } : { source: b.source }); continue; }
+    const names = [base(L[i][4]), placeOf(i), hintOf(i)].filter(x => x && x.length > 5 && !GENERIC.test(x)); let hit = null;
+    for (const nm of names) { for (const l of st.section.lines) { const x = sentencesOf(l).find(x => qn(x).toLowerCase().includes(qn(nm).toLowerCase())); if (x) { hit = x; break; } } if (hit) break; }
+    bossWhy.set(i, hit ? { page: 'Game Progress Route, "' + st.heading + '"', line: hit } : { source: 'region of its location: the sheet\'s chapter "' + chapterOf(s) + '" belongs to the page\'s "' + st.name + '"' }); }
+  // --- the opening: the Tree Sentinel is fought right after the Church of Elleh
+  { const ts = byId('rm:w5-1'), elleh = byId('rm:w2-6'); if (!ts || !elleh || steps.indexOf(ts) !== steps.indexOf(elleh) + 1) throw Error('the Tree Sentinel does not follow the Church of Elleh');
+    ts.hand = true; ts.advice = TREE_SENTINEL; ts.tips = [{ title: 'Boss order', text: [TREE_SENTINEL] }]; ts.text = ts.text.map(p => p.replace(/^Travel to The First Step and kill/, 'From the Church of Elleh go back towards The First Step and kill')); }
+  // --- the Hold's steps read as visits of their own (the sheet wrote them as part of its tour)
+  { const p = byId('rm:w2-52'); p.text = p.text.map(x => x.replace(/^Rest at the Bestial Sanctum grace and accept Melina's invitation to Roundtable Hold\. \(This earns an achievement\.\)$/, "Accept Melina's invitation to Roundtable Hold at a grace. (This earns an achievement.)")); p.title = 'Roundtable Hold · Prayer';
+    const g = byId('rm:w2-48'); g.text = g.text.filter(x => !/^Optional: Talk to Melina at the grace|^Follow the river outside the church|^Use the sending gate hidden in a bush/.test(x)); g.text.unshift('Rest at the Bestial Sanctum grace.');
+    const r = byId('rm:w3-88'); r.title = 'Roundtable Hold · Roderika and Hewg';
+    // the matcher took a namesake's map line for two of the Hold's visits (Iji at Ranni's Rise, Fia's later place): the lines are not about the Hold
+    { const d = byId('rm:w2-55'); d.title = 'Roundtable Hold · D, Diallos and Hewg'; d.text = d.text.filter(x => !/^Smithing Master Iji:/.test(x));
+      const fia = byId('rm:w2-56'); fia.title = 'Roundtable Hold · Talk to Fia'; fia.text = fia.text.filter(x => !/^Fia \(Second Location\):/.test(x));
+      byId('rm:w2-58').title = 'Roundtable Hold · What Do You Want?'; } for (const id of ['rm:w2-52', 'rm:w2-55', 'rm:w2-56', 'rm:w2-58', 'rm:w3-88']) byId(id).hand = true;
+    byId('rm:w23-40').text.unshift('With both halves of the Dectus Medallion ride the Grand Lift of Dectus up to the Altus Plateau and follow the road to the Altus Highway Junction. No boss stands in the way; everything else up here waits for its own chapter.');
+    byId('rm:w3-90').text.unshift('The Grand Lift of Dectus needs both halves of the medallion. The left half is the one from Fort Haight; the right half lies here. With both, ride the lift up for the Amber Starlight: no boss stands in the way.');
+    const k = byId('rm:w15-54'); if (!k || !/Dung Eater Puppet and Magic Scorpion Charm/.test(k.advice || '')) throw Error('the route note of rm:w15-54 changed'); k.advice = k.advice.replace('until you own the Dung Eater Puppet and Magic Scorpion Charm', 'until you own the Magic Scorpion Charm. The Dung Eater Puppet needs a trip out of the boss order: see the stop "Before the Fingerslayer Blade"'); }
+  // --- the Dung Eater Puppet. raw/npc/seluvis.html: "After giving the Fingerslayer Blade to Ranni, Seluvis can then be found at Seluvis's Rise, dead; thus ending his questline."
+  // The page ("Liurnia of the Lakes West", second visit): "If you want to do Seluvis' questline, Or if you want to give his potion to Dung Eater, you should hold off on
+  // delivering the Fingerslayer Blade until this is completed." and ("Liurnia of the Lakes West"): "Dung Eater can only be given the potion when you've progressed his quest to
+  // just before the end." The Dung Eater sits in Leyndell, four stages later. Boss order wins: the stops stay with Leyndell, the blade's stop says what closes, a stop in front of it says how to keep it.
+  { const blade = byId('rm:w23-45'), potion = byId('rm:w15-63'), puppet = byId('rm:w15-64'); if (!blade || !potion || !puppet) throw Error('the Dung Eater Puppet steps are gone');
+    const CLOSED = "Only while Seluvis lives: he is found dead once you have finished giving Ranni the Fingerslayer Blade, and the Dung Eater is in Leyndell, which the boss order reaches long after that. See the stop \"Before the Fingerslayer Blade\".";
+    potion.miss = [potion.miss, 'Seluvis\'s Potion for the Dung Eater: ' + CLOSED].filter(Boolean).join(' '); puppet.miss = [puppet.miss, 'Dung Eater Puppet: ' + CLOSED].filter(Boolean).join(' ');
+    puppet.text = puppet.text.filter(x => !/Do not give Ranni the blade yet/.test(x)).map(x => x.replace(/\s*Do not give Ranni the blade yet\.?/, ''));
+    steps.splice(steps.indexOf(blade), 0, { id: 'warn:dung-eater-puppet', game: 'base', region: blade.region, title: 'Before the Fingerslayer Blade · Dung Eater Puppet', map: blade.map, x: blade.x, y: blade.y, miss: null, boss: false, m: [], n: [], imgs: [], place: null, hand: true,
+      advice: 'Out-of-order trip or another journey: handing Ranni the Fingerslayer Blade closes the Dung Eater Puppet.',
+      text: ['Giving Ranni the Fingerslayer Blade ends Seluvis: he is found dead in his rise. The Magic Scorpion Charm (the stop before this one) must be yours by now. The Dung Eater Puppet needs him alive too, and his potion given to the Dung Eater, who waits in the sewers of Leyndell. In the boss order of this route Leyndell comes after the Altus Plateau, Dragonbarrow and Mt. Gelmir.',
+        'To get the puppet in this journey you have to leave the order once. Either go to Leyndell now: reach the Altus Plateau, hold two Great Runes, defeat the Draconic Tree Sentinel in front of the capital, then do the stops "Free the Dung Eater" to "Dung Eater Puppet" (they stand with Leyndell in this route) and come back. Or keep the blade and do everything of Ranni\'s behind it (Nokstella, the Lake of Rot, Astel, the Moonlight Altar) after Leyndell.',
+        'If you would rather keep the order, hand over the blade and go on. The stops for the potion and the puppet are then closed for this journey; the Nepheli Loux Puppet of Journey 2 uses the same single potion, so the Dung Eater Puppet would take a third journey.'] }); }
+}
 { const runs = []; for (const s of steps) { if (s.game !== 'base' || s.journey) continue; const l = chapterOf(s), r = runs.at(-1); if (r && r.name === l && steps.indexOf(s) === steps.indexOf(r.steps.at(-1)) + 1) r.steps.push(s); else runs.push({ name: l, steps: [s] }); }
   const seen = {}; for (const r of runs) { const n = seen[r.name] = (seen[r.name] || 0) + 1; if (!SKIP.test(r.name)) PILOT.push({ name: r.name + (n > 1 ? ' (' + n + ')' : ''), game: 'base', region: r.name, steps: r.steps, key: r.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + (n > 1 ? n : '') }); } }
 
@@ -431,12 +535,32 @@ const placeHint = i => { const m = L[i][4].match(/\s+-\s+(.+)$/) || L[i][4].matc
 const insideArea = (a, s) => !!a.map && s.map === a.map || a.names.test(s.title.split(' · ')[0]) || s.m.some(i => a.names.test(placeHint(i)));
 { let n = 0; const firstOf = q => steps.findIndex(s => !s.journey && [...s.m, ...s.n].some(i => L[i][4] === q.title && (!q.cat || L[i][3] === q.cat)));
   for (const a of AREAS) { const opens = Math.min(...a.after.map(g => g.map(firstOf)).map(g => g.some(k => k < 0) ? Infinity : Math.max(...g))); if (opens === Infinity) continue;
-    const gate = steps[opens]; if (!a.chapters || !a.chapters.test(chapterOf(gate))) continue;
+    const gate = steps[opens];   // (the opener may stand in the chapter before the area: the Draconic Tree Sentinel is a stop of the Capital Outskirts)
     const early = steps.slice(0, opens).filter(s => !s.journey && !s.hand && !s.advice && chapterOf(s) === chapterOf(gate) && insideArea(a, s)); if (!early.length) continue;
     for (const s of early) steps.splice(steps.indexOf(s), 1); steps.splice(steps.indexOf(gate) + 1, 0, ...early); n += early.length; }
   report.push(n + ' stops inside a gated place moved behind the stop that opens it (data/gates.json, "areas")');
   // a step dropped by data/sheet-fixes.json: its id is carried by the stop that holds its thing
   for (const [id, i] of carried) { const s = steps.find(t => !t.journey && KEYS.some(k => (t[k] || []).includes(i))); if (!s) throw Error('data/sheet-fixes.json: no stop holds ' + L[i][4] + ' to carry ' + id); s.was = [...new Set([...(s.was || [s.id]), id])]; } }
+
+// ---------- the Roundtable Hold follows Margit ----------
+// The page: "Go into Stormveil and defeat Margit the Fell Omen at its gates to ensure you unlock a conversation with Melina that takes you to the Roundtable Hold."
+{ const hold = steps.filter(s => !s.journey && chapterOf(s) === 'Roundtable Hold'), margit = steps.find(s => !s.journey && KEYS.some(k => (s[k] || []).some(i => L[i][3] === 'Bosses' && L[i][4] === 'Margit, the Fell Omen')));
+  if (!hold.length || !margit) throw Error('Roundtable Hold or Margit is not in the route'); for (const s of hold) steps.splice(steps.indexOf(s), 1); steps.splice(steps.indexOf(margit) + 1, 0, ...hold);
+  // the Hold has no place on the map, so nothing lies "nearby" a visit to it: the waygate the matcher drew next to Fia's later place goes to the fight that opens it
+  // (its marker line: "There's a waygate in Prince of Death's Throne. Accessible after defeating Fia's Champions and having at least 2 Great Runes.")
+  for (const s of hold) { for (const i of s.n) { if (L[i][4] !== 'Deeproot Depths Waygate') throw Error('a visit to the Roundtable Hold holds ' + L[i][4] + ' as a thing nearby');
+      steps.find(q => !q.journey && q.m.some(j => L[j][4] === "Fia's Champions")).n.push(i); } s.n = []; }
+}
+
+// ---------- the Academy: the key first, Thops after the second key ----------
+// Marker lines: Academy Glintstone Key (A) "Key used to unlock the gate of Raya Lucaria Academy"; Erudition (Gesture) "Return to Thops in Church of
+// Irith and give him your second glintstone key"; Ash of War: Thops's Barrier "Dropped by a Teardrop Scarab that spawns inside the church after Thops
+// leaves for the academy"; the second key (B) is "Looted off a corpse that's on the chandelier of Church of the Cuckoo".
+{ const holds = (t, c) => steps.find(s => !s.journey && s.m.some(i => L[i][4] === t && (!c || L[i][3] === c)));
+  const keyA = holds('Academy Glintstone Key (A)'), keyB = holds('Academy Glintstone Key (B)'), give = holds('Erudition (Gesture)'), ash = holds("Ash of War: Thops's Barrier - Church of Irith");
+  if (!keyA || !keyB || !give || !ash) throw Error('the Academy keys or the Thops stops are not in the route');
+  const head = steps.findIndex(s => !s.journey && chapterOf(s) === chapterOf(keyA)); if (steps.indexOf(keyA) > head) { steps.splice(steps.indexOf(keyA), 1); steps.splice(head, 0, keyA); }
+  for (const s of [give, ash]) steps.splice(steps.indexOf(s), 1); steps.splice(steps.indexOf(keyB) + 1, 0, give, ash); }
 
 // nearest grace for a stop far from the one before
 // The app prints the line as "Nearest grace": the grace to travel to before walking to the stop. It must be one the
@@ -497,14 +621,37 @@ report.push(unreached + ' far stops are a first arrival: no grace lit before lie
     [/messmer's chamber|kill(ing|ed)? messmer/i, has('Bosses', /^Messmer the Impaler/)],
     [/leda and her allies/i, steps.find(s => s.id === 'rm:d20-46')],
   ];
+  // Boss order wins over the sheet's order (1b): a boss the page fights early can close stops that come later in this
+  // route (Rykard closes the Volcano Manor's requests, whose last target stands in the Mountaintops; the Fingerslayer
+  // Blade closes the Dung Eater Puppet). There "closes" also names those later stops, the boss's stop says first of
+  // all that it can be skipped and what for, and a stop behind the last of them sends the player back to the fight.
+  const SKIPPABLE = new Set(STG.skippable || []), isBoss = s => KEYS.some(k => (s[k] || []).some(i => L[i][3] === 'Bosses'));
   let n = 0; for (const [re, point] of POINTS) { if (!point) { report.push('point of no return not found in the route: ' + re); continue; }
-    const at = steps.indexOf(point), ids = steps.slice(0, at).filter(s => s.miss && re.test(s.miss)).map(s => s.id);
-    if (ids.length) { point.closes = [...new Set([...(point.closes || []), ...ids])]; n += ids.length; } }
+    const at = steps.indexOf(point), mine = s => !s.journey && s !== point && s.miss && re.test(s.miss), before = steps.slice(0, at).filter(mine), seen = steps.slice(at + 1).filter(mine);
+    const after = SKIPPABLE.has(point.id) || seen.length && point.game === 'base' && isBoss(point) && SKIPPABLE.has('boss:' + L[KEYS.flatMap(k => point[k] || []).find(i => L[i][3] === 'Bosses')][4]) ? seen : [];
+    if (seen.length) report.push('point of no return ' + re + ' ("' + point.title + '"): ' + seen.length + ' later stops name it' + (after.length ? ' and close there' : ' (not counted: a note about what follows, not something the step closes)') + ': ' + seen.map(s => s.title).join('; '));
+    const ids = [...before, ...after].map(s => s.id);
+    if (ids.length) { point.closes = [...new Set([...(point.closes || []), ...ids])]; n += ids.length; }
+    if (!ids.length || point.game !== 'base' || !isBoss(point)) continue;
+    // what the fight closes, by name: the things of the closing stops their own warning speaks of, else the stop
+    const name = s => { const hit = sentences(s.miss).filter(x => re.test(x)).join(' ').toLowerCase(), own = [...s.m].filter(i => kindOf(i) === 'g' && hit.includes(base(L[i][4]).toLowerCase())).map(i => base(L[i][4])); return own.length ? own : [s.title.replace(/^.* · /, '').replace(/ \+\d+$/, '')]; };
+    const names = l => { const all = [...new Set(l.flatMap(name))]; return all.slice(0, 8).join(', ') + (all.length > 8 ? ' and ' + (all.length - 8) + ' more' : ''); };
+    const line = 'You can skip this boss for now and come back: ' + (after.length ? 'defeating it closes ' + after.length + ' stop' + (after.length > 1 ? 's' : '') + ' that come' + (after.length > 1 ? '' : 's') + ' later in this route (' + names(after) + ')' + (before.length ? ' and ' + before.length + ' earlier one' + (before.length > 1 ? 's' : '') + ' (' + names(before) + ')' : '') : 'defeating it closes ' + before.length + ' earlier stop' + (before.length > 1 ? 's' : '') + ' if ' + (before.length > 1 ? 'they are' : 'it is') + ' still open (' + names(before) + ')') + '.';
+    point.tips = [{ title: 'Boss order', text: [line] }, ...(point.tips || [])]; point.advice = [line, point.advice].filter(Boolean).join(' ');
+    if (after.length) { const last = after.at(-1), boss = KEYS.flatMap(k => point[k] || []).find(i => L[i][3] === 'Bosses'), bn = base(L[boss][4]);
+      steps.splice(steps.indexOf(last) + 1, 0, { id: 'back:' + bn.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), game: 'base', region: last.region, title: 'Go back · ' + bn, map: point.map, x: point.x, y: point.y, miss: null, boss: false, m: [], n: [], imgs: [], place: null,
+        text: ['Everything that needed ' + bn + ' alive is behind you now (' + names(after) + ').', 'If you skipped the fight at "' + point.title + '" (' + point.region + '), travel back and fight it now.'] });
+      // the reminder stands at the fight: it names the fight's own grace to travel to, and the stop after it the lit grace it is walked to from
+      const at = steps.indexOf(last) + 1, back = steps[at], nx = steps[at + 1], own = [...point.m, ...point.n].find(i => L[i][3] === 'Sites of Grace'); if (own != null) back.travel = L[own][4];
+      if (nx && !nx.journey && !(nx.map === back.map && px(nx.x, nx.y, back.x, back.y) <= 320)) { const lit = new Set(steps.slice(0, at).flatMap(s => [...s.m, ...s.n]).filter(i => L[i][3] === 'Sites of Grace'));
+        const near = graces.filter(i => MK.maps[L[i][0]] === nx.map && lit.has(i) && px(nx.x, nx.y, L[i][1], L[i][2]) < 410 && walkable(nx, i)).reduce((p, q) => p == null || px(nx.x, nx.y, L[q][1], L[q][2]) < px(nx.x, nx.y, L[p][1], L[p][2]) ? q : p, null);
+        if (near != null) nx.travel = L[near][4]; } } }
   report.push(`${steps.filter(s => s.closes).length} points of no return carry the ${n} stops that close there`); }
 
 // ---------- 3. write ----------
 // a painting's solution is where its reward is picked up: the step's own thing, not something nearby
-for (const s of steps) for (const i of [...s.n]) if (/Painting Solution$/.test(L[i][4])) { s.n = s.n.filter(j => j !== i); s.m.push(i); }
+for (const s of steps) for (const i of [...s.n]) if (/Painting Solution$/.test(L[i][4]) || L[i][4] === "Lordsworn's Straight Sword (B)") {   // (the sword was a stop of its own at the church's second visit; the visits are one stop now)
+  s.n = s.n.filter(j => j !== i); s.m.push(i); }
 for (const s of steps) { delete s.hand; delete s.missBy; }
 // a stop made of several sheet steps does not say the same warning once per step
 for (const s of steps) if (s.miss) s.miss = [...new Set(sentences(spaces(s.miss)))].join(' ');
@@ -636,6 +783,14 @@ const NAMES = 'data/marker-names.json';
 if (fs.existsSync(NAMES)) { const prev = read(NAMES); if (prev.length === L.length) L.forEach((a, i) => { const p = prev[i]; if (p && p[0] === a[4] && p[1] !== a.slice(0, 3).join('_') && MK.key[i] === undefined) MK.key[i] = p[1]; }); }
 fs.writeFileSync(NAMES, JSON.stringify(L.map((a, i) => [a[4], MK.key[i] || a.slice(0, 3).join('_')])));
 MK.refs = refs; MK.radius = radius;
+// data/boss-order.json: every boss of the first journey's base game, its stage on the wiki's Game Progress Route and the words it rests on
+{ const rows = []; for (const s of steps) { if (s.journey || s.game !== 'base') continue; for (const i of KEYS.flatMap(k => s[k] || [])) if (L[i][3] === 'Bosses' && bossStage.has(i)) rows.push({ marker: i, title: L[i][4], stage: STG.stages[bossStage.get(i)].key, ...bossWhy.get(i) }); }
+  rows.sort((a, b) => bossStage.get(a.marker) - bossStage.get(b.marker));
+  const out = { about: 'Written by tools/build-journey.mjs from data/stages.json and ' + STG.page + '. For every boss of the base game in the first journey: the stage of the wiki\'s Game Progress Route it is fought in, and why: a line of the page that names the boss or its place in that stage\'s section, or the region its place lies in. tools/validate-route.mjs fails when the route\'s bosses do not come in this order. Shadow of the Erdtree keeps its place after Mohg and is not listed.',
+    stages: STG.stages.map((st, n) => ({ n, key: st.key, name: st.name, heading: st.heading, source: st.source, chapters: st.chapters })), bosses: rows };
+  fs.writeFileSync('data/boss-order.json', JSON.stringify(out, null, 1).replace(/\n/g, '\r\n') + '\r\n');
+  report.push(rows.length + ' bosses in data/boss-order.json: ' + rows.filter(r => r.page).length + ' placed by a line of the page, ' + rows.filter(r => !r.page).length + ' by the region of their place');
+  report.push(strippedAdvice.length + ' pieces of rune-boost, overlevelling or cheese advice taken out:', ...strippedAdvice.map(x => '   ' + x)); }
 fs.writeFileSync('app/data/route.json', JSON.stringify(steps));
 fs.writeFileSync('app/data/markers.json', JSON.stringify(MK));
 fs.writeFileSync('data/journey-report.txt', report.join('\n') + '\n');

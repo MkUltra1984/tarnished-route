@@ -2,34 +2,6 @@
  "about": "Hand-kept table for tools/build-journey.mjs and tools/validate-route.mjs: every Site of Grace that the route lists later than an earlier stop within a stop's reach of it (112 px, same map) after the walk had left the place in between, settled one by one from the saved sources. 'decision': 'move' = build-journey lists the grace at the step 'to' (a step id) instead; 'stay' = it keeps its place, for the reason given. 'earlier' names the nearest earlier stops that made it a candidate, 'listed' where the route had it. 'source' is where the decision was read: the walkthrough text the step carries (data/walkthrough-base.json, the completion sheet) or the marker's own map line. A grace moves only where the text shows the walk reaches it at that stop, on the same level, and not before the boss, key, lift or story step that opens it.",
  "rows": [
   {
-   "marker": 3001,
-   "grace": "Fourth Church of Marika",
-   "map": "overland",
-   "decision": "move",
-   "to": "fx:first-steps-in-limgrave/fourth-church-of-marika:overland:816",
-   "toTitle": "Fourth Church of Marika",
-   "px": 19,
-   "from": "fx:first-steps-in-limgrave/weeping-evergaol:overland:815",
-   "listed": "\"Weeping Evergaol · Fourth Church of Marika\" [First steps in Limgrave]",
-   "earlier": "\"Fourth Church of Marika\" [First steps in Limgrave] 19 px",
-   "reason": "The earlier stop enters the church and takes the grace with the Sacred Tear next to it.",
-   "source": "route text of \"Fourth Church of Marika\" (fx:first-steps-in-limgrave/fourth-church-of-marika:overland:816): \"Enter the church at the top of the slope near the mausoleum to grab the Fourth Church of Marika grace and Sacred Tear inside.\""
-  },
-  {
-   "marker": 2188,
-   "grace": "Lake-Facing Cliffs",
-   "map": "overland",
-   "decision": "move",
-   "to": "fx:first-steps-in-limgrave/church-of-irith:overland:799",
-   "toTitle": "Church of Irith · Sacred Tear",
-   "px": 43,
-   "from": "fx:early-liurnia-and-caelid/the-student-of-raya-lucaria-academy:overland:2815",
-   "listed": "\"Stillwater Cave · Academy Scroll +1\" [Early Liurnia and Caelid]",
-   "earlier": "\"Church of Irith · Sacred Tear\" [First steps in Limgrave] 43 px",
-   "reason": "Open ground with no gate between it and the earlier stop, so it is listed there. The Church of Irith stop is right by it.",
-   "source": "raw/places/church-of-irith.html: \"It is located behind Stormveil Castle and near the Lake-Facing Cliffs site of grace.\""
-  },
-  {
    "marker": 2813,
    "grace": "Coastal Cave",
    "map": "overland",
@@ -113,34 +85,6 @@
    "source": "route text of \"Murkwater Catacombs · Farm: Dismounter\" (fx:west-limgrave/a-familiar-feeling:overland:6901:0|0.42861|0.7147|Sites of Grace|Murkwater Coast): \"Head inside and activate the Murkwater Catacombs grace.\""
   },
   {
-   "marker": 2885,
-   "grace": "Seaside Ruins",
-   "map": "overland",
-   "decision": "move",
-   "to": "fx:early-liurnia-and-caelid/dragon-burnt-ruins:overland:36:2",
-   "toTitle": "Dragon-Burnt Ruins · Twinblade",
-   "px": 97,
-   "from": "fx:west-limgrave/dragon-burnt-ruins:overland:36:0|0.41017|0.76649|Armor|Incantation Scarab",
-   "listed": "\"Dragon-Burnt Ruins · Incantation Scarab\" [West Limgrave]",
-   "earlier": "\"Dragon-Burnt Ruins · Stonesword Key\" [Early Liurnia and Caelid] 105 px; \"Dragon-Burnt Ruins · Twinblade\" [Early Liurnia and Caelid] 97 px",
-   "reason": "Open ground with no gate between it and the earlier stop, so it is listed there. It lies by the cliff just west of the Dragon-Burnt Ruins the earlier stop walks.",
-   "source": "route text of \"Dragon-Burnt Ruins · Incantation Scarab\" (fx:west-limgrave/dragon-burnt-ruins:overland:36:0|0.41017|0.76649|Armor|Incantation Scarab): \"Grab the Seaside Ruins grace next to the cliff just west of the ruin.\""
-  },
-  {
-   "marker": 2776,
-   "grace": "Church of Elleh",
-   "map": "overland",
-   "decision": "move",
-   "to": "fx:first-steps-in-limgrave/limgrave-church-of-elleh:overland:39:2",
-   "toTitle": "Church of Elleh · Talk to Merchant Kale +1",
-   "px": 51,
-   "from": "fx:north-limgrave/limgrave-church-of-elleh:overland:39",
-   "listed": "\"Limgrave - Church of Elleh\" [North Limgrave]",
-   "earlier": "\"Finger Severer, Tarnished's Furled Finger\" [Starting Out] 97 px; \"Tutorial - Stranded Graveyard · Small Golden Effigy\" [First steps in Limgrave] 93 px; \"Church of Elleh · Talk to Merchant Kale +1\" [First steps in Limgrave] 51 px; \"Meeting Melina and Renna\" [First steps in Limgrave] 74 px; \"The Gatefront Ruins\" [West Limgrave] 101 px; \"Grovel for Mercy +1\" [West Limgrave] 89 px",
-   "reason": "The first Church of Elleh stop activates it; the North Limgrave stop is a later return.",
-   "source": "route text of \"Church of Elleh · Talk to Merchant Kale +1\" (fx:first-steps-in-limgrave/limgrave-church-of-elleh:overland:39:2): \"Activate the Church of Elleh grace and pick up the Smithing Stone [1] on the anvil.\""
-  },
-  {
    "marker": 2697,
    "grace": "Stormfoot Catacombs",
    "map": "overland",
@@ -150,20 +94,6 @@
    "reason": "Inside Stormfoot Catacombs: the earlier stop is outside it; the grace is lit where the walk goes in, at its own stop.",
    "source": "route text of \"Stormfoot Catacombs\" (fx:north-limgrave/the-groveside-cave:overland:401): \"Head inside and activate the Stormfoot Catacombs grace.\"",
    "from": "fx:north-limgrave/the-groveside-cave:overland:401"
-  },
-  {
-   "marker": 2540,
-   "grace": "Warmaster's Shack",
-   "map": "overland",
-   "decision": "move",
-   "to": "fx:first-steps-in-limgrave/warmaster-s-shack:overland:1216:0|0.39663|0.70248|Ashes of War|Ash of War: Quickstep",
-   "toTitle": "Warmaster's Shack · Buy: Ash of War: Quickstep",
-   "px": 39,
-   "from": "fx:north-limgrave/warmaster-s-shack:overland:1216",
-   "listed": "\"Warmaster's Shack · Boss: Bell Bearing Hunter +1\" [North Limgrave]",
-   "earlier": "\"Warmaster's Shack · Buy: Ash of War: Quickstep\" [First steps in Limgrave] 39 px; \"Talk to Bernahl (First Location)\" [First steps in Limgrave] 50 px",
-   "reason": "The first Warmaster's Shack stop is at the shack and its text speaks of the grace there.",
-   "source": "route text of \"Warmaster's Shack · Buy: Ash of War: Quickstep\" (fx:first-steps-in-limgrave/warmaster-s-shack:overland:1216:0|0.39663|0.70248|Ashes of War|Ash of War: Quickstep): \"Continue into the woods and activate the Warmaster's Shack grace on the right.\""
   },
   {
    "marker": 2296,
@@ -186,20 +116,6 @@
    "reason": "Inside Tombsward Cave: the earlier stop is outside it; the grace is lit where the walk goes in, at its own stop.",
    "source": "markers.json description of Tombsward Cave (Site of Grace): \"Site of Grace can be found once you enter the Tombsward Cave.\"",
    "from": "fx:weeping-peninsula/tombsward-cave:overland:3201:1"
-  },
-  {
-   "marker": 2994,
-   "grace": "Beside the Crater-Pocked Glade",
-   "map": "overland",
-   "decision": "move",
-   "to": "fx:first-steps-in-limgrave/ailing-village:overland:480:0|0.45329|0.82561|Weapons|Morning Star",
-   "toTitle": "Ailing Village · Morning Star",
-   "px": 78,
-   "from": "fx:weeping-peninsula/oridys-s-rise:overland:725",
-   "listed": "\"Oridys's Rise\" [Weeping Peninsula]",
-   "earlier": "\"Ailing Village · Morning Star\" [First steps in Limgrave] 78 px",
-   "reason": "Open ground with no gate between it and the earlier stop, so it is listed there. The map line puts it in the open by the forest; the earlier stop is as near to it as the stop that had it.",
-   "source": "markers.json description of Beside the Crater-Pocked Glade: \"Site of Grace found near a forested area.\""
   },
   {
    "marker": 2937,
@@ -568,20 +484,6 @@
    "from": "fx:caelid/cathedral-of-dragon-communion:overland:2931:0|0.55094|0.74855|Sites of Grace|Caelid Catacombs"
   },
   {
-   "marker": 2225,
-   "grace": "Sellia Crystal Tunnel",
-   "map": "overland",
-   "decision": "move",
-   "to": "fx:early-liurnia-and-caelid/sellia-evergaol:overland:6660",
-   "toTitle": "Sellia Evergaol · Poison Armament",
-   "px": 96,
-   "from": "fx:sellia/sellia-crystal-tunnel:overland:1177:1",
-   "listed": "\"Sellia Crystal Tunnel\" [Sellia]",
-   "earlier": "\"Sellia Evergaol · Poison Armament\" [Early Liurnia and Caelid] 96 px; \"Boss: Cleanrot Knight Duo\" [Caelid] 110 px",
-   "reason": "The early Caelid visit arrives here through the trap chest and its text activates the grace.",
-   "source": "route text of \"Sellia Evergaol · Poison Armament\" (fx:early-liurnia-and-caelid/sellia-evergaol:overland:6660): \"Continue downward while crouched to reach the Sellia Crystal Tunnel grace.\""
-  },
-  {
    "marker": 2525,
    "grace": "Heart of Aeonia",
    "map": "overland",
@@ -605,20 +507,6 @@
    "earlier": "\"Sellia Evergaol · Poison Armament\" [Early Liurnia and Caelid] 112 px",
    "reason": "It was listed nine stops before its boss; the marker says it is accessible after the Nox duo, so it goes to the stop of that fight.",
    "source": "route text of \"Chair-Crypt of Sellia · Farm: Glaive\" (fx:sellia/travel-to-sellia-town-of-sorcery:overland:3189:2): \"Activate the Chair-Crypt of Sellia grace after the fight, and loot the chest in the back for Lusat's Glintstone Staff.\""
-  },
-  {
-   "marker": 2380,
-   "grace": "Sellia Under-Stair",
-   "map": "overland",
-   "decision": "move",
-   "to": "fx:early-liurnia-and-caelid/sellia-evergaol:overland:6660",
-   "toTitle": "Sellia Evergaol · Poison Armament",
-   "px": 91,
-   "from": "fx:sellia/travel-to-sellia-town-of-sorcery:overland:3189:2",
-   "listed": "\"Chair-Crypt of Sellia · Farm: Glaive\" [Sellia]",
-   "earlier": "\"Sellia Evergaol · Poison Armament\" [Early Liurnia and Caelid] 91 px",
-   "reason": "Open ground with no gate between it and the earlier stop, so it is listed there. The wiki names it as the first grace outside Sellia Crystal Tunnel, where the early Caelid visit comes out.",
-   "source": "raw/places/melina.html: \"Sellia Under-Stair can be reached the earliest, through a transporter trap chest in a basement cellar in Dragon-Burnt Ruins that brings the player to Sellia Crystal Tunnel, from which they can exit to find the Sellia Under-Stair Site of Grace\""
   },
   {
    "marker": 3518,
@@ -932,20 +820,6 @@
    "reason": "Inside the Sainted Hero's Grave: the earlier stop is outside it; the grace is lit where the walk goes in, at its own stop.",
    "source": "markers.json description of Sainted Hero's Grave (Site of Grace): \"Site of grace inside the Sainted Hero's Grave\"",
    "from": "fx:east-altus/sainted-hero-s-grave:overland:5735:1"
-  },
-  {
-   "marker": 2212,
-   "grace": "Fort Faroth",
-   "map": "overland",
-   "decision": "move",
-   "to": "fx:early-liurnia-and-caelid/fort-faroth:overland:2360",
-   "toTitle": "Fort Faroth · Radagon's Soreseal +1",
-   "px": 51,
-   "from": "fx:mt-gelmir/fort-faroth:overland:2360",
-   "listed": "\"Fort Faroth\" [Mt. Gelmir]",
-   "earlier": "\"Fort Faroth · Radagon's Soreseal +1\" [Early Liurnia and Caelid] 51 px; \"Boss: Elder Dragon Greyoll\" [Early Liurnia and Caelid] 55 px",
-   "reason": "The early Caelid visit enters Fort Faroth; the grace is just outside its door.",
-   "source": "route text of \"Fort Faroth · Radagon's Soreseal +1\" (fx:early-liurnia-and-caelid/fort-faroth:overland:2360:1): \"Grab the Dectus Medallion (Right) and Radagon's Soreseal from Fort Faroth.\""
   },
   {
    "marker": 2324,
@@ -1267,20 +1141,6 @@
    "earlier": "\"Talk to Patches (Third Location)\" [Carian Study Hall] 35 px; \"Volcano Manor Assassination Quests · Stone of Gurranq\" [Mt. Gelmir] 41 px; \"Stonesword Key (Volcano Manor B)\" [Mt. Gelmir] 71 px; \"Volcano Manor · Inquisitor Ghiza +5\" [Volcano Manor] 40 px; \"Volcano Manor · Magma Shot +1\" [Volcano Manor] 52 px; \"Talk to Tanith\" [Volcano Manor] 41 px; \"Volcano Manor · Nomadic Warrior's Cookbook [21] +5\" [Volcano Manor] 12 px; \"Talk to Bernahl (Second Location)\" [Volcano Manor] 32 px; \"Volcano Manor · Bloodhound Claws\" [Volcano Manor] 64 px; \"Taking a Detour for Items · Erdtree Seal +1\" [Volcano Manor] 107 px; \"Boss: Magma Wyrm\" [Volcano Manor] 87 px; \"Volcano Manor · Commoner's Headband +1\" [Volcano Manor] 25 px; \"Volcano Manor · Dagger Talisman +2\" [Volcano Manor] 29 px; \"Talk to Bernahl\" [Leyndell, Royal Capital] 46 px",
    "reason": "On the first visit to the manor the sheet says to take this grace \"for later\".",
    "source": "route text of \"Talk to Patches (Third Location)\" (rm:w23-16): \"After arriving, grab the Volcano Manor grace for later.\""
-  },
-  {
-   "marker": 557,
-   "grace": "Audience Pathway",
-   "map": "overland",
-   "decision": "move",
-   "to": "fx:west-mountaintops/the-volcano-manor:overland:3207",
-   "toTitle": "The Volcano Manor",
-   "px": 44,
-   "from": "fx:west-mountaintops/facing-rykard-lord-of-blasphemy:overland:4106:1",
-   "listed": "\"Audience Pathway · Boss: Rykard, Lord of Blasphemy +2\" [West Mountaintops]",
-   "earlier": "\"Talk to Patches (Third Location)\" [Carian Study Hall] 55 px; \"Seethewater Cave · Boss: Kindred of Rot +2\" [Mt. Gelmir] 103 px; \"Boss: Wormface (Minor Erdtree Mt. Gelmir)\" [Mt. Gelmir] 89 px; \"Volcano Manor Assassination Quests · Stone of Gurranq\" [Mt. Gelmir] 74 px; \"Stonesword Key (Volcano Manor B)\" [Mt. Gelmir] 104 px; \"Volcano Manor · Inquisitor Ghiza +5\" [Volcano Manor] 68 px; \"Volcano Manor · Magma Shot +1\" [Volcano Manor] 53 px; \"Talk to Tanith\" [Volcano Manor] 49 px; \"Volcano Manor · Nomadic Warrior's Cookbook [21] +5\" [Volcano Manor] 54 px; \"Talk to Bernahl (Second Location)\" [Volcano Manor] 75 px; \"Volcano Manor · Bloodhound Claws\" [Volcano Manor] 107 px; \"Volcano Manor · Commoner's Headband +1\" [Volcano Manor] 64 px; \"Volcano Manor · Dagger Talisman +2\" [Volcano Manor] 66 px; \"Talk to Bernahl\" [Leyndell, Royal Capital] 82 px; \"The Volcano Manor\" [West Mountaintops] 44 px",
-   "reason": "The text of the earlier stop sends the walk to this grace; same ground, nothing in between.",
-   "source": "route text of \"The Volcano Manor\" (fx:west-mountaintops/the-volcano-manor:overland:3207): \"Activate the Audience Pathway grace after arriving, then go through the fog gate to pick up the Serpent-Hunter (can be upgraded for an easier fight).\""
   },
   {
    "marker": 611,
@@ -2250,18 +2110,203 @@
    "source": "completion sheet (rm:w11-63): \"Approach Caria Manor while dodging the enchanted snare to grab the Main Caria Manor Gate grace outside the entrance.\""
   },
   {
+   "marker": 2352,
+   "grace": "Saintsbridge",
+   "map": "overland",
+   "decision": "move",
+   "to": "fx:north-limgrave/highroad-cave:overland:1559",
+   "toTitle": "Highroad Cave",
+   "from": "fx:north-limgrave/summonwater-village:overland:965:0|0.42042|0.68992|Key Items|Triumphant Delight (Gesture)",
+   "listed": "\"Saintsbridge · Triumphant Delight\" [North Limgrave]",
+   "earlier": "\"Highroad Cave\" [North Limgrave]",
+   "reason": "The walk to the cave starts on the bridge: the earlier stop travels to Saintsbridge and jumps down beside it, so the grace at the tip of the bridge is lit there.",
+   "source": "route text of \"Highroad Cave\" (fx:north-limgrave/highroad-cave:overland:1559): \"Travel to Saintsbridge and jump down the gap to the right of the bridge while on horseback, landing near the spiritspring.\"; markers.json description of Saintsbridge: \"Site of grace, located just at the tip of the bridge\""
+  },
+  {
+   "marker": 3001,
+   "grace": "Fourth Church of Marika",
+   "map": "overland",
+   "decision": "move",
+   "to": "fx:weeping-peninsula/fourth-church-of-marika:overland:816",
+   "toTitle": "Fourth Church of Marika",
+   "from": "fx:weeping-peninsula/weeping-evergaol:overland:815",
+   "listed": "\"Weeping Evergaol\" [Weeping Peninsula]",
+   "earlier": "\"Fourth Church of Marika\" [Weeping Peninsula] 19 px",
+   "reason": "The earlier stop enters the church and takes the grace with the Sacred Tear next to it.",
+   "source": "route text of \"Fourth Church of Marika\" (fx:weeping-peninsula/fourth-church-of-marika:overland:816): \"Enter the church at the top of the slope near the mausoleum to grab the Fourth Church of Marika grace and Sacred Tear inside.\""
+  },
+  {
+   "marker": 2991,
+   "grace": "South of the Lookout Tower",
+   "map": "overland",
+   "decision": "stay",
+   "from": "fx:weeping-peninsula/ailing-village:overland:480",
+   "listed": "\"Ailing Village\" [Weeping Peninsula]",
+   "earlier": "\"Demi-human Forest Ruins · Calm Down! +1\" [West Limgrave]",
+   "reason": "The earlier stop is the ruins north of it and its text never reaches this grace; the grace is lit on the walk to the Ailing Village, at its own stop.",
+   "source": "markers.json description of South of the Lookout Tower: \"Site of Grace found directly south of the Forest Lookout Tower.\""
+  },
+  {
+   "marker": 2996,
+   "grace": "Ailing Village Outskirts",
+   "map": "overland",
+   "decision": "stay",
+   "from": "fx:weeping-peninsula/ailing-village:overland:480",
+   "listed": "\"Ailing Village\" [Weeping Peninsula]",
+   "earlier": "\"Demi-human Forest Ruins · Calm Down! +1\" [West Limgrave]",
+   "reason": "The earlier stop is the ruins north of it and its text never reaches this grace; the Ailing Village walk finds it up on a ledge along the cliff edge.",
+   "source": "route text of \"Ailing Village\" (fx:weeping-peninsula/ailing-village:overland:480): \"Continue along the cliff edge to discover the Ailing Village Outskirts grace up on a ledge.\""
+  },
+  {
+   "marker": 2593,
+   "grace": "Gateside Chamber",
+   "map": "overland",
+   "decision": "stay",
+   "from": "fx:stormveil-castle/mini-boss-lion-guardian:overland:6733:3",
+   "listed": "\"Gateside Chamber · Commoner's Simple Garb\" [Stormveil Castle]",
+   "earlier": "\"Boss: Margit, the Fell Omen\" [Stormveil Castle]",
+   "reason": "Inside Stormveil Castle, in a chamber within the castle walls: Margit is fought on the bridge outside, and the grace is lit once the walk is inside the gate.",
+   "source": "markers.json description of Gateside Chamber: \"Site of Grace found through an archway accessible from within the castle walls. There is a lever in this chamber that opens up the castle's main gate.\""
+  },
+  {
    "marker": 1669,
    "grace": "Gate Town North",
    "map": "overland",
    "decision": "move",
-   "to": "fx:central-liurnia/side:death-rite-bird-raya-lucaria-academy-eas:1709",
+   "to": "fx:academy-of-raya-lucaria/side:death-rite-bird-raya-lucaria-academy-eas:1709",
    "toTitle": "Boss: Death Rite Bird (Raya Lucaria Academy East)",
-   "px": 59,
-   "from": "fx:central-liurnia/the-great-hall:overland:2211:0|0.2436|0.53014|Sites of Grace|Gate Town North",
-   "listed": "\"Gate Town North\" [Central Liurnia]",
-   "earlier": "\"Boss: Death Rite Bird (Raya Lucaria Academy East)\" [Central Liurnia] 59 px",
+   "from": "fx:academy-of-raya-lucaria/the-great-hall:overland:2211:0|0.2436|0.53014|Sites of Grace|Gate Town North",
+   "listed": "\"Gate Town North\" [Academy of Raya Lucaria]",
+   "earlier": "\"Boss: Death Rite Bird (Raya Lucaria Academy East)\" [Academy of Raya Lucaria] 59 px",
    "reason": "Open ground with no gate between: the bird spawns just south of the grace, and the sheet lights the grace first and waits there for night.",
    "source": "markers.json description of Death Rite Bird (Raya Lucaria Academy East): \"Death Rite Bird Miniboss that spawns only at night, south from the Gate Town North site of grace.\"; completion sheet: \"Travel to Gate Town North, pass time until nightfall, then kill the Death Rite Bird just south of the grace\""
+  },
+  {
+   "marker": 1969,
+   "grace": "Village of the Albinaurics (Site of Grace)",
+   "map": "overland",
+   "decision": "move",
+   "to": "fx:south-liurnia/village-of-the-albinaurics:overland:1062:1",
+   "toTitle": "Village of the Albinaurics · Talk to Albus",
+   "from": "fx:west-liurnia/village-of-the-albinaurics:overland:1062:1",
+   "listed": "\"Village of the Albinaurics · Larval Tear +1\" [West Liurnia]",
+   "earlier": "\"Village of the Albinaurics · Talk to Albus\" [South Liurnia]",
+   "reason": "The earlier stop is the first visit to the village and its text finds the grace behind the house at the entrance.",
+   "source": "route text of \"Village of the Albinaurics · Talk to Albus\" (fx:south-liurnia/village-of-the-albinaurics:overland:1062:1): \"As you enter, move towards the house, check behind it to find the Village of the Albinaurics Site.\""
+  },
+  {
+   "marker": 1243,
+   "grace": "Ranni's Rise",
+   "map": "overland",
+   "decision": "stay",
+   "from": "fx:caria-manor/ranni-s-rise:overland:1802",
+   "listed": "\"Ranni's Rise\" [Caria Manor]",
+   "earlier": "a visit to the Roundtable Hold (the Hold has no place on the map)",
+   "reason": "Inside Ranni's Rise, on its first floor: the tower is entered in the Caria Manor chapter. The earlier stop is a talk in the Roundtable Hold and is not at the tower.",
+   "source": "markers.json description of Ranni's Rise: \"Site of Grace found in Ranni's Rise. Up on the first floor.\""
+  },
+  {
+   "marker": 2652,
+   "grace": "Southern Aeonia Swamp Bank",
+   "map": "overland",
+   "decision": "stay",
+   "from": "fx:caelid/sellia-crystal-tunnel:overland:1177",
+   "listed": "\"Southern Aeonia Swamp Bank · Windy Crystal Tear\" [Caelid]",
+   "earlier": "\"Talk to Nomadic Merchant Caelid South\" [Caelid]",
+   "reason": "The merchant stop never names this grace; the walk reaches it later, heading east along the road from Caelid Highway South.",
+   "source": "route text of \"Southern Aeonia Swamp Bank · Windy Crystal Tear\" (fx:caelid/sellia-crystal-tunnel:overland:1177): \"Go south of the Astray from Caelid Highway North grace site, and you'll find the Caelid Highway South grace site, head east along the road and you'll find the Southern Aeonia Swamp Bank grace site.\""
+  },
+  {
+   "marker": 2459,
+   "grace": "Inner Aeonia",
+   "map": "overland",
+   "decision": "stay",
+   "from": "fx:caelid/travel-to-sellia-town-of-sorcery:overland:3189",
+   "listed": "\"Inner Aeonia\" [Caelid]",
+   "earlier": "a visit to the Roundtable Hold (the Hold has no place on the map)",
+   "reason": "The grace lies within the Swamp of Aeonia and is found on the walk through it; the earlier stop is a talk in the Roundtable Hold and is not in Caelid.",
+   "source": "route text of \"Inner Aeonia\" (fx:caelid/travel-to-sellia-town-of-sorcery:overland:3189): \"Continue southwest from the island to discover the Inner Aeonia grace.\""
+  },
+  {
+   "marker": 2225,
+   "grace": "Sellia Crystal Tunnel",
+   "map": "overland",
+   "decision": "stay",
+   "from": "fx:sellia/sellia-crystal-tunnel:overland:1177:1",
+   "listed": "\"Sellia Crystal Tunnel\" [Sellia]",
+   "earlier": "\"Boss: Cleanrot Knight Duo\" [Caelid]",
+   "reason": "Inside Sellia Crystal Tunnel: the earlier stop is the boss of the Abandoned Cave, another dungeon; the grace is lit where the walk enters the tunnel, at its own stop.",
+   "source": "markers.json description of Sellia Crystal Tunnel: \"Site of Grace found inside Sellia Crystal Tunnel.\""
+  },
+  {
+   "marker": 1017,
+   "grace": "Altus Highway Junction",
+   "map": "overland",
+   "decision": "stay",
+   "from": "fx:central-altus/golden-lineage-evergaol:overland:3352",
+   "listed": "\"Altus Highway Junction · My Lord\" [Central Altus]",
+   "earlier": "\"Sacrificial Twig\" [West Altus]",
+   "reason": "The earlier stop is a pickup whose text never reaches the junction; the grace is taken on its ledge between the diverging paths at its own stop.",
+   "source": "route text of \"Altus Highway Junction · My Lord\" (fx:central-altus/golden-lineage-evergaol:overland:3352): \"Grab the Altus Highway Junction grace on a ledge between the diverging paths.\""
+  },
+  {
+   "marker": 747,
+   "grace": "Forest-Spanning Greatbridge",
+   "map": "overland",
+   "decision": "move",
+   "to": "fx:central-altus/other-points-of-interest-in-altus-platea:overland:5842:0|0.35528|0.35426|NPCs|Nomadic Merchant West Altus Plateau",
+   "toTitle": "Minor Erdtree · Talk to Nomadic Merchant West Altus Plateau +1",
+   "from": "fx:central-altus/woodfolk-ruins:overland:2784:0|0.35702|0.35771|Sites of Grace|Forest-Spanning Greatbridge",
+   "listed": "\"Forest-Spanning Greatbridge\" [Central Altus]",
+   "earlier": "\"Minor Erdtree · Talk to Nomadic Merchant West Altus Plateau +1\" [Central Altus]",
+   "reason": "The merchant of the earlier stop sits on the bridge beside the grace: the text finds both together.",
+   "source": "route text of \"Minor Erdtree · Talk to Nomadic Merchant West Altus Plateau +1\" (fx:central-altus/other-points-of-interest-in-altus-platea:overland:5842:0|0.35528|0.35426|NPCs|Nomadic Merchant West Altus Plateau): \"On the bridge, you'll discover the Forest-Spanning Greatbridge grace and the Nomadic Merchant (Altus Plateau).\""
+  },
+  {
+   "marker": 1869,
+   "grace": "Bestial Sanctum",
+   "map": "overland",
+   "decision": "stay",
+   "from": "fx:greyoll-s-dragonbarrow/bestial-sanctum:overland:2111:0|0.61007|0.58609|Sites of Grace|Bestial Sanctum",
+   "listed": "\"Bestial Sanctum\" [Greyoll's Dragonbarrow]",
+   "earlier": "a visit to the Roundtable Hold (the Hold has no place on the map)",
+   "reason": "Inside the Bestial Sanctum in Dragonbarrow; the earlier stop is a talk in the Roundtable Hold (the map line of its gesture was drawn at the sanctum by the sheet's old tour) and is not at the sanctum.",
+   "source": "markers.json description of Bestial Sanctum: \"Site of Grace found inside the Bestial Sanctum.\""
+  },
+  {
+   "marker": 1942,
+   "grace": "Farum Greatbridge",
+   "map": "overland",
+   "decision": "move",
+   "to": "fx:greyoll-s-dragonbarrow/bestial-sanctum:overland:2111:0|0.62938|0.6125|Weapons|Vulgar Militia Shotel",
+   "toTitle": "Bestial Sanctum · Farm: Vulgar Militia Shotel",
+   "from": "fx:greyoll-s-dragonbarrow/bestial-sanctum:overland:2111:0|0.62878|0.6131|Sites of Grace|Farum Greatbridge",
+   "listed": "\"Farum Greatbridge\" [Greyoll's Dragonbarrow]",
+   "earlier": "\"Bestial Sanctum · Farm: Vulgar Militia Shotel\" [Greyoll's Dragonbarrow]",
+   "reason": "The earlier stop farms the road between the sanctum and this grace: its text follows the downhill path to the grace.",
+   "source": "route text of \"Bestial Sanctum · Farm: Vulgar Militia Shotel\" (fx:greyoll-s-dragonbarrow/bestial-sanctum:overland:2111:0|0.62938|0.6125|Weapons|Vulgar Militia Shotel): \"Follow the downhill path outside the sanctum until you reach the Farum Greatbridge grace.\""
+  },
+  {
+   "marker": 2032,
+   "grace": "Lenne's Rise. (Site of Grace)",
+   "map": "overland",
+   "decision": "stay",
+   "from": "fx:greyoll-s-dragonbarrow/lenne-s-rise:overland:2322",
+   "listed": "\"Lenne's Rise\" [Greyoll's Dragonbarrow]",
+   "earlier": "\"Boss: Putrid Tree Spirit\" [Redmane Castle]",
+   "reason": "The earlier stop is the boss inside the War-Dead Catacombs; the grace stands at the entrance of Lenne's Rise in Dragonbarrow, a later chapter, and is lit on the walk to the tower.",
+   "source": "markers.json description of Lenne's Rise: \"Site of Grace at the entrance of Lenne's Rise\""
+  },
+  {
+   "marker": 557,
+   "grace": "Audience Pathway",
+   "map": "overland",
+   "decision": "stay",
+   "from": "fx:volcano-manor/facing-rykard-lord-of-blasphemy:overland:4106:1",
+   "listed": "\"Audience Pathway · Boss: Rykard, Lord of Blasphemy +2\" [Volcano Manor]",
+   "earlier": "\"Seethewater Cave · Boss: Kindred of Rot +2\" [Mt. Gelmir]",
+   "reason": "Right outside Rykard's boss room, reached only through the Volcano Manor; the earlier stop is a cave on the mountain outside.",
+   "source": "markers.json description of Audience Pathway: \"Site of Grace found right outside Rykard's boss room. Accessed by completing all 3 assassination quests for the Volcano Manor and talking to Tanith, or completing the manor's hidden dungeon and taking the waygate.\""
   }
  ]
 }

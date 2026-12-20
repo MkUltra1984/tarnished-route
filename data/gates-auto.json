@@ -1,13 +1,13 @@
 [
  {
-  "thing": "Bloodhound's Fang",
+  "thing": "Golden Halberd",
   "cat": "Weapons",
-  "marker": 2906,
-  "after": "Bloodhound Knight Darriwil",
-  "afterMarker": 2912,
-  "certain": true,
+  "marker": 2791,
+  "after": "Tree Sentinel (Limgrave)",
+  "afterMarker": 2797,
+  "certain": false,
   "own": true,
-  "source": "Dropped by the boss of Forlorn Hound Evergaol, Bloodhound Knight Darriwil"
+  "source": "Drops from Tree Sentinel"
  },
  {
   "thing": "Roar Medallion",
@@ -60,6 +60,16 @@
   "source": "Dropped by Night's Cavalry that roams the bridge near Agheel Lake North, only appears at ni"
  },
  {
+  "thing": "Spear",
+  "cat": "Weapons",
+  "marker": 5201,
+  "after": "Patches (Bossfight)",
+  "afterMarker": 2649,
+  "certain": true,
+  "own": true,
+  "source": "drops from Patches in Murkwater Cave if he is killed after pleading for mercy"
+ },
+ {
   "thing": "Reduvia",
   "cat": "Weapons",
   "marker": 2657,
@@ -78,16 +88,6 @@
   "certain": false,
   "own": true,
   "source": "Dropped by Grave Warden Duelist in Murkwater Catacombs"
- },
- {
-  "thing": "Golden Halberd",
-  "cat": "Weapons",
-  "marker": 2791,
-  "after": "Tree Sentinel (Limgrave)",
-  "afterMarker": 2797,
-  "certain": false,
-  "own": true,
-  "source": "Drops from Tree Sentinel"
  },
  {
   "thing": "Noble Sorcerer Ashes",
@@ -160,6 +160,16 @@
   "source": "Dropped by Black Knife Assassin, found inside Deathtouched Catacombs"
  },
  {
+  "thing": "Aspects of the Crucible: Tail",
+  "cat": "Spells",
+  "marker": 2653,
+  "after": "Crucible Knight",
+  "afterMarker": 2666,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by the Crucible Knight boss in Stormhill Evergaol"
+ },
+ {
   "thing": "Deathroot - Summonwater Village",
   "cat": "Key Items",
   "marker": 2319,
@@ -170,14 +180,14 @@
   "source": "upon defeating the Tibia Mariner"
  },
  {
-  "thing": "Aspects of the Crucible: Tail",
-  "cat": "Spells",
-  "marker": 2653,
-  "after": "Crucible Knight",
-  "afterMarker": 2666,
+  "thing": "Bloodhound's Fang",
+  "cat": "Weapons",
+  "marker": 2906,
+  "after": "Bloodhound Knight Darriwil",
+  "afterMarker": 2912,
   "certain": true,
   "own": true,
-  "source": "Dropped by the Crucible Knight boss in Stormhill Evergaol"
+  "source": "Dropped by the boss of Forlorn Hound Evergaol, Bloodhound Knight Darriwil"
  },
  {
   "thing": "Viridian Amber Medallion",
@@ -320,6 +330,26 @@
   "source": "after defeating the Leonine Misbegotten boss"
  },
  {
+  "thing": "Rogier's Rapier",
+  "cat": "Weapons",
+  "marker": 5148,
+  "after": "Godrick the Grafted",
+  "afterMarker": 2282,
+  "certain": true,
+  "own": false,
+  "source": "after defeating Godrick the Grafted"
+ },
+ {
+  "thing": "Ash of War: Glintblade Phalanx",
+  "cat": "Ashes of War",
+  "marker": 5761,
+  "after": "Godrick the Grafted",
+  "afterMarker": 2282,
+  "certain": true,
+  "own": false,
+  "source": "After defeating Godrick the Grafted in Stormveil Castle, Rogier can be found in Roundtable Hold,"
+ },
+ {
   "thing": "Talisman Pouch",
   "cat": "Key Items",
   "marker": 2607,
@@ -380,26 +410,6 @@
   "source": "Dropped by Crucible Knight found at the bottom floor of the Rampart Tower"
  },
  {
-  "thing": "Rogier's Rapier",
-  "cat": "Weapons",
-  "marker": 5148,
-  "after": "Godrick the Grafted",
-  "afterMarker": 2282,
-  "certain": true,
-  "own": false,
-  "source": "after defeating Godrick the Grafted"
- },
- {
-  "thing": "Ash of War: Glintblade Phalanx",
-  "cat": "Ashes of War",
-  "marker": 5761,
-  "after": "Godrick the Grafted",
-  "afterMarker": 2282,
-  "certain": true,
-  "own": false,
-  "source": "After defeating Godrick the Grafted in Stormveil Castle, Rogier can be found in Roundtable Hold,"
- },
- {
   "thing": "Flame of the Fell God",
   "cat": "Spells",
   "marker": 2075,
@@ -448,6 +458,256 @@
   "certain": true,
   "own": false,
   "source": "after defeating Commander Niall"
+ },
+ {
+  "thing": "Red-Feathered Branchsword",
+  "cat": "Talismans",
+  "marker": 1920,
+  "after": "Deathbird (Liurnia of the Lakes South)",
+  "afterMarker": 1915,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by the Deathbird at Liurnia of the Lakes"
+ },
+ {
+  "thing": "Ash of War: Giant Hunt",
+  "cat": "Ashes of War",
+  "marker": 1414,
+  "after": "Night's Cavalry (Liurnia of the Lakes North)",
+  "afterMarker": 1413,
+  "certain": false,
+  "own": true,
+  "source": "dropped by miniboss Night's Cavalry"
+ },
+ {
+  "thing": "Nightrider Glaive",
+  "cat": "Weapons",
+  "marker": 1407,
+  "after": "Night's Cavalry (Liurnia of the Lakes North)",
+  "afterMarker": 1413,
+  "certain": false,
+  "own": true,
+  "source": "dropped by miniboss Night's Cavalry"
+ },
+ {
+  "thing": "Ancient Death Rancor",
+  "cat": "Spells",
+  "marker": 1694,
+  "after": "Death Rite Bird (Raya Lucaria Academy East)",
+  "afterMarker": 1709,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by the Death Rite Bird in Liurnia of the Lake, to the east of Raya Lucaria Academy at n"
+ },
+ {
+  "thing": "Debate Parlor",
+  "cat": "Sites of Grace",
+  "marker": 1745,
+  "after": "Red Wolf of Radagon",
+  "afterMarker": 1751,
+  "certain": true,
+  "own": true,
+  "source": "after defeating the boss Red Wolf of Radagon"
+ },
+ {
+  "thing": "Memory Stone - Raya Lucaria Academy",
+  "cat": "Key Items",
+  "marker": 1743,
+  "after": "Red Wolf of Radagon",
+  "afterMarker": 1751,
+  "certain": true,
+  "own": true,
+  "source": "upon defeating Red Wolf of Radagon"
+ },
+ {
+  "thing": "Crystal Release",
+  "cat": "Spells",
+  "marker": 1668,
+  "after": "Crystalians",
+  "afterMarker": 1685,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by the Crystalians duo bosses inside the Academy Crystal Cave upon their defeat"
+ },
+ {
+  "thing": "Carian Knight's Shield",
+  "cat": "Shields",
+  "marker": 1652,
+  "after": "Moongrum, Carian Knight",
+  "afterMarker": 1646,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by Moongrum Carian Knight"
+ },
+ {
+  "thing": "Kaiden Sellsword Ashes",
+  "cat": "Spirit Ashes",
+  "marker": 2004,
+  "after": "Erdtree Burial Watchdog (Cliffbottom Catacombs)",
+  "afterMarker": 1996,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by Erdtree Burial Watchdog"
+ },
+ {
+  "thing": "Ash of War: Ice Spear",
+  "cat": "Ashes of War",
+  "marker": 1885,
+  "after": "Night's Cavalry (Liurnia)",
+  "afterMarker": 1880,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by the Night's Cavalry miniboss roaming near the broken bridge upon defeat"
+ },
+ {
+  "thing": "Deathroot - East Liurnia of the Lakes",
+  "cat": "Key Items",
+  "marker": 1827,
+  "after": "Tibia Mariner (Liurnia of the Lakes)",
+  "afterMarker": 1828,
+  "certain": false,
+  "own": true,
+  "source": "dropped by Tibia Mariner located at Liurnia of the Lakes"
+ },
+ {
+  "thing": "Skeletal Bandit Ashes",
+  "cat": "Spirit Ashes",
+  "marker": 1822,
+  "after": "Tibia Mariner (Liurnia of the Lakes)",
+  "afterMarker": 1828,
+  "certain": false,
+  "own": true,
+  "source": "drops from the Tibia Mariner"
+ },
+ {
+  "thing": "Meat Peddler's Bell Bearing",
+  "cat": "Key Items",
+  "marker": 1603,
+  "after": "Bell Bearing Hunter (Church of Vows)",
+  "afterMarker": 1606,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by the Bell Bearing Hunter at the Church of Vows upon defeat"
+ },
+ {
+  "thing": "Lightning-Shrouding Cracked Tear",
+  "cat": "Flask Upgrades",
+  "marker": 1456,
+  "after": "Erdtree Avatar (Liurnia Northeast)",
+  "afterMarker": 1447,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by the Erdtree Avatar"
+ },
+ {
+  "thing": "Magic-Shrouding Cracked Tear",
+  "cat": "Flask Upgrades",
+  "marker": 1459,
+  "after": "Erdtree Avatar (Liurnia Northeast)",
+  "afterMarker": 1447,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by the Erdtree Avatar"
+ },
+ {
+  "thing": "Holy-Shrouding Cracked Tear",
+  "cat": "Flask Upgrades",
+  "marker": 1461,
+  "after": "Erdtree Avatar (Liurnia Northeast)",
+  "afterMarker": 1447,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by the Erdtree Avatar"
+ },
+ {
+  "thing": "Smithing-Stone Miner's Bell Bearing [1]",
+  "cat": "Key Items",
+  "marker": 1495,
+  "after": "Crystalian (Ring Blade)",
+  "afterMarker": 1490,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by the Crystalian "
+ },
+ {
+  "thing": "Twinsage Sorcerer Ashes",
+  "cat": "Spirit Ashes",
+  "marker": 1380,
+  "after": "Cemetery Shade (Black Knife Catacombs)",
+  "afterMarker": 1379,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by the Cemetery Shade boss of the Black Knife Catacombs"
+ },
+ {
+  "thing": "Assassin's Cerulean Dagger",
+  "cat": "Talismans",
+  "marker": 1374,
+  "after": "Black Knife Assassin (Liurnia of the Lakes East)",
+  "afterMarker": 1386,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by the Black Knife Assassin found inside Black Knife Catacombs"
+ },
+ {
+  "thing": "Black Knifeprint",
+  "cat": "Key Items",
+  "marker": 1390,
+  "after": "Black Knife Assassin (Liurnia of the Lakes East)",
+  "afterMarker": 1386,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by Black Knife Assassin upon defeat"
+ },
+ {
+  "thing": "Vyke's War Spear",
+  "cat": "Weapons",
+  "marker": 1365,
+  "after": "Festering Fingerprint Vyke",
+  "afterMarker": 1367,
+  "certain": true,
+  "own": false,
+  "source": "Dropped by Festering Fingerprint Vyke"
+ },
+ {
+  "thing": "Fingerprint Grape",
+  "cat": "Key Items",
+  "marker": 1372,
+  "after": "Festering Fingerprint Vyke",
+  "afterMarker": 1367,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by Festering Fingerprint Vyke"
+ },
+ {
+  "thing": "Furlcalling Finger Remedy D",
+  "cat": "Key Items",
+  "marker": 1368,
+  "after": "Festering Fingerprint Vyke",
+  "afterMarker": 1367,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by the invader Festering Fingerprint Vyke"
+ },
+ {
+  "thing": "Frozen Lightning Spear",
+  "cat": "Spells",
+  "marker": 3259,
+  "after": "Dragonkin Soldier of Nokstella",
+  "afterMarker": 3253,
+  "certain": true,
+  "own": false,
+  "source": "Dropped by Dragonkin Soldier of Nokstella in Ainsel River"
+ },
+ {
+  "thing": "Dragonkin Soldier of Nokstella",
+  "cat": "Sites of Grace",
+  "marker": 3256,
+  "after": "Dragonkin Soldier of Nokstella",
+  "afterMarker": 3253,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Dragonkin Soldier of Nokstella"
  },
  {
   "thing": "Crucible Knot Talisman",
@@ -540,236 +800,6 @@
   "source": "Dropped by the Grafted Scion upon defeat"
  },
  {
-  "thing": "Red-Feathered Branchsword",
-  "cat": "Talismans",
-  "marker": 1920,
-  "after": "Deathbird (Liurnia of the Lakes South)",
-  "afterMarker": 1915,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by the Deathbird at Liurnia of the Lakes"
- },
- {
-  "thing": "Ancient Death Rancor",
-  "cat": "Spells",
-  "marker": 1694,
-  "after": "Death Rite Bird (Raya Lucaria Academy East)",
-  "afterMarker": 1709,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by the Death Rite Bird in Liurnia of the Lake, to the east of Raya Lucaria Academy at n"
- },
- {
-  "thing": "Crystal Release",
-  "cat": "Spells",
-  "marker": 1668,
-  "after": "Crystalians",
-  "afterMarker": 1685,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by the Crystalians duo bosses inside the Academy Crystal Cave upon their defeat"
- },
- {
-  "thing": "Smithing-Stone Miner's Bell Bearing [1]",
-  "cat": "Key Items",
-  "marker": 1495,
-  "after": "Crystalian (Ring Blade)",
-  "afterMarker": 1490,
-  "certain": true,
-  "own": true,
-  "source": "Dropped by the Crystalian "
- },
- {
-  "thing": "Ash of War: Giant Hunt",
-  "cat": "Ashes of War",
-  "marker": 1414,
-  "after": "Night's Cavalry (Liurnia of the Lakes North)",
-  "afterMarker": 1413,
-  "certain": false,
-  "own": true,
-  "source": "dropped by miniboss Night's Cavalry"
- },
- {
-  "thing": "Nightrider Glaive",
-  "cat": "Weapons",
-  "marker": 1407,
-  "after": "Night's Cavalry (Liurnia of the Lakes North)",
-  "afterMarker": 1413,
-  "certain": false,
-  "own": true,
-  "source": "dropped by miniboss Night's Cavalry"
- },
- {
-  "thing": "Debate Parlor",
-  "cat": "Sites of Grace",
-  "marker": 1745,
-  "after": "Red Wolf of Radagon",
-  "afterMarker": 1751,
-  "certain": true,
-  "own": true,
-  "source": "after defeating the boss Red Wolf of Radagon"
- },
- {
-  "thing": "Memory Stone - Raya Lucaria Academy",
-  "cat": "Key Items",
-  "marker": 1743,
-  "after": "Red Wolf of Radagon",
-  "afterMarker": 1751,
-  "certain": true,
-  "own": true,
-  "source": "upon defeating Red Wolf of Radagon"
- },
- {
-  "thing": "Carian Knight's Shield",
-  "cat": "Shields",
-  "marker": 1652,
-  "after": "Moongrum, Carian Knight",
-  "afterMarker": 1646,
-  "certain": true,
-  "own": true,
-  "source": "Dropped by Moongrum Carian Knight"
- },
- {
-  "thing": "Meat Peddler's Bell Bearing",
-  "cat": "Key Items",
-  "marker": 1603,
-  "after": "Bell Bearing Hunter (Church of Vows)",
-  "afterMarker": 1606,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by the Bell Bearing Hunter at the Church of Vows upon defeat"
- },
- {
-  "thing": "Kaiden Sellsword Ashes",
-  "cat": "Spirit Ashes",
-  "marker": 2004,
-  "after": "Erdtree Burial Watchdog (Cliffbottom Catacombs)",
-  "afterMarker": 1996,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by Erdtree Burial Watchdog"
- },
- {
-  "thing": "Ash of War: Ice Spear",
-  "cat": "Ashes of War",
-  "marker": 1885,
-  "after": "Night's Cavalry (Liurnia)",
-  "afterMarker": 1880,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by the Night's Cavalry miniboss roaming near the broken bridge upon defeat"
- },
- {
-  "thing": "Deathroot - East Liurnia of the Lakes",
-  "cat": "Key Items",
-  "marker": 1827,
-  "after": "Tibia Mariner (Liurnia of the Lakes)",
-  "afterMarker": 1828,
-  "certain": false,
-  "own": true,
-  "source": "dropped by Tibia Mariner located at Liurnia of the Lakes"
- },
- {
-  "thing": "Skeletal Bandit Ashes",
-  "cat": "Spirit Ashes",
-  "marker": 1822,
-  "after": "Tibia Mariner (Liurnia of the Lakes)",
-  "afterMarker": 1828,
-  "certain": false,
-  "own": true,
-  "source": "drops from the Tibia Mariner"
- },
- {
-  "thing": "Lightning-Shrouding Cracked Tear",
-  "cat": "Flask Upgrades",
-  "marker": 1456,
-  "after": "Erdtree Avatar (Liurnia Northeast)",
-  "afterMarker": 1447,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by the Erdtree Avatar"
- },
- {
-  "thing": "Magic-Shrouding Cracked Tear",
-  "cat": "Flask Upgrades",
-  "marker": 1459,
-  "after": "Erdtree Avatar (Liurnia Northeast)",
-  "afterMarker": 1447,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by the Erdtree Avatar"
- },
- {
-  "thing": "Holy-Shrouding Cracked Tear",
-  "cat": "Flask Upgrades",
-  "marker": 1461,
-  "after": "Erdtree Avatar (Liurnia Northeast)",
-  "afterMarker": 1447,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by the Erdtree Avatar"
- },
- {
-  "thing": "Twinsage Sorcerer Ashes",
-  "cat": "Spirit Ashes",
-  "marker": 1380,
-  "after": "Cemetery Shade (Black Knife Catacombs)",
-  "afterMarker": 1379,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by the Cemetery Shade boss of the Black Knife Catacombs"
- },
- {
-  "thing": "Assassin's Cerulean Dagger",
-  "cat": "Talismans",
-  "marker": 1374,
-  "after": "Black Knife Assassin (Liurnia of the Lakes East)",
-  "afterMarker": 1386,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by the Black Knife Assassin found inside Black Knife Catacombs"
- },
- {
-  "thing": "Black Knifeprint",
-  "cat": "Key Items",
-  "marker": 1390,
-  "after": "Black Knife Assassin (Liurnia of the Lakes East)",
-  "afterMarker": 1386,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by Black Knife Assassin upon defeat"
- },
- {
-  "thing": "Vyke's War Spear",
-  "cat": "Weapons",
-  "marker": 1365,
-  "after": "Festering Fingerprint Vyke",
-  "afterMarker": 1367,
-  "certain": true,
-  "own": false,
-  "source": "Dropped by Festering Fingerprint Vyke"
- },
- {
-  "thing": "Fingerprint Grape",
-  "cat": "Key Items",
-  "marker": 1372,
-  "after": "Festering Fingerprint Vyke",
-  "afterMarker": 1367,
-  "certain": true,
-  "own": true,
-  "source": "Dropped by Festering Fingerprint Vyke"
- },
- {
-  "thing": "Furlcalling Finger Remedy D",
-  "cat": "Key Items",
-  "marker": 1368,
-  "after": "Festering Fingerprint Vyke",
-  "afterMarker": 1367,
-  "certain": true,
-  "own": true,
-  "source": "Dropped by the invader Festering Fingerprint Vyke"
- },
- {
   "thing": "Royal Moongazing Grounds",
   "cat": "Sites of Grace",
   "marker": 1158,
@@ -818,36 +848,6 @@
   "certain": true,
   "own": true,
   "source": "after defeating Royal Knight Loretta"
- },
- {
-  "thing": "Magma Wyrm's Scalesword",
-  "cat": "Weapons",
-  "marker": 1091,
-  "after": "Magma Wyrm Makar",
-  "afterMarker": 1115,
-  "certain": true,
-  "own": true,
-  "source": "dropped by Magma Wyrm Makar"
- },
- {
-  "thing": "Frozen Lightning Spear",
-  "cat": "Spells",
-  "marker": 3259,
-  "after": "Dragonkin Soldier of Nokstella",
-  "afterMarker": 3253,
-  "certain": true,
-  "own": false,
-  "source": "Dropped by Dragonkin Soldier of Nokstella in Ainsel River"
- },
- {
-  "thing": "Dragonkin Soldier of Nokstella",
-  "cat": "Sites of Grace",
-  "marker": 3256,
-  "after": "Dragonkin Soldier of Nokstella",
-  "afterMarker": 3253,
-  "certain": true,
-  "own": true,
-  "source": "after defeating Dragonkin Soldier of Nokstella"
  },
  {
   "thing": "Ancestral Follower Ashes",
@@ -918,26 +918,6 @@
   "certain": true,
   "own": true,
   "source": "Dropped by Cleanrot Knight "
- },
- {
-  "thing": "Stonebarb Cracked Tear",
-  "cat": "Flask Upgrades",
-  "marker": 2115,
-  "after": "Putrid Avatar (Dragonbarrow)",
-  "afterMarker": 2100,
-  "certain": false,
-  "own": true,
-  "source": "Obtained by defeating the Putrid Avatar at the Minor Erdtree in Dragonbarrow"
- },
- {
-  "thing": "Opaline Hardtear",
-  "cat": "Flask Upgrades",
-  "marker": 2130,
-  "after": "Putrid Avatar (Dragonbarrow)",
-  "afterMarker": 2100,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by Putrid Avatar at the Minor Erdtree in Dragonbarrow"
  },
  {
   "thing": "Death's Poker",
@@ -1070,6 +1050,26 @@
   "source": "after defeating Starscourge Radahn and exhausting Witch-Hunter Jerren's subsequent dialogue"
  },
  {
+  "thing": "Golden Seed - War-Dead Catacombs",
+  "cat": "Flask Upgrades",
+  "marker": 2095,
+  "after": "Putrid Tree Spirit (War-Dead Catacombs)",
+  "afterMarker": 2090,
+  "certain": true,
+  "own": true,
+  "source": "Obtained by defeating the Putrid Tree Spirit inside the War-Dead Catacombs"
+ },
+ {
+  "thing": "Redmane Knight Ogha Ashes",
+  "cat": "Spirit Ashes",
+  "marker": 2111,
+  "after": "Putrid Tree Spirit (War-Dead Catacombs)",
+  "afterMarker": 2090,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by the Putrid Tree Spirit in the War-Dead Catacombs located in eastern Caelid"
+ },
+ {
   "thing": "Larval Tear",
   "cat": "Key Items",
   "marker": 3590,
@@ -1108,106 +1108,6 @@
   "certain": false,
   "own": true,
   "source": "Dropped by the Valiant Gargoyle when both bosses are defeated"
- },
- {
-  "thing": "Ash of War: Shared Order",
-  "cat": "Ashes of War",
-  "marker": 1121,
-  "after": "Night's Cavalry (Altus Plateau)",
-  "afterMarker": 1113,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by the Night's Cavalry"
- },
- {
-  "thing": "Dragon Greatclaw",
-  "cat": "Weapons",
-  "marker": 790,
-  "after": "Draconic Tree Sentinel (Capital Outskirts)",
-  "afterMarker": 819,
-  "certain": false,
-  "own": true,
-  "source": "drops from the Draconic Tree Sentinel"
- },
- {
-  "thing": "Dragonclaw Shield",
-  "cat": "Shields",
-  "marker": 797,
-  "after": "Draconic Tree Sentinel (Capital Outskirts)",
-  "afterMarker": 819,
-  "certain": false,
-  "own": true,
-  "source": "drops from the Draconic Tree Sentinel guarding the path into the capital"
- },
- {
-  "thing": "Sword of Milos",
-  "cat": "Weapons",
-  "marker": 836,
-  "after": "Dung Eater (Royal Capital Moat)",
-  "afterMarker": 821,
-  "certain": true,
-  "own": true,
-  "source": "Dropped by Dung Eater as an NPC invader upon defeat"
- },
- {
-  "thing": "Ash of War: Braggart's Roar",
-  "cat": "Ashes of War",
-  "marker": 5750,
-  "after": "Dung Eater (Royal Capital Moat)",
-  "afterMarker": 821,
-  "certain": true,
-  "own": false,
-  "source": "after killing him or continuing Dung Eater's questline and looting the body"
- },
- {
-  "thing": "Omen Set",
-  "cat": "Armor",
-  "marker": 999,
-  "after": "Dung Eater (Royal Capital Moat)",
-  "afterMarker": 821,
-  "certain": true,
-  "own": true,
-  "source": "Drops from Dung Eater if defeated in Subterranean Shunning-Grounds"
- },
- {
-  "thing": "Omen Helm",
-  "cat": "Armor",
-  "marker": 5379,
-  "after": "Dung Eater (Royal Capital Moat)",
-  "afterMarker": 821,
-  "certain": true,
-  "own": true,
-  "source": "after killing the Dung Eater in the Subterranean Shunning-Grounds at the Leyndell Royal Capital"
- },
- {
-  "thing": "Omen Armor",
-  "cat": "Armor",
-  "marker": 5478,
-  "after": "Dung Eater (Royal Capital Moat)",
-  "afterMarker": 821,
-  "certain": true,
-  "own": true,
-  "source": "after killing the Dung Eater in the Subterranean Shunning-Grounds at Leyndell Royal Capital"
- },
- {
-  "thing": "Omen Gauntlets",
-  "cat": "Armor",
-  "marker": 5550,
-  "after": "Dung Eater (Royal Capital Moat)",
-  "afterMarker": 821,
-  "certain": true,
-  "own": true,
-  "source": "after killing the Dung Eater in the Subterranean Shunning-Grounds at the Leyndell Royal Capital"
- },
- {
-  "thing": "Omen Greaves",
-  "cat": "Armor",
-  "marker": 5629,
-  "after": "Dung Eater (Royal Capital Moat)",
-  "afterMarker": 821,
-  "certain": true,
-  "own": true,
-  "source": "after killing the Dung Eater in the Subterranean Shunning-Grounds at the Leyndell Royal Capital"
  },
  {
   "thing": "Magic Downpour",
@@ -1410,6 +1310,16 @@
   "source": "Dropped by Alecto, Black Knife Ringleader upon defeat"
  },
  {
+  "thing": "Magma Wyrm's Scalesword",
+  "cat": "Weapons",
+  "marker": 1091,
+  "after": "Magma Wyrm Makar",
+  "afterMarker": 1115,
+  "certain": true,
+  "own": true,
+  "source": "dropped by Magma Wyrm Makar"
+ },
+ {
   "thing": "Godfrey Icon",
   "cat": "Talismans",
   "marker": 1315,
@@ -1418,6 +1328,16 @@
   "certain": true,
   "own": true,
   "source": "Dropped by Godefroy the Grafted when defeated"
+ },
+ {
+  "thing": "Ash of War: Shared Order",
+  "cat": "Ashes of War",
+  "marker": 1121,
+  "after": "Night's Cavalry (Altus Plateau)",
+  "afterMarker": 1113,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by the Night's Cavalry"
  },
  {
   "thing": "Omenkiller Set (No Helm)",
@@ -1670,6 +1590,86 @@
   "source": "Dropped by Ancient Dragon Lansseax"
  },
  {
+  "thing": "Gargoyle's Blackblade",
+  "cat": "Weapons",
+  "marker": 1874,
+  "after": "Black Blade Kindred (Bestial Sanctum)",
+  "afterMarker": 1883,
+  "certain": false,
+  "own": true,
+  "source": "dropped by the Black Blade Kindred guarding the entrance to the Bestial Sanctum"
+ },
+ {
+  "thing": "Gargoyle's Black Halberd",
+  "cat": "Weapons",
+  "marker": 1884,
+  "after": "Black Blade Kindred (Bestial Sanctum)",
+  "afterMarker": 1883,
+  "certain": false,
+  "own": true,
+  "source": "dropped by the Black Blade Kindred guarding the entrance to the Bestial Sanctum"
+ },
+ {
+  "thing": "Godskin Apostle Set",
+  "cat": "Armor",
+  "marker": 2034,
+  "after": "Godskin Apostle (Caelid)",
+  "afterMarker": 2041,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by the Godskin Apostle boss at the bottom of the Divine Tower of Caelid upon his defeat"
+ },
+ {
+  "thing": "Ash of War: Bloodhound's Step",
+  "cat": "Ashes of War",
+  "marker": 1976,
+  "after": "Night's Cavalry (Dragonbarrow East)",
+  "afterMarker": 1991,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by a Night's Cavalry at the bridge in front of the Lenne's Rise tower,"
+ },
+ {
+  "thing": "Flamedrake Talisman +2",
+  "cat": "Talismans",
+  "marker": 2074,
+  "after": "Beastman of Farum Azula (Dragonbarrow Cave)",
+  "afterMarker": 2078,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by the Beastman of Farum Azula duo bosses in Dragonbarrow Cave"
+ },
+ {
+  "thing": "Stonebarb Cracked Tear",
+  "cat": "Flask Upgrades",
+  "marker": 2115,
+  "after": "Putrid Avatar (Dragonbarrow)",
+  "afterMarker": 2100,
+  "certain": false,
+  "own": true,
+  "source": "Obtained by defeating the Putrid Avatar at the Minor Erdtree in Dragonbarrow"
+ },
+ {
+  "thing": "Opaline Hardtear",
+  "cat": "Flask Upgrades",
+  "marker": 2130,
+  "after": "Putrid Avatar (Dragonbarrow)",
+  "afterMarker": 2100,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by Putrid Avatar at the Minor Erdtree in Dragonbarrow"
+ },
+ {
+  "thing": "Gravity Stone Peddler's Bell Bearing",
+  "cat": "Key Items",
+  "marker": 2054,
+  "after": "Bell Bearing Hunter (Isolated Merchant Dragonbarrow)",
+  "afterMarker": 2062,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by the Bell Bearing Hunter that spawns at this location at night time"
+ },
+ {
   "thing": "Crystal Torrent",
   "cat": "Spells",
   "marker": 2284,
@@ -1900,14 +1900,54 @@
   "source": "Dropped by Rileigh the Idle after successfully invading his world"
  },
  {
-  "thing": "Erdtree Greatshield",
-  "cat": "Shields",
-  "marker": 1065,
-  "after": "Tree Sentinel (Leyndell, Royal Capital)",
-  "afterMarker": 1050,
-  "certain": false,
+  "thing": "Consort's Set",
+  "cat": "Armor",
+  "marker": 592,
+  "after": "Rykard, Lord of Blasphemy",
+  "afterMarker": 597,
+  "certain": true,
   "own": true,
-  "source": "Dropped by the Tree Sentinel duo"
+  "source": "After defeating Rykard, Lord of Blasphemy, speak with Tanith then go back to Rykard's body"
+ },
+ {
+  "thing": "Remembrance of the Blasphemous",
+  "cat": "Remembrances",
+  "marker": 606,
+  "after": "Rykard, Lord of Blasphemy",
+  "afterMarker": 597,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by Rykard, Lord of Blasphemy upon defeat"
+ },
+ {
+  "thing": "Rykard's Great Rune",
+  "cat": "Key Items",
+  "marker": 589,
+  "after": "Rykard, Lord of Blasphemy",
+  "afterMarker": 597,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by Rykard, Lord of Blasphemy upon defeat"
+ },
+ {
+  "thing": "Eye Surcoat",
+  "cat": "Armor",
+  "marker": 605,
+  "after": "Rykard, Lord of Blasphemy",
+  "afterMarker": 597,
+  "certain": true,
+  "own": true,
+  "source": "after defeating Rykard, Lord of Blasphemy"
+ },
+ {
+  "thing": "Aspect of the Crucible: Breath",
+  "cat": "Spells",
+  "marker": 582,
+  "after": "Rykard, Lord of Blasphemy",
+  "afterMarker": 597,
+  "certain": true,
+  "own": true,
+  "source": "After defeating Rykard, Lord of Blasphemy, speak with Tanith then go back to Rykard's body"
  },
  {
   "thing": "Onyx Lord's Greatsword",
@@ -1938,6 +1978,36 @@
   "certain": false,
   "own": false,
   "source": "after defeating the boss, Miranda the Blighted Bloom"
+ },
+ {
+  "thing": "Dragon Greatclaw",
+  "cat": "Weapons",
+  "marker": 790,
+  "after": "Draconic Tree Sentinel (Capital Outskirts)",
+  "afterMarker": 819,
+  "certain": false,
+  "own": true,
+  "source": "drops from the Draconic Tree Sentinel"
+ },
+ {
+  "thing": "Dragonclaw Shield",
+  "cat": "Shields",
+  "marker": 797,
+  "after": "Draconic Tree Sentinel (Capital Outskirts)",
+  "afterMarker": 819,
+  "certain": false,
+  "own": true,
+  "source": "drops from the Draconic Tree Sentinel guarding the path into the capital"
+ },
+ {
+  "thing": "Erdtree Greatshield",
+  "cat": "Shields",
+  "marker": 1065,
+  "after": "Tree Sentinel (Leyndell, Royal Capital)",
+  "afterMarker": 1050,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by the Tree Sentinel duo"
  },
  {
   "thing": "Twinbird Kite Shield",
@@ -2040,44 +2110,74 @@
   "source": "once you defeat Morgott, The Omen King"
  },
  {
-  "thing": "Lord of Blood's Exultation",
-  "cat": "Talismans",
-  "marker": 1056,
-  "after": "Esgar, Priest of Blood",
-  "afterMarker": 1078,
+  "thing": "Sword of Milos",
+  "cat": "Weapons",
+  "marker": 836,
+  "after": "Dung Eater (Royal Capital Moat)",
+  "afterMarker": 821,
   "certain": true,
   "own": true,
-  "source": "Drops from Esgar, Priest of Blood in Leyndell Catacombs"
+  "source": "Dropped by Dung Eater as an NPC invader upon defeat"
  },
  {
-  "thing": "Bloodflame Talons",
-  "cat": "Spells",
-  "marker": 987,
-  "after": "Mohg, the Omen",
-  "afterMarker": 1037,
-  "certain": true,
-  "own": true,
-  "source": "Dropped by Mohg, the Omen in Subterranean Shunning-Grounds, Subterranean Shunning-Grounds, "
- },
- {
-  "thing": "Note: Miquella's Needle",
-  "cat": "Key Items",
-  "marker": 5830,
-  "after": "Mohg, the Omen",
-  "afterMarker": 1037,
+  "thing": "Ash of War: Braggart's Roar",
+  "cat": "Ashes of War",
+  "marker": 5750,
+  "after": "Dung Eater (Royal Capital Moat)",
+  "afterMarker": 821,
   "certain": true,
   "own": false,
-  "source": "after defeating Mohg, the Omen, attack the altar at the front of the boss room"
+  "source": "after killing him or continuing Dung Eater's questline and looting the body"
  },
  {
-  "thing": "Frenzied Flame Proscription",
-  "cat": "Sites of Grace",
-  "marker": 953,
-  "after": "Mohg, the Omen",
-  "afterMarker": 1037,
+  "thing": "Omen Set",
+  "cat": "Armor",
+  "marker": 999,
+  "after": "Dung Eater (Royal Capital Moat)",
+  "afterMarker": 821,
   "certain": true,
   "own": true,
-  "source": "upon defeating Mohg, the Omen, at Subterranean Shunning-Grounds"
+  "source": "Drops from Dung Eater if defeated in Subterranean Shunning-Grounds"
+ },
+ {
+  "thing": "Omen Helm",
+  "cat": "Armor",
+  "marker": 5379,
+  "after": "Dung Eater (Royal Capital Moat)",
+  "afterMarker": 821,
+  "certain": true,
+  "own": true,
+  "source": "after killing the Dung Eater in the Subterranean Shunning-Grounds at the Leyndell Royal Capital"
+ },
+ {
+  "thing": "Omen Armor",
+  "cat": "Armor",
+  "marker": 5478,
+  "after": "Dung Eater (Royal Capital Moat)",
+  "afterMarker": 821,
+  "certain": true,
+  "own": true,
+  "source": "after killing the Dung Eater in the Subterranean Shunning-Grounds at Leyndell Royal Capital"
+ },
+ {
+  "thing": "Omen Gauntlets",
+  "cat": "Armor",
+  "marker": 5550,
+  "after": "Dung Eater (Royal Capital Moat)",
+  "afterMarker": 821,
+  "certain": true,
+  "own": true,
+  "source": "after killing the Dung Eater in the Subterranean Shunning-Grounds at the Leyndell Royal Capital"
+ },
+ {
+  "thing": "Omen Greaves",
+  "cat": "Armor",
+  "marker": 5629,
+  "after": "Dung Eater (Royal Capital Moat)",
+  "afterMarker": 821,
+  "certain": true,
+  "own": true,
+  "source": "after killing the Dung Eater in the Subterranean Shunning-Grounds at the Leyndell Royal Capital"
  },
  {
   "thing": "Flamedrake Talisman +1",
@@ -2130,16 +2230,6 @@
   "source": "Dropped by the Night's Cavalry boss that roams the path towards the Grand Lift of Rold at night"
  },
  {
-  "thing": "Consort's Set",
-  "cat": "Armor",
-  "marker": 592,
-  "after": "Rykard, Lord of Blasphemy",
-  "afterMarker": 597,
-  "certain": true,
-  "own": true,
-  "source": "After defeating Rykard, Lord of Blasphemy, speak with Tanith then go back to Rykard's body"
- },
- {
   "thing": "Dancer's Castanets",
   "cat": "Key Items",
   "marker": 353,
@@ -2148,46 +2238,6 @@
   "certain": true,
   "own": true,
   "source": "after killing Rykard, Lord of Blasphemy and talking to him in Volcano Manor"
- },
- {
-  "thing": "Remembrance of the Blasphemous",
-  "cat": "Remembrances",
-  "marker": 606,
-  "after": "Rykard, Lord of Blasphemy",
-  "afterMarker": 597,
-  "certain": true,
-  "own": true,
-  "source": "Dropped by Rykard, Lord of Blasphemy upon defeat"
- },
- {
-  "thing": "Rykard's Great Rune",
-  "cat": "Key Items",
-  "marker": 589,
-  "after": "Rykard, Lord of Blasphemy",
-  "afterMarker": 597,
-  "certain": true,
-  "own": true,
-  "source": "Dropped by Rykard, Lord of Blasphemy upon defeat"
- },
- {
-  "thing": "Eye Surcoat",
-  "cat": "Armor",
-  "marker": 605,
-  "after": "Rykard, Lord of Blasphemy",
-  "afterMarker": 597,
-  "certain": true,
-  "own": true,
-  "source": "after defeating Rykard, Lord of Blasphemy"
- },
- {
-  "thing": "Aspect of the Crucible: Breath",
-  "cat": "Spells",
-  "marker": 582,
-  "after": "Rykard, Lord of Blasphemy",
-  "afterMarker": 597,
-  "certain": true,
-  "own": true,
-  "source": "After defeating Rykard, Lord of Blasphemy, speak with Tanith then go back to Rykard's body"
  },
  {
   "thing": "Crimson Bubbletear",
@@ -2428,86 +2478,6 @@
   "certain": true,
   "own": true,
   "source": "after defeating the Stray Mimic Tear"
- },
- {
-  "thing": "Gargoyle's Blackblade",
-  "cat": "Weapons",
-  "marker": 1874,
-  "after": "Black Blade Kindred (Bestial Sanctum)",
-  "afterMarker": 1883,
-  "certain": false,
-  "own": true,
-  "source": "dropped by the Black Blade Kindred guarding the entrance to the Bestial Sanctum"
- },
- {
-  "thing": "Gargoyle's Black Halberd",
-  "cat": "Weapons",
-  "marker": 1884,
-  "after": "Black Blade Kindred (Bestial Sanctum)",
-  "afterMarker": 1883,
-  "certain": false,
-  "own": true,
-  "source": "dropped by the Black Blade Kindred guarding the entrance to the Bestial Sanctum"
- },
- {
-  "thing": "Godskin Apostle Set",
-  "cat": "Armor",
-  "marker": 2034,
-  "after": "Godskin Apostle (Caelid)",
-  "afterMarker": 2041,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by the Godskin Apostle boss at the bottom of the Divine Tower of Caelid upon his defeat"
- },
- {
-  "thing": "Ash of War: Bloodhound's Step",
-  "cat": "Ashes of War",
-  "marker": 1976,
-  "after": "Night's Cavalry (Dragonbarrow East)",
-  "afterMarker": 1991,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by a Night's Cavalry at the bridge in front of the Lenne's Rise tower,"
- },
- {
-  "thing": "Flamedrake Talisman +2",
-  "cat": "Talismans",
-  "marker": 2074,
-  "after": "Beastman of Farum Azula (Dragonbarrow Cave)",
-  "afterMarker": 2078,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by the Beastman of Farum Azula duo bosses in Dragonbarrow Cave"
- },
- {
-  "thing": "Golden Seed - War-Dead Catacombs",
-  "cat": "Flask Upgrades",
-  "marker": 2095,
-  "after": "Putrid Tree Spirit (War-Dead Catacombs)",
-  "afterMarker": 2090,
-  "certain": true,
-  "own": true,
-  "source": "Obtained by defeating the Putrid Tree Spirit inside the War-Dead Catacombs"
- },
- {
-  "thing": "Redmane Knight Ogha Ashes",
-  "cat": "Spirit Ashes",
-  "marker": 2111,
-  "after": "Putrid Tree Spirit (War-Dead Catacombs)",
-  "afterMarker": 2090,
-  "certain": true,
-  "own": true,
-  "source": "Dropped by the Putrid Tree Spirit in the War-Dead Catacombs located in eastern Caelid"
- },
- {
-  "thing": "Gravity Stone Peddler's Bell Bearing",
-  "cat": "Key Items",
-  "marker": 2054,
-  "after": "Bell Bearing Hunter (Isolated Merchant Dragonbarrow)",
-  "afterMarker": 2062,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by the Bell Bearing Hunter that spawns at this location at night time"
  },
  {
   "thing": "Cleanrot Greaves",
@@ -3820,6 +3790,46 @@
   "source": "Dropped by Dragonlord Placidusax upon defeat"
  },
  {
+  "thing": "Lord of Blood's Exultation",
+  "cat": "Talismans",
+  "marker": 1056,
+  "after": "Esgar, Priest of Blood",
+  "afterMarker": 1078,
+  "certain": true,
+  "own": true,
+  "source": "Drops from Esgar, Priest of Blood in Leyndell Catacombs"
+ },
+ {
+  "thing": "Bloodflame Talons",
+  "cat": "Spells",
+  "marker": 987,
+  "after": "Mohg, the Omen",
+  "afterMarker": 1037,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by Mohg, the Omen in Subterranean Shunning-Grounds, Subterranean Shunning-Grounds, "
+ },
+ {
+  "thing": "Note: Miquella's Needle",
+  "cat": "Key Items",
+  "marker": 5830,
+  "after": "Mohg, the Omen",
+  "afterMarker": 1037,
+  "certain": true,
+  "own": false,
+  "source": "after defeating Mohg, the Omen, attack the altar at the front of the boss room"
+ },
+ {
+  "thing": "Frenzied Flame Proscription",
+  "cat": "Sites of Grace",
+  "marker": 953,
+  "after": "Mohg, the Omen",
+  "afterMarker": 1037,
+  "certain": true,
+  "own": true,
+  "source": "upon defeating Mohg, the Omen, at Subterranean Shunning-Grounds"
+ },
+ {
   "thing": "All-Knowing Set",
   "cat": "Armor",
   "marker": 3629,
@@ -3858,15 +3868,5 @@
   "certain": true,
   "own": true,
   "source": "Dropped by Patches if the player decides to defeat him"
- },
- {
-  "thing": "Spear",
-  "cat": "Weapons",
-  "marker": 5201,
-  "after": "Patches (Bossfight)",
-  "afterMarker": 2649,
-  "certain": true,
-  "own": true,
-  "source": "drops from Patches in Murkwater Cave if he is killed after pleading for mercy"
  }
 ]

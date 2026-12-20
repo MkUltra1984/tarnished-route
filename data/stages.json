@@ -1,0 +1,934 @@
+{
+ "about": "The order of the base game: the stages of the wiki's Game Progress Route (raw/Game_Progress_Route.html), which chapters of the completion sheet belong to each, the bosses the page's own words place in another stage than their chapter, and the chapter every step of the sheet's two early tours goes to. Read by tools/build-journey.mjs; data/boss-order.json is written from it.",
+ "page": "raw/Game_Progress_Route.html",
+ "stages": [
+  {
+   "key": "west-limgrave",
+   "name": "West Limgrave",
+   "heading": "West Limgrave",
+   "nth": 1,
+   "source": "first section of the page",
+   "chapters": [
+    "Starting Out",
+    "West Limgrave",
+    "North Limgrave"
+   ]
+  },
+  {
+   "key": "east-limgrave",
+   "name": "East Limgrave",
+   "heading": "East Limgrave",
+   "nth": 1,
+   "source": "second section of the page",
+   "chapters": [
+    "East Limgrave"
+   ]
+  },
+  {
+   "key": "weeping",
+   "name": "Southern Limgrave & Weeping Peninsula",
+   "heading": "Southern Limgrave & Weeping Peninsula",
+   "nth": 1,
+   "source": "third section of the page",
+   "chapters": [
+    "Southern Limgrave",
+    "Weeping Peninsula",
+    "Castle Morne",
+    "Fringefolk Hero's Grave"
+   ]
+  },
+  {
+   "key": "roundtable",
+   "name": "Roundtable Hold",
+   "heading": "Roundtable Hold",
+   "nth": 1,
+   "source": "\"Go into Stormveil and defeat Margit the Fell Omen at its gates to ensure you unlock a conversation with Melina that takes you to the Roundtable Hold.\"",
+   "chapters": [
+    "Roundtable Hold"
+   ]
+  },
+  {
+   "key": "stormveil",
+   "name": "Stormveil Castle",
+   "heading": "Stormveil Castle",
+   "nth": 1,
+   "source": "section of the page",
+   "chapters": [
+    "Stormveil Castle"
+   ]
+  },
+  {
+   "key": "liurnia-south",
+   "name": "Liurnia of the Lakes South",
+   "heading": "Liurnia of the Lakes South",
+   "nth": 1,
+   "source": "section of the page",
+   "chapters": [
+    "South Liurnia",
+    "Central Liurnia"
+   ]
+  },
+  {
+   "key": "academy",
+   "name": "Raya Lucaria Academy",
+   "heading": "Raya Lucaria Academy",
+   "nth": 1,
+   "source": "section of the page",
+   "chapters": [
+    "Academy of Raya Lucaria"
+   ]
+  },
+  {
+   "key": "liurnia-east",
+   "name": "Liurnia of the Lakes East",
+   "heading": "Liurnia of the Lakes East",
+   "nth": 1,
+   "source": "section of the page",
+   "chapters": [
+    "East Liurnia"
+   ]
+  },
+  {
+   "key": "ainsel",
+   "name": "Ainsel River (Underground)",
+   "heading": "Ainsel River (Underground)",
+   "nth": 1,
+   "source": "section of the page",
+   "chapters": [
+    "Ainsel River"
+   ]
+  },
+  {
+   "key": "liurnia-west",
+   "name": "Liurnia of the Lakes West",
+   "heading": "Liurnia of the Lakes West",
+   "nth": 1,
+   "source": "section of the page (first of the two with this heading)",
+   "chapters": [
+    "West Liurnia",
+    "Caria Manor"
+   ]
+  },
+  {
+   "key": "siofra",
+   "name": "Siofra River (Underground)",
+   "heading": "Siofra River (Underground)",
+   "nth": 1,
+   "source": "section of the page",
+   "chapters": [
+    "Siofra River"
+   ]
+  },
+  {
+   "key": "caelid",
+   "name": "Caelid (South)",
+   "heading": "Caelid (South)",
+   "nth": 1,
+   "source": "section of the page",
+   "chapters": [
+    "Caelid",
+    "Sellia",
+    "Redmane Castle"
+   ]
+  },
+  {
+   "key": "nokron",
+   "name": "Nokron, Eternal City & Siofra Aqueduct",
+   "heading": "Nokron, Eternal City & Siofra Aqueduct",
+   "nth": 1,
+   "source": "section of the page",
+   "chapters": [
+    "Nokron"
+   ]
+  },
+  {
+   "key": "liurnia-west-2",
+   "name": "Liurnia of the Lakes West (Ranni, after Nokron)",
+   "heading": "Liurnia of the Lakes West",
+   "nth": 2,
+   "source": "section of the page (second of the two with this heading)",
+   "chapters": [
+    "Carian Study Hall"
+   ]
+  },
+  {
+   "key": "deeproot",
+   "name": "Deeproot Depths",
+   "heading": "Deeproot Depths",
+   "nth": 1,
+   "source": "section of the page",
+   "chapters": [
+    "Deeproot Depths"
+   ]
+  },
+  {
+   "key": "nokstella",
+   "name": "Nokstella, Eternal City & Lake of Rot",
+   "heading": "Nokstella, Eternal City & Lake of Rot",
+   "nth": 1,
+   "source": "section of the page",
+   "chapters": [
+    "Nokstella",
+    "Lake of Rot",
+    "Moonlight Altar"
+   ]
+  },
+  {
+   "key": "altus",
+   "name": "Altus Plateau",
+   "heading": "Altus Plateau",
+   "nth": 1,
+   "source": "section of the page; Fort Faroth: \"If you don't have the right half of the medallion, it can be found in Caelid: Fast travel to Dragonbarrow West site of grace and head east until you find Fort Faroth.\"; Ruin-Strewn Precipice: \"There are two ways to access it: fight your way up through the cliffside dungeon at Ruin-Strewn Precipice\"",
+   "chapters": [
+    "Ruin-Strewn Precipice",
+    "West Altus",
+    "The Shaded Castle",
+    "Central Altus",
+    "East Altus"
+   ]
+  },
+  {
+   "key": "dragonbarrow",
+   "name": "Dragonbarrow",
+   "heading": "Altus Plateau",
+   "nth": 1,
+   "source": "end of the Altus Plateau section: \"By now, you should be at least level 80, so it would be a good time to complete the optional area Dragonbarrow if you so choose to.\" Top of the page: \"Dragonbarrow can be done out of order, but recommended level is 80+\"",
+   "chapters": [
+    "Greyoll's Dragonbarrow"
+   ]
+  },
+  {
+   "key": "gelmir",
+   "name": "Mt Gelmir",
+   "heading": "Mt Gelmir",
+   "nth": 1,
+   "source": "section of the page",
+   "chapters": [
+    "Mt. Gelmir",
+    "Volcano Manor"
+   ]
+  },
+  {
+   "key": "leyndell",
+   "name": "Leyndell, Royal Capital",
+   "heading": "Leyndell, Royal Capital Outskirts",
+   "nth": 1,
+   "source": "section of the page",
+   "chapters": [
+    "Capital Outskirts",
+    "Leyndell, Royal Capital",
+    "Stormveil revisited",
+    "Dung Eater · Seluvis's Potion"
+   ]
+  },
+  {
+   "key": "forbidden",
+   "name": "Forbidden Lands",
+   "heading": "Forbidden Lands",
+   "nth": 1,
+   "source": "section of the page",
+   "chapters": [
+    "Forbidden Lands"
+   ]
+  },
+  {
+   "key": "mountaintops",
+   "name": "Mountaintops of the Giants",
+   "heading": "Mountaintops of the Giants",
+   "nth": 1,
+   "source": "section of the page",
+   "chapters": [
+    "West Mountaintops",
+    "Castle Sol",
+    "East Mountaintops"
+   ]
+  },
+  {
+   "key": "snowfield",
+   "name": "Consecrated Snowfield",
+   "heading": "Consecrated Snowfield",
+   "nth": 1,
+   "source": "section of the page",
+   "chapters": [
+    "Consecrated Snowfield"
+   ]
+  },
+  {
+   "key": "mohgwyn",
+   "name": "Mohgwyn Palace",
+   "heading": "Mohgwyn Palace",
+   "nth": 1,
+   "source": "section of the page. Shadow of the Erdtree follows Mohg here by the owner's decision, in its own order.",
+   "chapters": [
+    "Mohgwyn Palace"
+   ]
+  },
+  {
+   "key": "haligtree",
+   "name": "Miquella's Haligtree",
+   "heading": "Miquella's Haligtree",
+   "nth": 1,
+   "source": "section of the page",
+   "chapters": [
+    "Miquella's Haligtree",
+    "Elphael, Brace of the Haligtree"
+   ]
+  },
+  {
+   "key": "farum",
+   "name": "Crumbling Farum Azula",
+   "heading": "Crumbling Farum Azula",
+   "nth": 1,
+   "source": "section of the page",
+   "chapters": [
+    "Crumbling Farum Azula"
+   ]
+  },
+  {
+   "key": "shunning",
+   "name": "Subterranean Shunning-Grounds",
+   "heading": "Subterranean Shunning-Grounds",
+   "nth": 1,
+   "source": "Leyndell section: \"The Subterranean Shunning-Grounds can also be accessed from Leyndell, Royal Capital, but this area is covered much later in the guide\". Ashen Capital section: \"if you haven't explored the Subterranean Shunning-Grounds in Leyndell, Royal Capital yet, you can find a sewer hole in the ruined road southwest to access it. You should clear it now before progressing in the Ashen Capital.\"",
+   "chapters": [
+    "Subterranean Shunning-Grounds"
+   ]
+  },
+  {
+   "key": "ashen",
+   "name": "Leyndell, Ashen Capital",
+   "heading": "Leyndell, Ashen Capital",
+   "nth": 1,
+   "source": "section of the page",
+   "chapters": [
+    "Leyndell, Ashen Capital"
+   ]
+  },
+  {
+   "key": "endings",
+   "name": "Endings",
+   "heading": "Endings",
+   "nth": 1,
+   "source": "last section of the page",
+   "chapters": [
+    "Endings",
+    "New Game Plus Preparation"
+   ]
+  }
+ ],
+ "bosses": [
+  {
+   "title": "Tree Sentinel (Limgrave)",
+   "stage": "west-limgrave",
+   "quote": "Patrolling between the starting point and the church is a Tree Sentinel boss."
+  },
+  {
+   "title": "Patches (Bossfight)",
+   "stage": "west-limgrave",
+   "quote": "Complete Murkwater Cave",
+   "marker": "rm:w4-33",
+   "note": "The fight in Murkwater Cave; the sheet listed the marker with its last step, where Patches is killed for his armor."
+  },
+  {
+   "title": "Tibia Mariner (Limgrave)",
+   "stage": "east-limgrave",
+   "quote": "head to Summonwater (northwest from the Third Church of Marika), where you will face a Tibia Mariner boss"
+  },
+  {
+   "title": "Flying Dragon Agheel",
+   "stage": "weeping",
+   "quote": "proceed to Lake Agheel to challenge and defeat the dragon in this area, Flying Dragon Agheel"
+  },
+  {
+   "title": "Bloodhound Knight Darriwil",
+   "stage": "weeping",
+   "quote": "head to the Forlorn Hound Evergaol and summon Blaidd for the fight against Bloodhound Knight Darriwil"
+  },
+  {
+   "title": "Ulcerated Tree Spirit (Limgrave)",
+   "stage": "weeping",
+   "quote": null,
+   "source": "The page does not name Fringefolk Hero's Grave. data/route-fextra.json (the wiki's 100% Walkthrough in its own order): the section with this boss follows the Castle Morne sections and comes before Margit."
+  },
+  {
+   "title": "Margit, the Fell Omen",
+   "stage": "roundtable",
+   "quote": "Go into Stormveil and defeat Margit the Fell Omen at its gates",
+   "chapter": "Stormveil Castle"
+  },
+  {
+   "title": "Glintstone Dragon Smarag",
+   "stage": "academy",
+   "quote": "you'll find that it is guarded by a field boss, the Glintstone Dragon Smarag"
+  },
+  {
+   "title": "Crystalian (Ring Blade)",
+   "stage": "liurnia-east",
+   "quote": "go east toward the red spot marked on your map to find and complete Raya Lucaria Crystal Tunnel"
+  },
+  {
+   "title": "Bell Bearing Hunter (Church of Vows)",
+   "stage": "liurnia-east",
+   "quote": "Stay the road and access the higher ground to arrive at the Church of Vows"
+  },
+  {
+   "title": "Omenkiller (Village of the Albinaurics)",
+   "stage": "liurnia-west",
+   "quote": "you can fight field boss Omenkiller and obtain the Crucible Knot Talisman"
+  },
+  {
+   "title": "Glintstone Dragon Adula (Three Sisters)",
+   "stage": "liurnia-west",
+   "quote": "Once through the manor, you will come to an area guarded by Glintstone Dragon Adula.",
+   "chapter": "Caria Manor"
+  },
+  {
+   "title": "Putrid Tree Spirit (War-Dead Catacombs)",
+   "stage": "caelid",
+   "quote": "You can now explore the War-Dead Catacombs to the north of the arena",
+   "chapter": "Redmane Castle"
+  },
+  {
+   "title": "Magma Wyrm Makar",
+   "stage": "altus",
+   "quote": "You will have to fight another version of Magma Wyrm and afterwards, head up to the plateau"
+  },
+  {
+   "title": "Night's Cavalry (Altus Plateau)",
+   "stage": "altus",
+   "quote": "A Night's Cavalry appears in this road at night."
+  },
+  {
+   "title": "Putrid Avatar (Dragonbarrow)",
+   "stage": "dragonbarrow",
+   "quote": "it would be a good time to complete the optional area Dragonbarrow"
+  },
+  {
+   "title": "Elder Dragon Greyoll",
+   "stage": "dragonbarrow",
+   "quote": "it would be a good time to complete the optional area Dragonbarrow"
+  },
+  {
+   "title": "Rykard, Lord of Blasphemy",
+   "stage": "gelmir",
+   "quote": "should be completed before defeating Rykard, Lord of Blasphemy",
+   "chapter": "Volcano Manor"
+  },
+  {
+   "title": "Onyx Lord",
+   "stage": "leyndell",
+   "quote": "The boss Onyx Lord drops the Onyx Lord's Greatsword as well."
+  },
+  {
+   "title": "Draconic Tree Sentinel (Capital Outskirts)",
+   "stage": "leyndell",
+   "quote": "it turns into an open-field boss fight with the Draconic Tree Sentinel"
+  }
+ ],
+ "steps": {
+  "rm:w2-3": {
+   "chapter": "Starting Out",
+   "why": "The First Step and the Church of Elleh open the page's West Limgrave: \"Your first step will be to head to Church of Elleh and meet Merchant Kale\""
+  },
+  "rm:w2-6": {
+   "chapter": "Starting Out",
+   "why": "The First Step and the Church of Elleh open the page's West Limgrave: \"Your first step will be to head to Church of Elleh and meet Merchant Kale\""
+  },
+  "rm:w5-1": {
+   "chapter": "Starting Out",
+   "why": "\"Patrolling between the starting point and the church is a Tree Sentinel boss.\" The owner's rule: he is fought right after the Church of Elleh."
+  },
+  "rm:w2-10": {
+   "chapter": "West Limgrave",
+   "why": "Gatefront Ruins, Agheel Lake North, Dragon-Burnt Ruins: West Limgrave on the page (\"Head over to Gatefront Ruins and obtain the Limgrave West map fragment\")"
+  },
+  "rm:w2-11": {
+   "chapter": "West Limgrave",
+   "why": "Gatefront Ruins, Agheel Lake North, Dragon-Burnt Ruins: West Limgrave on the page (\"Head over to Gatefront Ruins and obtain the Limgrave West map fragment\")"
+  },
+  "rm:w2-89": {
+   "chapter": "West Limgrave",
+   "why": "Gatefront Ruins, Agheel Lake North, Dragon-Burnt Ruins: West Limgrave on the page (\"Head over to Gatefront Ruins and obtain the Limgrave West map fragment\")"
+  },
+  "rm:w2-91": {
+   "chapter": "West Limgrave",
+   "why": "Gatefront Ruins, Agheel Lake North, Dragon-Burnt Ruins: West Limgrave on the page (\"Head over to Gatefront Ruins and obtain the Limgrave West map fragment\")"
+  },
+  "rm:w2-92": {
+   "chapter": "West Limgrave",
+   "why": "Gatefront Ruins, Agheel Lake North, Dragon-Burnt Ruins: West Limgrave on the page (\"Head over to Gatefront Ruins and obtain the Limgrave West map fragment\")"
+  },
+  "rm:w2-93": {
+   "chapter": "West Limgrave",
+   "why": "Gatefront Ruins, Agheel Lake North, Dragon-Burnt Ruins: West Limgrave on the page (\"Head over to Gatefront Ruins and obtain the Limgrave West map fragment\")"
+  },
+  "rm:w2-96": {
+   "chapter": "West Limgrave",
+   "why": "Gatefront Ruins, Agheel Lake North, Dragon-Burnt Ruins: West Limgrave on the page (\"Head over to Gatefront Ruins and obtain the Limgrave West map fragment\")"
+  },
+  "rm:w2-97": {
+   "chapter": "West Limgrave",
+   "why": "Gatefront Ruins, Agheel Lake North, Dragon-Burnt Ruins: West Limgrave on the page (\"Head over to Gatefront Ruins and obtain the Limgrave West map fragment\")"
+  },
+  "rm:w3-49": {
+   "chapter": "West Limgrave",
+   "why": "Gatefront Ruins, Agheel Lake North, Dragon-Burnt Ruins: West Limgrave on the page (\"Head over to Gatefront Ruins and obtain the Limgrave West map fragment\")"
+  },
+  "rm:w3-51": {
+   "chapter": "West Limgrave",
+   "why": "Gatefront Ruins, Agheel Lake North, Dragon-Burnt Ruins: West Limgrave on the page (\"Head over to Gatefront Ruins and obtain the Limgrave West map fragment\")"
+  },
+  "rm:w2-16": {
+   "chapter": "North Limgrave",
+   "why": "Stormhill Shack, Warmaster's Shack, Saintsbridge: West Limgrave on the page (\"Head towards Stormhill ... and talk to Roderika\", \"Follow the road East from the Stormhill Shack in Stormhill and you'll come to Warmaster's Shack\")"
+  },
+  "rm:w2-20": {
+   "chapter": "North Limgrave",
+   "why": "Stormhill Shack, Warmaster's Shack, Saintsbridge: West Limgrave on the page (\"Head towards Stormhill ... and talk to Roderika\", \"Follow the road East from the Stormhill Shack in Stormhill and you'll come to Warmaster's Shack\")"
+  },
+  "rm:w2-21": {
+   "chapter": "North Limgrave",
+   "why": "Stormhill Shack, Warmaster's Shack, Saintsbridge: West Limgrave on the page (\"Head towards Stormhill ... and talk to Roderika\", \"Follow the road East from the Stormhill Shack in Stormhill and you'll come to Warmaster's Shack\")"
+  },
+  "rm:w2-22": {
+   "chapter": "North Limgrave",
+   "why": "Stormhill Shack, Warmaster's Shack, Saintsbridge: West Limgrave on the page (\"Head towards Stormhill ... and talk to Roderika\", \"Follow the road East from the Stormhill Shack in Stormhill and you'll come to Warmaster's Shack\")"
+  },
+  "rm:w2-25": {
+   "chapter": "North Limgrave",
+   "why": "Stormhill Shack, Warmaster's Shack, Saintsbridge: West Limgrave on the page (\"Head towards Stormhill ... and talk to Roderika\", \"Follow the road East from the Stormhill Shack in Stormhill and you'll come to Warmaster's Shack\")"
+  },
+  "rm:w2-29": {
+   "chapter": "North Limgrave",
+   "why": "Stormhill Shack, Warmaster's Shack, Saintsbridge: West Limgrave on the page (\"Head towards Stormhill ... and talk to Roderika\", \"Follow the road East from the Stormhill Shack in Stormhill and you'll come to Warmaster's Shack\")"
+  },
+  "rm:w2-30": {
+   "chapter": "North Limgrave",
+   "why": "Stormhill Shack, Warmaster's Shack, Saintsbridge: West Limgrave on the page (\"Head towards Stormhill ... and talk to Roderika\", \"Follow the road East from the Stormhill Shack in Stormhill and you'll come to Warmaster's Shack\")"
+  },
+  "rm:w2-33": {
+   "chapter": "North Limgrave",
+   "why": "Stormhill Shack, Warmaster's Shack, Saintsbridge: West Limgrave on the page (\"Head towards Stormhill ... and talk to Roderika\", \"Follow the road East from the Stormhill Shack in Stormhill and you'll come to Warmaster's Shack\")"
+  },
+  "rm:w2-35": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w2-37": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w2-42": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w2-44": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w2-69": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w2-72": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w2-73": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w2-76": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w2-77": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w2-81": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w2-82": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w2-84": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w2-87": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w2-136": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w2-137": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w4-4": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w4-5": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w4-7": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w4-8": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w4-19": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w5-51": {
+   "chapter": "East Limgrave",
+   "why": "Summonwater, Third Church of Marika, Mistwood, the Minor Erdtree, Siofra River Well, Fort Haight, Kenneth Haight: the page's East Limgrave section names each of them"
+  },
+  "rm:w2-140": {
+   "chapter": "Southern Limgrave",
+   "why": "The page's \"Southern Limgrave & Weeping Peninsula\" section: Flying Dragon Agheel, the Royal House Scroll, the Forlorn Hound Evergaol"
+  },
+  "rm:w4-52": {
+   "chapter": "Southern Limgrave",
+   "why": "The page's \"Southern Limgrave & Weeping Peninsula\" section: Flying Dragon Agheel, the Royal House Scroll, the Forlorn Hound Evergaol"
+  },
+  "rm:w4-81": {
+   "chapter": "Southern Limgrave",
+   "why": "The page's \"Southern Limgrave & Weeping Peninsula\" section: Flying Dragon Agheel, the Royal House Scroll, the Forlorn Hound Evergaol"
+  },
+  "rm:w4-82": {
+   "chapter": "Southern Limgrave",
+   "why": "The page's \"Southern Limgrave & Weeping Peninsula\" section: Flying Dragon Agheel, the Royal House Scroll, the Forlorn Hound Evergaol"
+  },
+  "rm:w4-85": {
+   "chapter": "Southern Limgrave",
+   "why": "The page's \"Southern Limgrave & Weeping Peninsula\" section: Flying Dragon Agheel, the Royal House Scroll, the Forlorn Hound Evergaol"
+  },
+  "rm:w2-104": {
+   "chapter": "Weeping Peninsula",
+   "why": "Weeping Peninsula"
+  },
+  "rm:w2-106": {
+   "chapter": "Weeping Peninsula",
+   "why": "Weeping Peninsula"
+  },
+  "rm:w2-107": {
+   "chapter": "Weeping Peninsula",
+   "why": "Weeping Peninsula"
+  },
+  "rm:w2-109": {
+   "chapter": "Weeping Peninsula",
+   "why": "Weeping Peninsula"
+  },
+  "rm:w2-110": {
+   "chapter": "Weeping Peninsula",
+   "why": "Weeping Peninsula"
+  },
+  "rm:w2-113": {
+   "chapter": "Weeping Peninsula",
+   "why": "Weeping Peninsula"
+  },
+  "rm:w2-114": {
+   "chapter": "Weeping Peninsula",
+   "why": "Weeping Peninsula"
+  },
+  "rm:w2-117": {
+   "chapter": "Weeping Peninsula",
+   "why": "Weeping Peninsula"
+  },
+  "rm:w2-120": {
+   "chapter": "Weeping Peninsula",
+   "why": "Weeping Peninsula"
+  },
+  "rm:w2-123": {
+   "chapter": "Weeping Peninsula",
+   "why": "Weeping Peninsula"
+  },
+  "rm:w2-124": {
+   "chapter": "Weeping Peninsula",
+   "why": "Weeping Peninsula"
+  },
+  "rm:w2-127": {
+   "chapter": "Weeping Peninsula",
+   "why": "Weeping Peninsula"
+  },
+  "rm:w2-129": {
+   "chapter": "Weeping Peninsula",
+   "why": "Weeping Peninsula"
+  },
+  "rm:w2-131": {
+   "chapter": "Weeping Peninsula",
+   "why": "Weeping Peninsula"
+  },
+  "rm:w2-132": {
+   "chapter": "Weeping Peninsula",
+   "why": "Weeping Peninsula"
+  },
+  "local:0|0.39126|0.85751|Waygates|Teleporter Chest to Leyndell": {
+   "chapter": "Weeping Peninsula",
+   "why": "Weeping Peninsula"
+  },
+  "rm:w2-52": {
+   "chapter": "Roundtable Hold",
+   "why": "Roundtable Hold: the sheet's lines are talks at the Hold (Corhyn, D, Fia, Ensha, Roderika and Hewg). On the page the Hold follows Margit."
+  },
+  "rm:w2-55": {
+   "chapter": "Roundtable Hold",
+   "why": "Roundtable Hold: the sheet's lines are talks at the Hold (Corhyn, D, Fia, Ensha, Roderika and Hewg). On the page the Hold follows Margit."
+  },
+  "rm:w2-56": {
+   "chapter": "Roundtable Hold",
+   "why": "Roundtable Hold: the sheet's lines are talks at the Hold (Corhyn, D, Fia, Ensha, Roderika and Hewg). On the page the Hold follows Margit."
+  },
+  "rm:w2-58": {
+   "chapter": "Roundtable Hold",
+   "why": "Roundtable Hold: the sheet's lines are talks at the Hold (Corhyn, D, Fia, Ensha, Roderika and Hewg). On the page the Hold follows Margit."
+  },
+  "rm:w3-88": {
+   "chapter": "Roundtable Hold",
+   "why": "Roundtable Hold: the sheet's lines are talks at the Hold (Corhyn, D, Fia, Ensha, Roderika and Hewg). On the page the Hold follows Margit."
+  },
+  "rm:w3-1": {
+   "chapter": "Stormveil Castle",
+   "why": "The cliff path around Stormveil Castle"
+  },
+  "rm:w3-3": {
+   "chapter": "Stormveil Castle",
+   "why": "The cliff path around Stormveil Castle"
+  },
+  "rm:w3-4": {
+   "chapter": "Stormveil Castle",
+   "why": "The cliff path around Stormveil Castle"
+  },
+  "rm:w3-7": {
+   "chapter": "South Liurnia",
+   "why": "Lake-Facing Cliffs, Church of Irith, Liurnia Lake Shore, Laskyar Ruins: Liurnia of the Lakes South"
+  },
+  "rm:split:2222": {
+   "chapter": "South Liurnia",
+   "why": "Lake-Facing Cliffs, Church of Irith, Liurnia Lake Shore, Laskyar Ruins: Liurnia of the Lakes South"
+  },
+  "rm:w3-9": {
+   "chapter": "South Liurnia",
+   "why": "Lake-Facing Cliffs, Church of Irith, Liurnia Lake Shore, Laskyar Ruins: Liurnia of the Lakes South"
+  },
+  "rm:w3-10": {
+   "chapter": "South Liurnia",
+   "why": "Lake-Facing Cliffs, Church of Irith, Liurnia Lake Shore, Laskyar Ruins: Liurnia of the Lakes South"
+  },
+  "rm:w3-12": {
+   "chapter": "South Liurnia",
+   "why": "Lake-Facing Cliffs, Church of Irith, Liurnia Lake Shore, Laskyar Ruins: Liurnia of the Lakes South"
+  },
+  "rm:extra:2110": {
+   "chapter": "South Liurnia",
+   "why": "Lake-Facing Cliffs, Church of Irith, Liurnia Lake Shore, Laskyar Ruins: Liurnia of the Lakes South"
+  },
+  "rm:w3-14": {
+   "chapter": "South Liurnia",
+   "why": "Lake-Facing Cliffs, Church of Irith, Liurnia Lake Shore, Laskyar Ruins: Liurnia of the Lakes South"
+  },
+  "rm:w3-15": {
+   "chapter": "South Liurnia",
+   "why": "Lake-Facing Cliffs, Church of Irith, Liurnia Lake Shore, Laskyar Ruins: Liurnia of the Lakes South"
+  },
+  "rm:w3-17": {
+   "chapter": "South Liurnia",
+   "why": "Lake-Facing Cliffs, Church of Irith, Liurnia Lake Shore, Laskyar Ruins: Liurnia of the Lakes South"
+  },
+  "rm:w3-19": {
+   "chapter": "Central Liurnia",
+   "why": "Academy Gate Town and the South Raya Lucaria Gate"
+  },
+  "rm:w3-21": {
+   "chapter": "Central Liurnia",
+   "why": "Academy Gate Town and the South Raya Lucaria Gate"
+  },
+  "rm:w3-23": {
+   "chapter": "Central Liurnia",
+   "why": "Academy Gate Town and the South Raya Lucaria Gate"
+  },
+  "rm:w3-24": {
+   "chapter": "Central Liurnia",
+   "why": "Academy Gate Town and the South Raya Lucaria Gate"
+  },
+  "rm:w3-26": {
+   "chapter": "West Liurnia",
+   "why": "Northern Liurnia Lake Shore and the Road to the Manor: Liurnia of the Lakes West"
+  },
+  "rm:w3-29": {
+   "chapter": "West Liurnia",
+   "why": "Northern Liurnia Lake Shore and the Road to the Manor: Liurnia of the Lakes West"
+  },
+  "rm:w3-30": {
+   "chapter": "West Liurnia",
+   "why": "Northern Liurnia Lake Shore and the Road to the Manor: Liurnia of the Lakes West"
+  },
+  "rm:w3-40": {
+   "chapter": "East Liurnia",
+   "why": "Church of Vows: \"Visit Church of Vows\" is an objective of the page's Liurnia of the Lakes East"
+  },
+  "rm:w3-42": {
+   "chapter": "East Liurnia",
+   "why": "Church of Vows: \"Visit Church of Vows\" is an objective of the page's Liurnia of the Lakes East"
+  },
+  "rm:w3-64": {
+   "chapter": "Caelid",
+   "why": "Street of Sages Ruins, Aeonia Swamp, South Caelid"
+  },
+  "rm:w3-65": {
+   "chapter": "Caelid",
+   "why": "Street of Sages Ruins, Aeonia Swamp, South Caelid"
+  },
+  "rm:w3-66": {
+   "chapter": "Caelid",
+   "why": "Street of Sages Ruins, Aeonia Swamp, South Caelid"
+  },
+  "rm:w3-68": {
+   "chapter": "Caelid",
+   "why": "Street of Sages Ruins, Aeonia Swamp, South Caelid"
+  },
+  "rm:w3-74": {
+   "chapter": "Caelid",
+   "why": "Street of Sages Ruins, Aeonia Swamp, South Caelid"
+  },
+  "rm:w3-75": {
+   "chapter": "Caelid",
+   "why": "Street of Sages Ruins, Aeonia Swamp, South Caelid"
+  },
+  "rm:w3-57": {
+   "chapter": "Sellia",
+   "why": "Sellia Crystal Tunnel and the Swamp Lookout Tower"
+  },
+  "rm:w3-78": {
+   "chapter": "Sellia",
+   "why": "Sellia Crystal Tunnel and the Swamp Lookout Tower"
+  },
+  "rm:w2-48": {
+   "chapter": "Greyoll's Dragonbarrow",
+   "why": "Bestial Sanctum, Lenne's Rise, Greyoll: Dragonbarrow. \"By now, you should be at least level 80, so it would be a good time to complete the optional area Dragonbarrow\""
+  },
+  "rm:w2-61": {
+   "chapter": "Greyoll's Dragonbarrow",
+   "why": "Bestial Sanctum, Lenne's Rise, Greyoll: Dragonbarrow. \"By now, you should be at least level 80, so it would be a good time to complete the optional area Dragonbarrow\""
+  },
+  "rm:w2-65": {
+   "chapter": "Greyoll's Dragonbarrow",
+   "why": "Bestial Sanctum, Lenne's Rise, Greyoll: Dragonbarrow. \"By now, you should be at least level 80, so it would be a good time to complete the optional area Dragonbarrow\""
+  },
+  "rm:w3-91": {
+   "chapter": "Greyoll's Dragonbarrow",
+   "why": "Bestial Sanctum, Lenne's Rise, Greyoll: Dragonbarrow. \"By now, you should be at least level 80, so it would be a good time to complete the optional area Dragonbarrow\""
+  },
+  "rm:w3-90": {
+   "chapter": "Carian Study Hall",
+   "before": "rm:w23-40",
+   "why": "Seluvis gives the Magic Scorpion Charm for the Amber Starlight of the Altus Plateau, and only while he lives (raw/npc/seluvis.html: \"After giving the Fingerslayer Blade to Ranni, Seluvis can then be found at Seluvis's Rise, dead\"). The lift up needs this half of the medallion (the page, Altus Plateau: \"use the left and right halves of the Dectus Medallion at the Grand Lift of Dectus. If you don't have the right half of the medallion, it can be found in Caelid: ... Fort Faroth.\"); no boss stands on that way, the cliffside way has Magma Wyrm Makar."
+  },
+  "rm:w23-16": {
+   "chapter": "Volcano Manor",
+   "why": "The sheet walked from Liurnia up to Mt. Gelmir and the Altus Plateau inside its Carian Study Hall chapter; the step lies at the Volcano Manor"
+  },
+  "rm:w23-18": {
+   "chapter": "Mt. Gelmir",
+   "why": "The sheet walked from Liurnia up to Mt. Gelmir and the Altus Plateau inside its Carian Study Hall chapter; the step lies on Mt. Gelmir"
+  },
+  "rm:w23-19": {
+   "chapter": "Mt. Gelmir",
+   "why": "The sheet walked from Liurnia up to Mt. Gelmir and the Altus Plateau inside its Carian Study Hall chapter; the step lies on Mt. Gelmir"
+  },
+  "rm:w23-22": {
+   "chapter": "Mt. Gelmir",
+   "why": "The sheet walked from Liurnia up to Mt. Gelmir and the Altus Plateau inside its Carian Study Hall chapter; the step lies on Mt. Gelmir"
+  },
+  "rm:w23-27": {
+   "chapter": "@altus",
+   "why": "The sheet walked from Liurnia up to Mt. Gelmir and the Altus Plateau inside its Carian Study Hall chapter; the step lies on the Altus Plateau"
+  },
+  "rm:w23-30": {
+   "chapter": "@altus",
+   "why": "The sheet walked from Liurnia up to Mt. Gelmir and the Altus Plateau inside its Carian Study Hall chapter; the step lies on the Altus Plateau"
+  },
+  "rm:w23-32": {
+   "chapter": "@altus",
+   "why": "The sheet walked from Liurnia up to Mt. Gelmir and the Altus Plateau inside its Carian Study Hall chapter; the step lies on the Altus Plateau"
+  },
+  "rm:w23-34": {
+   "chapter": "@altus",
+   "why": "The sheet walked from Liurnia up to Mt. Gelmir and the Altus Plateau inside its Carian Study Hall chapter; the step lies on the Altus Plateau"
+  },
+  "rm:w23-36": {
+   "chapter": "@altus",
+   "why": "The sheet walked from Liurnia up to Mt. Gelmir and the Altus Plateau inside its Carian Study Hall chapter; the step lies on the Altus Plateau"
+  },
+  "rm:w23-38": {
+   "chapter": "@altus",
+   "why": "The sheet walked from Liurnia up to Mt. Gelmir and the Altus Plateau inside its Carian Study Hall chapter; the step lies on the Altus Plateau"
+  },
+  "rm:w12-43": {
+   "chapter": "Academy of Raya Lucaria",
+   "why": "The Academy Crystal Cave and the things named after the Academy: data/gates.json counts them as part of the Academy, which opens with the Glintstone Key that Smarag guards (the page, Raya Lucaria Academy: \"it is guarded by a field boss, the Glintstone Dragon Smarag\")"
+  },
+  "rm:w12-44": {
+   "chapter": "Academy of Raya Lucaria",
+   "why": "The Academy Crystal Cave and the things named after the Academy: data/gates.json counts them as part of the Academy, which opens with the Glintstone Key that Smarag guards (the page, Raya Lucaria Academy: \"it is guarded by a field boss, the Glintstone Dragon Smarag\")"
+  },
+  "rm:w12-46": {
+   "chapter": "Academy of Raya Lucaria",
+   "why": "The Academy Crystal Cave and the things named after the Academy: data/gates.json counts them as part of the Academy, which opens with the Glintstone Key that Smarag guards (the page, Raya Lucaria Academy: \"it is guarded by a field boss, the Glintstone Dragon Smarag\")"
+  },
+  "rm:w12-47": {
+   "chapter": "Academy of Raya Lucaria",
+   "why": "The Academy Crystal Cave and the things named after the Academy: data/gates.json counts them as part of the Academy, which opens with the Glintstone Key that Smarag guards (the page, Raya Lucaria Academy: \"it is guarded by a field boss, the Glintstone Dragon Smarag\")"
+  },
+  "rm:w12-52": {
+   "chapter": "Academy of Raya Lucaria",
+   "why": "The Academy Crystal Cave and the things named after the Academy: data/gates.json counts them as part of the Academy, which opens with the Glintstone Key that Smarag guards (the page, Raya Lucaria Academy: \"it is guarded by a field boss, the Glintstone Dragon Smarag\")"
+  },
+  "rm:w12-61": {
+   "chapter": "Academy of Raya Lucaria",
+   "why": "The Academy Crystal Cave and the things named after the Academy: data/gates.json counts them as part of the Academy, which opens with the Glintstone Key that Smarag guards (the page, Raya Lucaria Academy: \"it is guarded by a field boss, the Glintstone Dragon Smarag\")"
+  },
+  "rm:w20-58": {
+   "chapter": "Carian Study Hall",
+   "before": "rm:w3-90",
+   "why": "The sheet's own visit of Fort Faroth (its Sellia chapter): the grace, and its lines for the chest with the medallion. It stands with the medallion step, right before the ride up the Grand Lift of Dectus."
+  }
+ },
+ "drop": {
+  "rm:w3-89": "The step holds nothing and its one line is advice to cheese a boss (\"Cheese the Night's Cavalry on the bridge near Lenne's Rise to ride off the cliff.\")."
+ },
+ "advice": [
+  "\\bfarm(?:ing|ed)?\\s+(?:for\\s+|some\\s+|more\\s+)?runes\\b",
+  "\\brunes?[- ]farm(?:ing)?\\b",
+  "\\b(?:quick|easy|free)\\s+runes\\b",
+  "more runes from enemies",
+  "use a Gold-Pickled Fowl Foot",
+  "\\bbleed weapon\\b",
+  "\\bcheese[sd]?\\b|\\bcheesing\\b",
+  "you should have eight flasks",
+  "steps I didn't include",
+  "\\bover-?level(?:ed|ing)?\\b(?! for)",
+  "\\bpower-?level",
+  "inflicts blood loss for an easier",
+  "can easily be killed by equipping"
+ ],
+ "skippable": [
+  "rm:w23-45:statue",
+  "boss:Rykard, Lord of Blasphemy"
+ ],
+ "aboutSkippable": "Points of no return that the page's order puts before stops they close: \"closes\" also names those later stops (tools/build-journey.mjs, 2c).",
+ "adviceBlocks": [
+  "^Rune Farming Guide$"
+ ]
+}

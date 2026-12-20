@@ -18,11 +18,6 @@
   },
   {
    "check": "step without an objective",
-   "match": "\"Raya Lucaria Academy\" [Academy of Raya Lucaria]",
-   "why": "Wiki section kept for its walk text and the things to gather on the way; the objectives of the section have stops of their own. The key itself is ticked earlier (data/gates.json puts the chapter behind it)."
-  },
-  {
-   "check": "step without an objective",
    "match": "\"Caria Manor\" [Caria Manor]",
    "why": "Wiki section kept for its walk text and the things to gather on the way; the objectives of the section have stops of their own."
   },
@@ -48,23 +43,8 @@
   },
   {
    "check": "chapter left and entered again",
-   "match": "in Stormveil revisited",
-   "why": "Named two-step chapter of the sheet route (the final locations of Kenneth Haight and Nepheli Loux), placed inside the Leyndell visit on purpose: both are quest ends that open at that point of the sheet."
-  },
-  {
-   "check": "chapter left and entered again",
-   "match": "in Seluvis · Leyndell detour",
-   "why": "Named four-step chapter ordered by hand in tools/journey.cjs (Dung Eater's cell, his invasion at the moat, Seluvis's potion, the puppet): the quest's order."
-  },
-  {
-   "check": "chapter left and entered again",
    "match": "Mohgwyn Palace: left after",
    "why": "The plan of the route: Shadow of the Erdtree is entered right after Mohg, and the route comes back through the Cocoon of the Empyrean (\"Return to the Lands Between\")."
-  },
-  {
-   "check": "there and straight back",
-   "match": "\"Fancy Spin\"",
-   "why": "Step of the completion sheet (rm:w38-69), kept at the place the sheet gives it; the step prints its nearest grace."
   },
   {
    "check": "there and straight back",
@@ -80,11 +60,6 @@
    "check": "there and straight back",
    "match": "\"Invader: Great Horned Tragoth\"",
    "why": "Assassination target of the Volcano Manor, reached through a summoning sign away from the manor (\"You can invade their world using a summoning sign after accepting the assassination request\"); the quest returns to the manor."
-  },
-  {
-   "check": "there and straight back",
-   "match": "\"Dancer's Castanets\"",
-   "why": "Its own line: \"Given by Patches in Shaded Castle ... after killing Rykard, Lord of Blasphemy\": placed directly behind Rykard, whose remembrance step follows."
   },
   {
    "check": "there and straight back",
@@ -222,16 +197,6 @@
    "why": "The only grace lit before within 410 px is Old Altus Tunnel, which lies inside the tunnel below its lift (\"Site of Grace found within the Old Altus Tunnel. Found after descending the lift at the entrance.\"); the stop is on the plateau above."
   },
   {
-   "check": "chapter with three or more jumps",
-   "match": "First steps in Limgrave ",
-   "why": "The sheet's opening chapter rides ahead across Limgrave, Caelid and Liurnia to collect early items before anything there has been visited. Each of these jumps ends where no grace was lit before, so no nearest grace can be named (the line used to name the nearest grace of all, lit or not)."
-  },
-  {
-   "check": "chapter with three or more jumps",
-   "match": "Early Liurnia and Caelid ",
-   "why": "The sheet's early collection run through Liurnia and Caelid: each of these jumps ends where no grace was lit before, so no nearest grace can be named (the line used to name the nearest grace of all, lit or not)."
-  },
-  {
    "check": "grace the walk passes early",
    "match": "the grace Frenzied Flame Proscription is listed here",
    "why": "The grace lies below the altar behind Mohg, the Omen (its map line: \"Reached upon defeating Mohg, the Omen, at Subterranean Shunning-Grounds.\"), so data/grace-moves.json lists it at the stop that makes the descent after that fight; the earlier stop only carries the sheet's line for it, which runs ahead of the fight."
@@ -245,6 +210,41 @@
    "check": "place interrupted",
    "match": "interrupted by \"Spiraltree Seal\"",
    "why": "The sheet's step d20-3 is a fast-travel errand from inside Enir-Ilim (\"Travel to the Temple Town Ruins grace, then head up to the Northern Nameless Mausoleum\") for the painting reward; it is listed where the shipped route had it, and no ground is walked twice."
+  },
+  {
+   "check": "step without an objective",
+   "match": "\"Roundtable Hold · D, Diallos and Hewg\"",
+   "why": "A visit to the Roundtable Hold from the completion sheet (rm:w2-55): talks only. The Hold has no place on the map and its people there have no map record, so nothing can be ticked."
+  },
+  {
+   "check": "step without an objective",
+   "match": "\"Roundtable Hold · Roderika and Hewg\"",
+   "why": "A visit to the Roundtable Hold from the completion sheet (rm:w3-88): the talks that make Roderika a spirit tuner. The Hold has no place on the map and its people there have no map record."
+  },
+  {
+   "check": "step without an objective",
+   "match": "\"Cathedral of Dragon Communion\" [Caelid]",
+   "why": "Wiki section kept for its text and its farm list; the cookbook and the Night's Cavalry it tells of have stops of their own, and its grace is listed with it."
+  },
+  {
+   "check": "step without an objective",
+   "match": "\"Before the Fingerslayer Blade · Dung Eater Puppet\"",
+   "why": "A warning stop by design: the last point at which the Dung Eater Puppet can still be had in the boss order (data/stages.json, \"skippable\"). Nothing to tick."
+  },
+  {
+   "check": "step without an objective",
+   "match": "\"Go back · ",
+   "why": "A reminder stop by design: it stands behind the last stop a skippable boss would have closed and sends the player back to the fight. Nothing to tick."
+  },
+  {
+   "check": "chapter left and entered again",
+   "match": "in Roundtable Hold",
+   "why": "The order of the wiki's Game Progress Route: Margit at the castle gate, then the Roundtable Hold, then Stormveil Castle. raw/Game_Progress_Route.html, Roundtable Hold: \"Go into Stormveil and defeat Margit the Fell Omen at its gates to ensure you unlock a conversation with Melina that takes you to the Roundtable Hold.\""
+  },
+  {
+   "check": "chapter with three or more jumps",
+   "match": "Roundtable Hold ",
+   "why": "The Hold has no place on the map: its visits are drawn at the map records of the gestures learnt there, which lie far apart. Nothing is walked between them."
   }
  ]
 }

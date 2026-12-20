@@ -660,3 +660,27 @@ here was fixed, the rest is under "Open".
 - Not verified against a source line (matched by rule): Leyndell Stonesword Keys B/C/D, Stormveil keys A/B/C, the two
   sheet lines naming Mohgwyn's single key. About 50 sub-lines are wiki names for parts of a place with no map pin
   ("The Great Hall", "Upper Leyndell"): they stand as the wiki has them.
+
+## UPDATE 34 - bosses in Fextralife's order (2026-12-20)
+
+Owner's decision: "Put every boss in fextras order but note warnings if missable so i can skip the boss, dlc after
+mohg stays"; no early rune boosts or overpowered-build detours; the Tree Sentinel note is the owner's wording.
+- data/stages.json (stage order from raw/Game_Progress_Route.html, with hand overrides, each quote checked) and
+  data/boss-order.json (190 base-game bosses: 147 placed by a page line, 43 by the region they are in). Hard check:
+  no boss before a boss of an earlier stage; the DLC block after Mohg is the one exception. tools/progress-page.cjs
+  reads the page.
+- The completion sheet's early collecting tour is dissolved into the regional chapters. Tree Sentinel is step 10,
+  directly after the Church of Elleh. Greyoll is in Dragonbarrow, after Altus. Rykard is at the Mt. Gelmir stage,
+  the Shunning-Grounds after Farum Azula as the page has it.
+- Boss order wins over protecting a missable: bosses that close something carry a first tip "You can skip this boss
+  for now and come back: ..." (Godrick, Radahn, Rykard, Morgott, Mohg, Maliketh) and the `closes` list. Rykard closes
+  stops that come later (Bernahl, the Volcano Manor contracts, Juno Hoslow); "Go back · Rykard" is the reminder stop.
+  "Before the Fingerslayer Blade · Dung Eater Puppet" warns that the puppet needs an out-of-order trip to Leyndell or
+  holding the blade; otherwise it falls to a later journey (J2ALT in app.js still assumes it is taken in Journey 1).
+- 45 pieces of rune-farm / overlevelling advice stripped; hard check keeps them out. The items stay as objectives.
+- Route is 1,367 steps; 121 stop ids gone, 126 new (moved.json carries notes, bookmarks, later flags, walked state).
+- sw.js: cache tarnished-shell-v17.
+- Checked: npm test (0 hard, 0 unexplained), 20 browser suites, sweep of all 1,367 steps, old saves 300/700.
+- Open: Roundtable Hold stops are pinned at the map points of gestures learnt there (the Hold has no map record);
+  the Dectus Medallion (right) pickup stays before the Amber Starlight trip in the Carian Study Hall chapter (no boss
+  on that road); a few older placement quirks (e.g. "West Capital Rampart" in Weeping Peninsula).

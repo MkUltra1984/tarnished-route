@@ -1,0 +1,1608 @@
+{
+ "about": "Written by tools/build-journey.mjs from data/stages.json and raw/Game_Progress_Route.html. For every boss of the base game in the first journey: the stage of the wiki's Game Progress Route it is fought in, and why: a line of the page that names the boss or its place in that stage's section, or the region its place lies in. tools/validate-route.mjs fails when the route's bosses do not come in this order. Shadow of the Erdtree keeps its place after Mohg and is not listed.",
+ "stages": [
+  {
+   "n": 0,
+   "key": "west-limgrave",
+   "name": "West Limgrave",
+   "heading": "West Limgrave",
+   "source": "first section of the page",
+   "chapters": [
+    "Starting Out",
+    "West Limgrave",
+    "North Limgrave"
+   ]
+  },
+  {
+   "n": 1,
+   "key": "east-limgrave",
+   "name": "East Limgrave",
+   "heading": "East Limgrave",
+   "source": "second section of the page",
+   "chapters": [
+    "East Limgrave"
+   ]
+  },
+  {
+   "n": 2,
+   "key": "weeping",
+   "name": "Southern Limgrave & Weeping Peninsula",
+   "heading": "Southern Limgrave & Weeping Peninsula",
+   "source": "third section of the page",
+   "chapters": [
+    "Southern Limgrave",
+    "Weeping Peninsula",
+    "Castle Morne",
+    "Fringefolk Hero's Grave"
+   ]
+  },
+  {
+   "n": 3,
+   "key": "roundtable",
+   "name": "Roundtable Hold",
+   "heading": "Roundtable Hold",
+   "source": "\"Go into Stormveil and defeat Margit the Fell Omen at its gates to ensure you unlock a conversation with Melina that takes you to the Roundtable Hold.\"",
+   "chapters": [
+    "Roundtable Hold"
+   ]
+  },
+  {
+   "n": 4,
+   "key": "stormveil",
+   "name": "Stormveil Castle",
+   "heading": "Stormveil Castle",
+   "source": "section of the page",
+   "chapters": [
+    "Stormveil Castle"
+   ]
+  },
+  {
+   "n": 5,
+   "key": "liurnia-south",
+   "name": "Liurnia of the Lakes South",
+   "heading": "Liurnia of the Lakes South",
+   "source": "section of the page",
+   "chapters": [
+    "South Liurnia",
+    "Central Liurnia"
+   ]
+  },
+  {
+   "n": 6,
+   "key": "academy",
+   "name": "Raya Lucaria Academy",
+   "heading": "Raya Lucaria Academy",
+   "source": "section of the page",
+   "chapters": [
+    "Academy of Raya Lucaria"
+   ]
+  },
+  {
+   "n": 7,
+   "key": "liurnia-east",
+   "name": "Liurnia of the Lakes East",
+   "heading": "Liurnia of the Lakes East",
+   "source": "section of the page",
+   "chapters": [
+    "East Liurnia"
+   ]
+  },
+  {
+   "n": 8,
+   "key": "ainsel",
+   "name": "Ainsel River (Underground)",
+   "heading": "Ainsel River (Underground)",
+   "source": "section of the page",
+   "chapters": [
+    "Ainsel River"
+   ]
+  },
+  {
+   "n": 9,
+   "key": "liurnia-west",
+   "name": "Liurnia of the Lakes West",
+   "heading": "Liurnia of the Lakes West",
+   "source": "section of the page (first of the two with this heading)",
+   "chapters": [
+    "West Liurnia",
+    "Caria Manor"
+   ]
+  },
+  {
+   "n": 10,
+   "key": "siofra",
+   "name": "Siofra River (Underground)",
+   "heading": "Siofra River (Underground)",
+   "source": "section of the page",
+   "chapters": [
+    "Siofra River"
+   ]
+  },
+  {
+   "n": 11,
+   "key": "caelid",
+   "name": "Caelid (South)",
+   "heading": "Caelid (South)",
+   "source": "section of the page",
+   "chapters": [
+    "Caelid",
+    "Sellia",
+    "Redmane Castle"
+   ]
+  },
+  {
+   "n": 12,
+   "key": "nokron",
+   "name": "Nokron, Eternal City & Siofra Aqueduct",
+   "heading": "Nokron, Eternal City & Siofra Aqueduct",
+   "source": "section of the page",
+   "chapters": [
+    "Nokron"
+   ]
+  },
+  {
+   "n": 13,
+   "key": "liurnia-west-2",
+   "name": "Liurnia of the Lakes West (Ranni, after Nokron)",
+   "heading": "Liurnia of the Lakes West",
+   "source": "section of the page (second of the two with this heading)",
+   "chapters": [
+    "Carian Study Hall"
+   ]
+  },
+  {
+   "n": 14,
+   "key": "deeproot",
+   "name": "Deeproot Depths",
+   "heading": "Deeproot Depths",
+   "source": "section of the page",
+   "chapters": [
+    "Deeproot Depths"
+   ]
+  },
+  {
+   "n": 15,
+   "key": "nokstella",
+   "name": "Nokstella, Eternal City & Lake of Rot",
+   "heading": "Nokstella, Eternal City & Lake of Rot",
+   "source": "section of the page",
+   "chapters": [
+    "Nokstella",
+    "Lake of Rot",
+    "Moonlight Altar"
+   ]
+  },
+  {
+   "n": 16,
+   "key": "altus",
+   "name": "Altus Plateau",
+   "heading": "Altus Plateau",
+   "source": "section of the page; Fort Faroth: \"If you don't have the right half of the medallion, it can be found in Caelid: Fast travel to Dragonbarrow West site of grace and head east until you find Fort Faroth.\"; Ruin-Strewn Precipice: \"There are two ways to access it: fight your way up through the cliffside dungeon at Ruin-Strewn Precipice\"",
+   "chapters": [
+    "Ruin-Strewn Precipice",
+    "West Altus",
+    "The Shaded Castle",
+    "Central Altus",
+    "East Altus"
+   ]
+  },
+  {
+   "n": 17,
+   "key": "dragonbarrow",
+   "name": "Dragonbarrow",
+   "heading": "Altus Plateau",
+   "source": "end of the Altus Plateau section: \"By now, you should be at least level 80, so it would be a good time to complete the optional area Dragonbarrow if you so choose to.\" Top of the page: \"Dragonbarrow can be done out of order, but recommended level is 80+\"",
+   "chapters": [
+    "Greyoll's Dragonbarrow"
+   ]
+  },
+  {
+   "n": 18,
+   "key": "gelmir",
+   "name": "Mt Gelmir",
+   "heading": "Mt Gelmir",
+   "source": "section of the page",
+   "chapters": [
+    "Mt. Gelmir",
+    "Volcano Manor"
+   ]
+  },
+  {
+   "n": 19,
+   "key": "leyndell",
+   "name": "Leyndell, Royal Capital",
+   "heading": "Leyndell, Royal Capital Outskirts",
+   "source": "section of the page",
+   "chapters": [
+    "Capital Outskirts",
+    "Leyndell, Royal Capital",
+    "Stormveil revisited",
+    "Dung Eater · Seluvis's Potion"
+   ]
+  },
+  {
+   "n": 20,
+   "key": "forbidden",
+   "name": "Forbidden Lands",
+   "heading": "Forbidden Lands",
+   "source": "section of the page",
+   "chapters": [
+    "Forbidden Lands"
+   ]
+  },
+  {
+   "n": 21,
+   "key": "mountaintops",
+   "name": "Mountaintops of the Giants",
+   "heading": "Mountaintops of the Giants",
+   "source": "section of the page",
+   "chapters": [
+    "West Mountaintops",
+    "Castle Sol",
+    "East Mountaintops"
+   ]
+  },
+  {
+   "n": 22,
+   "key": "snowfield",
+   "name": "Consecrated Snowfield",
+   "heading": "Consecrated Snowfield",
+   "source": "section of the page",
+   "chapters": [
+    "Consecrated Snowfield"
+   ]
+  },
+  {
+   "n": 23,
+   "key": "mohgwyn",
+   "name": "Mohgwyn Palace",
+   "heading": "Mohgwyn Palace",
+   "source": "section of the page. Shadow of the Erdtree follows Mohg here by the owner's decision, in its own order.",
+   "chapters": [
+    "Mohgwyn Palace"
+   ]
+  },
+  {
+   "n": 24,
+   "key": "haligtree",
+   "name": "Miquella's Haligtree",
+   "heading": "Miquella's Haligtree",
+   "source": "section of the page",
+   "chapters": [
+    "Miquella's Haligtree",
+    "Elphael, Brace of the Haligtree"
+   ]
+  },
+  {
+   "n": 25,
+   "key": "farum",
+   "name": "Crumbling Farum Azula",
+   "heading": "Crumbling Farum Azula",
+   "source": "section of the page",
+   "chapters": [
+    "Crumbling Farum Azula"
+   ]
+  },
+  {
+   "n": 26,
+   "key": "shunning",
+   "name": "Subterranean Shunning-Grounds",
+   "heading": "Subterranean Shunning-Grounds",
+   "source": "Leyndell section: \"The Subterranean Shunning-Grounds can also be accessed from Leyndell, Royal Capital, but this area is covered much later in the guide\". Ashen Capital section: \"if you haven't explored the Subterranean Shunning-Grounds in Leyndell, Royal Capital yet, you can find a sewer hole in the ruined road southwest to access it. You should clear it now before progressing in the Ashen Capital.\"",
+   "chapters": [
+    "Subterranean Shunning-Grounds"
+   ]
+  },
+  {
+   "n": 27,
+   "key": "ashen",
+   "name": "Leyndell, Ashen Capital",
+   "heading": "Leyndell, Ashen Capital",
+   "source": "section of the page",
+   "chapters": [
+    "Leyndell, Ashen Capital"
+   ]
+  },
+  {
+   "n": 28,
+   "key": "endings",
+   "name": "Endings",
+   "heading": "Endings",
+   "source": "last section of the page",
+   "chapters": [
+    "Endings",
+    "New Game Plus Preparation"
+   ]
+  }
+ ],
+ "bosses": [
+  {
+   "marker": 2861,
+   "title": "Soldier of Godrick",
+   "stage": "west-limgrave",
+   "source": "region of its location: the sheet's chapter \"Starting Out\" belongs to the page's \"West Limgrave\""
+  },
+  {
+   "marker": 2797,
+   "title": "Tree Sentinel (Limgrave)",
+   "stage": "west-limgrave",
+   "page": "Game Progress Route, \"West Limgrave\"",
+   "line": "Patrolling between the starting point and the church is a Tree Sentinel boss."
+  },
+  {
+   "marker": 2716,
+   "title": "Stonedigger Troll (Limgrave)",
+   "stage": "west-limgrave",
+   "source": "region of its location: the sheet's chapter \"West Limgrave\" belongs to the page's \"West Limgrave\""
+  },
+  {
+   "marker": 2696,
+   "title": "Beastman of Farum Azula (Groveside Cave)",
+   "stage": "west-limgrave",
+   "source": "region of its location: the sheet's chapter \"West Limgrave\" belongs to the page's \"West Limgrave\""
+  },
+  {
+   "marker": 2847,
+   "title": "Demi-Human Chief",
+   "stage": "west-limgrave",
+   "page": "Game Progress Route, \"West Limgrave\"",
+   "line": "This quest will take you to the Coastal Cave (southern portion of the western beach), which also unlocks access to the Church of Dragon Communion (if you continue further in the cave without exiting it via portal)."
+  },
+  {
+   "marker": 2742,
+   "title": "Mad Pumpkin Head (Waypoint Ruins)",
+   "stage": "west-limgrave",
+   "page": "Game Progress Route, \"West Limgrave\"",
+   "line": "She's past the Mad Pumpkin Head Boss fight."
+  },
+  {
+   "marker": 2717,
+   "title": "Night's Cavalry (Limgrave)",
+   "stage": "west-limgrave",
+   "page": "Game Progress Route, \"West Limgrave\"",
+   "line": "Defeat Night's Cavalry."
+  },
+  {
+   "marker": 2649,
+   "title": "Patches (Bossfight)",
+   "stage": "west-limgrave",
+   "page": "Game Progress Route, \"West Limgrave\"",
+   "line": "Complete Murkwater Cave",
+   "note": "The fight in Murkwater Cave; the sheet listed the marker with its last step, where Patches is killed for his armor."
+  },
+  {
+   "marker": 2474,
+   "title": "Grave Warden Duelist (Limgrave)",
+   "stage": "west-limgrave",
+   "page": "Game Progress Route, \"West Limgrave\"",
+   "line": "You will now want to return to the lower area of Limgrave, to go up the ravine from Agheel Lake until you find Murkwater Cave that has a special surprise, and then Murkwater Catacombs."
+  },
+  {
+   "marker": 2669,
+   "title": "Erdtree Burial Watchdog (Stormfoot Catacombs)",
+   "stage": "west-limgrave",
+   "source": "region of its location: the sheet's chapter \"North Limgrave\" belongs to the page's \"West Limgrave\""
+  },
+  {
+   "marker": 2226,
+   "title": "Guardian Golem",
+   "stage": "west-limgrave",
+   "source": "region of its location: the sheet's chapter \"North Limgrave\" belongs to the page's \"West Limgrave\""
+  },
+  {
+   "marker": 2477,
+   "title": "Bell Bearing Hunter (Warmaster's Shack)",
+   "stage": "west-limgrave",
+   "page": "Game Progress Route, \"West Limgrave\"",
+   "line": "At night, Bernahl will be gone, and a Bell Bearing Hunterboss will spawn as you enter the shack."
+  },
+  {
+   "marker": 2516,
+   "title": "Deathbird (Stormhill)",
+   "stage": "west-limgrave",
+   "page": "Game Progress Route, \"West Limgrave\"",
+   "line": "Just south from here in the hills where the trolls are, you can visit at night and be invaded by a Deathbird mini-boss and get the Blue-Feathered Branchsword talisman."
+  },
+  {
+   "marker": 2329,
+   "title": "Black Knife Assassin",
+   "stage": "west-limgrave",
+   "page": "Game Progress Route, \"West Limgrave\"",
+   "line": "Before the bridge, follow the path next to the cliff and you will find Deathtouched Catacombs."
+  },
+  {
+   "marker": 2666,
+   "title": "Crucible Knight",
+   "stage": "west-limgrave",
+   "source": "region of its location: the sheet's chapter \"North Limgrave\" belongs to the page's \"West Limgrave\""
+  },
+  {
+   "marker": 2336,
+   "title": "Tibia Mariner (Limgrave)",
+   "stage": "east-limgrave",
+   "page": "Game Progress Route, \"East Limgrave\"",
+   "line": "Once this is done, head to Summonwater (northwest from the Third Church of Marika), where you will face a Tibia Mariner boss."
+  },
+  {
+   "marker": 2912,
+   "title": "Bloodhound Knight Darriwil",
+   "stage": "weeping",
+   "page": "Game Progress Route, \"Southern Limgrave & Weeping Peninsula\"",
+   "line": "To continue Blaidd's quest, head to the Forlorn Hound Evergaol and summon Blaidd for the fight against Bloodhound Knight Darriwil."
+  },
+  {
+   "marker": 2761,
+   "title": "Flying Dragon Agheel",
+   "stage": "weeping",
+   "page": "Game Progress Route, \"Southern Limgrave & Weeping Peninsula\"",
+   "line": "Travel northeast to the underpass (directly west of the Artist's Shack, down at the ravine underneath a ruin) and talk to Bloody Finger Hunter Yura, then proceed to Lake Agheel to challenge and defeat the dragon in this area, Flying Dragon Agheel."
+  },
+  {
+   "marker": 3027,
+   "title": "Scaly Misbegotten",
+   "stage": "weeping",
+   "source": "region of its location: the sheet's chapter \"Weeping Peninsula\" belongs to the page's \"Southern Limgrave & Weeping Peninsula\""
+  },
+  {
+   "marker": 3009,
+   "title": "Miranda the Blighted Bloom",
+   "stage": "weeping",
+   "source": "region of its location: the sheet's chapter \"Weeping Peninsula\" belongs to the page's \"Southern Limgrave & Weeping Peninsula\""
+  },
+  {
+   "marker": 2968,
+   "title": "Erdtree Burial Watchdog (Impaler's Catacombs)",
+   "stage": "weeping",
+   "source": "region of its location: the sheet's chapter \"Weeping Peninsula\" belongs to the page's \"Southern Limgrave & Weeping Peninsula\""
+  },
+  {
+   "marker": 2932,
+   "title": "Demi-human queen",
+   "stage": "weeping",
+   "page": "Game Progress Route, \"Southern Limgrave & Weeping Peninsula\"",
+   "line": "If you play as a mage, your next stop is Demi-Human Forest Ruins (following the path west from this grace), as their leader drops the Demi-Human Queen's Staff which is quite good at low levels (you could also fast travel to the Sellia Crystal Tunnel grace you found earlier in Caelid, and find the Meteorite Staff in the Swamp of Aeonia on a corpse in the Street of Sages Ruins)."
+  },
+  {
+   "marker": 2963,
+   "title": "Runebear",
+   "stage": "weeping",
+   "source": "region of its location: the sheet's chapter \"Weeping Peninsula\" belongs to the page's \"Southern Limgrave & Weeping Peninsula\""
+  },
+  {
+   "marker": 2978,
+   "title": "Ancient Hero of Zamor",
+   "stage": "weeping",
+   "source": "region of its location: the sheet's chapter \"Weeping Peninsula\" belongs to the page's \"Southern Limgrave & Weeping Peninsula\""
+  },
+  {
+   "marker": 2977,
+   "title": "Cemetery Shade",
+   "stage": "weeping",
+   "page": "Game Progress Route, \"Southern Limgrave & Weeping Peninsula\"",
+   "line": "South from here leads to both the Tombsward Catacombs and the Minor Erdtree, which contains both the Crimsonburst Crystal Tear and Opaline Bubbletear for your flask."
+  },
+  {
+   "marker": 3070,
+   "title": "Night's Cavalry (Weeping Peninsula)",
+   "stage": "weeping",
+   "page": "Game Progress Route, \"Southern Limgrave & Weeping Peninsula\"",
+   "line": "Defeat Night's Cavalry"
+  },
+  {
+   "marker": 3025,
+   "title": "Erdtree Avatar",
+   "stage": "weeping",
+   "source": "region of its location: the sheet's chapter \"Weeping Peninsula\" belongs to the page's \"Southern Limgrave & Weeping Peninsula\""
+  },
+  {
+   "marker": 1191,
+   "title": "Giant Golem",
+   "stage": "weeping",
+   "source": "region of its location: the sheet's chapter \"Weeping Peninsula\" belongs to the page's \"Southern Limgrave & Weeping Peninsula\""
+  },
+  {
+   "marker": 3086,
+   "title": "Deathbird (Weeping Peninsula)",
+   "stage": "weeping",
+   "source": "region of its location: the sheet's chapter \"Weeping Peninsula\" belongs to the page's \"Southern Limgrave & Weeping Peninsula\""
+  },
+  {
+   "marker": 3133,
+   "title": "Leonine Misbegotten",
+   "stage": "weeping",
+   "source": "region of its location: the sheet's chapter \"Castle Morne\" belongs to the page's \"Southern Limgrave & Weeping Peninsula\""
+  },
+  {
+   "marker": 2852,
+   "title": "Ulcerated Tree Spirit (Limgrave)",
+   "stage": "weeping",
+   "source": "The page does not name Fringefolk Hero's Grave. data/route-fextra.json (the wiki's 100% Walkthrough in its own order): the section with this boss follows the Castle Morne sections and comes before Margit."
+  },
+  {
+   "marker": 2613,
+   "title": "Margit, the Fell Omen",
+   "stage": "roundtable",
+   "page": "Game Progress Route, \"Roundtable Hold\"",
+   "line": "Go into Stormveil and defeat Margit the Fell Omen at its gates to ensure you unlock a conversation with Melina that takes you to the Roundtable Hold."
+  },
+  {
+   "marker": 2473,
+   "title": "Grafted Scion",
+   "stage": "stormveil",
+   "page": "Game Progress Route, \"Stormveil Castle\"",
+   "line": "Through the gates, you will encounter the Grafted Scion."
+  },
+  {
+   "marker": 2282,
+   "title": "Godrick the Grafted",
+   "stage": "stormveil",
+   "page": "Game Progress Route, \"Stormveil Castle\"",
+   "line": "Face Godrick the Grafted"
+  },
+  {
+   "marker": 2446,
+   "title": "Ulcerated Tree Spirit - Stormveil Castle",
+   "stage": "stormveil",
+   "page": "Game Progress Route, \"Stormveil Castle\"",
+   "line": "Descend further, fight the Lesser Ulcerated Tree Spirit, and behind this you'll find a large face."
+  },
+  {
+   "marker": 2066,
+   "title": "Adan, Thief of Fire",
+   "stage": "liurnia-south",
+   "page": "Game Progress Route, \"Liurnia of the Lakes South\"",
+   "line": "Complete Malefactor's Evergaol"
+  },
+  {
+   "marker": 2153,
+   "title": "Cleanrot Knight - Stillwater Cave",
+   "stage": "liurnia-south",
+   "source": "region of its location: the sheet's chapter \"South Liurnia\" belongs to the page's \"Liurnia of the Lakes South\""
+  },
+  {
+   "marker": 2024,
+   "title": "Bloodhound Knight",
+   "stage": "liurnia-south",
+   "page": "Game Progress Route, \"Liurnia of the Lakes South\"",
+   "line": "Defeat the Bloodhound Knight within to gain access to the Slumbering Wolf's Shack."
+  },
+  {
+   "marker": 1915,
+   "title": "Deathbird (Liurnia of the Lakes South)",
+   "stage": "liurnia-south",
+   "page": "Game Progress Route, \"Liurnia of the Lakes South\"",
+   "line": "If you visit this area at night, just north from Rya's spawn a Deathbird will appear and drop the Red-Feathered Branchsword if defeated."
+  },
+  {
+   "marker": 1413,
+   "title": "Night's Cavalry (Liurnia of the Lakes North)",
+   "stage": "liurnia-south",
+   "source": "region of its location: the sheet's chapter \"Central Liurnia\" belongs to the page's \"Liurnia of the Lakes South\""
+  },
+  {
+   "marker": 1728,
+   "title": "Glintstone Dragon Smarag",
+   "stage": "academy",
+   "page": "Game Progress Route, \"Raya Lucaria Academy\"",
+   "line": "On that island, you'll find that it is guarded by a field boss, the Glintstone Dragon Smarag."
+  },
+  {
+   "marker": 1709,
+   "title": "Death Rite Bird (Raya Lucaria Academy East)",
+   "stage": "academy",
+   "source": "region of its location: the sheet's chapter \"Academy of Raya Lucaria\" belongs to the page's \"Raya Lucaria Academy\""
+  },
+  {
+   "marker": 1751,
+   "title": "Red Wolf of Radagon",
+   "stage": "academy",
+   "page": "Game Progress Route, \"Raya Lucaria Academy\"",
+   "line": "Defeat Red Wolf of Radagon"
+  },
+  {
+   "marker": 1685,
+   "title": "Crystalians",
+   "stage": "academy",
+   "source": "region of its location: the sheet's chapter \"Academy of Raya Lucaria\" belongs to the page's \"Raya Lucaria Academy\""
+  },
+  {
+   "marker": 1631,
+   "title": "Rennala, Queen of the Full Moon",
+   "stage": "academy",
+   "page": "Game Progress Route, \"Raya Lucaria Academy\"",
+   "line": "Defeat Rennala, Queen of the Full Moon"
+  },
+  {
+   "marker": 1996,
+   "title": "Erdtree Burial Watchdog (Cliffbottom Catacombs)",
+   "stage": "liurnia-east",
+   "page": "Game Progress Route, \"Liurnia of the Lakes East\"",
+   "line": "From here head to Cliffbottom Catacombs (located east of the Liurnia Highway North grace, then follow the path south) to gather valuable upgrade materials Grave Glovewort (2) and Grave Glovewort (3) as well as the Kaiden Sellsword Ashes that is excellent for early game tanking."
+  },
+  {
+   "marker": 1880,
+   "title": "Night's Cavalry (Liurnia)",
+   "stage": "liurnia-east",
+   "page": "Game Progress Route, \"Liurnia of the Lakes East\"",
+   "line": "Defeat Night's Cavalry"
+  },
+  {
+   "marker": 1828,
+   "title": "Tibia Mariner (Liurnia of the Lakes)",
+   "stage": "liurnia-east",
+   "page": "Game Progress Route, \"Liurnia of the Lakes East\"",
+   "line": "Defeat Tibia Mariner"
+  },
+  {
+   "marker": 1606,
+   "title": "Bell Bearing Hunter (Church of Vows)",
+   "stage": "liurnia-east",
+   "page": "Game Progress Route, \"Liurnia of the Lakes East\"",
+   "line": "Stay the road and access the higher ground to arrive at the Church of Vows and meet Miriel, Pastor of Vows who can teach you both Incantations and Sorceries, receive Scrolls and Prayerbooks, and give you Lore information."
+  },
+  {
+   "marker": 1447,
+   "title": "Erdtree Avatar (Liurnia Northeast)",
+   "stage": "liurnia-east",
+   "page": "Game Progress Route, \"Liurnia of the Lakes East\"",
+   "line": "Here you will fight the Erdtree Avatar, and can loot Lightning-Shrouding Cracked Tear, Holy-Shrouding Cracked Tear and Magic-Shrouding Cracked Tear."
+  },
+  {
+   "marker": 1490,
+   "title": "Crystalian (Ring Blade)",
+   "stage": "liurnia-east",
+   "page": "Game Progress Route, \"Liurnia of the Lakes East\"",
+   "line": "From here, go east toward the red spot marked on your map to find and complete Raya Lucaria Crystal Tunnel."
+  },
+  {
+   "marker": 1386,
+   "title": "Black Knife Assassin (Liurnia of the Lakes East)",
+   "stage": "liurnia-east",
+   "page": "Game Progress Route, \"Liurnia of the Lakes East\"",
+   "line": "Fight the Black Knife Assassin in these catacombs to get the Black Knifeprint."
+  },
+  {
+   "marker": 1379,
+   "title": "Cemetery Shade (Black Knife Catacombs)",
+   "stage": "liurnia-east",
+   "page": "Game Progress Route, \"Liurnia of the Lakes East\"",
+   "line": "Do this to access Black Knife Catacombs guarded by a Phantom Knight with a death-enchanted blade."
+  },
+  {
+   "marker": 3253,
+   "title": "Dragonkin Soldier of Nokstella",
+   "stage": "ainsel",
+   "page": "Game Progress Route, \"Ainsel River (Underground)\"",
+   "line": "Defeat Dragonkin Soldier of Nokstella"
+  },
+  {
+   "marker": 1956,
+   "title": "Omenkiller (Village of the Albinaurics)",
+   "stage": "liurnia-west",
+   "page": "Game Progress Route, \"Liurnia of the Lakes West\"",
+   "line": "If you go across the other stone bridge and past the Teardrop Scarab, you can fight field boss Omenkiller and obtain the Crucible Knot Talisman."
+  },
+  {
+   "marker": 1863,
+   "title": "Erdtree Avatar (Liurnia Southwest)",
+   "stage": "liurnia-west",
+   "page": "Game Progress Route, \"Liurnia of the Lakes West\"",
+   "line": "From here you should follow the road north toward the Minor Erdtree, defeat the Erdtree Avatar and loot Flask Upgrades: Cerulean Crystal Tear and Ruptured Crystal Tear."
+  },
+  {
+   "marker": 1889,
+   "title": "Spirit-Caller Snail",
+   "stage": "liurnia-west",
+   "page": "Game Progress Route, \"Liurnia of the Lakes West\"",
+   "line": "Return to the Converted Tower site grace and head down the ravine (northeast) and then stay to the left, hugging the Minor Erdtree cliff, to find the Road's End Catacombs."
+  },
+  {
+   "marker": 1747,
+   "title": "Bols, Carian Knight",
+   "stage": "liurnia-west",
+   "page": "Game Progress Route, \"Liurnia of the Lakes West\"",
+   "line": "Return to Western Liurnia now and proceed north from Revenger's Shack to challenge the Cuckoo's Evergaol for the Greatblade Phalanx Sorcery."
+  },
+  {
+   "marker": 2445,
+   "title": "Grafted Scion (Tutorial)",
+   "stage": "liurnia-west",
+   "page": "Game Progress Route, \"Liurnia of the Lakes West\"",
+   "line": "It's possible to range the enemies you come across, and also you get to take revenge vs the Grafted Scion that defeated you in the tutorial in the Chapel of Anticipation."
+  },
+  {
+   "marker": 1378,
+   "title": "Royal Revenant",
+   "stage": "liurnia-west",
+   "page": "Game Progress Route, \"Liurnia of the Lakes West\"",
+   "line": "Further ahead you can loot Map (Liurnia, West) and proceed through Kingsrealm Ruins."
+  },
+  {
+   "marker": 1138,
+   "title": "Royal Knight Loretta",
+   "stage": "liurnia-west",
+   "page": "Game Progress Route, \"Liurnia of the Lakes West\"",
+   "line": "Mages will absolutely want to defeat the boss Royal Knight Loretta to obtain the Loretta's Greatbow sorcery."
+  },
+  {
+   "marker": 1230,
+   "title": "Alabaster Lord",
+   "stage": "liurnia-west",
+   "source": "region of its location: the sheet's chapter \"Caria Manor\" belongs to the page's \"Liurnia of the Lakes West\""
+  },
+  {
+   "marker": 1228,
+   "title": "Glintstone Dragon Adula (Three Sisters)",
+   "stage": "liurnia-west",
+   "page": "Game Progress Route, \"Liurnia of the Lakes West\"",
+   "line": "Once through the manor, you will come to an area guarded by Glintstone Dragon Adula."
+  },
+  {
+   "marker": 3593,
+   "title": "Ancestor Spirit",
+   "stage": "siofra",
+   "page": "Game Progress Route, \"Siofra River (Underground)\"",
+   "line": "Defeat Ancestor Spirit"
+  },
+  {
+   "marker": 3402,
+   "title": "Dragonkin Soldier",
+   "stage": "siofra",
+   "page": "Game Progress Route, \"Siofra River (Underground)\"",
+   "line": "Defeat Dragonkin Soldier"
+  },
+  {
+   "marker": 2316,
+   "title": "Magma Wyrm (Gael Tunnel)",
+   "stage": "caelid",
+   "page": "Game Progress Route, \"Caelid (South)\"",
+   "line": "To the west of this location, back toward Limgrave but on the lower level, you can find Gael Tunnel and challenge the Magma Wyrm to get 1 Dragon Heart and Moonveil (the Katana all PvPers love!)."
+  },
+  {
+   "marker": 2118,
+   "title": "Erdtree Avatar (Caelid)",
+   "stage": "caelid",
+   "source": "region of its location: the sheet's chapter \"Caelid\" belongs to the page's \"Caelid (South)\""
+  },
+  {
+   "marker": 2124,
+   "title": "Erdtree Burial Watchdog (Minor Erdtree Catacombs)",
+   "stage": "caelid",
+   "source": "region of its location: the sheet's chapter \"Caelid\" belongs to the page's \"Caelid (South)\""
+  },
+  {
+   "marker": 2196,
+   "title": "Mad Pumpkin Head (Caelem Ruins)",
+   "stage": "caelid",
+   "page": "Game Progress Route, \"Caelid (South)\"",
+   "line": "You can then opt to explore the nearby Minor Erdtree Catacombs, you can loot Grave Glovewort (5) and the Mad Pumpkin Head Spirit Ashes from a duo boss within."
+  },
+  {
+   "marker": 2338,
+   "title": "Cleanrot Knight Duo (Abandoned Cave)",
+   "stage": "caelid",
+   "page": "Game Progress Route, \"Caelid (South)\"",
+   "line": "Look for exposed tree roots to jump onto and cross the canyon to the Abandoned Cave."
+  },
+  {
+   "marker": 2495,
+   "title": "Frenzied Duelist",
+   "stage": "caelid",
+   "page": "Game Progress Route, \"Caelid (South)\"",
+   "line": "Within you will find some upgrade materials, a shield, and a Frenzied Duelist boss that drops Putrid Corpse Ashes."
+  },
+  {
+   "marker": 2681,
+   "title": "Death Rite Bird (Caelid Southeast)",
+   "stage": "caelid",
+   "page": "Game Progress Route, \"Caelid (South)\"",
+   "line": "Slightly east from here, a Death Rite Bird also spawns at night, and drops the Death's Poker greatsword."
+  },
+  {
+   "marker": 2701,
+   "title": "Decaying Ekzykes",
+   "stage": "caelid",
+   "page": "Game Progress Route, \"Caelid (South)\"",
+   "line": "Just south of the site of grace is a dragon with Scarlet Rot breath named Decaying Ekzykes."
+  },
+  {
+   "marker": 2689,
+   "title": "Night's Cavalry (Caelid)",
+   "stage": "caelid",
+   "page": "Game Progress Route, \"Caelid (South)\"",
+   "line": "Defeat Dragon, Deathbird & Night's Cavalry"
+  },
+  {
+   "marker": 2750,
+   "title": "Cemetery Shade (Caelid Catacombs)",
+   "stage": "caelid",
+   "source": "region of its location: the sheet's chapter \"Caelid\" belongs to the page's \"Caelid (South)\""
+  },
+  {
+   "marker": 2344,
+   "title": "Battlemage Hugues",
+   "stage": "caelid",
+   "source": "region of its location: the sheet's chapter \"Sellia\" belongs to the page's \"Caelid (South)\""
+  },
+  {
+   "marker": 2221,
+   "title": "Fallingstar Beast",
+   "stage": "caelid",
+   "page": "Game Progress Route, \"Caelid (South)\"",
+   "line": "Get your revenge on the enemies within and defeat the Fallingstar Beast to get Somberstone Miner's Bell Bearing (1) and unlock Somberstone purchases at the Roundtable Hold."
+  },
+  {
+   "marker": 2557,
+   "title": "Commander O'Neil",
+   "stage": "caelid",
+   "page": "Game Progress Route, \"Caelid (South)\"",
+   "line": "Notably, you will meet Gowry at his shack just north of Sellia Gateway, who will task you with defeating Commander O'Neil in the swamp to obtain the Unalloyed Gold Needle."
+  },
+  {
+   "marker": 2267,
+   "title": "Nox Swordstress & Nox Priest",
+   "stage": "caelid",
+   "source": "region of its location: the sheet's chapter \"Sellia\" belongs to the page's \"Caelid (South)\""
+  },
+  {
+   "marker": 2622,
+   "title": "Starscourge Radahn",
+   "stage": "caelid",
+   "page": "Game Progress Route, \"Caelid (South)\"",
+   "line": "Defeat Starscourge Radahn"
+  },
+  {
+   "marker": 2780,
+   "title": "Crucible Knight / Misbegotten Warrior",
+   "stage": "caelid",
+   "source": "region of its location: the sheet's chapter \"Redmane Castle\" belongs to the page's \"Caelid (South)\""
+  },
+  {
+   "marker": 2090,
+   "title": "Putrid Tree Spirit (War-Dead Catacombs)",
+   "stage": "caelid",
+   "page": "Game Progress Route, \"Caelid (South)\"",
+   "line": "You can now explore the War-Dead Catacombs to the north of the arena (you may want to leave them for later as they are quite challenging maybe level 80+)."
+  },
+  {
+   "marker": 3589,
+   "title": "Mimic Tear",
+   "stage": "nokron",
+   "page": "Game Progress Route, \"Nokron, Eternal City & Siofra Aqueduct\"",
+   "line": "Defeat Mimic Tear"
+  },
+  {
+   "marker": 3418,
+   "title": "Regal Ancestor Spirit",
+   "stage": "nokron",
+   "page": "Game Progress Route, \"Nokron, Eternal City & Siofra Aqueduct\"",
+   "line": "Defeat Regal Ancestor Spirit"
+  },
+  {
+   "marker": 3382,
+   "title": "Valiant Gargoyle (Twinblade)",
+   "stage": "nokron",
+   "page": "Game Progress Route, \"Nokron, Eternal City & Siofra Aqueduct\"",
+   "line": "Defeat Valiant Gargoyle & Valiant Gargoyle (Twinblade)"
+  },
+  {
+   "marker": 3383,
+   "title": "Valiant Gargoyle",
+   "stage": "nokron",
+   "page": "Game Progress Route, \"Nokron, Eternal City & Siofra Aqueduct\"",
+   "line": "Defeat Valiant Gargoyle & Valiant Gargoyle (Twinblade)"
+  },
+  {
+   "marker": 1781,
+   "title": "Godskin Noble (Divine Tower of Liurnia)",
+   "stage": "liurnia-west-2",
+   "page": "Game Progress Route, \"Liurnia of the Lakes West\"",
+   "line": "Whether you choose to defeat it or simply run away from it, crossing the bridge takes you to the Divine Tower of Liurnia."
+  },
+  {
+   "marker": 3162,
+   "title": "Crucible Knight Siluria",
+   "stage": "deeproot",
+   "page": "Game Progress Route, \"Deeproot Depths\"",
+   "line": "Defeat Crucible Knight Siluria"
+  },
+  {
+   "marker": 3207,
+   "title": "Erdtree Avatar",
+   "stage": "deeproot",
+   "page": "Game Progress Route, \"Deeproot Depths\"",
+   "line": "Defeat Erdtree Avatar"
+  },
+  {
+   "marker": 3145,
+   "title": "Lichdragon Fortissax",
+   "stage": "deeproot",
+   "page": "Game Progress Route, \"Deeproot Depths\"",
+   "line": "Defeat Lichdragon Fortissax"
+  },
+  {
+   "marker": 3144,
+   "title": "Fia's Champions",
+   "stage": "deeproot",
+   "page": "Game Progress Route, \"Deeproot Depths\"",
+   "line": "Defeat Fia's Champions"
+  },
+  {
+   "marker": 3346,
+   "title": "Dragonkin Soldier",
+   "stage": "nokstella",
+   "page": "Game Progress Route, \"Nokstella, Eternal City & Lake of Rot\"",
+   "line": "Defeat Dragonkin Soldier"
+  },
+  {
+   "marker": 3377,
+   "title": "Astel, Naturalborn of the Void",
+   "stage": "nokstella",
+   "page": "Game Progress Route, \"Nokstella, Eternal City & Lake of Rot\"",
+   "line": "Defeat Astel, Naturalborn of the Void"
+  },
+  {
+   "marker": 1952,
+   "title": "Glintstone Dragon Adula (Cathedral of Manus Celes)",
+   "stage": "nokstella",
+   "page": "Game Progress Route, \"Nokstella, Eternal City & Lake of Rot\"",
+   "line": "Regardless of whether or not you fought Glintstone Dragon Adula earlier near Ranni's Rise, it'll appear here again at the entrance of Moonlight Altar."
+  },
+  {
+   "marker": 1914,
+   "title": "Alecto, Black Knife Ringleader",
+   "stage": "nokstella",
+   "page": "Game Progress Route, \"Nokstella, Eternal City & Lake of Rot\"",
+   "line": "Lastly, to the west is Ringleader's Evergaol where you can collect one of the best Spirit Ashes in the game, Black Knife Tiche, from a battle with Alecto, Black Knife Ringleader."
+  },
+  {
+   "marker": 1115,
+   "title": "Magma Wyrm Makar",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "You will have to fight another version of Magma Wyrm and afterwards, head up to the plateau and you'll find the Ruler's Set shortly after."
+  },
+  {
+   "marker": 1014,
+   "title": "Ancient Dragon Lansseax",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "Return to Abandoned Coffin and follow the road north toward Lux Ruins, Ancient Dragon Lansseax will stand on your way but it's an optional fight as you can just run by if you prefer, heading to meet Millicent and the"
+  },
+  {
+   "marker": 1302,
+   "title": "Godefroy the Grafted",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "To the south of here and down the slopes, the Golden Lineage Evergaol has the optional boss Godefroy the Grafted, that drops the very useful Godfrey Icon talisman for charged spells and skills."
+  },
+  {
+   "marker": 1113,
+   "title": "Night's Cavalry (Altus Plateau)",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "A Night's Cavalry appears in this road at night."
+  },
+  {
+   "marker": 911,
+   "title": "Misbegotten Warrior",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "Further west, Perfumer's Ruins has the Omenkiller Set, Perfumer's Cookbook (1) and Perfumer's Talisman."
+  },
+  {
+   "marker": 910,
+   "title": "Perfumer Tricia",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "Nearby, Unsightly Catacombs has valuable Ghost Glovewort (5) and Grave Glovewort (4) to loot, as well as the Perfumer Tricia spirit ash from the dual boss of the dungeon."
+  },
+  {
+   "marker": 972,
+   "title": "Demi-Human Queen Gilika",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "Return to Abandoned Coffin and follow the road north toward Lux Ruins, Ancient Dragon Lansseax will stand on your way but it's an optional fight as you can just run by if you prefer, heading to meet Millicent and the"
+  },
+  {
+   "marker": 732,
+   "title": "Stonedigger Troll (Altus Plateau)",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "The Stonedigger Troll boss within drops the Great Club, and a Troll's Hammer."
+  },
+  {
+   "marker": 881,
+   "title": "Tibia Mariner (Wyndham Ruins)",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "Defeat Tibia Mariner"
+  },
+  {
+   "marker": 893,
+   "title": "Necromancer Garris",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "One of them hides an optional boss battle with Necromancer Garris that drops the flail Family Heads."
+  },
+  {
+   "marker": 890,
+   "title": "Black Knife Assassin (Sage's Cave)",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "At the end of the cave, you can fight the boss Black Knife Assassin, who will drop Concealing Veil."
+  },
+  {
+   "marker": 753,
+   "title": "Erdtree Burial Watchdog (Wyndham Catacombs)",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "From the Erdtree-Gazing Hill site of grace, go straight north and up to arrive to Wyndham Ruins and Wyndham Catacombs."
+  },
+  {
+   "marker": 343,
+   "title": "Elemer of the Briar",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "This is The Shaded Castle."
+  },
+  {
+   "marker": 576,
+   "title": "Wormface",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "The tree is protected by Wormface, a boss that drops Speckled Hardtear and Crimsonspill Crystal Tear."
+  },
+  {
+   "marker": 268,
+   "title": "Godskin Apostle (Altus Plateau)",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "Here you can defeat the Godskin Apostle boss that drops the Scouring Black Flame incantation, which will allow you to progress Millicent's quest."
+  },
+  {
+   "marker": 760,
+   "title": "Crystalians (Altus Tunnel)",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "Complete Old Altus Tunnel"
+  },
+  {
+   "marker": 997,
+   "title": "Omenkiller (Perfumer's Grotto)",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "Further west, Perfumer's Ruins has the Omenkiller Set, Perfumer's Cookbook (1) and Perfumer's Talisman."
+  },
+  {
+   "marker": 995,
+   "title": "Miranda the Blighted Bloom (Perfumer's Grotto)",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "Head back out this cave, then continue east to find the Perfumer's Grotto cave being blocked off by a large hostile plant."
+  },
+  {
+   "marker": 891,
+   "title": "Ancient Dragon Lansseax (Altus Plateau)",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "Return to Abandoned Coffin and follow the road north toward Lux Ruins, Ancient Dragon Lansseax will stand on your way but it's an optional fight as you can just run by if you prefer, heading to meet Millicent and the"
+  },
+  {
+   "marker": 584,
+   "title": "Sanguine Noble (Writheblood Ruins)",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "To finish this area, you can travel back to the Road of Iniquity Side Path site of grace and follow the road west and then south to find Writheblood Ruins and the optional boss Sanguine Noble guarding the sword Bloody Helice."
+  },
+  {
+   "marker": 847,
+   "title": "Black Knife Assassin (Sainted Hero's Grave)",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "At the end of the cave, you can fight the boss Black Knife Assassin, who will drop Concealing Veil."
+  },
+  {
+   "marker": 787,
+   "title": "Ancient Hero of Zamor (Sainted Hero's Grave)",
+   "stage": "altus",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "West from here there's another boss encounter with a Black Knife Assassin just outside the Sainted Hero's Grave, which drops the unexpectedly-faith-scaling Black Knife."
+  },
+  {
+   "marker": 1883,
+   "title": "Black Blade Kindred (Bestial Sanctum)",
+   "stage": "dragonbarrow",
+   "source": "region of its location: the sheet's chapter \"Greyoll's Dragonbarrow\" belongs to the page's \"Dragonbarrow\""
+  },
+  {
+   "marker": 1935,
+   "title": "Flying Dragon Greyll",
+   "stage": "dragonbarrow",
+   "source": "region of its location: the sheet's chapter \"Greyoll's Dragonbarrow\" belongs to the page's \"Dragonbarrow\""
+  },
+  {
+   "marker": 2041,
+   "title": "Godskin Apostle (Caelid)",
+   "stage": "dragonbarrow",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "Here you can defeat the Godskin Apostle boss that drops the Scouring Black Flame incantation, which will allow you to progress Millicent's quest."
+  },
+  {
+   "marker": 1991,
+   "title": "Night's Cavalry (Dragonbarrow East)",
+   "stage": "dragonbarrow",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "A Night's Cavalry appears in this road at night."
+  },
+  {
+   "marker": 2078,
+   "title": "Beastman of Farum Azula (Dragonbarrow Cave)",
+   "stage": "dragonbarrow",
+   "source": "region of its location: the sheet's chapter \"Greyoll's Dragonbarrow\" belongs to the page's \"Dragonbarrow\""
+  },
+  {
+   "marker": 2209,
+   "title": "Elder Dragon Greyoll",
+   "stage": "dragonbarrow",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "By now, you should be at least level 80, so it would be a good time to complete the optional area Dragonbarrow if you so choose to."
+  },
+  {
+   "marker": 2100,
+   "title": "Putrid Avatar (Dragonbarrow)",
+   "stage": "dragonbarrow",
+   "page": "Game Progress Route, \"Altus Plateau\"",
+   "line": "By now, you should be at least level 80, so it would be a good time to complete the optional area Dragonbarrow if you so choose to."
+  },
+  {
+   "marker": 2062,
+   "title": "Bell Bearing Hunter (Isolated Merchant Dragonbarrow)",
+   "stage": "dragonbarrow",
+   "source": "region of its location: the sheet's chapter \"Greyoll's Dragonbarrow\" belongs to the page's \"Dragonbarrow\""
+  },
+  {
+   "marker": 2295,
+   "title": "Crystalians (Trio - Sellia Hideaway)",
+   "stage": "gelmir",
+   "page": "Game Progress Route, \"Mt Gelmir\"",
+   "line": "After going back to speak to her, head to the Sellia Hideaway to interact with Master Lusat, then return and exhaust her dialogue again."
+  },
+  {
+   "marker": 516,
+   "title": "Kindred of Rot",
+   "stage": "gelmir",
+   "page": "Game Progress Route, \"Mt Gelmir\"",
+   "line": "Further ahead, you can loot 1x Smithing Stone (5) before arriving to an Imp Gate defended by Basilisks that needs a Stonesword Key - this is Seethewater Cave, and you can get the peculiar Mushroom Set and Kindred of Rot's Exultation talisman."
+  },
+  {
+   "marker": 276,
+   "title": "Demi-Human Queen Margot",
+   "stage": "gelmir",
+   "source": "region of its location: the sheet's chapter \"Mt. Gelmir\" belongs to the page's \"Mt Gelmir\""
+  },
+  {
+   "marker": 684,
+   "title": "Magma Wyrm (Mt Gelmir Lava Pool)",
+   "stage": "gelmir",
+   "page": "Game Progress Route, \"Mt Gelmir\"",
+   "line": "Defeat Magma Wyrm"
+  },
+  {
+   "marker": 416,
+   "title": "Full-Grown Fallingstar Beast",
+   "stage": "gelmir",
+   "page": "Game Progress Route, \"Mt Gelmir\"",
+   "line": "Defeat Full-Grown Fallingstar Beast"
+  },
+  {
+   "marker": 425,
+   "title": "Ulcerated Tree Spirit (Mt. Gelmir)",
+   "stage": "gelmir",
+   "page": "Game Progress Route, \"Mt Gelmir\"",
+   "line": "Gelmir), where you can battle an Ulcerated Tree Spirit for Leaden Hardtear and Cerulean Hidden Tear."
+  },
+  {
+   "marker": 370,
+   "title": "Grafted Scion",
+   "stage": "gelmir",
+   "page": "Game Progress Route, \"Mt Gelmir\"",
+   "line": "You should instead cross the beam leading to the other side of the canyon and begin making your way up the ladder behind a Grafted Scion mini-encounter."
+  },
+  {
+   "marker": 549,
+   "title": "Red Wolf of the Champion",
+   "stage": "gelmir",
+   "page": "Game Progress Route, \"Mt Gelmir\"",
+   "line": "Complete Gelmir Hero's Grave"
+  },
+  {
+   "marker": 436,
+   "title": "Wormface - Minor Erdtree (Mt. Gelmir)",
+   "stage": "gelmir",
+   "source": "region of its location: the sheet's chapter \"Mt. Gelmir\" belongs to the page's \"Mt Gelmir\""
+  },
+  {
+   "marker": 708,
+   "title": "Demi-Human Queen Maggie",
+   "stage": "gelmir",
+   "page": "Game Progress Route, \"Mt Gelmir\"",
+   "line": "The north of the village has the miniboss Demi-Human Queen Maggie, who will drop a Memory Stone upon defeat."
+  },
+  {
+   "marker": 767,
+   "title": "Abductor Virgins",
+   "stage": "gelmir",
+   "page": "Game Progress Route, \"Mt Gelmir\"",
+   "line": "Up ahead is Hermit Village, that is barricaded and has several enemies for you to deal with."
+  },
+  {
+   "marker": 674,
+   "title": "Magma Wyrm (Volcano Manor)",
+   "stage": "gelmir",
+   "page": "Game Progress Route, \"Mt Gelmir\"",
+   "line": "Defeat Magma Wyrm"
+  },
+  {
+   "marker": 716,
+   "title": "Godskin Noble(Volcano Manor)",
+   "stage": "gelmir",
+   "page": "Game Progress Route, \"Mt Gelmir\"",
+   "line": "In the Volcano Manor dungeon, retrieve the Serpent's Amnion after defeating the Godskin Noble."
+  },
+  {
+   "marker": 597,
+   "title": "Rykard, Lord of Blasphemy",
+   "stage": "gelmir",
+   "page": "Game Progress Route, \"Mt Gelmir\"",
+   "line": "Do note that all the Volcano Manor's NPC questlines, including Tanith's, should be completed before defeating Rykard, Lord of Blasphemy, or you'll get locked out of rewards until NG+."
+  },
+  {
+   "marker": 1155,
+   "title": "Fallingstar Beast",
+   "stage": "leyndell",
+   "source": "region of its location: the sheet's chapter \"Capital Outskirts\" belongs to the page's \"Leyndell, Royal Capital\""
+  },
+  {
+   "marker": 1247,
+   "title": "Onyx Lord",
+   "stage": "leyndell",
+   "page": "Game Progress Route, \"Leyndell, Royal Capital Outskirts\"",
+   "line": "The boss Onyx Lord drops the Onyx Lord's Greatsword as well."
+  },
+  {
+   "marker": 819,
+   "title": "Draconic Tree Sentinel (Capital Outskirts)",
+   "stage": "leyndell",
+   "page": "Game Progress Route, \"Leyndell, Royal Capital Outskirts\"",
+   "line": "This time follow the higher path east until it turns into an open-field boss fight with the Draconic Tree Sentinel."
+  },
+  {
+   "marker": 1050,
+   "title": "Tree Sentinel (Leyndell, Royal Capital)",
+   "stage": "leyndell",
+   "page": "Game Progress Route, \"Leyndell, Royal Capital Outskirts\"",
+   "line": "Defeat Tree Sentinel duo"
+  },
+  {
+   "marker": 587,
+   "title": "Deathbird (Leyndell Capital Outskirts)",
+   "stage": "leyndell",
+   "page": "Game Progress Route, \"Leyndell, Royal Capital Outskirts\"",
+   "line": "There's a merchant here as well as two nighttime invasions: Bell Bearing Hunter (drops Medicine Peddler's Bell Bearing) and Deathbird (drops Twinbird Kite Shield)."
+  },
+  {
+   "marker": 650,
+   "title": "Bell Bearing Hunter (Hermit Merchant's Shack)",
+   "stage": "leyndell",
+   "page": "Game Progress Route, \"Leyndell, Royal Capital Outskirts\"",
+   "line": "There's a merchant here as well as two nighttime invasions: Bell Bearing Hunter (drops Medicine Peddler's Bell Bearing) and Deathbird (drops Twinbird Kite Shield)."
+  },
+  {
+   "marker": 734,
+   "title": "Margit, The Fell Omen (Leyndell)",
+   "stage": "leyndell",
+   "source": "region of its location: the sheet's chapter \"Capital Outskirts\" belongs to the page's \"Leyndell, Royal Capital\""
+  },
+  {
+   "marker": 905,
+   "title": "Valiant Gargoyle - Capital Outskirts",
+   "stage": "leyndell",
+   "source": "region of its location: the sheet's chapter \"Capital Outskirts\" belongs to the page's \"Leyndell, Royal Capital\""
+  },
+  {
+   "marker": 915,
+   "title": "Crucible Knight & Crucible Knight Ordovis",
+   "stage": "leyndell",
+   "page": "Game Progress Route, \"Leyndell, Royal Capital Outskirts\"",
+   "line": "Complete Auriza Hero's Grave & Auriza Side Tomb"
+  },
+  {
+   "marker": 851,
+   "title": "Grave Warden Duelist (Auriza Side Tomb)",
+   "stage": "leyndell",
+   "page": "Game Progress Route, \"Leyndell, Royal Capital Outskirts\"",
+   "line": "Complete Auriza Hero's Grave & Auriza Side Tomb"
+  },
+  {
+   "marker": 1057,
+   "title": "Erdtree Avatar (Leyndell)",
+   "stage": "leyndell",
+   "source": "region of its location: the sheet's chapter \"Leyndell, Royal Capital\" belongs to the page's \"Leyndell, Royal Capital\""
+  },
+  {
+   "marker": 1005,
+   "title": "Ulcerated Tree Spirit",
+   "stage": "leyndell",
+   "page": "Game Progress Route, \"Leyndell, Royal Capital Outskirts\"",
+   "line": "From this site of grace, if you go south to a small military camp, you can fight a Lesser Ulcerated Tree Spirit that drops a Golden Seed."
+  },
+  {
+   "marker": 1204,
+   "title": "Valiant Gargoyle - Leyndell, Royal Capital",
+   "stage": "leyndell",
+   "source": "region of its location: the sheet's chapter \"Leyndell, Royal Capital\" belongs to the page's \"Leyndell, Royal Capital\""
+  },
+  {
+   "marker": 1256,
+   "title": "Godfrey, First Elden Lord (Golden Shade)",
+   "stage": "leyndell",
+   "page": "Game Progress Route, \"Leyndell, Royal Capital Outskirts\"",
+   "line": "Defeat Godfrey, First Elden Lord (Golden Shade)."
+  },
+  {
+   "marker": 1262,
+   "title": "Morgott, The Omen King",
+   "stage": "leyndell",
+   "source": "region of its location: the sheet's chapter \"Leyndell, Royal Capital\" belongs to the page's \"Leyndell, Royal Capital\""
+  },
+  {
+   "marker": 1134,
+   "title": "Fell Twins",
+   "stage": "forbidden",
+   "source": "region of its location: the sheet's chapter \"Forbidden Lands\" belongs to the page's \"Forbidden Lands\""
+  },
+  {
+   "marker": 864,
+   "title": "Black Blade Kindred (Forbidden Lands)",
+   "stage": "forbidden",
+   "page": "Game Progress Route, \"Forbidden Lands\"",
+   "line": "Defeat Black Blade Kindred"
+  },
+  {
+   "marker": 989,
+   "title": "Night's Cavalry (Forbidden Lands)",
+   "stage": "forbidden",
+   "page": "Game Progress Route, \"Forbidden Lands\"",
+   "line": "Defeat Night's Cavalry"
+  },
+  {
+   "marker": 179,
+   "title": "Erdtree Avatar (Mountaintops East)",
+   "stage": "mountaintops",
+   "page": "Game Progress Route, \"Mountaintops of the Giants\"",
+   "line": "Defeat the Erdtree Avatar and loot Crimson Bubbletear and Cerulean Crystal Tear before taking the northern bridge to cross over to the Snow Valley Ruins Overlook site of grace."
+  },
+  {
+   "marker": 536,
+   "title": "Ulcerated Tree Spirit (Giants' Mountaintop Catacombs)",
+   "stage": "mountaintops",
+   "page": "Game Progress Route, \"Mountaintops of the Giants\"",
+   "line": "On the right side of the bridge, you can complete Giants' Mountaintop Catacombs (get Glovewort Picker's Bell Bearing [2] from the boss as well as the Fire Monk Ashes, and a Deathroot in the chest behind the boss fight)."
+  },
+  {
+   "marker": 138,
+   "title": "Tibia Mariner (Mountaintops of the Giants)",
+   "stage": "mountaintops",
+   "page": "Game Progress Route, \"Mountaintops of the Giants\"",
+   "line": "Unlock the site of grace, then explore to defeat a Tibia Mariner and get a Deathroot before entering the Castle."
+  },
+  {
+   "marker": 145,
+   "title": "Death Rite Bird (Central Mountaintops of the Giants)",
+   "stage": "mountaintops",
+   "page": "Game Progress Route, \"Mountaintops of the Giants\"",
+   "line": "Far to the west from this point (north of the Shack of the Lofty, as seen on the map) Death Rite Bird will invade – that on defeat drops the Death Ritual Spear."
+  },
+  {
+   "marker": 95,
+   "title": "Commander Niall",
+   "stage": "mountaintops",
+   "page": "Game Progress Route, \"Mountaintops of the Giants\"",
+   "line": "You will have to challenge Commander Niall to obtain the important item: Haligtree Secret Medallion (Left)."
+  },
+  {
+   "marker": 178,
+   "title": "Godskin Apostle and Godskin Noble",
+   "stage": "mountaintops",
+   "page": "Game Progress Route, \"Mountaintops of the Giants\"",
+   "line": "You can take on the dragon or not, and if you explore the mid-west section of the lake you can enter the Spiritcaller Cave for a rather annoying Boss Fight with Godskin Apostle & Godskin Noble that yields the Black Flame Ritual incantation."
+  },
+  {
+   "marker": 227,
+   "title": "Roundtable Knight Vyke",
+   "stage": "mountaintops",
+   "page": "Game Progress Route, \"Mountaintops of the Giants\"",
+   "line": "You can opt to do the Lord Contender's Evergaol nearby or press on to complete Guardian's Garrison to loot the Giant's Prayerbook."
+  },
+  {
+   "marker": 159,
+   "title": "Borealis the Freezing Fog",
+   "stage": "mountaintops",
+   "page": "Game Progress Route, \"Mountaintops of the Giants\"",
+   "line": "When finished with this area, you will now travel south and down the eastern slopes to the Frozen lake that is engulfed in a snowstorm (it will remain that way until you defeat Borealis the Freezing Fog)."
+  },
+  {
+   "marker": 544,
+   "title": "Ancient Hero of Zamor (Giant-Conquering Hero's Grave)",
+   "stage": "mountaintops",
+   "page": "Game Progress Route, \"Mountaintops of the Giants\"",
+   "line": "The boss is the Ancient Hero of Zamor and will drop the Zamor Set and Zamor Curved Sword."
+  },
+  {
+   "marker": 762,
+   "title": "Fire Giant",
+   "stage": "mountaintops",
+   "page": "Game Progress Route, \"Mountaintops of the Giants\"",
+   "line": "Defeat Fire Giant"
+  },
+  {
+   "marker": 459,
+   "title": "Stray Mimic Tear",
+   "stage": "mountaintops",
+   "source": "region of its location: the sheet's chapter \"East Mountaintops\" belongs to the page's \"Mountaintops of the Giants\""
+  },
+  {
+   "marker": 320,
+   "title": "Putrid Grave Warden Duelist",
+   "stage": "snowfield",
+   "page": "Game Progress Route, \"Consecrated Snowfield\"",
+   "line": "Complete Consecrated Snowfield Catacombs"
+  },
+  {
+   "marker": 265,
+   "title": "Night's Cavalry - 2x (Consecrated Snowfield)",
+   "stage": "snowfield",
+   "page": "Game Progress Route, \"Consecrated Snowfield\"",
+   "line": "If you visit this location at night, you will face a double boss of Night's Cavalry that drop the Night's Cavalry Set and an Ancient Dragon Smithing Stone."
+  },
+  {
+   "marker": 300,
+   "title": "Astel, Stars of Darkness",
+   "stage": "snowfield",
+   "page": "Game Progress Route, \"Consecrated Snowfield\"",
+   "line": "Nearby, to the south you should explore and complete Yelough Anix Tunnel as it provides with Somber Smithing Stone (8) and Somber Smithing Stone (9), an Ancient Dragon Smithing Stone, and the Meteorite of Astel gravity sorcerer via the boss: Astel, Stars of Darkness."
+  },
+  {
+   "marker": 162,
+   "title": "Putrid Avatar",
+   "stage": "snowfield",
+   "page": "Game Progress Route, \"Consecrated Snowfield\"",
+   "line": "Defeat the Putrid Avatar guarding it to loot Ruptured Crystal Tear, then follow the road sloping down and west."
+  },
+  {
+   "marker": 202,
+   "title": "Misbegotten Crusader",
+   "stage": "snowfield",
+   "page": "Game Progress Route, \"Consecrated Snowfield\"",
+   "line": "If you follow the frozen river all the way east to the waterfall, you will be able to loot Ancient Dragon Smithing Stone and explore the Cave of the Forlorn to obtain Dragon Heart and Grave Glovewort (7) alongsinde the Golden Order Greatsword."
+  },
+  {
+   "marker": 204,
+   "title": "Great Wyrm Theodorix",
+   "stage": "snowfield",
+   "page": "Game Progress Route, \"Consecrated Snowfield\"",
+   "line": "If you follow the frozen river all the way east to the waterfall, you will be able to loot Ancient Dragon Smithing Stone and explore the Cave of the Forlorn to obtain Dragon Heart and Grave Glovewort (7) alongsinde the Golden Order Greatsword."
+  },
+  {
+   "marker": 100,
+   "title": "Death Rite Bird (Consecrated Snowfield)",
+   "stage": "snowfield",
+   "page": "Game Progress Route, \"Consecrated Snowfield\"",
+   "line": "At the very end of the river, a Death Rite Bird spawns at night that will drop you Explosive Ghostflame."
+  },
+  {
+   "marker": 3480,
+   "title": "Mohg, Lord of Blood",
+   "stage": "mohgwyn",
+   "page": "Game Progress Route, \"Mohgwyn Palace\"",
+   "line": "Defeat Mohg, Lord of Blood"
+  },
+  {
+   "marker": 73,
+   "title": "Loretta, Knight of the Haligtree",
+   "stage": "haligtree",
+   "page": "Game Progress Route, \"Miquella's Haligtree\"",
+   "line": "Defeat Loretta, Knight of the Haligtree"
+  },
+  {
+   "marker": 30,
+   "title": "Malenia, Blade of Miquella",
+   "stage": "haligtree",
+   "page": "Game Progress Route, \"Miquella's Haligtree\"",
+   "line": "Defeat Malenia, Blade of Miquella"
+  },
+  {
+   "marker": 1619,
+   "title": "Wormface - Crumbling Farum Azula",
+   "stage": "farum",
+   "page": "Game Progress Route, \"Crumbling Farum Azula\"",
+   "line": "At the base of the stairs, you'll find a lift taking you down to an area infested with Lesser Wormface."
+  },
+  {
+   "marker": 1480,
+   "title": "Godskin Duo",
+   "stage": "farum",
+   "page": "Game Progress Route, \"Crumbling Farum Azula\"",
+   "line": "Defeat the Godskin Duo"
+  },
+  {
+   "marker": 1498,
+   "title": "Draconic Tree Sentinel",
+   "stage": "farum",
+   "page": "Game Progress Route, \"Crumbling Farum Azula\"",
+   "line": "Head south, going up the bridge this time and you'll encounter a Draconic Tree Sentinel."
+  },
+  {
+   "marker": 1537,
+   "title": "Dragonlord Placidusax",
+   "stage": "farum",
+   "page": "Game Progress Route, \"Crumbling Farum Azula\"",
+   "line": "Defeat Dragonlord Placidusax"
+  },
+  {
+   "marker": 1518,
+   "title": "Beast Clergyman / Maliketh, The Black Blade",
+   "stage": "farum",
+   "source": "region of its location: the sheet's chapter \"Crumbling Farum Azula\" belongs to the page's \"Crumbling Farum Azula\""
+  },
+  {
+   "marker": 1078,
+   "title": "Esgar, Priest of Blood",
+   "stage": "shunning",
+   "page": "Game Progress Route, \"Subterranean Shunning-Grounds\"",
+   "line": "Defeat Esgar, Priest of Blood"
+  },
+  {
+   "marker": 1037,
+   "title": "Mohg, the Omen",
+   "stage": "shunning",
+   "page": "Game Progress Route, \"Subterranean Shunning-Grounds\"",
+   "line": "Defeat Mohg, the Omen"
+  },
+  {
+   "marker": 3625,
+   "title": "Valiant Gargoyle",
+   "stage": "ashen",
+   "page": "Game Progress Route, \"Leyndell, Ashen Capital\"",
+   "line": "From this illusory tree, head down the stairs directly north and when you emerge back outside, head northwest to find a Valiant Gargoyle."
+  },
+  {
+   "marker": 3627,
+   "title": "Sir Gideon Ofnir, The All-Knowing",
+   "stage": "ashen",
+   "page": "Game Progress Route, \"Leyndell, Ashen Capital\"",
+   "line": "Here, you'll find Sir Gideon Ofnir, the All-Knowing who is adamant about stopping you from becoming Elden Lord."
+  },
+  {
+   "marker": 3635,
+   "title": "Godfrey, First Elden Lord",
+   "stage": "ashen",
+   "page": "Game Progress Route, \"Leyndell, Ashen Capital\"",
+   "line": "Defeat Godfrey, First Elden Lord/Hoarah Loux, Warrior"
+  },
+  {
+   "marker": 3613,
+   "title": "Ulcerated Tree Spirit",
+   "stage": "ashen",
+   "source": "region of its location: the sheet's chapter \"Leyndell, Ashen Capital\" belongs to the page's \"Leyndell, Ashen Capital\""
+  },
+  {
+   "marker": 3645,
+   "title": "Radagon of the Golden Order",
+   "stage": "ashen",
+   "page": "Game Progress Route, \"Leyndell, Ashen Capital\"",
+   "line": "Defeat Radagon of the Golden Order/Elden Beast"
+  }
+ ]
+}

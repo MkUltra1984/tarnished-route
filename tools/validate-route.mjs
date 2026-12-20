@@ -356,6 +356,33 @@ const derived = [], guesses = []; let ordinary = 0, ordered = 0;
   add('INFO', 'matches of the sheet repaired by hand in data/sheet-fixes.json', '', [FIX.length + ' rows, each with its reason and source']);
 }
 
+// ---------------------------------------------------------------- 3d. the bosses in the order of the wiki's Game Progress Route
+// The owner's rule: every boss of the base game is fought in the stage the wiki's Game Progress Route puts its place in
+// (data/boss-order.json, written by tools/build-journey.mjs from data/stages.json and the saved page). Walking the first
+// journey, the stage of each boss may never be lower than that of a boss before it. Shadow of the Erdtree, which the
+// route enters right after Mohg, is the one exception and is not looked at.
+{ const BO = fs.existsSync('data/boss-order.json') ? read('data/boss-order.json') : { stages: [], bosses: [] }, stageN = new Map(BO.stages.map(s => [s.key, s])), row = new Map(BO.bosses.map(b => [b.marker, b])), off = [], none = [];
+  let top = -1, topAt = -1, topName = '', count = 0;
+  route.forEach((s, k) => { if (s.journey === 2 || s.game !== 'base') return; for (const i of all(s)) { if (L[i][3] !== 'Bosses') continue; const b = row.get(i), st = b && stageN.get(b.stage);
+    if (!b || b.title !== L[i][4] || !st) { none.push(label(k) + ': ' + L[i][4] + ' has no row in data/boss-order.json'); continue; }
+    if (!(b.page && b.line) && !b.source) none.push(label(k) + ': the row of ' + L[i][4] + ' names neither a line of the page nor the region it rests on');
+    count++; if (st.n < top) off.push(label(k) + ': ' + L[i][4] + ' belongs to "' + st.name + '" but comes after ' + topName + ' (' + label(topAt) + '), a boss of "' + BO.stages[top].name + '"'); else if (st.n > top || topAt < 0) { top = st.n; topAt = k; topName = L[i][4]; } } });
+  add('HARD', 'boss fought before a boss of an earlier stage of the wiki\'s Game Progress Route — data/boss-order.json', 'The base game follows the page\'s stages. Move the boss (data/stages.json), not the check.', off);
+  add('HARD', 'boss of the first journey without a stage and its source in data/boss-order.json', '', none);
+  { const ts = route.findIndex(s => all(s).some(i => L[i][3] === 'Bosses' && L[i][4] === 'Tree Sentinel (Limgrave)')), el = route.findIndex(s => all(s).some(i => L[i][3] === 'Sites of Grace' && L[i][4] === 'Church of Elleh')), rows = [];
+    if (ts < 0 || el < 0 || ts !== el + 1) rows.push('the Tree Sentinel is at ' + (ts < 0 ? 'no step' : label(ts)) + ', the Church of Elleh at ' + (el < 0 ? 'no step' : label(el)));
+    else if ((route[ts].tips || [])[0]?.text?.[0] !== 'Fight him now, at level 1. Whoever skips the Tree Sentinel at level 1 is a pussy.') rows.push(label(ts) + ': the first line of its notes is not the owner\'s line');
+    add('HARD', 'the Tree Sentinel is not the stop right after the Church of Elleh, with the owner\'s line first', '', rows); }
+  // a boss whose stop closes others says so first of all
+  { const rows = []; route.forEach((s, k) => { if (s.journey === 2 || s.game !== 'base' || !(s.closes || []).length || !all(s).some(i => L[i][3] === 'Bosses')) return; if (!/^You can skip this boss for now and come back: /.test((s.tips || [])[0]?.text?.[0] || '')) rows.push(label(k) + ': closes ' + s.closes.length + ' stops and does not say it can be skipped'); for (const id of s.closes) if (!route.some(x => x.id === id)) rows.push(label(k) + ': closes ' + id + ', which is no stop'); });
+    add('HARD', 'boss that closes other stops without the line that it can be skipped', '', rows); }
+  add('INFO', 'bosses of the base game in the order of the wiki\'s Game Progress Route', '', [count + ' bosses in ' + BO.stages.length + ' stages; ' + BO.bosses.filter(b => b.page).length + ' placed by a line of the page, ' + BO.bosses.filter(b => !b.page).length + ' by the region of their place or another saved source']);
+  // advice the owner does not want (data/stages.json "advice"): rune boosts, overlevelling, cheesing a fight
+  const ADV = fs.existsSync('data/stages.json') ? read('data/stages.json').advice.map(p => new RegExp(p, 'i')) : [], left = [];
+  const said = s => [s.title, ...s.text, ...(s.tips || []).flatMap(x => [x.title, ...x.text]), ...(s.place ? [...(s.place.walk || []), ...(s.place.notes || [])] : []), s.miss, s.advice, ...(s.links || []).map(x => x.t)].filter(Boolean);
+  route.forEach((s, k) => { for (const p of said(s)) { const r = ADV.find(r => r.test(p)); if (r) left.push(label(k) + ': ' + r + ' in "' + p.slice(Math.max(0, p.search(r) - 60), p.search(r) + 90) + '"'); } });
+  add('HARD', 'advice to boost runes, overlevel or cheese a fight left in a text', 'Patterns of data/stages.json "advice". tools/build-journey.mjs takes the sentence out; pickups stay objectives.', left); }
+
 // ---------------------------------------------------------------- 4. things the files cannot settle
 { const rows = [];
   // imp statue seals: the route cannot know how many Stonesword Keys the player holds at that point

@@ -112,16 +112,6 @@
    "source": "raw/places/sealed-tunnel.html: \"The Sealed Tunnel is found in Capital Outskirts.\"; raw/places/altus-plateau.html: \"(Requires the collection of both halves of the Dectus Medallion, which can be done at an early stage in the game).\" / \"Going through the Ruin-Strewn Precipice (after making your way through the Ravine-veiled Village, the Miner's Caves and Ruin-Strewn Precipice and defeating Magma Wyrm Makar).\""
   },
   {
-   "op": "chapter",
-   "when": "planned",
-   "step": "rm:w34-97",
-   "region": "Seluvis · Leyndell detour",
-   "before": "rm:w15-72",
-   "hand": true,
-   "why": "The route's detour into Leyndell for the Dung Eater comes before the Capital Outskirts chapter, and its own text has the Draconic Tree Sentinel defeated there (\"With two Great Runes and Roundtable access, defeat the Draconic Tree Sentinel.\"). The boss that opens the capital is fought at the stop in front of the one that enters it, not 200 stops later.",
-   "source": "marker line of Draconic Tree Sentinel (Capital Outskirts): \"Field Boss. Defeating it is required to enter Leyndell, Royal Capital. Found right outside the capital's entrance. Drops the Dragon Greatclaw and Dragonclaw Shield\""
-  },
-  {
    "op": "give",
    "marker": {
     "title": "Stonesword Key - Leyndell, Royal Capital (B)",

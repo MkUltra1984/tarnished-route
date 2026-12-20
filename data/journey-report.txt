@@ -1,49 +1,48 @@
 Leyndell, Ashen Capital: 16 sheet steps -> 15 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 51 things, 36 objectives
+Subterranean Shunning-Grounds: 17 sheet steps -> 13 wiki-led stops + 1 kept sheet steps + 0 hand-placed, 1 oversized stops split; 35 things, 25 objectives
 Crumbling Farum Azula: 27 sheet steps -> 18 wiki-led stops + 1 kept sheet steps + 1 hand-placed; 121 things, 44 objectives
 Elphael, Brace of the Haligtree: 17 sheet steps -> 14 wiki-led stops + 0 kept sheet steps + 2 hand-placed; 66 things, 34 objectives
 Miquella's Haligtree: 11 sheet steps -> 11 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 38 things, 20 objectives
 Mohgwyn Palace: 13 sheet steps -> 11 wiki-led stops + 0 kept sheet steps + 2 hand-placed, 1 oversized stops split; 40 things, 18 objectives
 Consecrated Snowfield: 28 sheet steps -> 29 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 114 things, 51 objectives
-Greyoll's Dragonbarrow: 19 sheet steps -> 20 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 67 things, 37 objectives
 East Mountaintops: 25 sheet steps -> 26 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 80 things, 49 objectives
 Castle Sol: 8 sheet steps -> 5 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 30 things, 13 objectives
-West Mountaintops: 28 sheet steps -> 26 wiki-led stops + 1 kept sheet steps + 0 hand-placed, 1 oversized stops split; 97 things, 58 objectives
+West Mountaintops: 23 sheet steps -> 22 wiki-led stops + 1 kept sheet steps + 0 hand-placed, 1 oversized stops split; 84 things, 47 objectives
 Forbidden Lands: 10 sheet steps -> 11 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 26 things, 19 objectives
-Subterranean Shunning-Grounds: 17 sheet steps -> 13 wiki-led stops + 1 kept sheet steps + 0 hand-placed, 1 oversized stops split; 35 things, 25 objectives
-Leyndell, Royal Capital (2): 1 sheet steps -> 1 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 2 things, 2 objectives
-Leyndell, Royal Capital: 51 sheet steps -> 29 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 142 things, 90 objectives
-Capital Outskirts: 35 sheet steps -> 28 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 104 things, 62 objectives
-Volcano Manor: 40 sheet steps -> 31 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 91 things, 60 objectives
-Mt. Gelmir: 45 sheet steps -> 30 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 191 things, 79 objectives
+Leyndell, Royal Capital: 52 sheet steps -> 30 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 144 things, 92 objectives
+Capital Outskirts: 36 sheet steps -> 29 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 109 things, 65 objectives
+Volcano Manor: 46 sheet steps -> 36 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 109 things, 74 objectives
+Mt. Gelmir: 48 sheet steps -> 32 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 199 things, 83 objectives
+Greyoll's Dragonbarrow: 21 sheet steps -> 25 wiki-led stops + 0 kept sheet steps + 1 hand-placed, 1 oversized stops split; 81 things, 48 objectives
 East Altus: 25 sheet steps -> 18 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 56 things, 32 objectives
-Central Altus: 23 sheet steps -> 23 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 85 things, 47 objectives
+Central Altus: 27 sheet steps -> 28 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 100 things, 59 objectives
 The Shaded Castle: 7 sheet steps -> 4 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 38 things, 15 objectives
-West Altus: 36 sheet steps -> 31 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 112 things, 63 objectives
+West Altus: 39 sheet steps -> 33 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 116 things, 67 objectives
+Ruin-Strewn Precipice: 5 sheet steps -> 5 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 15 things, 7 objectives
 Moonlight Altar: 10 sheet steps -> 11 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 30 things, 17 objectives
 Lake of Rot: 9 sheet steps -> 6 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 44 things, 11 objectives
 Nokstella: 17 sheet steps -> 16 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 82 things, 30 objectives
 Deeproot Depths: 16 sheet steps -> 17 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 77 things, 30 objectives
 Nokron: 25 sheet steps -> 23 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 2 oversized stops split; 91 things, 44 objectives
-Redmane Castle: 15 sheet steps -> 14 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 45 things, 26 objectives
-Sellia: 25 sheet steps -> 25 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 85 things, 45 objectives
-Caelid: 41 sheet steps -> 34 wiki-led stops + 0 kept sheet steps + 2 hand-placed, 1 oversized stops split; 153 things, 90 objectives
+Redmane Castle: 18 sheet steps -> 17 wiki-led stops + 0 kept sheet steps + 1 hand-placed, 1 oversized stops split; 54 things, 29 objectives
+Sellia: 26 sheet steps -> 24 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 86 things, 47 objectives
+Caelid: 46 sheet steps -> 41 wiki-led stops + 0 kept sheet steps + 2 hand-placed, 3 oversized stops split; 162 things, 95 objectives
 Siofra River: 19 sheet steps -> 14 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 80 things, 25 objectives
+Caria Manor: 26 sheet steps -> 23 wiki-led stops + 3 kept sheet steps + 2 hand-placed, 1 oversized stops split; 90 things, 54 objectives
+West Liurnia: 31 sheet steps -> 24 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 116 things, 64 objectives
 Ainsel River: 7 sheet steps -> 6 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 46 things, 11 objectives
-Ruin-Strewn Precipice: 5 sheet steps -> 5 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 15 things, 7 objectives
-Caria Manor: 25 sheet steps -> 23 wiki-led stops + 3 kept sheet steps + 1 hand-placed, 1 oversized stops split; 90 things, 54 objectives
-East Liurnia: 36 sheet steps -> 36 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 2 oversized stops split; 142 things, 74 objectives
-Academy of Raya Lucaria: 34 sheet steps -> 29 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 105 things, 58 objectives
-Central Liurnia: 26 sheet steps -> 26 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 99 things, 59 objectives
-West Liurnia: 25 sheet steps -> 20 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 98 things, 54 objectives
-South Liurnia: 25 sheet steps -> 25 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 93 things, 49 objectives
+East Liurnia: 42 sheet steps -> 41 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 3 oversized stops split; 192 things, 111 objectives
+Academy of Raya Lucaria: 41 sheet steps -> 38 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 126 things, 71 objectives
+Central Liurnia: 19 sheet steps -> 18 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 69 things, 47 objectives
+South Liurnia: 31 sheet steps -> 29 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 108 things, 61 objectives
+Stormveil Castle: 46 sheet steps -> 36 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 143 things, 87 objectives
 Fringefolk Hero's Grave: 16 sheet steps -> 15 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 32 things, 21 objectives
-Stormveil Castle: 43 sheet steps -> 35 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 139 things, 83 objectives
 Castle Morne: 7 sheet steps -> 6 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 30 things, 13 objectives
-Weeping Peninsula: 28 sheet steps -> 32 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 125 things, 58 objectives
-North Limgrave: 25 sheet steps -> 24 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 90 things, 50 objectives
-West Limgrave: 32 sheet steps -> 38 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 148 things, 92 objectives
-Early Liurnia and Caelid: 34 sheet steps -> 26 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 112 things, 83 objectives
-First steps in Limgrave: 58 sheet steps -> 51 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 241 things, 136 objectives
+Weeping Peninsula: 44 sheet steps -> 40 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 193 things, 92 objectives
+Southern Limgrave: 5 sheet steps -> 4 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 18 things, 10 objectives
+East Limgrave: 21 sheet steps -> 22 wiki-led stops + 0 kept sheet steps + 1 hand-placed, 2 oversized stops split; 75 things, 38 objectives
+North Limgrave: 31 sheet steps -> 30 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 121 things, 68 objectives
+West Limgrave: 33 sheet steps -> 35 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 158 things, 100 objectives
 Enir-Ilim: 15 sheet steps -> 9 wiki-led stops + 1 kept sheet steps + 0 hand-placed; 60 things, 27 objectives
 Belurat: 13 sheet steps -> 12 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 67 things, 22 objectives
 Ancient Ruins of Rauh: 26 sheet steps -> 23 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 98 things, 40 objectives
@@ -58,6 +57,22 @@ Castle Ensis: 11 sheet steps -> 7 wiki-led stops + 0 kept sheet steps + 0 hand-p
 Gravesite Plain: 77 sheet steps -> 49 wiki-led stops + 3 kept sheet steps + 2 hand-placed; 243 things, 108 objectives
 188 warnings of the sheet that did not say what they are about now name their thing
 4 chance drops listed as pickups are now things to farm
+boss order: the marker Patches (Bossfight) is listed at "Cloth Garb, Cloth Trousers" (West Limgrave), not at "Final sweep & Patches"
+page order: "Stonesword Key" (rm:w23-27) goes to "West Altus"
+page order: "Ash of War: Earthshaker" (rm:w23-30) goes to "West Altus"
+page order: "My Lord" (rm:w23-32) goes to "Central Altus"
+page order: "Golden Seed" (rm:w23-34) goes to "Central Altus"
+page order: "Map (Altus Plateau)" (rm:w23-36) goes to "Central Altus"
+page order: "Talk to Nomadic Merchant West Altus Plateau" (rm:w23-38) goes to "Central Altus"
+boss order: Omenkiller (Village of the Albinaurics) moves from "South Liurnia" to "West Liurnia" (Liurnia of the Lakes West) with 2 more steps at its spot: Larval Tear; Crystal Sword
+boss order: Crystalian (Ring Blade) moves from "Central Liurnia" to "East Liurnia" (Liurnia of the Lakes East) with 2 more steps at its spot: Crystal Knife; Shatter Earth
+boss order: Glintstone Dragon Smarag moves from "Central Liurnia" to "Academy of Raya Lucaria" (Raya Lucaria Academy) with 1 more steps at its spot: Academy Glintstone Key
+boss order: Bell Bearing Hunter (Church of Vows) moves from "Academy of Raya Lucaria" to "East Liurnia" (Liurnia of the Lakes East) with 0 more steps at its spot: 
+boss order: Putrid Avatar (Dragonbarrow) moves from "Caelid" to "Greyoll's Dragonbarrow" (Dragonbarrow) with 0 more steps at its spot: 
+boss order: Night's Cavalry (Altus Plateau) moves from "Carian Study Hall" to "West Altus" (Altus Plateau) with 0 more steps at its spot: 
+boss order: Glintstone Dragon Adula (Three Sisters) moves from "Carian Study Hall" to "Caria Manor" (Liurnia of the Lakes West) with 0 more steps at its spot: 
+boss order: Rykard, Lord of Blasphemy moves from "West Mountaintops" to "Volcano Manor" (Mt Gelmir) with 4 more steps at its spot: Serpent-Hunter; Eye Surcoat; My Thanks; Consort's Set
+boss order: Putrid Tree Spirit (War-Dead Catacombs) moves from "Greyoll's Dragonbarrow" to "Redmane Castle" (Caelid (South)) with 2 more steps at its spot: Collapsing Stars; Radahn Soldier Ashes
 wiki section without anything of this chapter, left out: Boss: Furnace Golem
 wiki section without anything of this chapter, left out: Talk to Ghost
 wiki section without anything of this chapter, left out: Talk to Ghost
@@ -129,57 +144,50 @@ wiki section without anything of this chapter, left out: Boss: Promised Consort 
 wiki section without anything of this chapter, left out: Invader: Dryleaf Dane
 wiki section without anything of this chapter, left out: Invader: Needle Knight Leda
 kept from the sheet (no wiki stop within 160 px): Spiraltree Seal [Spiraltree Seal, Sanguine Amaryllis, Sliver of Meat x3, The Sacred Tower Painting Solution, Sacred Bloody Flesh, Silver Horn Tender] -> after "Spiral Rise Site of Grace"
-wiki paragraph with materials only, kept as map references: Limgrave - Church of Elleh
-wiki paragraph with materials only, kept as map references: Waypoint Ruins
-wiki paragraph with materials only, kept as map references: Forlorn Hound Evergaol
-wiki paragraph with materials only, kept as map references: Dragon-Burnt Ruins
-wiki paragraph with materials only, kept as map references: Morne Tunnel
-wiki paragraph with materials only, kept as map references: The Smoldering Church
-wiki paragraph with materials only, kept as map references: Shack of the Rotting
-wiki paragraph with materials only, kept as map references: Ainsel River Main
-Early Liurnia and Caelid: 1 graces listed at the earlier stop that speaks of them: Lake-Facing Cliffs (Church of Irith -> The Student of Raya Lucaria Academy)
-wiki paragraph with materials only, kept as map references: Church of Irith
-wiki paragraph with materials only, kept as map references: Sellia Crystal Tunnel
-West Limgrave: 1 side entries moved behind the stop that names them: Talk to Kenneth Haight
 wiki paragraph with materials only, kept as map references: Clear out the Coastal Cave
 wiki paragraph with materials only, kept as map references: Forlorn Hound Evergaol
 wiki paragraph with materials only, kept as map references: Murkwater Catacombs
 wiki paragraph with materials only, kept as map references: Minor Erdtree - Caelid
+East Limgrave: 1 side entries moved behind the stop that names them: Talk to Kenneth Haight
+wiki paragraph with materials only, kept as map references: Waypoint Ruins
+wiki paragraph with materials only, kept as map references: The Smoldering Church
+wiki paragraph with materials only, kept as map references: Shack of the Rotting
+wiki paragraph with materials only, kept as map references: Forlorn Hound Evergaol
 wiki paragraph with materials only, kept as map references: Morne Tunnel
-wiki paragraph with materials only, kept as map references: Church of Pilgrimage
 wiki paragraph with materials only, kept as map references: Earthbore Cave
-wiki paragraph with materials only, kept as map references: Ailing Village
+wiki paragraph with materials only, kept as map references: Optional Field Boss: Tree Sentinel
 Stormveil Castle: 1 graces listed at the earlier stop that speaks of them: Liftside Chamber (Clearing the Castle -> Stormveil Castle - Courtyard)
 wiki paragraph with materials only, kept as map references: Mini-Boss: Lion Guardian
 wiki paragraph with materials only, kept as map references: Stillwater Cave
-wiki paragraph with materials only, kept as map references: Optional Field Boss: Tree Sentinel
-wiki paragraph with materials only, kept as map references: The Student of Raya Lucaria Academy
+South Liurnia: 1 graces listed at the earlier stop that speaks of them: Lake-Facing Cliffs (Church of Irith -> The Student of Raya Lucaria Academy)
 wiki paragraph with materials only, kept as map references: Stillwater Cave
-wiki paragraph with materials only, kept as map references: Moonfolk Ruins
 wiki paragraph with materials only, kept as map references: Deep Ainsel Well
-wiki paragraph with materials only, kept as map references: Grand Lift of Dectus
-wiki paragraph with materials only, kept as map references: Cuckoo's Evergaol
+wiki paragraph with materials only, kept as map references: The Great Hall
 Academy of Raya Lucaria: 1 side entries moved behind the stop that names them: Boss: Rennala, Queen of the Full Moon
 wiki paragraph with materials only, kept as map references: Academy Graveyard
+wiki paragraph with materials only, kept as map references: Cuckoo's Evergaol
 East Liurnia: 1 graces listed at the earlier stop that speaks of them: Frenzied Flame Village Outskirts (Frenzied Flame Village -> More Smithing Stones for You!)
 wiki paragraph with materials only, kept as map references: Malefactor's Evergaol
 wiki paragraph with materials only, kept as map references: Academy Gate Town
 wiki paragraph with materials only, kept as map references: Cliffbottom Catacombs in Liurnia
 wiki paragraph with materials only, kept as map references: Frenzy-Flaming Tower
+Ainsel River: 1 graces listed at the earlier stop that speaks of them: Ainsel River Sluice Gate (Uhl Palace Ruins -> Investigate Ainsel River (Underground))
+wiki paragraph with materials only, kept as map references: Moonfolk Ruins
+wiki paragraph with materials only, kept as map references: Grand Lift of Dectus
 kept from the sheet (no wiki stop within 160 px): Crepus's Black-Key Crossbow [Crepus's Black-Key Crossbow] -> after "Royal Grave Evergaol"
 kept from the sheet (no wiki stop within 160 px): Assassin's Prayerbook [Assassin's Prayerbook] -> after "Royal Grave Evergaol"
 kept from the sheet (no wiki stop within 160 px): Spellblade's Set [Spellblade's Set, Spellblade's Pointed Hat, Spellblade's Traveling Attire, Spellblade's Gloves, Spellblade's Trousers] -> after "Royal Grave Evergaol"
-wiki paragraph with materials only, kept as map references: Grand Lift of Dectus
-Ainsel River: 1 graces listed at the earlier stop that speaks of them: Ainsel River Sluice Gate (Uhl Palace Ruins -> Investigate Ainsel River (Underground))
 wiki paragraph with materials only, kept as map references: Hallowhorn Grounds
+Caelid: 1 graces listed at the earlier stop that speaks of them: Southern Aeonia Swamp Bank (Sellia Gateway -> Sellia Crystal Tunnel)
 wiki paragraph with materials only, kept as map references: Sellia Evergaol
-wiki paragraph with materials only, kept as map references: Travel to Sellia, Town of Sorcery
+wiki paragraph with materials only, kept as map references: Sellia Gateway
 wiki paragraph with materials only, kept as map references: Abandoned Cave
 wiki paragraph with materials only, kept as map references: Sellia Gateway
 wiki paragraph with materials only, kept as map references: Gowry's Shack
 Nokstella: 1 graces listed at the earlier stop that speaks of them: Nokstella Waterfall Basin (Nokstella, Eternal City -> Nokstella, Eternal City)
 wiki paragraph with materials only, kept as map references: Lake of Rot and the Grand Cloister
 wiki paragraph with materials only, kept as map references: Moonfolk Ruins
+wiki paragraph with materials only, kept as map references: Grand Lift of Dectus
 West Altus: 1 graces listed at the earlier stop that speaks of them: Wyndham Catacombs (Wyndham Catacombs -> The Wyndham Ruins & Catacombs)
 wiki paragraph with materials only, kept as map references: Unsightly Catacombs
 wiki paragraph with materials only, kept as map references: Mirage Rise
@@ -190,6 +198,8 @@ wiki paragraph with materials only, kept as map references: Altus Tunnel
 wiki paragraph with materials only, kept as map references: The Shaded Castle
 wiki paragraph with materials only, kept as map references: Mirage Rise
 wiki paragraph with materials only, kept as map references: Altus Tunnel
+wiki paragraph with materials only, kept as map references: Minor Erdtree - Caelid
+wiki paragraph with materials only, kept as map references: Sellia Evergaol
 Mt. Gelmir: 2 graces listed at the earlier stop that speaks of them: Primeval Sorcerer Azur (Hermit Village -> How to get to Volcano Manor); Seethewater Terminus (Taking a Detour for Items -> Fort Laiedd)
 wiki paragraph with materials only, kept as map references: Fort Faroth
 wiki paragraph with materials only, kept as map references: Seethwater Cave
@@ -205,15 +215,10 @@ Leyndell, Royal Capital: 1 graces listed at the earlier stop that speaks of them
 wiki paragraph with materials only, kept as map references: Auriza Hero's Grave
 wiki paragraph with materials only, kept as map references: Avenue Balcony Site
 wiki paragraph with materials only, kept as map references: Subterranean Shunning-Grounds
-Subterranean Shunning-Grounds: 1 graces listed at the earlier stop that speaks of them: Leyndell Catacombs (Subterranean Shunning-Grounds -> Leyndell Catacombs)
-wiki paragraph with materials only, kept as map references: East Capital Rampart Site
-kept from the sheet (no wiki stop within 160 px): Bloodsoaked Set [Bloodsoaked Set] -> after "Avenue Balcony Site"
 wiki paragraph with materials only, kept as map references: Stargazers' Ruins
 wiki paragraph with materials only, kept as map references: Giant-Conquering Hero's Grave
-kept from the sheet (no wiki stop within 160 px): Fancy Spin [Fancy Spin (Gesture)] -> after "The Volcano Manor"
+kept from the sheet (no wiki stop within 160 px): Fancy Spin [Fancy Spin (Gesture)] -> after "Volcano Manor Assassination Quests"
 wiki paragraph with materials only, kept as map references: Spiritcaller Cave
-wiki paragraph with materials only, kept as map references: Minor Erdtree - Caelid
-wiki paragraph with materials only, kept as map references: Sellia Evergaol
 Consecrated Snowfield: 2 graces listed at the earlier stop that speaks of them: Consecrated Snowfield (Consecrated Snowfield Catacombs -> Exploring the Consecrated Snowfield); Inner Consecrated Snowfield (Albinauric Rise -> Consecrated Snowfield Catacombs)
 wiki paragraph with materials only, kept as map references: Shack of the Lofty
 Mohgwyn Palace (2): nothing to rebuild
@@ -223,17 +228,71 @@ Elphael, Brace of the Haligtree: 1 graces listed at the earlier stop that speaks
 wiki paragraph with materials only, kept as map references: Miquella's Haligtree Town
 Crumbling Farum Azula: 3 graces listed at the earlier stop that speaks of them: Dragon Temple Lift (Completing the dungeon -> Completing the dungeon); Dragon Temple Rooftop (Completing the dungeon -> Completing the dungeon); Tempest-Facing Balcony (Dragonlord Placidusax -> Crumbling Beast Grave)
 kept from the sheet (no wiki stop within 160 px): Pearldrake Talisman [Pearldrake Talisman] -> after "Forge of the Giants"
-7 graces listed late (in a step kept from the sheet, or after the stops were split) moved to the earlier stop that reaches them
-4 stops that lay far between two neighbouring stops moved behind the later stop they lie next to
-87 things moved behind the boss, key or quest step the wiki says they come after
-72 graces listed at the stop data/grace-moves.json names for them (each row read from the saved text); 25 stops that held nothing else folded into that stop
-1 stops inside a gated place moved behind the stop that opens it (data/gates.json, "areas")
-37 far stops are a first arrival: no grace lit before lies within 410 px, so no grace is named; 2 more have lit graces within 410 px, but each lies across a level or a gate
-warnings of the sheet at the stop of their own thing: 118 rebuilt stops carried one, 104 do now; 1 followed their things to another step: rm:w36-85 -> "Outer moat · Dung Eater’s invasion"
-11 points of no return carry the 66 stops that close there
-walkthrough paragraphs an earlier stop already shows, not repeated: 328 at 110 stops
-page furniture taken out of the written text: 0 paragraphs; 25 stops left without wiki text say what the sheet and the map say, 0 keep a repeated text for want of any other
-world-map screenshots: 1 no longer the first picture of their stop, 31 left out where they were the only picture
-title banners (wider than 5:1) not shown as pictures: 11 files, 12 uses
-headings: 557 lines under a title and 120 titles no longer carry a section heading that is not the stop's place (data/headings-report.json)
-titles: 9 grace-only stops named after their grace, 4 no longer name a far location, 168 stops shared a title and 0 do now
+Subterranean Shunning-Grounds: 1 graces listed at the earlier stop that speaks of them: Leyndell Catacombs (Subterranean Shunning-Grounds -> Leyndell Catacombs)
+wiki paragraph with materials only, kept as map references: East Capital Rampart Site
+kept from the sheet (no wiki stop within 160 px): Bloodsoaked Set [Bloodsoaked Set] -> after "Avenue Balcony Site"
+10 graces listed late (in a step kept from the sheet, or after the stops were split) moved to the earlier stop that reaches them
+5 stops that lay far between two neighbouring stops moved behind the later stop they lie next to
+86 things moved behind the boss, key or quest step the wiki says they come after
+66 graces listed at the stop data/grace-moves.json names for them (each row read from the saved text); 24 stops that held nothing else folded into that stop
+4 stops inside a gated place moved behind the stop that opens it (data/gates.json, "areas")
+39 far stops are a first arrival: no grace lit before lies within 410 px, so no grace is named; 2 more have lit graces within 410 px, but each lies across a level or a gate
+warnings of the sheet at the stop of their own thing: 117 rebuilt stops carried one, 104 do now; 1 followed their things to another step: rm:w36-85 -> "Outer moat · Dung Eater’s invasion"
+point of no return /kill(ing|ed)? rykard|rykard's death/i ("Audience Pathway · Boss: Rykard, Lord of Blasphemy +2"): 5 later stops name it and close there: Talk to Bernahl; West Capital Rampart · Stormhawk Axe +4; Invader: Vargram the Raging Wolf; Volcano Manor Assassination Quests; Invader: Juno Hoslow, Knight of Blood
+point of no return /giving ranni the fingerslayer blade/i ("Ranni's Rise · Carian Inverted Statue"): 2 later stops name it and close there: Administer Seluvis’s Potion; Dung Eater Puppet
+point of no return /messmer's chamber|kill(ing|ed)? messmer/i ("Boss: Messmer the Impaler"): 2 later stops name it (not counted: a note about what follows, not something the step closes): Message from Leda; Soiled Loincloth
+point of no return /leda and her allies/i ("Leda's Sword, Invader: Needle Knight Leda (Enir-Ilim)"): 2 later stops name it (not counted: a note about what follows, not something the step closes): Thiollier's Hidden Needle, Thiollier's Set; Obsidian Lamina, Furious Blade of Ansbach
+11 points of no return carry the 69 stops that close there
+walkthrough paragraphs an earlier stop already shows, not repeated: 280 at 90 stops
+page furniture taken out of the written text: 0 paragraphs; 22 stops left without wiki text say what the sheet and the map say, 0 keep a repeated text for want of any other
+world-map screenshots: 1 no longer the first picture of their stop, 27 left out where they were the only picture
+title banners (wider than 5:1) not shown as pictures: 11 files, 11 uses
+headings: 556 lines under a title and 119 titles no longer carry a section heading that is not the stop's place (data/headings-report.json)
+titles: 7 grace-only stops named after their grace, 5 no longer name a far location, 154 stops shared a title and 0 do now
+190 bosses in data/boss-order.json: 147 placed by a line of the page, 43 by the region of their place
+45 pieces of rune-boost, overlevelling or cheese advice taken out:
+   rm:w2-69 | Optional: You can do the Lenne's Rise rune farm if you need some quick runes for an item or upgrade.
+   rm:w2-69 | link: Video: Lenne's Rise rune farm
+   rm:w3-88 | Note: At this point, you should have eight flasks upgraded to +5 and enough materials to upgrade any Somber weapon to +5. For beginners, I'd go with the Bloodhound's Fang (requires 18 Strength and 17 Dexterity) until you find a weapon you like.
+   rm:w3-88 | Optional: Here are some steps I didn't include. I wouldn't bother with them unless you know what you're doing:
+   rm:w3-88 | Get the Gold Scarab for 20% more runes from enemies. You'll need to kill the duo boss in Abandoned Cave in Caelid to obtain it.
+   rm:w3-89 | Cheese the Night's Cavalry on the bridge near Lenne's Rise to ride off the cliff.
+   rm:w3-91 | Kill Elder Dragon Greyoll with a bleed weapon and use a Gold-Pickled Fowl Foot (and Gold Scarab) before she dies.
+   rm:w20-58 | Note: Hit Greyoll's left hind leg with a weapon that inflicts blood loss for an easier, but lengthier fight.
+   base:the-gatefront-ruins:overland:402 | Return and take out the remaining enemies to farm Runes - you can also find the Agheel Lake North Site of Grace nearby - with enough Runes, we suggest you fast travel back to Church of Elleh and buy the necessary items from Merchant Kale such as the Telescope, Cookbooks, a Torch, Cracked Pot, and information items that can provide you with more gameplay mechanics.
+   base:a-familiar-feeling:overland:6901 | From here, it's entirely up to you if you want to explore or check some parts of the map or if you want to farm Runes, whatever you feel like doing.
+   base:warmaster-s-shack:overland:1216 | It's a good practice to just kill these creatures to farm Runes.
+   base:patches-a-crystal-tear-a-church-and-more:overland:1330 | For this location, you can grab some materials such as Bloodrose and kill the Albinauric and Glintstone Flower enemies to farm Runes.
+   base:fort-faroth:overland:2360 | She can easily be killed by equipping any Weapons or Skills that proc the bleed effect.
+   base:siofra-aqueduct:underground:1596 | This enemy can be difficult to deal with due to the limited space you're given, although it is possible to cheese him by baiting his flying lunge attack (which he will reliably do upon reaching roughly 50% HP) in a direction which will cause him to fly off the side of the area.
+   base:facing-rykard-lord-of-blasphemy:overland:4106 | It may take a couple of tries before you get dodge timing right, but as soon as you get the hang of his attacks (and maybe with a bit of help from some Mimic Tear cheese and upgrading the Serpent-Hunter), the fight becomes easier.
+   base:giants-mountaintop-catacombs:overland:3545 | You can cheese it slightly using the stairs.
+   base:taking-a-detour-for-more-loot:overland:4826 | In the room up the stairs to the north (where you may or may not have chosen to cheese the Erdtree Avatar) is a Putrid Lesser Crystalian guarding a Somber Smithing Stone (9).
+   dlc:the-western-section-part-2:shadow:659539 | There's a large group of them in the next section and try to cheese them as much as you can.
+   base:fort-faroth:overland:2360 | place notes: Rune Farming Guide
+   base:fort-faroth:overland:2360 | place notes: This is a great rune farming location.
+   base:fort-faroth:overland:2360 | place notes: Elden Dragon Greyoll is nearby, by attacking her with Spinning Weapon, you can apply Bleed pretty fast with a weapon that already inflicts Bleed passively, but even quicker if you apply Bloodflame Blade on it.
+   base:fort-faroth:overland:2360 | place notes: Apply Bloodflame Blade on your bleed weapon that has Spinning Weapon Ash of War equipped. (I use a Morningstar +0 without Blood affinity)
+   base:fort-faroth:overland:2360 | place notes: Run straight towards Greyoll, and land on the small fungus pile.
+   base:fort-faroth:overland:2360 | place notes: Spam Spinning Weapon until she has ~10% HP left.
+   base:fort-faroth:overland:2360 | place notes: Use a Gold-Pickled Fowl Foot.
+   base:fort-faroth:overland:2360 | place notes: Use Spinning Weapon 2 or 3 more times, always keeping Bloodflame Blade active.
+   base:fort-faroth:overland:2360 | place notes: Summon Torrent and deal the final blow while on horse.
+   base:fort-faroth:overland:2360 | place notes: As soon as she moves after her HP reaches 0, run towards Fort Faroth's Site of Grace and sit down.
+   base:fort-faroth:overland:2360 | place notes: If you got it right, Greyoll won't despawn and you get about ~80k runes (on NG with Gold Scarab and Gold-Pickled Fowl Foot) every ~2 minutes, quick enough to kill Greyoll twice per Gold-Pickled Fowl Foot use.
+   base:giants-mountaintop-catacombs:overland:3545 | place walk: You can cheese it slightly using the stairs.
+   rm:w2-92 | place walk: Return and take out the remaining enemies to farm Runes - you can also find the Agheel Lake North Site of Grace nearby Map Coordinates Here - with enough Runes, we suggest you fast travel back to Church of Elleh and buy the necessary items from Merchant Kale such as the Telescope, Cookbooks, a Torch, Cracked Pot, and information items that can provide you with more gameplay mechanics.
+   rm:w20-58 | place walk: She can easily be killed by equipping any Weapons or Skills that proc the bleed effect.
+   rm:w20-58 | place notes: Rune Farming Guide
+   rm:w20-58 | place notes: This is a great rune farming location.
+   rm:w20-58 | place notes: Elden Dragon Greyoll is nearby, by attacking her with Spinning Weapon, you can apply Bleed pretty fast with a weapon that already inflicts Bleed passively, but even quicker if you apply Bloodflame Blade on it.
+   rm:w20-58 | place notes: Apply Bloodflame Blade on your bleed weapon that has Spinning Weapon Ash of War equipped. (I use a Morningstar +0 without Blood affinity)
+   rm:w20-58 | place notes: Run straight towards Greyoll, and land on the small fungus pile.
+   rm:w20-58 | place notes: Spam Spinning Weapon until she has ~10% HP left.
+   rm:w20-58 | place notes: Use a Gold-Pickled Fowl Foot.
+   rm:w20-58 | place notes: Use Spinning Weapon 2 or 3 more times, always keeping Bloodflame Blade active.
+   rm:w20-58 | place notes: Summon Torrent and deal the final blow while on horse.
+   rm:w20-58 | place notes: As soon as she moves after her HP reaches 0, run towards Fort Faroth's Site of Grace and sit down.
+   rm:w20-58 | place notes: If you got it right, Greyoll won't despawn and you get about ~80k runes (on NG with Gold Scarab and Gold-Pickled Fowl Foot) every ~2 minutes, quick enough to kill Greyoll twice per Gold-Pickled Fowl Foot use.
+   rm:w22-72 | place walk: This enemy can be difficult to deal with due to the limited space you're given, although it is possible to cheese him by baiting his flying lunge attack (which he will reliably do upon reaching roughly 50% HP) in a direction which will cause him to fly off the side of the area.
+   rm:w38-18 | place walk: You can cheese it slightly using the stairs.
