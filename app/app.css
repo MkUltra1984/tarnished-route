@@ -593,3 +593,6 @@ img.nopic{object-fit:cover;background:#2A2720;opacity:1}
 .q2off{display:block;color:var(--text-3);margin-top:2px}
 /* the second line of a list row (step and chapter) wraps instead of being cut */
 .row .cat{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+
+/* the selected tab is marked by the gold line and gold label only: no pill behind its icon */
+.tab.on img{background:none!important}
