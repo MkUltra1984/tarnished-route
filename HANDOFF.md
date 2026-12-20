@@ -643,3 +643,20 @@ here was fixed, the rest is under "Open".
   matched to the Church District marker; rm:d9-2 fragment by the Moorth Ruins pond matched to "Recluses' River
   Upstream"; rm:d13-61 Message from Leda at Rauh Ancient Ruins East); some stops carry the name of a wiki section they
   are not at (e.g. Ravine-Veiled Village items under "Exploring Altus Plateau").
+
+## UPDATE 33 - sheet matches and section headings (2026-12-20)
+
+- data/sheet-picks.json (105 rows: sheet line -> marker, reason, quoted source) settles same-named markers: all 46
+  fragment and 23 ash markers, Stonesword Keys, Golden Seeds, Tibia Mariners, Larval Tears. tools/sheet-places.mjs is
+  the mechanical check (34 hits before, 0 now, hard). build-route-redmaw's count patterns had lost their backslashes
+  ("x2" was never read): fixed.
+- tools/headings.mjs: no title or sub-line is a wiki section heading; 158 titles and 531 sub-lines changed; the old
+  section is kept in the hidden field `sect`. Hard checks: heading as title/sub-line, sub-line naming a place the
+  stop is not at. build-dungeon-maps patterns follow the new sub-lines.
+- Route is 1,365 steps. app.js: a stop you had been through that only changed its id stays walked (data/moved.json,
+  ids no `was` carries). After every release add its commit to RELEASES in tools/build-moved.mjs.
+- sw.js: cache tarnished-shell-v15.
+- Checked: npm test (0 hard, 0 unexplained), 20 browser suites, sweep of all 1,365 steps, old saves 300/700.
+- Not verified against a source line (matched by rule): Leyndell Stonesword Keys B/C/D, Stormveil keys A/B/C, the two
+  sheet lines naming Mohgwyn's single key. About 50 sub-lines are wiki names for parts of a place with no map pin
+  ("The Great Hall", "Upper Leyndell"): they stand as the wiki has them.

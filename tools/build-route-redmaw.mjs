@@ -64,9 +64,23 @@ const placeNames = (() => { const m = new Map(); L.forEach((x, i) => { if (kind(
 const DROPPED = /dropped by|drops? from|after defeating|upon defeat|upon defeating|reward for defeating|by defeating/i, KILL = /\b(kill|kills|killing|defeat|defeating|slay|invade|beat|fight)\b/i;
 let added = 0, fromLists = 0;
 const used = new Set(), steps = [], stats = { lines: 0, links: 0, matched: 0, plain: 0 };
+// The hand table data/sheet-picks.json: lines of the sheet whose thing the rules below cannot tell from its namesakes
+// ("the Scadutree Fragment on the stone fence"). Each row names the line by a quote and the marker by its wiki title
+// (and position, where the title stands for several). The marker is kept for that line alone.
+const PICKS = JSON.parse(fs.readFileSync('data/sheet-picks.json', 'utf8')).rows.map(r => { if (r.none) return { ...r, i: -1, met: 0 }; const hit = []; L.forEach((m, i) => { if (plain(m[4]) === r.marker.title && (!r.marker.at || (Math.abs(m[1] - r.marker.at[0]) < 1e-4 && Math.abs(m[2] - r.marker.at[1]) < 1e-4))) hit.push(i); }); if (hit.length !== 1) throw new Error(`data/sheet-picks.json: "${r.marker.title}" stands for ${hit.length} markers`); return { ...r, i: hit[0], met: 0 }; });
+for (const r of PICKS) if (r.i >= 0) used.add(r.i);
 // objective names as they would stand in running text (lower case, at least 7 letters, longest first)
 const plainNames = (() => { const m = new Map(); L.forEach((x, i) => { if (kind(i) !== 'g') return; const k = strip(x[4]).toLowerCase(); if (k.replace(/[^a-z]/g, '').length < 7) return; if (!m.has(k)) m.set(k, []); m.get(k).push(i); }); return [...m.entries()].sort((p, q) => q[0].length - p[0].length); })();
 const KIND = { 'NPCs': 'Talk to ', 'NPC Invaders': 'Invader: ', 'Bosses': 'Boss: ' };
+// The sheet's sections ("Church District", "Recluses' River", "Leyndell, Royal Capital"). A marker the wiki titles for
+// one section ("Scadutree Fragment - Church District, Shadow Keep") is not the one a line of another section means
+// while a same-named marker without such a title lies where the line is.
+const lowText = t => plain(t).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const SECTIONS = []; for (const file of ['walkthrough', 'dlc-walkthrough']) { const $ = cheerio.load(fs.readFileSync(`raw/redmaw/${file}.html`, 'utf8')); $('h3').each((_, h3) => { const k = lowText(plain($(h3).clone().children('button, span').remove().end().text()).replace(/\s*\d+\/\d+$/, '')); if (k.replace(/[^a-z]/g, '').length >= 6 && !SECTIONS.includes(k)) SECTIONS.push(k); }); }
+const titleHint = i => { const t = plain(L[i][4]); let p, x = t; do { p = x; x = x.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+-\s+.*$/, '').trim(); } while (x !== p); return ' ' + lowText(t.slice(x.length)) + ' '; };
+const otherSection = (i, region) => { const h = titleHint(i), r = lowText(region), own = SECTIONS.filter(k => h.includes(' ' + k + ' ')); return own.length > 0 && !own.some(k => r.includes(k) || k.includes(r)); };
+// "x2 Scadutree Fragment can be looted ...": one marker that stands for several pieces
+const piecesOf = i => { const n = strip(L[i][4]).replace(/[.*+?^$()|[\]\\{}]/g, '\\$&'), t = plain(L[i][4]) + ' . ' + plain(L[i][5] || ''), m = t.match(new RegExp('\\bx(\\d+)\\s+' + n, 'i')) || t.match(new RegExp('\\b(\\d+)x?\\s+' + n + 's?\\b', 'i')) || plain(L[i][4]).match(/\b(\d+)x\b/); return m ? Math.min(9, +m[1]) : 1; };
 
 for (const [file, game, maps] of [['walkthrough', 'base', ['overland', 'underground', 'ashen']], ['dlc-walkthrough', 'dlc', ['shadow']]]) {
   const $ = cheerio.load(fs.readFileSync(`raw/redmaw/${file}.html`, 'utf8'));
@@ -117,6 +131,8 @@ for (const [file, game, maps] of [['walkthrough', 'base', ['overland', 'undergro
       const MENTION = /\b(needs?|requires?|requiring|using|use|used|uses|bought|buy|sells?|sold|give|giving|offer|spend|equip|equipped|without|instead of|such as|die to|avoid|avoiding|ignore|skip|run past|sneak past|if you (?:have|picked|chose))\b(?:\s+(?:a|an|the|your|his|her|their|him|them|two|three|both|some|one|\d+))*\s*$/i;
       const foe = i => L[i][3] === 'Bosses' || L[i][3] === 'NPC Invaders';
       const take = pick => { used.add(pick); marks.push(pick); stats.matched++; cur = { map: mapOf(pick), x: L[pick][1], y: L[pick][2] }; for (const d of DROPS[pick] || []) if (!used.has(d)) { used.add(d); marks.push(d); } };
+      const fixed = PICKS.filter(r => text === r.says || text === 'Optional: ' + r.says || r.says === 'Optional: ' + text); for (const r of fixed) { if (!r.met++ && r.i >= 0) take(r.i); }
+      const barred = c => fixed.some(r => r.i >= 0 ? c.includes(r.i) : (lookup(r.none) || []).some(i => c.includes(i)));
       // 1. the names the line links
       const todo = [];
       li.find('a').each((_, a) => { stats.links++; const href = decodeURIComponent((($(a).attr('href') || '').match(/wiki\.gg\/wiki\/([^#?]+)/) || [, ''])[1]).replace(/_/g, ' ');
@@ -131,7 +147,8 @@ for (const [file, game, maps] of [['walkthrough', 'base', ['overland', 'undergro
         // a name that is only mentioned (something to use, give, buy or need) is not a pick-up
         const html = $.html(li), at = html.indexOf($.html(a)), before = plain(html.slice(0, at)).split(/[.;!?]\s/).pop() || ''; if (MENTION.test(before)) return;
         if (red && /\b(past|around|away from|behind|near|next to|beside|below|above|under|beneath|towards?|in front of|guarded by|guarding|patrolled by|between)(?:\s+(?:the|a|an|two|three|four|several|some|both))?\s*$/i.test(before)) return;
-        const free = c.filter(i => !used.has(i) && maps.includes(mapOf(i)) && (red ? foe(i) || L[i][3] === 'NPCs' : !foe(i))); if (free.length) todo.push({ c, free, red, n: Math.min(6, +(($(a).text().match(/sx(d+)$/i) || [, 1])[1])) }); });
+        const free = c.filter(i => !used.has(i) && maps.includes(mapOf(i)) && (red ? foe(i) || L[i][3] === 'NPCs' : !foe(i))); if (free.length) todo.push({ c, free, red, n: Math.min(6, +(($(a).text().match(/\sx(\d+)$/i) || before.match(/\b(\d+)x\s*$/i) || [, 1])[1])) }); });
+      for (let k = todo.length - 1; k >= 0; k--) if (barred(todo[k].c)) todo.splice(k, 1);
       // a thing the wiki says is dropped by someone is only meant by a line that speaks of a fight
       if (!KILL.test(text)) for (const t of todo) if (!t.red) t.free = t.free.filter(i => !DROPPED.test(plain(L[i][5] || '')) || t.c.length === 1);
       // a boss's drop can only be meant where the line also names that boss ("receive a Talisman Pouch" from someone is not Godfrey's)
@@ -148,8 +165,11 @@ for (const [file, game, maps] of [['walkthrough', 'base', ['overland', 'undergro
       // the sheet (the section title, the last lines, this line) is the one meant; among those, and where no place
       // helps, the nearest to where the line is. Too far away without such a hint is a mention, not a pick-up.
       const ctx = (region + ' . ' + recent.join(' . ') + ' . ' + text).toLowerCase();
-      const hintOf = i => { const t = plain(L[i][4]), m = t.match(/\(([^)]+)\)\s*$/) || t.match(/\s+-\s+(.+)$/); if (!m) return null; const h = m[1].replace(/^\d+x\s*/i, '').replace(/\s*\([A-Z]\)$/, '').trim().toLowerCase(); return h.replace(/[^a-z]/g, '').length >= 6 ? h : null; };
-      const says = i => { const h = hintOf(i); if (!h) return 0; if (ctx.includes(h)) return 2; const w = h.split(/[^a-z']+/).filter(x => x.length >= 6 && !GENERIC.has(x)); return w.length && w.every(x => ctx.includes(x)) ? 1 : 0; };
+      // ("Stonesword Key - Leyndell, Royal Capital (C)": the letter only tells namesakes apart; "Stonesword Key - Sellia,
+      // Town of Sorcery (Caelid)" names two places, the nearer one first)
+      const hintsOf = i => { const t = plain(L[i][4]).replace(/\s*\([A-Z]\)\s*$/, ''), out = [], paren = t.match(/\(([^)]+)\)\s*$/), dash = t.replace(/\s*\([^)]+\)\s*$/, '').match(/\s+-\s+(.+)$/); for (const m of [dash, paren]) if (m) { const h = m[1].replace(/^\d+x\s*/i, '').trim().toLowerCase(); if (h.replace(/[^a-z]/g, '').length >= 6) out.push(h); } return out; };
+      const hintOf = i => hintsOf(i)[0] || null;
+      const says = i => Math.max(0, ...hintsOf(i).map(h => { if (ctx.includes(h)) return 2; const w = h.split(/[^a-z']+/).filter(x => x.length >= 6 && !GENERIC.has(x)); return w.length && w.every(x => ctx.includes(x)) ? 1 : 0; }));
       for (const t of todo) { if (t.done) continue; const free = t.free.filter(i => !used.has(i)); if (!free.length) continue;
         const pick = free.sort((p, q) => (says(q) - says(p)) || (near(p) - near(q)))[0], d = near(pick), sure = says(pick);
         // a marker of another place is not meant when the line's own place is known and differs
@@ -158,26 +178,27 @@ for (const [file, game, maps] of [['walkthrough', 'base', ['overland', 'undergro
         // a named place that contradicts: the nearest marker says "X - Caelid" while the section is somewhere else entirely
         if (!sure && t.c.length >= 3 && hintOf(pick) && d > 0.02 && free.length > 1) { const other = free.filter(i => i !== pick && !hintOf(i) && near(i) <= 0.04).sort((p, q) => near(p) - near(q))[0]; if (other != null && near(other) < d + 0.01) { take(other); anchors.push({ map: mapOf(other), x: L[other][1], y: L[other][2] }); continue; } }
         take(pick); anchors.push({ map: mapOf(pick), x: L[pick][1], y: L[pick][2] });
-        if (kind(pick) === 'g') for (let q = 1; q < t.n; q++) { const more = t.free.filter(i => !used.has(i) && mapOf(i) === mapOf(pick) && Math.hypot(L[i][1] - L[pick][1], L[i][2] - L[pick][2]) < 0.02).sort((a, b) => Math.hypot(L[a][1] - L[pick][1], L[a][2] - L[pick][2]) - Math.hypot(L[b][1] - L[pick][1], L[b][2] - L[pick][2]))[0]; if (more == null) break; take(more); } }
+        if (kind(pick) === 'g') for (let q = piecesOf(pick); q < t.n; q++) { const more = t.free.filter(i => !used.has(i) && mapOf(i) === mapOf(pick) && Math.hypot(L[i][1] - L[pick][1], L[i][2] - L[pick][2]) < 0.02).sort((a, b) => Math.hypot(L[a][1] - L[pick][1], L[a][2] - L[pick][2]) - Math.hypot(L[b][1] - L[pick][1], L[b][2] - L[pick][2]))[0]; if (more == null) break; take(more); } }
       // 2. names the line says without linking them: only things that are right here
-      const linked = new Set(li.find('a').map((_, a) => norm($(a).text().replace(/s+xd+$/i, ''))).get());
-      if (!note && cur) for (const [name, list2] of plainNames) { const p = low.indexOf(name); if (p < 0 || linked.has(norm(name))) continue; if (p > 0 && /[a-z]/.test(low[p - 1]) || /[a-z]/.test(low[p + name.length] || '')) continue;
+      const linked = new Set(li.find('a').map((_, a) => norm($(a).text().replace(/\s+x\d+$/i, ''))).get());
+      if (!note && cur) for (const [name, list2] of plainNames) { const p = low.indexOf(name); if (p < 0 || linked.has(norm(name)) || barred(list2)) continue; if (p > 0 && /[a-z]/.test(low[p - 1]) || /[a-z]/.test(low[p + name.length] || '')) continue;
         if (MENTION.test(text.slice(0, p).split(/[.;!?]\s/).pop() || '')) continue;
         const free = list2.filter(i => !used.has(i) && maps.includes(mapOf(i)) && !marks.includes(i) && !dropOf.has(i) && (KILL.test(text) || !DROPPED.test(plain(L[i][5] || '')))); if (!free.length) continue; const pick = free.sort((a, b) => near(a) - near(b))[0]; if (near(pick) > 0.03) continue;
-        if (foe(pick) && (!KILL.test(text) || /(past|around|behind|near|next to|beside|guarded by|guarding|towards?|in front of|between)( the| a| an| two)?s*$/i.test(text.slice(0, p)))) continue;   // an enemy named in passing is a landmark
+        if (foe(pick) && (!KILL.test(text) || /(past|around|behind|near|next to|beside|guarded by|guarding|towards?|in front of|between)( the| a| an| two)?\s*$/i.test(text.slice(0, p)))) continue;   // an enemy named in passing is a landmark
         take(pick); stats.plain++; }
       recent.push(text); if (recent.length > 6) recent.shift();
-      const count = new Map(); li.find('a').each((_, a) => { const t = $(a).text(), k = norm(t.replace(/s+xd+$/i, '')), n = +((t.match(/sx(d+)$/i) || [, 1])[1]); count.set(k, (count.get(k) || 0) + Math.min(n, 6)); });
-      pending.push({ id, text, marks, miss, optional, links: linksOut, count, names: new Set(li.find('a').map((_, a) => norm($(a).text().replace(/s+xd+$/i, ''))).get()), red: new Set(li.find('a.red').map((_, a) => norm($(a).text())).get()), note });
+      const count = new Map(); li.find('a').each((_, a) => { const t = $(a).text(), k = norm(t.replace(/\s+x\d+$/i, '')), n = +((t.match(/\sx(\d+)$/i) || [, 1])[1]); count.set(k, (count.get(k) || 0) + Math.min(n, 6)); });
+      pending.push({ id, text, marks, miss, optional, links: linksOut, count, names: new Set(li.find('a').map((_, a) => norm($(a).text().replace(/\s+x\d+$/i, ''))).get()), red: new Set(li.find('a.red').map((_, a) => norm($(a).text())).get()), note });
       pending[pending.length - 1].fresh = fresh;
       if (steps.length === 0 && /^begin your playthrough/i.test(text)) { close(); const st = steps[steps.length - 1], ch = L.findIndex(m => m[3] === 'Locations' && /^Chapel of Anticipation/.test(plain(m[4]))); st.fixedTitle = 'Character creation'; if (ch >= 0) { st.map = mapOf(ch); st.x = L[ch][1]; st.y = L[ch][2]; } return; }
-      if (marks.some(i => kind(i) === 'g') || fresh.length) close();
+      if (marks.some(i => kind(i) === 'g') || fresh.length || fixed.some(r => r.none)) close();   // (a line whose thing has no marker still ends its step, as it did when a namesake was taken for it)
     });
     // what is left at the end of a section belongs to its last step
     if (pending.length && sectionSteps.length) { const last = sectionSteps[sectionSteps.length - 1]; for (const l of pending) { l.step = last; allLines.push(l); last.lines.push({ text: l.text, marks: l.marks }); if ((l.links || []).length) last.links = [...(last.links || []), ...l.links]; last.text.push(l.text); for (const i of l.marks) if (!last.m.includes(i)) last.m.push(i); if (l.miss) { last.miss = (last.miss ? last.miss + ' ' : '') + l.miss; (last.missBy ||= []).push({ t: l.miss, m: l.marks }); } } pending = []; } else close();
   });
 }
 
+for (const r of PICKS) if (r.met !== 1) throw new Error(`data/sheet-picks.json: "${r.says}" is said by ${r.met} lines of the sheet, not by one`);
 // Repair of same-named things. "Golden Seed" or "Stonesword Key" stands for many markers; the first pass takes the
 // nearest free one to where the walkthrough was. Looking at the finished route, a pick that lies far from everything
 // in the steps around it, while a free marker of the same name lies among them, was the wrong one: they are swapped.
@@ -331,6 +352,9 @@ let reordered = 0, stillWrong = 0;
 const sameShort = new Map(); L.forEach((m, i) => { if (kind(i) !== 'g') return; const k = norm(short(m[4])); sameShort.set(k, (sameShort.get(k) || 0) + 1); });
 const whereOf = i => { const t = plain(L[i][4]), m = t.match(/\(([^)]+)\)\s*$/) || t.match(/\s+-\s+(.+)$/); return m && !/^(\d+x|[A-Z]|\d+)$/.test(m[1].trim()) && !/location|quest|gesture|boss|spectral|npc/i.test(m[1]) ? m[1].trim() : null; };
 const labelOf = i => { const b = (KIND[L[i][3]] || '') + nameOf(i); return KIND[L[i][3]] && sameShort.get(norm(short(L[i][4]))) > 1 && whereOf(i) ? `${b} (${whereOf(i)})` : b; };
+// which line of the sheet named which marker: data/sheet-lines.json, read by tools/sheet-places.cjs (the check that a
+// line naming a place was not matched to a same-named thing of another place)
+const sheetLines = new Map();
 for (const st of steps) { st.m = [...new Set(st.m)]; st.n = [...new Set(st.n)].filter(i => !st.m.includes(i)); const g = ownG(st), shown = g.length ? g : st.m.filter(i => kind(i) === 'g');
   const names = shown.map(labelOf); let title = names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ` +${names.length - 2}` : '') : st.region.replace(/ · meeting.*$/, '');
   if (title.length > 58 && names.length > 1) title = names[0] + ` +${names.length - 1}`; st.title = st.fixedTitle || title; delete st.fixedTitle;
@@ -338,6 +362,7 @@ for (const st of steps) { st.m = [...new Set(st.m)]; st.n = [...new Set(st.n)].f
   const text = [], said = new Set(), noted = new Set(), note = i => { const d = plain(L[i][5] || ''); if (kind(i) === 'p' || d.length <= 12 || noted.has(i) || L[i][6] === 'rm') return; noted.add(i); const t = `${nameOf(i)}: ${d}`; if (!said.has(t)) { said.add(t); text.push(t); } };
   for (const l of st.lines || []) { if (l.text && !said.has(l.text)) { said.add(l.text); text.push(l.text); } for (const i of l.marks) if (st.m.includes(i)) note(i); }
   for (const i of st.m) if (kind(i) === 'g') note(i);
+  sheetLines.set(st, (st.lines || []).map(l => ({ text: l.text, marks: l.marks.filter(i => st.m.includes(i)) })));
   st.text = text.length ? text : st.text; delete st.lines;
   const lead = g[0] ?? st.m[0]; if (lead != null) { st.map = mapOf(lead); st.x = L[lead][1]; st.y = L[lead][2]; st.card = kind(lead) === 'g' ? lead : null; }
   st.boss = st.m.some(i => L[i][3] === 'Bosses'); if (st.optional === undefined) delete st.optional; }
@@ -384,6 +409,7 @@ for (const l of meet.values()) { const u = [...new Set(l)]; if (u.length > 1) u.
 
 for (const s of steps) delete s.lines;
 const ids = new Set(); for (const s of steps) { while (ids.has(s.id)) s.id += '+'; ids.add(s.id); s.x = +s.x.toFixed(5); s.y = +s.y.toFixed(5); }
+fs.writeFileSync('data/sheet-lines.json', JSON.stringify(Object.fromEntries(steps.map(s => [s.id, sheetLines.get(s) || []]))));
 fs.writeFileSync('data/route-redmaw.json', JSON.stringify(steps));   // the sheet's order; tools/build-journey.mjs turns it into app/data/route.json
 MK.cats['Sites of Grace'].kind = 'g';   // the app lists every site of grace to be ticked
 fs.writeFileSync('app/data/markers.json', JSON.stringify(MK)); fs.writeFileSync('data/markers-base.json', JSON.stringify(MK));   // run node tools/build-journey.mjs next

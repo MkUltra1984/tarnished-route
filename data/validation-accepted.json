@@ -18,12 +18,12 @@
   },
   {
    "check": "step without an objective",
-   "match": "\"Find the Academy Glintstone Key\"",
+   "match": "\"Raya Lucaria Academy\" [Academy of Raya Lucaria]",
    "why": "Wiki section kept for its walk text and the things to gather on the way; the objectives of the section have stops of their own. The key itself is ticked earlier (data/gates.json puts the chapter behind it)."
   },
   {
    "check": "step without an objective",
-   "match": "\"Complete Caria Manor of Liurnia\"",
+   "match": "\"Caria Manor\" [Caria Manor]",
    "why": "Wiki section kept for its walk text and the things to gather on the way; the objectives of the section have stops of their own."
   },
   {
@@ -38,7 +38,7 @@
   },
   {
    "check": "step without an objective",
-   "match": "\"Getting to Elphael, Brace of the Haligtree\"",
+   "match": "\"Elphael, Brace of the Haligtree\" [Miquella's Haligtree]",
    "why": "Wiki section kept for its walk text and the things to gather on the way; the objectives of the section have stops of their own."
   },
   {
@@ -78,11 +78,6 @@
   },
   {
    "check": "there and straight back",
-   "match": "\"Golden Seed (Lux Ruins)\"",
-   "why": "Step of the completion sheet (rm:w23-19), kept at the place the sheet gives it; the step prints its nearest grace."
-  },
-  {
-   "check": "there and straight back",
    "match": "\"Invader: Great Horned Tragoth\"",
    "why": "Assassination target of the Volcano Manor, reached through a summoning sign away from the manor (\"You can invade their world using a summoning sign after accepting the assassination request\"); the quest returns to the manor."
   },
@@ -90,16 +85,6 @@
    "check": "there and straight back",
    "match": "\"Dancer's Castanets\"",
    "why": "Its own line: \"Given by Patches in Shaded Castle ... after killing Rykard, Lord of Blasphemy\": placed directly behind Rykard, whose remembrance step follows."
-  },
-  {
-   "check": "there and straight back",
-   "match": "\"Rivermouth Cave Exploration\"",
-   "why": "Order of the wiki page (\"an optional dungeon that can be accessed from Temple Town Ruins ... our recommended path\"); the stop prints its nearest grace (Rivermouth Cave)."
-  },
-  {
-   "check": "there and straight back",
-   "match": "\"Golden Seed (Capital Outskirts Ulcerated Tree Spirit Drop)\"",
-   "why": "Section of the Leyndell page in page order. The stop before it is the chapter's opening text, which has no place of its own."
   },
   {
    "check": "there and straight back",
@@ -113,16 +98,6 @@
   },
   {
    "check": "there and straight back",
-   "match": "\"Academy Gate Town · Golden Seed\"",
-   "why": "Order of the Academy page (\"Start by exploring the Academy Gate Town from its site of grace\")."
-  },
-  {
-   "check": "there and straight back",
-   "match": "\"Scadutree Fragment - Moorth Ruins Encampment\"",
-   "why": "278 px: a walk (a stop counts as far from 320 px). One fragment picked up between two stops of the approach to the keep."
-  },
-  {
-   "check": "there and straight back",
    "match": "\"Lamenter's Gaol · Boss: Furnace Golem +2\"",
    "why": "275 px: a walk. The sheet's text goes from the gaol to the golem and back (\"Take the spiritspring at the top, then kill the Furnace Golem\")."
   },
@@ -133,33 +108,13 @@
   },
   {
    "check": "place interrupted",
-   "match": "interrupted by \"Bloodsoaked Set\"",
-   "why": "Step of the completion sheet (rm:w36-1), kept at the place the sheet gives it; the step prints its nearest grace. Its text starts at the Underground Roadside; the map record of the set lies 781 px away."
-  },
-  {
-   "check": "place interrupted",
    "match": "interrupted by \"Forager Brood Cookbook (7)\"",
    "why": "Step of the completion sheet (rm:d8-95), kept at the place the sheet gives it; the step prints its nearest grace."
   },
   {
    "check": "place interrupted",
-   "match": "interrupted by \"Scadutree Fragment (Church District, Shadow Keep)\"",
-   "why": "Step of the completion sheet (rm:d8-31), kept at the place the sheet gives it; the step prints its nearest grace. 302 px: a walk."
-  },
-  {
-   "check": "place interrupted",
    "match": "interrupted by \"Forager Brood Cookbook (6)\"",
    "why": "Step of the completion sheet (rm:d9-4), kept at the place the sheet gives it; the step prints its nearest grace."
-  },
-  {
-   "check": "place interrupted",
-   "match": "interrupted by \"Scadutree Fragment - Moorth Ruins Encampment\"",
-   "why": "278 px: a walk. One fragment picked up between two stops of the approach to the keep."
-  },
-  {
-   "check": "place interrupted",
-   "match": "interrupted by \"Antiquity Scholar's Cookbook [1]\"",
-   "why": "Step of the completion sheet (rm:d13-61), kept at the place the sheet gives it; the step prints its nearest grace."
   },
   {
    "check": "chapter with three or more jumps",
@@ -243,7 +198,7 @@
   },
   {
    "check": "step without an objective",
-   "match": "\"Return to the Cathedral of Manus Metyr\"",
+   "match": "\"Cathedral of Manus Metyr\" [Hinterlands]",
    "why": "A return visit the wiki tells (examine the throne, climb down to the Finger Ruins of Miyr). Its only thing was the cathedral's grace, which data/grace-moves.json lists at the first visit, where the text takes it."
   },
   {
@@ -263,12 +218,7 @@
   },
   {
    "check": "long jump without a grace",
-   "match": "\"Map (Mt. Gelmir)\"",
-   "why": "The stop lights its own grace (Road of Iniquity, listed here). The only grace lit before within 410 px is Volcano Manor (Site of Grace), whose map line puts it indoors (\"located just inside the Volcano Manor\"); the map stele is out on the road."
-  },
-  {
-   "check": "long jump without a grace",
-   "match": "\"Other Points of Interest in Altus Plateau\"",
+   "match": "\"Maleigh Marais, Shaded Castle Castellan +1\"",
    "why": "The only grace lit before within 410 px is Old Altus Tunnel, which lies inside the tunnel below its lift (\"Site of Grace found within the Old Altus Tunnel. Found after descending the lift at the entrance.\"); the stop is on the plateau above."
   },
   {
@@ -285,6 +235,16 @@
    "check": "grace the walk passes early",
    "match": "the grace Frenzied Flame Proscription is listed here",
    "why": "The grace lies below the altar behind Mohg, the Omen (its map line: \"Reached upon defeating Mohg, the Omen, at Subterranean Shunning-Grounds.\"), so data/grace-moves.json lists it at the stop that makes the descent after that fight; the earlier stop only carries the sheet's line for it, which runs ahead of the fight."
+  },
+  {
+   "check": "there and straight back",
+   "match": "\"Verdigris Discus\" [Scadu Altus]",
+   "why": "Nothing is walked twice: the stop after it is the tick for the invasion the church stop already tells (\"Go inside and walk down the aisle here and you will be invaded by the Fire Knight Queelign NPC\"), listed as the church's side entry after the sheet's step d8-12. The order is the shipped one; only the fragment that stood between them is now held by the church stop."
+  },
+  {
+   "check": "place interrupted",
+   "match": "interrupted by \"Spiraltree Seal\"",
+   "why": "The sheet's step d20-3 is a fast-travel errand from inside Enir-Ilim (\"Travel to the Temple Town Ruins grace, then head up to the Northern Nameless Mausoleum\") for the painting reward; it is listed where the shipped route had it, and no ground is walked twice."
   }
  ]
 }

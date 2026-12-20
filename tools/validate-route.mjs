@@ -11,6 +11,8 @@
 // Gates come from two places: data/gates.json (kept by hand, each row with the saved wiki text it was read from) and
 // the marker descriptions themselves ("Dropped by <boss>", "unlocked using the <key>"), matched by name: "derived".
 import fs from 'node:fs';
+import { headingJudge } from './headings.mjs';
+import { sheetPlaceMismatches } from './sheet-places.mjs';
 import { CHECKS as DEBRIS, plainName, paraKey, sentences } from './debris.mjs';
 const reachesGrace = (text, g) => sentences(text).some(t => { const w = t.toLowerCase(); return (w.includes(g + ' site of grace') || w.includes(g + ' grace')) && !new RegExp('\\b(below|beneath|under|above)\\s+(the\\s+)?' + g.replace(/[.*+?^$()|[\]\\{}]/g, '\\$&')).test(w) && !/\b(defeat|defeated|defeating|kill|killed|killing|unlock|unlocked|unlocks|beating|beaten)\b/.test(w); });
 
@@ -110,6 +112,23 @@ const add = (level, name, why, rows) => { const open = [], ok = [];
   // titles: Jump to lists steps by title
   { const seenT = new Map(), same = []; route.forEach((s, k) => { if (seenT.has(s.title)) same.push(label(k) + ': the title is also that of step ' + (seenT.get(s.title) + 1)); else seenT.set(s.title, k); });
     add('HARD', 'title used by two steps', 'The builder tells same-named stops apart (place of the thing, what the stop is for, chapter, number).', same); }
+  // titles and the line under them: a place, never the wiki's section heading that is none (tools/headings.mjs)
+  { const J = headingJudge(MK, radius), t1 = t => /[a-z]/.test(t) ? t : t.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()).replace(/\b(The|Of|And|To|A)\b/g, w => w.toLowerCase()).replace(/^./, c => c.toUpperCase());
+    // the headings that are actually in the two saved walkthroughs
+    const HEADS = new Map(read('data/route-fextra.json').map(f => [J.flat(t1(f.title)), t1(f.title)])), rows = [], away = [];
+    route.forEach((s, k) => { const hh = HEADS.get(J.flat(s.title.split(' · ')[0]));
+      if (hh && J.doing(hh)) rows.push(label(k) + ': the title begins with the section heading "' + hh + '"');
+      if (!s.area || s.area === s.region || s.area === chapter(s)) return;
+      if (J.doing(s.area) || J.whom(s.area)) rows.push(label(k) + ': the line under the title is the section heading "' + s.area + '"');
+      else if (J.far(s.area, s)) away.push(label(k) + ': the line under the title names ' + s.area + ', ' + Math.round(J.d(J.named(s.area, s), s)) + ' px away'); });
+    add('HARD', 'title or line under it that is a section heading, not a place', 'Headings that say what a section does ("Exploring ...", "Completing ...", "How to get to ...", "Taking a detour ...") or whom it is about ("Boss: ...", "Talk to ..."): ' + [...HEADS.values()].filter(h => J.doing(h)).length + ' and ' + [...HEADS.values()].filter(h => !J.doing(h) && J.whom(h)).length + ' of the ' + HEADS.size + ' headings in the saved walkthroughs. tools/build-journey.mjs names such a stop after the place it is at.', rows);
+    add('HARD', 'line under a title that names a place the stop is not at', 'More than 600 px from that place, or more than twice a stop\'s reach from it while another named location lies within reach.', away); }
+  // the sheet's lines against the markers they were matched to (tools/sheet-places.mjs)
+  { const lines = fs.existsSync('data/sheet-lines.json') ? read('data/sheet-lines.json') : {}, picks = fs.existsSync('data/sheet-picks.json') ? read('data/sheet-picks.json').rows : [];
+    const hits = sheetPlaceMismatches({ steps: sheet, lines, MK: read('data/markers-base.json'), picks });
+    add('HARD', 'line of the sheet matched to a same-named marker at another place than the line names', 'A same-named marker stands where the line is (or its own wiki line names the place the sheet names). Tie the line to its marker in data/sheet-picks.json, with the saved text it was read from. ' + picks.length + ' lines are tied.', hits.map(h => h.step + ' [' + h.region + '] "' + h.line.slice(0, 140) + '": has ' + h.title + ' (' + Math.round(h.far * 8192) + ' px from the line), ' + h.betterTitle + ' ' + h.why + ' (' + Math.round(h.nearBetter * 8192) + ' px)'));
+    const bad = picks.filter(r => !r.why || !r.source || !(r.marker || r.none)).map(r => '"' + String(r.says).slice(0, 80) + '": the row lacks a marker, a reason or a source');
+    add('HARD', 'row of data/sheet-picks.json without its reason or source', '', bad); }
   // what was a step's own thing stays one
   if (fs.existsSync('data/here-baseline.json')) { const rows = []; for (const [i, t] of read('data/here-baseline.json').here) { if (!L[i] || L[i][4] !== t) continue; const k = where.get(i); if (k != null && (route[k].n || []).includes(i)) rows.push(L[i][4] + ' (' + L[i][3] + ', marker ' + i + ') was "Here" and is only "Nearby" now, at ' + label(k)); }
     add('HARD', 'objective that was "Here" and is only "Nearby" now', 'Against data/here-baseline.json (the released routes). A reason in data/validation-accepted.json lets one pass.', rows); }
@@ -178,8 +197,8 @@ const first = route.filter(s => s.journey !== 2);
       const far = Math.min(...named.map(d)); rows.push(`${label(k)}: the title names ${base(L[named[0]][4])} (${Number.isFinite(far) ? Math.round(far) + ' px away' : 'on another map'}); ${base(L[near][4])} is ${Math.round(d(near))} px away`); });
     add('SOFT', 'title names a place the stop is not at', 'The title holds the name of a map location more than twice the stop radius away, and another named location lies within the radius.', rows); }
   add('SOFT', 'there and straight back', 'A step far from the one before, followed by a step back where the player just was.', pong.map(p => p[1]));
-  { const ar = []; first.forEach((s, k) => { const c = chapter(s) + ' | ' + (s.area || s.title), r = ar.at(-1); if (r && r.c === c) r.to = k; else ar.push({ c, a: s.area || s.title, ch: chapter(s), from: k, to: k }); });
-    for (let n = 2; n < ar.length; n++) { const A = ar[n - 2], B = ar[n - 1], C = ar[n]; if (A.c === C.c && B.ch === A.ch && B.to - B.from < 3 && route[A.from].area) {
+  { const ar = []; first.forEach((s, k) => { const sec = s.sect || s.area, c = chapter(s) + ' | ' + (sec || s.title), r = ar.at(-1); if (r && r.c === c) r.to = k; else ar.push({ c, a: sec || s.title, ch: chapter(s), from: k, to: k }); });
+    for (let n = 2; n < ar.length; n++) { const A = ar[n - 2], B = ar[n - 1], C = ar[n]; if (A.c === C.c && B.ch === A.ch && B.to - B.from < 3 && (route[A.from].sect || route[A.from].area)) {
       const d = px(route[A.to].x, route[A.to].y, route[B.from].x, route[B.from].y); if (route[A.to].map !== route[B.from].map || d > 200) areaPong.push(`${A.ch}: "${A.a}" (to step ${A.to + 1}) is interrupted by "${B.a}" (step ${B.from + 1}${B.to > B.from ? '-' + (B.to + 1) : ''}, ${route[A.to].map !== route[B.from].map ? 'another map' : Math.round(d) + ' px away'}) and resumes at step ${C.from + 1}`); } } }
   add('SOFT', 'place interrupted by a short visit elsewhere', 'Inside one chapter: place A, then one or two steps of place B more than 200 px away, then place A again.', areaPong);
 

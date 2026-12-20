@@ -246,6 +246,10 @@
       if (S.notes[old]) { S.notes[to] = [S.notes[to], S.notes[old]].filter(Boolean).join('\n'); delete S.notes[old]; n++; }
       if (S.later[old]) { S.later[to] = 1; delete S.later[old]; n++; }
       if (S.marks[old]) { S.marks[to] = true; delete S.marks[old]; n++; } }
+    // a finished stop that only changed its id stays finished: every former id of yours that became this stop was done
+    const wasIds = new Set(ROUTE.flatMap(x => x.was || [])), into = new Map();
+    for (const old of stale) { const to = MOVED[old]; if (!to || wasIds.has(old) || !knownIds.has(to)) continue; if (!into.has(to)) into.set(to, []); into.get(to).push(old); }
+    for (const [to, olds] of into) if (!S.st[to] && olds.every(o => S.st[o] === 'd')) { S.st[to] = 'd'; n++; }
     if (n) save(); }
   for(const id of stale) delete S.st[id];
   S.hist=S.hist.filter(id=>knownIds.has(id));

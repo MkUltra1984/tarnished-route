@@ -1,0 +1,1120 @@
+{
+ "about": "Lines of the completion sheet whose thing the matcher of tools/build-route-redmaw.mjs cannot tell from its namesakes. 'says' is the sheet's line, 'marker' the map marker it means (by its wiki title, and position where the title stands for several); the marker is kept for that line alone. 'none' instead of 'marker': the line's thing of that name has no marker on the map, so no namesake may be taken for it. 'source' is the marker's own wiki line (and a saved page where one was needed). Fill this only from the sheet and saved wiki material, never from memory. A row whose line or marker is not found stops the build.",
+ "rows": [
+  {
+   "says": "Kill the pot-carrying Shadow Commoner in the graveyard to the east of the grace for a Scadutree Fragment and Silver Horn Tender (first time).",
+   "marker": {
+    "title": "Scadutree Fragment (Shadowpot Enemy Drop)",
+    "at": [
+     0.45714,
+     0.59941
+    ]
+   },
+   "why": "A pot-carrying Shadow in the Gravesite Plain graveyard; the matcher took the Shadow Keep, Back Gate fragment, which lies by a statue of Marika in another chapter.",
+   "source": [
+    "Map marker \"Scadutree Fragment (Shadowpot Enemy Drop)\": x1 Scadutree Fragment is dropped by a pot-bearing Shadow enemy that sparkles and runs away. Kill it quickly to get the drop."
+   ]
+  },
+  {
+   "says": "Quickly grab the Scadutree Fragment on the stone fence to the right, just past the entrance, then return to the map stele.",
+   "marker": {
+    "title": "Scadutree Fragment - Messmer's Army Encampment"
+   },
+   "why": "The line is in the soldiers' encampment of West Scadu Altus. The matcher took the Church District fragment (on the hand of a statue, after draining the water); the encampment's own marker is this one.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Messmer's Army Encampment\": x1 Scadutree Fragment can be looted by the statue of Marika located at the Messmer Soldiers encampment. If you aggroed the Furnace Golem in this area, chances are the creature can destroy the statue. But you can still find the Scadutree Fragment there."
+   ]
+  },
+  {
+   "says": "Back at the map stele, follow the southeast road to a cross on the left. Grab the Moorth Ruins grace and Scadutree Fragment next to it.",
+   "marker": {
+    "title": "Scadutree Fragment - Moorth Ruins Site of Grace"
+   },
+   "why": "The fragment by the cross of the Moorth Ruins grace.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Moorth Ruins Site of Grace\": x1 Scadutree Fragment can be looted from the ground by Miquella's Cross of the Moorth Ruins Site of Grace."
+   ]
+  },
+  {
+   "says": "Enter the camp across the road from Moorth Ruins and grab the Scadutree Fragment in front of the statue.",
+   "marker": {
+    "title": "Scadutree Fragment - Moorth Ruins Encampment"
+   },
+   "why": "The soldiers' camp by Moorth Ruins with the statue of Marika.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Moorth Ruins Encampment\": Northwest of the Moorth Ruins Site of Grace, there is a Messmer Soldiers encampment. x1 Scadutree Fragment can looted by the statue of Marika."
+   ]
+  },
+  {
+   "says": "Kill the pot-carrying Shadow Commoner below the ledge west-southwest of the statue for a Scadutree Fragment and Golden Horn Tender (first time).",
+   "marker": {
+    "title": "Scadutree Fragment - South of Moorth Ruins"
+   },
+   "why": "The pot-bearing Shadow south of Moorth Ruins.",
+   "source": [
+    "Map marker \"Scadutree Fragment - South of Moorth Ruins\": BEWARE of a Deathblade nearby. South of Moorth Ruins, you'll find a pot-bearing Shadow towards the giant fissure at the center of the location. Instead of dropping down, wrap around the south side of the fissure to find the enemy. Kill the pot-bearing Shadow enemy to acquire x1 Scadutree Fragment."
+   ]
+  },
+  {
+   "says": "Pick up the Scadutree Fragment below the statue at the north end of the water.",
+   "marker": {
+    "title": "Scadutree Fragment - Cave, North of Moorth Ruins"
+   },
+   "why": "The line before it leads to the pond north-east of the Moorth Ruins grace. The matcher took Recluses' River Upstream (a coffin under a waterfall, another chapter); the pond's own marker is this one.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Cave, North of Moorth Ruins\": Head north from Moorth Ruins to find an area with a pond and a cave entrance that leads to Rauh Ruins. Cross the pond, and just before the entrance to the cave, you'll find x1 Scadutree Fragment that can be looted by the statue of Marika."
+   ]
+  },
+  {
+   "says": "Kill the Golden Hippopotamus for Aspects of the Crucible: Thorns, Scadutree Fragment x2, and 200,000 runes.",
+   "marker": {
+    "title": "Scadutree Fragment - Golden Hippopotamus Boss"
+   },
+   "why": "The boss's own drop of two fragments; nothing else is picked up in this line.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Golden Hippopotamus Boss\": Obtain x2 Scadutree Fragment after defeating the Golden Hippopotamus found in Shadow Keep ."
+   ]
+  },
+  {
+   "says": "Climb the crucified specimen to reach the fourth floor. Pick up the Scadutree Fragment and Storehouse Cross Message, then grab the Storehouse, Fourth Floor grace.",
+   "marker": {
+    "title": "Scadutree Fragment - Storehouse, Fourth Floor"
+   },
+   "why": "The fragment by the cross of the Storehouse, Fourth Floor grace.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Storehouse, Fourth Floor\": x1 Scadutree Fragment can be looted by Miquella's Cross of the Storehouse, Fourth Floor Site of Grace in the Specimen Storehouse section of the Shadow Keep."
+   ]
+  },
+  {
+   "says": "Grab the Scadutree Fragment behind the door, then activate the Dark Chamber Entrance grace for later.",
+   "marker": {
+    "title": "Scadutree Fragment - Dark Chamber, Shadow Keep's Specimen Storehouse"
+   },
+   "why": "The fragment at the Dark Chamber entrance.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Dark Chamber, Shadow Keep's Specimen Storehouse\": x1 Scadutree Fragment can be looted in front of a small statue of Marika, located in the Dark Chamber entrance of the Shadow Keep's Specimen Storehouse."
+   ]
+  },
+  {
+   "says": "Return down the lift, then jump onto the headless statue in the middle for a Scadutree Fragment.",
+   "marker": {
+    "title": "Scadutree Fragment - Church District, Shadow Keep"
+   },
+   "why": "The Church District fragment on the statue of Marika; the sheet's line is in its Church District section.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Church District, Shadow Keep\": Located at the Church District of the Shadow Keep . x1 Scadutree Fragment can be looted on the hand of the statue of Marika. Time your jump to grab it. NOTE: Drain the water so you can jump onto the statue's hand."
+   ]
+  },
+  {
+   "says": "Pick up the Scadutree Fragment next to a headless statue near the grace.",
+   "marker": {
+    "title": "Scadutree Fragment - Shadow Keep, Back Gate"
+   },
+   "why": "The line before it reaches the Shadow Keep, Back Gate grace; the matcher took one of the five fragments at the Scadutree Chalice.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Shadow Keep, Back Gate\": From the Shadow Keep, Back Gate Site of Grace, enter the room to your right to find x1 Scadutree Fragment that can be looted on the ground, by the foot of the statue of Marika."
+   ]
+  },
+  {
+   "says": "Drop down until you reach the top of the waterfall (no lower), then follow the river upstream to find a Somber Smithing Stone [7] and a Scadutree Fragment at the end.",
+   "marker": {
+    "title": "Scadutree Fragment - Recluses' River Upstream"
+   },
+   "why": "The sheet's Recluses' River section, upstream from the top of the waterfall.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Recluses' River Upstream\": x1 Scadutree Fragment found in a coffin at the bottom of the waterfall. To reach this area, you must follow the cliffs along the top and then find a place to drop by a graveyard with gravebirds, then explore upriver."
+   ]
+  },
+  {
+   "says": "Return to the large gravestone, then head north while sticking to the right side to discover an alcove with a Scadutree Fragment.",
+   "marker": {
+    "title": "Scadutree Fragment - Cerulean Coast West Cave"
+   },
+   "why": "The cave fragment of the Cerulean Coast; the other fragment of this chapter lies at the cross.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Cerulean Coast West Cave\": Located in a cave guarded by a Demi-Human Chief. x1 Scadutree Fragment is looted from a dead body inside the cave."
+   ]
+  },
+  {
+   "says": "Grab the Scadutree Fragment, then touch the cross to unlock dialogue with Ansbach about the cross at the coast.",
+   "marker": {
+    "title": "Scadutree Fragment - Cerulean Coast"
+   },
+   "why": "The fragment by the cross of the Cerulean Coast Cross grace, which the line before it reaches.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Cerulean Coast\": x1 Scadutree Fragment can be looted from the ground by Miquella's Cross of the Cerulean Coast Cross Site of Grace."
+   ]
+  },
+  {
+   "says": "Pick up Scadutree Fragment x2 and Frenzyflame Perfume Bottle from the church.",
+   "marker": {
+    "title": "Scadutree Fragment - Abandoned Church"
+   },
+   "why": "Two fragments in front of the altar of the Abandoned Church.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Abandoned Church\": x2 Scadutree Fragment can be looted in front of the altar inside the Abandoned Church."
+   ]
+  },
+  {
+   "says": "Return to the Abyssal Woods grace and follow the northern path to a dead end. Pick up Clarifying Cured Meat x2, Smithing Stone [7] x2, and a Scadutree Fragment from the two corpses there.",
+   "marker": {
+    "title": "Scadutree Fragment - Abyssal Woods"
+   },
+   "why": "North of the Abyssal Woods grace, on a corpse.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Abyssal Woods\": From the Abyssal Woods Site of Grace, head north to find a corpse sitting against a tree. Loot the dead body to obtain x1 Scadutree Fragment."
+   ]
+  },
+  {
+   "says": "Ascend the stairs near Main Gate Cross and enter Belurat. Pick up Revered Spirit Ash x2 from the statue in the first room.",
+   "marker": {
+    "title": "Revered Spirit Ash - Belurat Tower Settlement",
+    "at": [
+     0.38774,
+     0.56237
+    ]
+   },
+   "why": "Two ashes in Belurat's first room; the matcher also took the two ashes of Enir-Ilim, whose title begins with the same words.",
+   "source": [
+    "Map marker \"Revered Spirit Ash - Belurat Tower Settlement\": 2 Revered Spirit Ash can be found on the alter in the middle of the room infested by Spider-Scorpions."
+   ]
+  },
+  {
+   "says": "Take the nearby lift, then after opening the door, pick up the Revered Spirit Ash on the statue.",
+   "marker": {
+    "title": "Revered Spirit Ash - Belurat Tower Settlement",
+    "at": [
+     0.39778,
+     0.54479
+    ]
+   },
+   "why": "The lift and the large door behind the Dancing Lion's arena.",
+   "source": [
+    "Map marker \"Revered Spirit Ash - Belurat Tower Settlement\": After defeating the Divine Beast Dancing Lion, head to the right side of the arena to find a lift. Take the lift up and proceed forward to open a large door. Once through, you will find the altar nearby that has a Revered Spirit Ash."
+   ]
+  },
+  {
+   "says": "Kill the large Inquisitor circling the fountain for a Revered Spirit Ash (first time).",
+   "marker": {
+    "title": "Revered Spirit Ash - Enir-Ilim",
+    "at": [
+     0.38132,
+     0.53715
+    ]
+   },
+   "why": "The large enemy past the First Rise grace of Enir-Ilim.",
+   "source": [
+    "Map marker \"Revered Spirit Ash - Enir-Ilim\": Outside the First Rise Site of Grace, take the stairs up and cross the bridge to a large enemy. Defeat the enemy to acquire a Revered Spirit Ash."
+   ]
+  },
+  {
+   "says": "Pick up the Revered Spirit Ash x2 guarded by Man-Flies at the end.",
+   "marker": {
+    "title": "Revered Spirit Ash x2 - Enir-Ilim"
+   },
+   "why": "Two ashes in the room of praying Man-Flies in Enir-Ilim.",
+   "source": [
+    "Map marker \"Revered Spirit Ash x2 - Enir-Ilim\": In an indoor Altar like room with Man-Fly(s) praying to an idol sculpture. The x2 Revered Spirit Ash will be at the base of the statue."
+   ]
+  },
+  {
+   "says": "Continue to a room on the left with the last Revered Spirit Ash.",
+   "marker": {
+    "title": "Revered Spirit Ash - Enir-Ilim",
+    "at": [
+     0.36416,
+     0.52909
+    ]
+   },
+   "why": "The small altar room of Enir-Ilim.",
+   "source": [
+    "Map marker \"Revered Spirit Ash - Enir-Ilim\": Can be found within a small room on an altar. Be wary of Gravebird enemies in the area."
+   ]
+  },
+  {
+   "says": "Follow the cliff edge up to a corpse with Black Pyrefly x2 and a statue holding a Revered Spirit Ash just past it.",
+   "marker": {
+    "title": "Revered Spirit Ash: Abandoned Ailing Village"
+   },
+   "why": "The lines before it reach the Greatbridge, North grace outside the Abandoned Ailing Village; the matcher took Bonny Village's ash.",
+   "source": [
+    "Map marker \"Revered Spirit Ash: Abandoned Ailing Village\": x1 Revered Spirit Ash can be looted on a broken Revered Statue at the Abandoned Ailing Village. The statue is guarded by Man-Fly enemies."
+   ]
+  },
+  {
+   "says": "A statue with Revered Spirit Ash sits at the northwest end of the ravine.",
+   "marker": {
+    "title": "Revered Spirit Ash (Bonny Village)"
+   },
+   "why": "Bonny Village: down the broken bridge and north. The matcher took the Village of Flies' ash, which the sheet reaches in Recluses' River.",
+   "source": [
+    "Map marker \"Revered Spirit Ash (Bonny Village)\": In Bonny Village: Fall down from the broken bridge, and follow the path north, past the dog, you will find a statue containing the revered spirit ash at the end of the road."
+   ]
+  },
+  {
+   "says": "Pick up a Revered Spirit Ash from the statue near the top-left corner of the slope.",
+   "marker": {
+    "title": "Revered Spirit Ash - Village of Flies"
+   },
+   "why": "The sheet's line is under 'reach the Village of Flies'.",
+   "source": [
+    "Map marker \"Revered Spirit Ash - Village of Flies\": Can be found on the altar in the Village of Flies. Accessible only from Reclusive River Downstream area"
+   ]
+  },
+  {
+   "says": "Head back to the lift and take it up to a pot-carrying Shadow Commoner that drops a Revered Spirit Ash and a Silver Horn Tender (first time).",
+   "marker": {
+    "title": "Revered Spirit Ash",
+    "at": [
+     0.38645,
+     0.48028
+    ]
+   },
+   "why": "The Shadow above the lift in the Ancient Ruins of Rauh.",
+   "source": [
+    "Map marker \"Revered Spirit Ash\": Dropped by the Shadow Pothead found above the lift near the scorpions and poison flower in Ancient Ruins of Rauh, along with x1 Silver Horn Tender, x1 Dewgem, and x1 Rauh Burrow."
+   ]
+  },
+  {
+   "says": "Pick up the Message from Leda at the Highroad Cross or near any of the other crosses.",
+   "marker": {
+    "title": "Message from Leda",
+    "at": [
+     0.47858,
+     0.52793
+    ]
+   },
+   "why": "The sheet names the Highroad Cross; the matcher took the copy at Rauh Ancient Ruins, East.",
+   "source": [
+    "Map marker \"Message from Leda\": Left near the Highroad Cross site of grace after defeating Messmer the Impaler"
+   ]
+  },
+  {
+   "says": "Go inside the ruined tower to find a Stonesword Key guarded by a rat.",
+   "marker": {
+    "title": "Stonesword Key - Dragon-Burnt Ruins"
+   },
+   "why": "The lines before it are at the Dragon-Burnt Ruins; the matcher took the key of Sellia.",
+   "source": [
+    "Map marker \"Stonesword Key - Dragon-Burnt Ruins\": Stoneword Key Found inside a small room, protected by a Rat."
+   ]
+  },
+  {
+   "says": "Pick up a Stonesword Key on top of an archway between two rooftops.",
+   "marker": {
+    "title": "Stonesword Key - Sellia, Town of Sorcery (Caelid)"
+   },
+   "why": "The sheet's Sellia section, on the rooftops.",
+   "source": [
+    "Map marker \"Stonesword Key - Sellia, Town of Sorcery (Caelid)\": Stonesword Key . Found on a corpse sitting high above on a ledge connecting two buildings. Accessible by jumping across the rooftops."
+   ]
+  },
+  {
+   "says": "Head up the left-side edge of the slope south of the grace to discover a chair with a Stonesword Key between two bridge pillars.",
+   "marker": {
+    "title": "Stonesword Key - Raya Lucaria Academy (C)"
+   },
+   "why": "South of the East Gate Bridge Trestle grace, under the academy's bridge; the matcher took the chair in East Liurnia, 340 px away.",
+   "source": [
+    "Map marker \"Stonesword Key - Raya Lucaria Academy (C)\": Held by a sitting corpse outside the Academy , beneath the bridge."
+   ]
+  },
+  {
+   "says": "Return to the gazebo and jump onto the lower one below a gap in the fence to grab the Stonesword Key on top.",
+   "marker": {
+    "title": "Stonesword Key - Leyndell, Royal Capital (E)"
+   },
+   "why": "The key on top of a gazebo.",
+   "source": [
+    "Map marker \"Stonesword Key - Leyndell, Royal Capital (E)\": On top of a gazebo, held by a corpse.",
+    "raw/gaps/stonesword-key.html: \"Found on a corpse on top of a gazebo south and up two levels from the Lower Capital Church Site of Grace .\""
+   ]
+  },
+  {
+   "says": "Climb Gransax's left foot, then from the top of a stable, jump to the wooden structure to reach a Smithing Stone [6] and a Stonesword Key.",
+   "marker": {
+    "title": "Stonesword Key - Leyndell, Royal Capital (A)"
+   },
+   "why": "The shack with the Smithing Stone [6].",
+   "source": [
+    "Map marker \"Stonesword Key - Leyndell, Royal Capital (A)\": Found on a small shack past the Fortified Manor, west of the Lower Capital Chuch Site of Grace. You have to jump around in order to reach it. There is a Smithing Stone (6) on that same shack.",
+    "raw/gaps/stonesword-key.html: \"One can be found on a small shack past the Fortified Manor, west of the Lower Capital Church Site of Grace. You have to jump around in order to reach it. There is a Smithing Stone (6) on that same shack.\""
+   ]
+  },
+  {
+   "says": "Continue down the ramparts to pick up a Stonesword Key guarded by a Giant Crab at the end.",
+   "marker": {
+    "title": "Stonesword Key - Caria Manor Western Walls"
+   },
+   "why": "Caria Manor's ramparts, guarded by a Giant Crab.",
+   "source": [
+    "Map marker \"Stonesword Key - Caria Manor Western Walls\": Crafting Material. Three can be looted from a corpse on the Western Walls of Caria Manor. It is guarded by a Giant Crab.This area can only be reached by dropping down from Three Sisters after defeating the main boss, and finding the path from the south-west of the chapel's rooftop."
+   ]
+  },
+  {
+   "says": "Loot the Wakizashi, Stonesword Key, and Golden Rune [4] from a cell on the left.",
+   "marker": {
+    "title": "Stonesword Key - Gaol Cave"
+   },
+   "why": "Gaol Cave, with the Wakizashi; the matcher took the key on the Divine Tower of Caelid.",
+   "source": [
+    "Map marker \"Stonesword Key - Gaol Cave\": Found within the Gaol Cave , near Wakizashi ."
+   ]
+  },
+  {
+   "says": "Drop onto the tall root near the tower, then double jump to the ledge with a soldier. Cross the southeast arch to find a Stonesword Key.",
+   "marker": {
+    "title": "Stonesword Key - Divine Tower of Caelid (Caelid)"
+   },
+   "why": "The ledge on the outside of the Divine Tower of Caelid.",
+   "source": [
+    "Map marker \"Stonesword Key - Divine Tower of Caelid (Caelid)\": Stonesword Key . Found on a corpse on a ledge on the outside of the tower. Accessible via careful platforming."
+   ]
+  },
+  {
+   "says": "Drop down the north ledge, then cross the flying buttress between two pillars to find a Stonesword Key behind the second pillar.",
+   "marker": {
+    "title": "Stonesword Key - Siofra Aqueduct"
+   },
+   "why": "The beams and pillars of the Siofra Aqueduct.",
+   "source": [
+    "Map marker \"Stonesword Key - Siofra Aqueduct\": Stonesword Key found by climbing across the wall's support beams and pillars in Siofra River ."
+   ]
+  },
+  {
+   "says": "Jump across the gap to find a Stonesword Key at the end of the bridge.",
+   "marker": {
+    "title": "Stonesword Key - Siofra River"
+   },
+   "why": "The end of the tall ruined wall in Siofra River.",
+   "source": [
+    "Map marker \"Stonesword Key - Siofra River\": Stonesword Key found on a corpse at the very end of a tall ruined wall in Siofra River . A gust of wind can be found at the edge of the cliff closest to the ruin, boosting you up to the top."
+   ]
+  },
+  {
+   "says": "Head toward the well northeast of Eastern Tableland, then go north past the well and a small pond to reach a Stonesword Key at the end.",
+   "marker": {
+    "title": "Stonesword Key - East Liurnia of the Lakes"
+   },
+   "why": "North of the Ainsel River Well, on a chair in the open field.",
+   "source": [
+    "Map marker \"Stonesword Key - East Liurnia of the Lakes\": Key Item. Found on a body sitting on a chair, in the open field, north from Ainsel River Well."
+   ]
+  },
+  {
+   "says": "Continue up the road until you see a Golden Seed on the right.",
+   "marker": {
+    "title": "Golden Seed (F)"
+   },
+   "why": "The seed on the road from Stormgate to the Stormhill Shack; the map has one seed marker there, on the road south of the shack (Roderika sits inside the shack, 80 px north).",
+   "source": [
+    "Map marker \"Golden Seed (F)\": Golden Seeds allow the user to upgrade the number of Crimson and Cerulean Flask Uses, but not the amount of Wondrous Physik flasks available.",
+    "raw/trackers/golden-seed.html: \"One (1) can be found In Stormhill , on the path from Stormgate to the Stormhill Shack .\""
+   ]
+  },
+  {
+   "says": "Continue down the nearby stairs, then head southeast at the bottom to find a Golden Seed.",
+   "marker": {
+    "title": "Golden Seed - Academy Gate Town"
+   },
+   "why": "Below the South Raya Lucaria Gate, in Academy Gate Town.",
+   "source": [
+    "Map marker \"Golden Seed - Academy Gate Town\": Flask Upgrade Material. One can be found on the ground next to a glowing sapling.",
+    "raw/trackers/golden-seed.html: \"One (1) can be found in Academy Gate Town near a glowing tree.\""
+   ]
+  },
+  {
+   "says": "Pick up the Golden Seed at the end of the bridge.",
+   "marker": {
+    "title": "Golden Seed - Liurnia of the Lakes"
+   },
+   "why": "The broken bridge north of the Main Academy Gate.",
+   "source": [
+    "Map marker \"Golden Seed - Liurnia of the Lakes\": Can be found north of the Main Academy Gate site of grace, on the bridge.",
+    "raw/trackers/golden-seed.html: \"One (1) can be found under a Phantom Tree at the end of the broken bridge north of the Main Academy Gate site of grace.\""
+   ]
+  },
+  {
+   "says": "Pick up the Golden Rune [4] behind the nearby tower, then the Golden Seed near the cliff.",
+   "marker": {
+    "title": "Golden Seed - Raya Lucaria Academy"
+   },
+   "why": "West of the academy's courtyard.",
+   "source": [
+    "Map marker \"Golden Seed - Raya Lucaria Academy\": 1 can be found on the ground, next to the glowing sapling. West of the academy's courtyard.",
+    "raw/trackers/golden-seed.html: \"One (1) can be found on the ground, next to the glowing sapling. West of the Raya Lucaria Academy 's courtyard.\""
+   ]
+  },
+  {
+   "says": "Go back across and pick up the Golden Seed at the cliff.",
+   "marker": {
+    "title": "Golden Seed"
+   },
+   "why": "The cliffside seed of Siofra River.",
+   "source": [
+    "Map marker \"Golden Seed\": Flask Upgrade. Found on a cliffside overlooking the river floor in Siofra River ."
+   ]
+  },
+  {
+   "says": "Pick up the Golden Seed near the scarab, then grab the Smoldering Butterfly x4 just east-southeast of the golden tree.",
+   "marker": {
+    "title": "Golden Seed - Northwest Mt. Gelmir"
+   },
+   "why": "The seed north-west of Volcano Manor: the four Smoldering Butterflies of the same line lie 40 px east-southeast of it, and the scarab of the step is the one beside it. The matcher took the seed of Erdtree-Gazing Hill.",
+   "source": [
+    "Map marker \"Golden Seed - Northwest Mt. Gelmir\": Flask Upgrade Material. One can be found underneath a Phantom Tree.",
+    "raw/trackers/golden-seed.html: \"One (1) can be found under a Phantom Tree northwest of Volcano Manor and west of the Ninth Mt. Gelmir Campsite site of grace (after the Fullgrown Fallingstar Beast , if coming from that direction).\""
+   ]
+  },
+  {
+   "says": "Go through the ravine to find a Golden Seed at the other side.",
+   "marker": {
+    "title": "Golden Seed - Liurnia Northern Ravine"
+   },
+   "why": "From The Ravine grace through the ravine that leads up to the Ravine-Veiled Village; the matcher took Caria Manor's seed.",
+   "source": [
+    "Map marker \"Golden Seed - Liurnia Northern Ravine\": Found just south of where Poison Pods are located. Found besides a glowing tree.",
+    "raw/trackers/golden-seed.html: \"One (1) can be found under a Phantom Tree southwest of the Ravine-Veiled Village site of grace.\""
+   ]
+  },
+  {
+   "says": "Step into the garden for a Golden Seed and a corpse with Rimed Crystal Bud x3 in front of a tree.",
+   "marker": {
+    "title": "Golden Seed - Caria Manor"
+   },
+   "why": "The sheet's Caria Manor section; the wiki lists one seed in the manor.",
+   "source": [
+    "Map marker \"Golden Seed - Caria Manor\": Flask Upgrade material. Found under a Phantom Tree in the manor's upper level.",
+    "raw/trackers/golden-seed.html: \"One (1) can be found under a Phantom Tree in Caria Manor 's upper level.\""
+   ]
+  },
+  {
+   "says": "Grab the Golden Seed near the grace, then head toward the large encampment down the slope:",
+   "marker": {
+    "title": "Golden Seed - Lux Ruins"
+   },
+   "why": "The line before it reaches the Erdtree-Gazing Hill grace.",
+   "source": [
+    "Map marker \"Golden Seed - Lux Ruins\": Found just north of Lux Ruins",
+    "raw/trackers/golden-seed.html: \"One (1) can be found underneath a Phantom Tree at Erdtree-Gazing Hill, north of the Lux Ruins .\""
+   ]
+  },
+  {
+   "says": "From the rubble, head north-northeast to find a Golden Seed on your right as you exit the forest.",
+   "marker": {
+    "title": "Golden Seed - Minor Erdtree Altus Plateau"
+   },
+   "why": "North of the Forest-Spanning Greatbridge, by the Minor Erdtree of Altus; the matcher took the seed north-west of Volcano Manor.",
+   "source": [
+    "Map marker \"Golden Seed - Minor Erdtree Altus Plateau\": Flask Upgrade Material. Found northwest of the Minor Erdtree of Altus Plateau .",
+    "raw/trackers/golden-seed.html: \"One (1) can be found northwest of the Minor Erdtree in Altus Plateau .\""
+   ]
+  },
+  {
+   "says": "Kill the Tibia Mariner in the water for Deathroot, Tibia's Summons, and 14,000 runes.",
+   "marker": {
+    "title": "Tibia Mariner (Wyndham Ruins)"
+   },
+   "why": "The line before it reaches Wyndham Ruins; the matcher had given this boss to the Summonwater line.",
+   "source": [
+    "Map marker \"Tibia Mariner (Wyndham Ruins)\": Found in the waterlogged section of Wyndham Ruins. Drops A Deathroot and Tibia's Summons"
+   ]
+  },
+  {
+   "says": "Travel to Summonwater Village Outskirts and kill the Tibia Mariner in the village for Deathroot, Skeletal Militiaman Ashes and 2,400 runes.",
+   "marker": {
+    "title": "Tibia Mariner (Limgrave)"
+   },
+   "why": "Summonwater Village.",
+   "source": [
+    "Map marker \"Tibia Mariner (Limgrave)\": Optional Boss. Found riding its boat in the flooded areas of Summonwater Village . Defeat it to progress D's questline."
+   ]
+  },
+  {
+   "says": "In the upper meadow southeast of the stone platform, you'll find a Larval Tear surrounded by blue spiritgraves.",
+   "marker": {
+    "title": "Larval Tear - Near Suppressing Pillar"
+   },
+   "why": "South-east of the stone platform above the Pillar Path Waypoint grace; the matcher took the tear of Rauh Base, 700 px away.",
+   "source": [
+    "Map marker \"Larval Tear - Near Suppressing Pillar\": Found between glowing gravestones. Only available at night."
+   ]
+  },
+  {
+   "says": "Cheese the Night's Cavalry on the bridge near Lenne's Rise to ride off the cliff.",
+   "none": "Night's Cavalry",
+   "why": "An optional trick the sheet lists under steps it left out; the fight itself is a later line. The matcher had spent Caelid's Night's Cavalry on it.",
+   "source": []
+  },
+  {
+   "says": "When the chariot turns to go down, run upward to grab a Grave Glovewort [7] halfway up and a Stonesword Key at the top. Warp out before you get hit.",
+   "none": "Stonesword Key",
+   "why": "Gelmir Hero's Grave: the map has no Stonesword Key marker in that dungeon; the matcher took the key at Rya's room in Volcano Manor.",
+   "source": []
+  },
+  {
+   "says": "Take out the Troll throwing pots at you to obtain a Hefty Cracked Pot.",
+   "none": "Hefty Cracked Pot",
+   "why": "The map has no marker for the Troll's pot; the matcher took the pot inside Lamenter's Gaol.",
+   "source": []
+  },
+  {
+   "says": "Open the chest at the end of the carpet to pick up a Ghost Glovewort [6] and 2x Cracked Pot.",
+   "none": "Cracked Pot",
+   "why": "The dungeon's two pots are one marker, already named by an earlier line of the same dungeon; the matcher took a pot in Leyndell.",
+   "source": []
+  },
+  {
+   "says": "Loot the Furlcalling Finger Remedy x3, Golden Rune [1], and Rune Arc in the middle, then grab a Somber Smithing Stone [5] from the wall.",
+   "none": "Furlcalling Finger Remedy",
+   "why": "Sealed Tunnel: the map has no remedy marker there; the matcher took one in Leyndell.",
+   "source": []
+  },
+  {
+   "says": "Kill the Black Knight in the church down the road for the Black Steel Greathammer, then grab the Scadutree Fragment x2 in front of the statue.",
+   "marker": {
+    "title": "Scadutree Fragment - Church of Consolation"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Church of Consolation\": 2 Scadutree Fragments can be found at the Church of Consolation's by the statue of Marika."
+   ]
+  },
+  {
+   "says": "Pick up the Scadutree Fragment next to the cross and grab the Three-Path Cross grace.",
+   "marker": {
+    "title": "Scadutree Fragment - Three-Path Cross"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Three-Path Cross\": x1 Scadutree Fragment can be found by the Miquella's Cross of the Three-Path Cross Site of Grace."
+   ]
+  },
+  {
+   "says": "Follow the road west to discover another cross. Pick up the Scadutree Fragment next to it and grab the Main Gate Cross grace.",
+   "marker": {
+    "title": "Scadutree Fragment - Main Gate Cross"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Main Gate Cross\": x1 Scadutree Fragment can be found by Miquella's Cross of the Main Gate Cross Site of Grace near NPCs Sir Ansbach and Moore."
+   ]
+  },
+  {
+   "says": "In the graveyard southwest of the grace, kill the pot-carrying Shadow Commoner for a Scadutree Fragment and Silver Horn Tender (first time).",
+   "marker": {
+    "title": "Scadutree Fragment (Shadowpot Enemy Drop)",
+    "at": [
+     0.39494,
+     0.61586
+    ]
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment (Shadowpot Enemy Drop)\": Item drops from a pot-bearing Shadow enemy. Grants 707 Runes upon defeat. Drops x1 Scadutree Fragment and x1 Silver Horn Tender. In a gravesite area, southwest of Cliffroad Terminus Site of Grace. Surrounded by other shadow enemies and a dog."
+   ]
+  },
+  {
+   "says": "Pick up the Scadutree Fragment in front of a statue at the fork in the road, then grab the Castle Front grace next to the castle bridge.",
+   "marker": {
+    "title": "Scadutree Fragment - Castle Front"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Castle Front\": x1 Scadutree Fragment can be found next to the statue of Marika, located at a Messmer Soldier encampment."
+   ]
+  },
+  {
+   "says": "Continue to a fork, then take the left path to discover the Pillar Path Cross grace and a Scadutree Fragment.",
+   "marker": {
+    "title": "Scadutree Fragment - Pillar Path Cross"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Pillar Path Cross\": x1 Scadutree Fragment can be looted from the ground beside Miquella's Cross of the Pillar Path Cross Site of Grace."
+   ]
+  },
+  {
+   "says": "Grab the Scadutree Fragment in the next room and touch the cross to unlock dialogue with Ansbach about the cross at the tower.",
+   "marker": {
+    "title": "Scadutree Fragment - Belurat Tower Settlement"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Belurat Tower Settlement\": Upon reaching a large room on the northwest side with the 2 large Spider Scorpions in it and the Bone Bow , jump over the rubble on the right side just before the doorway to this room. There's another doorway just behind the rubble, and following the path beyond will lead to a small room with the fragment, next to a Miquella's Cross"
+   ]
+  },
+  {
+   "says": "Head up the slope behind the Miranda Blossom and kill the Hippopotamus in the water for a Scadutree Fragment.",
+   "marker": {
+    "title": "Scadutree Fragment (Charon's Hidden Grave, Hippo Drop)"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment (Charon's Hidden Grave, Hippo Drop)\": x1 Fragment dropped by the Undead Hippo found in this area of Charon's Hidden Grave."
+   ]
+  },
+  {
+   "says": "Pick up the Castle Cross Message and Scadutree Fragment by the cross.",
+   "marker": {
+    "title": "Scadutree Fragment - Castle Ensis Checkpoint"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Castle Ensis Checkpoint\": x1 Scadutree Fragment can be found beside Miquella's Cross of the Castle Ensis Checkpoint Site of Grace."
+   ]
+  },
+  {
+   "says": "Head toward the cross past the Ensis Moongazing Grounds. Grab the Scadutree Fragment and Highroad Cross grace.",
+   "marker": {
+    "title": "Scadutree Fragment - Highroad Cross"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Highroad Cross\": x1 Scadutree Fragment can be found by Miquella's Cross of the Highroad Cross Site of Grace."
+   ]
+  },
+  {
+   "says": "Pick up the Scadutree Fragment x2 and Rune Arc in the church.",
+   "marker": {
+    "title": "Scadutree Fragment - Church of the Crusade"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Church of the Crusade\": x2 Scadutree Fragment can looted off the ground. The item is found inside the Church of the Crusade, just by the foot of the statue of Marika."
+   ]
+  },
+  {
+   "says": "Pick up the Scadutree Fragment and touch the cross to unlock dialogue with Ansbach about the cross where the eye was abandoned.",
+   "marker": {
+    "title": "Scadutree Fragment - Scaduview Cross"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Scaduview Cross\": x1 Scadutree Fragment can be looted from the ground by Miquella's Cross of the Scaduview Cross Site of Grace."
+   ]
+  },
+  {
+   "says": "Pick up a Scadutree Fragment from the corpse slumped over the covered bridge.",
+   "marker": {
+    "title": "Scadutree Fragment - Temple Town Ruins"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Temple Town Ruins\": Temple Town Ruins . From the entrance through the gap in the wall, take the stairs on the right and climb up until you reach the cloth-like part of the structure at the top. Before heading down, check on the right side to see a small opening that will lead to the middle platform. Fall there and defeat the two enemies, In the middle of the bridge you will find a body that has x1 Scadutree Fragment."
+   ]
+  },
+  {
+   "says": "Activate the Fissure Cross grace and grab the Scadutree Fragment next to the cross.",
+   "marker": {
+    "title": "Scadutree Fragment - Fissure Cross"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Fissure Cross\": x1 can looted from the ground by Miquella's Cross of the Fissure Cross Site of Grace."
+   ]
+  },
+  {
+   "says": "Kill the two Hippopotamuses in the water for 2x Scadutree Fragments.",
+   "marker": {
+    "title": "Scadutree Fragment - Recluses' River Downstream",
+    "at": [
+     0.54451,
+     0.53731
+    ]
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Recluses' River Downstream\": x1 Scadutree Fragment drops from one of the two Hippopotamus enemies in the area. This area can only be accessed by using the ladder in Shadow Keep to get down to a special teleport coffin. This will take you to Ruins of Unte and you must follow the cliffs downstream, and then carefully drop down to the bottom level to reach it."
+   ]
+  },
+  {
+   "says": "Kill the two Hippopotamuses in the water for 2x Scadutree Fragments.",
+   "marker": {
+    "title": "Scadutree Fragment - Recluses' River Downstream",
+    "at": [
+     0.55138,
+     0.53868
+    ]
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Recluses' River Downstream\": x1 Scadutree Fragment drops from one of the two Hippopotamus enemies in the area. This area can only be accessed by using the ladder in Shadow Keep to get down to a special teleport coffin. This will take you to Ruins of Unte and you must follow the cliffs downstream, and then carefully drop down to the bottom level to reach it."
+   ]
+  },
+  {
+   "says": "Continue uphill to find 5x Scadutree Fragments in front of the Scadutree Chalice.",
+   "marker": {
+    "title": "Scadutree Fragment - Scadutree Chalice (1)"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Scadutree Chalice (1)\": x1 Scadutree Fragment can be looted by the roots in front of the chalice."
+   ]
+  },
+  {
+   "says": "Continue uphill to find 5x Scadutree Fragments in front of the Scadutree Chalice.",
+   "marker": {
+    "title": "Scadutree Fragment - Scadutree Chalice (5)"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Scadutree Chalice (5)\": x1 Scadutree Fragment can be looted by the roots in front of the chalice."
+   ]
+  },
+  {
+   "says": "Continue uphill to find 5x Scadutree Fragments in front of the Scadutree Chalice.",
+   "marker": {
+    "title": "Scadutree Fragment - Scadutree Chalice (2)"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Scadutree Chalice (2)\": x1 Scadutree Fragment can be looted by the roots in front of the chalice."
+   ]
+  },
+  {
+   "says": "Continue uphill to find 5x Scadutree Fragments in front of the Scadutree Chalice.",
+   "marker": {
+    "title": "Scadutree Fragment - Scadutree Chalice (4)"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Scadutree Chalice (4)\": x1 Scadutree Fragment can be looted by the roots in front of the chalice."
+   ]
+  },
+  {
+   "says": "Continue uphill to find 5x Scadutree Fragments in front of the Scadutree Chalice.",
+   "marker": {
+    "title": "Scadutree Fragment - Scadutree Chalice (3)"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Scadutree Chalice (3)\": x1 Scadutree Fragment can be looted by the roots in front of the chalice."
+   ]
+  },
+  {
+   "says": "Head up the slope with two rolling boulders to find a Scadutree Fragment where they first hit the ground.",
+   "marker": {
+    "title": "Scadutree Fragment - Jagged Peak"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Jagged Peak\": After getting past the two Spiritsprings, take the path on your right, and be careful of falling boulders. You'll find x1 Scadutree Fragment on a dead body."
+   ]
+  },
+  {
+   "says": "Turn back and kill the Hippopotamus down the stairs for a Scadutree Fragment.",
+   "marker": {
+    "title": "Scadutree Fragment - Ancient Ruins of Rauh (Hippo Enemy Drop)"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Ancient Ruins of Rauh (Hippo Enemy Drop)\": Defeat the Lesser Golden Hippopotamus to obtain the fragment. The enemy drops 11960 Runes and x1 Scadutree Fragment ."
+   ]
+  },
+  {
+   "says": "Return to the large room and kill the pot-carrying Shadow Commoner in the second corridor on the right for a Scadutree Fragment and a Golden Horn Tender (first time).",
+   "marker": {
+    "title": "Scadutree Fragment - Ancient Ruins of Rauh (Shadowpot Enemy Drop)"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Ancient Ruins of Rauh (Shadowpot Enemy Drop)\": Past the Spider-Scorpions after entering the tunnel, move forward, and turn right. Locate the Shadowpot Enemy and kill it to obtain x1 Scadutree Fragment ."
+   ]
+  },
+  {
+   "says": "Pick up the Ancient Ruins Cross Message and Scadutree Fragment by the Miquella's Cross to the southwest, then grab the Rauh Ancient Ruins, East grace.",
+   "marker": {
+    "title": "Scadutree Fragment - Rauh Ancient Ruins, East"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Rauh Ancient Ruins, East\": x1 Scadutree Fragment can be looted by Miquella's Cross of the Rauh Ancient Ruins, East Site of Grace."
+   ]
+  },
+  {
+   "says": "Pick up the Scadutree Fragment in front of the altar in the room.",
+   "marker": {
+    "title": "Scadutree Fragment"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment\": From the Rauh Ancient Ruins, West Site of Grace, head towards the building and climb up the stairs. Beware of the enemies in this room. Reach the end to find x1 Scadutree Fragment in front of the large altar."
+   ]
+  },
+  {
+   "says": "Open the door, pick up the Scadutree Fragment, and activate the Spiral Rise grace.",
+   "marker": {
+    "title": "Scadutree Fragment - Enir-Ilim"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Enir-Ilim\": x1 Scadutree Fragment can be looted by Miquella's Cross of the Spiral Rise Site of Grace."
+   ]
+  },
+  {
+   "says": "Do a running jump to the window below to land in Belurat. Head outside for a Scadutree Fragment.",
+   "marker": {
+    "title": "Scadutree Fragment - Belurat Tower, Secret Room"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Belurat Tower, Secret Room\": From the First Rise Site of Grace of Enir-Ilim, progress the area until you're about to reach the Spiral Rise Site of Grace. Near the checkpoint, you'll find a stairway that leads down to a room where you can loot the Inquisitor Ashes. Outside of this room, jump down onto a broken staircase that might look like a dead-end. Check the east side of this staircase to drop onto the narrow edge of the wall. Wrap along the side of it until you reach a platform that has a body holding x10 Golem's Great Arrow. Look south and do a running jump to jump across the pit and towards a window. Drop down to formally arrive in a secret section of Belurat Tower Settlement. Continue forward from here until you find a covered statue where you'll find x1 Scadutree Fragment by the foot of the statue."
+   ]
+  },
+  {
+   "says": "Climb the second ladder to get the high ground on the Divine Beast Warrior. In the room to the northwest, you'll find a Scadutree Fragment.",
+   "marker": {
+    "title": "Scadutree Fragment - Outer Tower of Enir-Ilim"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Outer Tower of Enir-Ilim\": Location: Outer Tower of Enir-Ilim. After picking up the previous Revered Spirit Ash, continue heading up the stairs and you'll find a room with an altar where x1 Scadutree Fragment can be picked up."
+   ]
+  },
+  {
+   "says": "Activate the Cleansing Chamber Anteroom grace and grab the last Scadutree Fragment.",
+   "marker": {
+    "title": "Scadutree Fragment - Cleansing Chamber Anteroom"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Scadutree Fragment - Cleansing Chamber Anteroom\": x1 Scadutree Fragment can be found on the altar near the Cleansing Chamber Anteroom Site of Grace."
+   ]
+  },
+  {
+   "says": "Follow the cliff near the graveyeard southeast to reach a statue holding a Revered Spirit Ash.",
+   "marker": {
+    "title": "Revered Spirit Ash - Southeast of Scorched Ruins"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Revered Spirit Ash - Southeast of Scorched Ruins\": On a small altar. North-east of the Gravesite plain site of grace. Past the white tree filled with hanging bodies."
+   ]
+  },
+  {
+   "says": "Return to the grace, pass time until nightfall, then follow the east cliff edge to a statue holding a Revered Spirit Ash.",
+   "marker": {
+    "title": "Revered Spirit Ash",
+    "at": [
+     0.41946,
+     0.60756
+    ]
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Revered Spirit Ash\": Found at an altar located to the east of the Cliffroad Terminus Site of Grace. In the vicinity of the pond inhabited by small turtles."
+   ]
+  },
+  {
+   "says": "Climb the ladder, then take a left across the covered bridge and kill the pot-carrying Shadow Commoner for a Revered Spirit Ash and Golden Horn Tender (first time).",
+   "marker": {
+    "title": "Revered Spirit Ash - Belurat Tower Settlement",
+    "at": [
+     0.39396,
+     0.54952
+    ]
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Revered Spirit Ash - Belurat Tower Settlement\": Climb up after defeating the two Gravebirds and you will spot a Shadow Pothead enemy. Grants 735 Runes upon defeat. Drops x1 Revered Spirit Ash and x1 Golden Horn Tender."
+   ]
+  },
+  {
+   "says": "Pick up a Revered Spirit Ash from the statue on the nearby altar.",
+   "marker": {
+    "title": "Revered Spirit Ash - Belurat Tower Settlement",
+    "at": [
+     0.38792,
+     0.54576
+    ]
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Revered Spirit Ash - Belurat Tower Settlement\": After crossing the bridge with the Horned Warrior, turn left to enter an open area with a tree in the center and numerous enemies in prayer. You'll find the Revered Spirit Ash on an altar across from the tree."
+   ]
+  },
+  {
+   "says": "Pick up the Revered Spirit Ash farther in, then grab the Ellac River Cave grace just past it.",
+   "marker": {
+    "title": "Revered Spirit Ash - Ellac River Cave"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Revered Spirit Ash - Ellac River Cave\": Can be found on an altar in the Ellac River Cave near the Site of Grace."
+   ]
+  },
+  {
+   "says": "Return to the bottom of the spiritspring, then head north-northeast toward a statue on the cliff holding a Revered Spirit Ash.",
+   "marker": {
+    "title": "Revered Spirit Ash (Moorth Ruins)"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Revered Spirit Ash (Moorth Ruins)\": Found East from Moorth Ruins, on a statue by the cliff overlooking Bonny Village. Beware of a Deathblade nearby."
+   ]
+  },
+  {
+   "says": "Follow the cliff edge until you reach a statue holding a Revered Spirit Ash.",
+   "marker": {
+    "title": "Revered Spirit Ash - Temple Town Ruins"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Revered Spirit Ash - Temple Town Ruins\": South of Temple Town Ruins, you will see the altar near the edge."
+   ]
+  },
+  {
+   "says": "Return to Storehouse, First Floor and climb the horned beast to reach the Revered Spirit Ash on top of it.",
+   "marker": {
+    "title": "Revered Spirit Ash",
+    "at": [
+     0.50304,
+     0.45582
+    ]
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Revered Spirit Ash\": Climb up the statue's feet and carefully drop down the beast statue below, where you'll find a Revered Spirit Ash."
+   ]
+  },
+  {
+   "says": "Climb onto the horned beast across the wooden bridge for a Revered Spirit Ash.",
+   "marker": {
+    "title": "Revered Spirit Ash",
+    "at": [
+     0.50572,
+     0.45179
+    ]
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Revered Spirit Ash\": From the Seventh Floor Site of Grace, head to the opposite side, and jump on the railings on the left side and you will find this item on the hanging statue."
+   ]
+  },
+  {
+   "says": "By the cliff behind the building sits a statue holding a Revered Spirit Ash.",
+   "marker": {
+    "title": "Revered Spirit Ash",
+    "at": [
+     0.52854,
+     0.49174
+    ]
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Revered Spirit Ash\": Found on the altar by the stone wall southeast from Ruins of Unte"
+   ]
+  },
+  {
+   "says": "Kill the large Inquisitor below for a Revered Spirit Ash (first time).",
+   "marker": {
+    "title": "Revered Spirit Ash - Mira's Manse"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Revered Spirit Ash - Mira's Manse\": When you reach the Library, jump on the bookshelves and make your way to the other side where you see a large enemy. Defeat it to acquire a Revered Spirit Ash."
+   ]
+  },
+  {
+   "says": "Kick down the shortcut ladder, then jump onto the chandelier to pick up a Revered Spirit Ash.",
+   "marker": {
+    "title": "Revered Spirit Ash - Second Floor Chamber"
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Revered Spirit Ash - Second Floor Chamber\": Can be found on a body hanging on the chandelier next to the Site of Grace."
+   ]
+  },
+  {
+   "says": "Back at the grace, follow the western path to an ancient ruins entrance. Kill the pot-carrying Shadow Commoner inside for a Revered Spirit Ash and Silver Horn Tender (first time).",
+   "marker": {
+    "title": "Revered Spirit Ash",
+    "at": [
+     0.42059,
+     0.46471
+    ]
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Revered Spirit Ash\": Dropped by a Shadowpot Enemy in the ruins west of the Viaduct Minor Tower Site of Grace."
+   ]
+  },
+  {
+   "says": "Travel to the Rauh Ancient Ruins, West grace and return to the altar. This time, head outside and pick up the Revered Spirit Ash in a gazebo.",
+   "marker": {
+    "title": "Revered Spirit Ash",
+    "at": [
+     0.39558,
+     0.49927
+    ]
+   },
+   "why": "The line and the marker's own wiki line describe the same spot; tied so that the matcher's order cannot move it.",
+   "source": [
+    "Map marker \"Revered Spirit Ash\": Found on the statue in the middle. Beware of enemies in the area."
+   ]
+  },
+  {
+   "says": "Kill the Mimic Tear for Larval Tear x2, Silver Tear Mask, and 10,000 runes. (This earns an achievement.)",
+   "marker": {
+    "title": "Larval Tear",
+    "at": [
+     0.5023,
+     0.73542
+    ]
+   },
+   "why": "The Mimic Tear's own drop; the matcher also took the tear of the Silver Tear in Night's Sacred Ground for the 'x2'.",
+   "source": [
+    "Map marker \"Larval Tear\": Key Item. Dropped by Mimic Tear when defeated."
+   ]
+  },
+  {
+   "says": "Kill Rileigh (marked on your map) for a Rune Arc, Furlcalling Finger Remedy, Crepus's Vial, and Black-Key Bolt x20.",
+   "marker": {
+    "title": "Furlcalling Finger Remedy",
+    "at": [
+     0.31534,
+     0.34971
+    ]
+   },
+   "why": "The remedy Rileigh drops; the matcher took the one Anastasia drops.",
+   "source": [
+    "Map marker \"Furlcalling Finger Remedy\": Dropped by Rileigh the Idle after successfully invading his world."
+   ]
+  },
+  {
+   "says": "Kill the Tibia Mariner in the water for Deathroot, Tibia's Summons, and 14,000 runes.",
+   "marker": {
+    "title": "Deathroot - Wyndham Ruins"
+   },
+   "why": "The Deathroot of Wyndham Ruins' Tibia Mariner.",
+   "source": [
+    "Map marker \"Deathroot - Wyndham Ruins\": Dropped by the Tibia Mariner Boss."
+   ]
+  },
+  {
+   "says": "With Roderika now at Roundtable Hold, pick up the Golden Seed she left at Stormhill Shack.",
+   "none": "Golden Seed",
+   "why": "Roderika's seed lies inside the shack where she sat; the map's one seed marker there is the seed on the road (see the row of 'Continue up the road'). Without this row the matcher took a seed of Stormveil Castle.",
+   "source": [
+    "raw/trackers/golden-seed.html: \"One (1) can be found in Stormhill Shack where Roderika was sitting if the player rests at any site of grace in Liurnia of the Lakes , or by giving her Chrysalids' Memento .\""
+   ]
+  },
+  {
+   "says": "Invade Magnus the Beast Claw in the leftmost ruin for a Rune Arc, Furlcalling Finger Remedy, Great Stars, and a Somber Smithing Stone [6].",
+   "none": "Furlcalling Finger Remedy",
+   "why": "The map has no marker for the remedy Magnus drops; the matcher took the one Anastasia drops at the Corpse-Stench Shack.",
+   "source": []
+  },
+  {
+   "says": "If you didn't give the potion to Nepheli, and don't plan to give it to Dung Eater, give it to Gideon Ofnir now to safely progress everyone's questlines.",
+   "marker": {
+    "title": "Dung Eater (Subterranean Shunning-Grounds)"
+   },
+   "why": "The line only speaks of Dung Eater, and the journey's hand plan (tools/journey.cjs) walks this very step as 'Free the Dung Eater' on its Leyndell detour, where he is. Tied so that the step keeps him.",
+   "source": [
+    "Map marker \"Dung Eater (Subterranean Shunning-Grounds)\": Quest NPC. Found in a cell in the Subterranean Shunning-Grounds beneath the Royal Capital. To reach his cell, head northeast from the Underground Roadside site of grace and enter a grate in the floor to access the aqueducts. Continue north past the Rats and Giant Poison Flower and climb up the ladder. You can find the cell door in the next room past the ladder. It is unlocked using the Sewer-Gaol Key given by the same NPC but in his non-corporeal form at the Roundtable Hold ."
+   ]
+  }
+ ]
+}

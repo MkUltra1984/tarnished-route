@@ -2,7 +2,7 @@
 // rebuild folds or renames a stop they must follow it. Compares the released routes in git with the current one.
 // Run after build-journey. Usage: node tools/build-moved.mjs  -> app/data/moved.json { oldStopId: currentStopId }
 import fs from 'node:fs'; import { execSync } from 'node:child_process';
-const RELEASES = ['5cc98c67', 'e1206d97', '947efb3a', 'ce39025b'];            // every commit that was live on main
+const RELEASES = ['5cc98c67', 'e1206d97', '947efb3a', 'ce39025b', '9eb2e657'];            // every commit that was live on main
 const read = f => JSON.parse(fs.readFileSync(new URL('../app/data/' + f, import.meta.url), 'utf8'));
 const show = (rev, f) => JSON.parse(execSync(`git show ${rev}:app/data/${f}`, { maxBuffer: 1 << 28 }).toString());
 const R = read('route.json'), L = read('markers.json').list, now = new Set(R.map(s => s.id)), inWas = new Map();

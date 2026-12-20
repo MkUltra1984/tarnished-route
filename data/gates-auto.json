@@ -10,16 +10,6 @@
   "source": "Dropped by the boss of Forlorn Hound Evergaol, Bloodhound Knight Darriwil"
  },
  {
-  "thing": "Ash of War: Poison Moth Flight",
-  "cat": "Ashes of War",
-  "marker": 2670,
-  "after": "Night's Cavalry (Caelid)",
-  "afterMarker": 2689,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by the Night's Cavalry miniboss roaming the highway upon defeat"
- },
- {
   "thing": "Roar Medallion",
   "cat": "Talismans",
   "marker": 2722,
@@ -960,6 +950,16 @@
   "source": "Dropped by miniboss Death Rite Bird that appears only at night"
  },
  {
+  "thing": "Ash of War: Poison Moth Flight",
+  "cat": "Ashes of War",
+  "marker": 2670,
+  "after": "Night's Cavalry (Caelid)",
+  "afterMarker": 2689,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by the Night's Cavalry miniboss roaming the highway upon defeat"
+ },
+ {
   "thing": "Kindred of Rot Ashes",
   "cat": "Spirit Ashes",
   "marker": 2739,
@@ -1630,6 +1630,16 @@
   "source": "after defeating the invader Eleonora, Violet Bloody Finger"
  },
  {
+  "thing": "Lannseax's Glaive",
+  "cat": "Spells",
+  "marker": 899,
+  "after": "Ancient Dragon Lansseax (Altus Plateau)",
+  "afterMarker": 891,
+  "certain": false,
+  "own": true,
+  "source": "Dropped by Ancient Dragon Lansseaxt"
+ },
+ {
   "thing": "Black Knife",
   "cat": "Weapons",
   "marker": 856,
@@ -1648,16 +1658,6 @@
   "certain": false,
   "own": true,
   "source": "Dropped by the Ancient Hero of Zamor found in the Sainted Hero's Grave"
- },
- {
-  "thing": "Lannseax's Glaive",
-  "cat": "Spells",
-  "marker": 899,
-  "after": "Ancient Dragon Lansseax (Altus Plateau)",
-  "afterMarker": 891,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by Ancient Dragon Lansseaxt"
  },
  {
   "thing": "Lansseax's Glaive",
@@ -1920,6 +1920,16 @@
   "source": "Dropped by the Onyx Lord when defeated"
  },
  {
+  "thing": "Golden Seed - Capital Outskirts (Ulcerated Tree Spirit Drop)",
+  "cat": "Flask Upgrades",
+  "marker": 1193,
+  "after": "Lesser Ulcerated Tree Spirit",
+  "afterMarker": 4619,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by a Lesser Ulcerated Tree Spirit enemy in an unmarked military camp directly south"
+ },
+ {
   "thing": "Viridian Amber Medallion +1",
   "cat": "Talismans",
   "marker": 789,
@@ -1978,16 +1988,6 @@
   "certain": false,
   "own": true,
   "source": "Dropped by the Grave Warden Duelist boss at the end of the Auriza Side Tomb"
- },
- {
-  "thing": "Golden Seed - Capital Outskirts (Ulcerated Tree Spirit Drop)",
-  "cat": "Flask Upgrades",
-  "marker": 1193,
-  "after": "Lesser Ulcerated Tree Spirit",
-  "afterMarker": 4619,
-  "certain": true,
-  "own": true,
-  "source": "Dropped by a Lesser Ulcerated Tree Spirit enemy in an unmarked military camp directly south"
  },
  {
   "thing": "Omensmirk Mask",
@@ -2738,6 +2738,16 @@
   "certain": false,
   "own": false,
   "source": "reward for defeating Divine Beast Dancing Lion at Belurat Tower Settlement"
+ },
+ {
+  "thing": "Revered Spirit Ash - Belurat Tower Settlement",
+  "cat": "Spirit Ashes",
+  "marker": 4461,
+  "after": "Divine Beast Dancing Lion - Belurat Tower Settlement",
+  "afterMarker": 4408,
+  "certain": false,
+  "own": true,
+  "source": "After defeating the Divine Beast Dancing Lion, head to the right side of the arena to find a lift"
  },
  {
   "thing": "Watchful Spirit - Belurat Tower Settlement",
@@ -3598,16 +3608,6 @@
   "certain": true,
   "own": true,
   "source": "Dropped by Romina, Saint of the Bud"
- },
- {
-  "thing": "Revered Spirit Ash - Belurat Tower Settlement",
-  "cat": "Spirit Ashes",
-  "marker": 4461,
-  "after": "Divine Beast Dancing Lion - Belurat Tower Settlement",
-  "afterMarker": 4408,
-  "certain": false,
-  "own": true,
-  "source": "After defeating the Divine Beast Dancing Lion, head to the right side of the arena to find a lift"
  },
  {
   "thing": "Leda's Sword - Enir-Ilim",

@@ -611,12 +611,12 @@
    "grace": "Sellia Under-Stair",
    "map": "overland",
    "decision": "move",
-   "to": "fx:early-liurnia-and-caelid/travel-to-sellia-town-of-sorcery:overland:3189",
-   "toTitle": "Travel to Sellia, Town of Sorcery · Stonesword Key",
-   "px": 47,
+   "to": "fx:early-liurnia-and-caelid/sellia-evergaol:overland:6660",
+   "toTitle": "Sellia Evergaol · Poison Armament",
+   "px": 91,
    "from": "fx:sellia/travel-to-sellia-town-of-sorcery:overland:3189:2",
    "listed": "\"Chair-Crypt of Sellia · Farm: Glaive\" [Sellia]",
-   "earlier": "\"Sellia Evergaol · Poison Armament\" [Early Liurnia and Caelid] 91 px; \"Travel to Sellia, Town of Sorcery · Stonesword Key\" [Early Liurnia and Caelid] 47 px",
+   "earlier": "\"Sellia Evergaol · Poison Armament\" [Early Liurnia and Caelid] 91 px",
    "reason": "Open ground with no gate between it and the earlier stop, so it is listed there. The wiki names it as the first grace outside Sellia Crystal Tunnel, where the early Caelid visit comes out.",
    "source": "raw/places/melina.html: \"Sellia Under-Stair can be reached the earliest, through a transporter trap chest in a basement cellar in Dragon-Burnt Ruins that brings the player to Sellia Crystal Tunnel, from which they can exit to find the Sellia Under-Stair Site of Grace\""
   },
@@ -1021,8 +1021,8 @@
    "grace": "Magma Wyrm Site of Grace",
    "map": "overland",
    "decision": "move",
-   "to": "fx:west-altus/exploring-altus-plateau:overland:2136:1",
-   "toTitle": "Abandoned Coffin · Ruler's Set",
+   "to": "fx:west-altus/exploring-altus-plateau:overland:2136:0|0.27214|0.40056|Armor|Ruler's Set",
+   "toTitle": "Exploring Altus Plateau · Ruler's Set",
    "px": 65,
    "from": "fx:volcano-manor/exploring-altus-plateau:overland:2136",
    "listed": "\"Magma Wyrm Site of Grace\" [Volcano Manor]",
@@ -1184,20 +1184,6 @@
    "reason": "Down a ladder inside the lower capital; the earlier stop is the chapter's opening note, set at the city's place on the map.",
    "source": "raw/walkthrough.html: \"Head down and kick down a ladder to find yourself at the Lower Capital Church site of grace.\"",
    "from": "fx:leyndell-royal-capital/avenue-balcony-site:overland:3666:5"
-  },
-  {
-   "marker": 1165,
-   "grace": "West Capital Rampart",
-   "map": "overland",
-   "decision": "move",
-   "to": "fx:capital-outskirts/west-capital-rampart:overland:3954",
-   "toTitle": "West Capital Rampart · Golden Seed",
-   "px": 21,
-   "from": "fx:leyndell-royal-capital/west-capital-rampart:overland:3954:1",
-   "listed": "\"West Capital Rampart · Boss: Valiant Gargoyle +2\" [Leyndell, Royal Capital]",
-   "earlier": "\"Sealed Tunnel\" [Capital Outskirts] 88 px; \"Subterranean Shunning-Grounds · Cracked Pot\" [Capital Outskirts] 102 px; \"West Capital Rampart · Golden Seed\" [Capital Outskirts] 21 px; \"Leyndell, Royal Capital\" [Leyndell, Royal Capital] 67 px",
-   "reason": "The earlier stop takes the Golden Seed on the balcony beside this grace (21 px).",
-   "source": "route text of \"West Capital Rampart · Golden Seed\" (fx:capital-outskirts/west-capital-rampart:overland:3954): \"The second one is found on a balcony to the SW of West Capital Rampart site of grace.\""
   },
   {
    "marker": 1147,
@@ -1378,8 +1364,8 @@
    "grace": "Deep Siofra Well",
    "map": "overland",
    "decision": "move",
-   "to": "fx:caelid/divine-tower-of-caelid:overland:3038:0|0.56122|0.65583|Maps|Map (Dragonbarrow)",
-   "toTitle": "Dragonbarrow West · Map +1",
+   "to": "fx:caelid/divine-tower-of-caelid:overland:3038",
+   "toTitle": "Divine Tower of Caelid",
    "px": 102,
    "from": "fx:greyoll-s-dragonbarrow/deep-siofra-well:overland:1174",
    "listed": "\"Deep Siofra Well\" [Greyoll's Dragonbarrow]",
@@ -1686,20 +1672,6 @@
    "reason": "Inside Rivermouth Cave: the earlier stop is outside it; the grace is lit where the walk goes in, at its own stop.",
    "source": "markers.json description of Rivermouth Cave: \"Proceed through the entrance of the Rivermouth Cave to find the Site of Grace.\"",
    "from": "fx:rauh-base:2"
-  },
-  {
-   "marker": 4010,
-   "grace": "Scorpion River Catacombs",
-   "map": "shadow",
-   "decision": "move",
-   "to": "fx:temple-town-ruins:3|0.38645|0.48028|Spirit Ashes|Revered Spirit Ash",
-   "toTitle": "Revered Spirit Ash",
-   "px": 51,
-   "from": "fx:path-to-scorpion-river-catacombs:1",
-   "listed": "\"Scorpion River Catacombs · Farm: Lizard Greatsword +1\" [Rauh Base]",
-   "earlier": "\"Revered Spirit Ash\" [Rauh Base] 51 px",
-   "reason": "The text of the earlier stop sends the walk to this grace; same ground, nothing in between.",
-   "source": "route text of \"Revered Spirit Ash\" (fx:temple-town-ruins:3|0.38645|0.48028|Spirit Ashes|Revered Spirit Ash): \"Take the lift down and grab the Scorpion River Catacombs grace.\""
   },
   {
    "marker": 3720,
@@ -2240,6 +2212,56 @@
    "earlier": "\"Auriza Hero's Grave · Golden Epitaph +1\" [Capital Outskirts] 40 px; \"Auriza Hero's Grave · Vulgar Militia Ashes\" [Capital Outskirts] 97 px; \"Auriza Hero's Grave · Ordovis's Greatsword +1\" [Capital Outskirts] 66 px; \"Auriza Hero's Grave · Tree Sentinel Set +2\" [Capital Outskirts] 43 px; \"Boss: Crucible Knight & Crucible Knight Ordovis\" [Capital Outskirts] 79 px; \"Auriza Side Tomb · Furlcalling Finger Remedy\" [Capital Outskirts] 90 px; \"Auriza Side Tomb · Erdtree's Favor +1\" [Subterranean Shunning-Grounds] 75 px",
    "reason": "Reached by the coffin descent behind Mohg, the Omen's altar, which the stop it is listed at makes; the sheet's own step for the grace stood a few stops earlier, before that fight.",
    "source": "markers.json description of Frenzied Flame Proscription: \"Reached upon defeating Mohg, the Omen, at Subterranean Shunning-Grounds.\""
+  },
+  {
+   "marker": 1623,
+   "grace": "Main Academy Gate",
+   "map": "overland",
+   "decision": "stay",
+   "listed": "\"Main Academy Gate · Ash of War: Raptor of the Mists +1\" [Central Liurnia]",
+   "earlier": "\"Stonesword Key (Raya Lucaria Academy C)\" [Central Liurnia] 103 px",
+   "reason": "Another level: the earlier stop is the chair under the academy's bridge, between its pillars; the grace stands up on the bridge at the gate and is reached later through the South Raya Lucaria Gate.",
+   "source": "map marker \"Stonesword Key - Raya Lucaria Academy (C)\": \"Held by a sitting corpse outside the Academy , beneath the bridge.\"; completion sheet (rm:w12-65): \"Travel to the South Raya Lucaria Gate and examine the gate seal. Grab the Main Academy Gate grace after arriving.\"",
+   "from": "fx:central-liurnia/main-academy-gate"
+  },
+  {
+   "marker": 4104,
+   "grace": "Finger Birthing Grounds",
+   "map": "shadow",
+   "decision": "stay",
+   "listed": "\"Finger Ruins of Miyr · Boss: Metyr, Mother of Fingers +3\" [Hinterlands]",
+   "earlier": "\"Ruins of Unte · Revered Spirit Ash\" [Shadow Keep Depths (Main Gate to Recluse River)] 105 px",
+   "reason": "Not the same ground: the grace is inside the boss arena under the Cathedral of Manus Metyr, which the sheet reaches at the end of Count Ymir's quest; the earlier stop is a statue by the cliff outside the Ruins of Unte.",
+   "source": "completion sheet (rm:d14-23): \"Activate the Finger Birthing Grounds grace in the arena.\"; map marker \"Revered Spirit Ash\": \"Found on the altar by the stone wall southeast from Ruins of Unte\"",
+   "from": "rm:d14-23"
+  },
+  {
+   "marker": 1332,
+   "grace": "Main Caria Manor Gate",
+   "map": "overland",
+   "decision": "move",
+   "to": "fx:west-liurnia/meet-smithing-master-iji:overland:5920",
+   "toTitle": "Meet Smithing Master Iji",
+   "px": 95,
+   "from": "fx:caria-manor/meet-smithing-master-iji:overland:5920:0|0.21751|0.42229|Sites of Grace|Manor Lower Level",
+   "listed": "\"Caria Manor · Farm: Raya Lucarian Helm\" [Caria Manor]",
+   "earlier": "\"Meet Smithing Master Iji\" [West Liurnia] 95 px",
+   "reason": "The sheet takes this grace on the West Liurnia pass, outside the manor's entrance, before the manor itself is entered; the earlier stop is on the road to that entrance, on the same ground.",
+   "source": "completion sheet (rm:w11-63): \"Approach Caria Manor while dodging the enchanted snare to grab the Main Caria Manor Gate grace outside the entrance.\""
+  },
+  {
+   "marker": 1669,
+   "grace": "Gate Town North",
+   "map": "overland",
+   "decision": "move",
+   "to": "fx:central-liurnia/side:death-rite-bird-raya-lucaria-academy-eas:1709",
+   "toTitle": "Boss: Death Rite Bird (Raya Lucaria Academy East)",
+   "px": 59,
+   "from": "fx:central-liurnia/the-great-hall:overland:2211:0|0.2436|0.53014|Sites of Grace|Gate Town North",
+   "listed": "\"Gate Town North\" [Central Liurnia]",
+   "earlier": "\"Boss: Death Rite Bird (Raya Lucaria Academy East)\" [Central Liurnia] 59 px",
+   "reason": "Open ground with no gate between: the bird spawns just south of the grace, and the sheet lights the grace first and waits there for night.",
+   "source": "markers.json description of Death Rite Bird (Raya Lucaria Academy East): \"Death Rite Bird Miniboss that spawns only at night, south from the Gate Town North site of grace.\"; completion sheet: \"Travel to Gate Town North, pass time until nightfall, then kill the Death Rite Bird just south of the grace\""
   }
  ]
 }

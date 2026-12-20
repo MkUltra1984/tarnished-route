@@ -184,8 +184,8 @@
       }
     }
     // The source matcher reversed pairs of identically named enemies.
+    // (The two Tibia Mariners of Summonwater and Wyndham Ruins were such a pair; data/sheet-picks.json now ties each to its line.)
     for(const [first,last,cutA,cutB] of [
-      ['rm:split:881','rm:w28-54',1,3],
       ['rm:w11-4','rm:w38-62',1,5]
     ]) {
       const a=step(first), b=step(last);

@@ -120,6 +120,18 @@
    "hand": true,
    "why": "The route's detour into Leyndell for the Dung Eater comes before the Capital Outskirts chapter, and its own text has the Draconic Tree Sentinel defeated there (\"With two Great Runes and Roundtable access, defeat the Draconic Tree Sentinel.\"). The boss that opens the capital is fought at the stop in front of the one that enters it, not 200 stops later.",
    "source": "marker line of Draconic Tree Sentinel (Capital Outskirts): \"Field Boss. Defeating it is required to enter Leyndell, Royal Capital. Found right outside the capital's entrance. Drops the Dragon Greatclaw and Dragonclaw Shield\""
+  },
+  {
+   "op": "give",
+   "marker": {
+    "title": "Stonesword Key - Leyndell, Royal Capital (B)",
+    "cat": "Key Items"
+   },
+   "from": "rm:w35-44",
+   "to": "rm:w35-44",
+   "as": "m",
+   "why": "The sheet has six lines with a Stonesword Key in Leyndell and the map seven markers. Lines and wiki text tie (A), (E) and the Shunning-Grounds key to their lines (data/sheet-picks.json); no line can be tied to (B), so the matcher only lists it near the closest step. A key is a thing to collect: it stays an objective of its own, as in the released routes.",
+   "source": "raw/gaps/stonesword-key.html: \"Found on a corpse below West Capital Rampart Site of Grace . Drop down, jump on petrified dragon foot onto barn, then into 2nd story wooden building.\""
   }
  ]
 }

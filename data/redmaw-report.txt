@@ -1,9 +1,9 @@
-Redmaw route: 1569 steps (1151 base game, 418 expansion) from 4525 lines of the sheet.
-Links in the sheet: 5294; things matched to a map marker: 3514, of these 81 from names the sheet says without a link.
+Redmaw route: 1596 steps (1166 base game, 430 expansion) from 4525 lines of the sheet.
+Links in the sheet: 5294; things matched to a map marker: 3548, of these 77 from names the sheet says without a link.
 Markers with a place: 5882; in exactly one step: 5882; in none: 0; in more than one: 0.
-Second-chance matches (name linked by the sheet, step close by): 35.
-Objectives (bosses, people, items): 2814; named by the sheet and placed in its order: 2086; not named, attached to the nearest step: 220.
+Second-chance matches (name linked by the sheet, step close by): 22.
+Objectives (bosses, people, items): 2814; named by the sheet and placed in its order: 2095; not named, attached to the nearest step: 211.
 Objectives per step: largest own list 5, steps with more than 5 of their own: 0; largest "nearby" list 4, steps with more than 6 nearby: 0.
-Steps with the wiki's detailed place text: 242. Missable steps: 139.
+Steps with the wiki's detailed place text: 242. Missable steps: 141.
 
 Objectives attached to a step that is far away (over 0.08 of the map):

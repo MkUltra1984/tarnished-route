@@ -14,6 +14,7 @@
 //
 // Saved ticks are named by a marker's position. Markers this build moves keep their old name in markers.json "key".
 import fs from 'node:fs';
+import { headingJudge } from './headings.mjs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { planJourney, radius } = require('./journey.cjs');
@@ -572,6 +573,45 @@ for (const s of steps) if (s.miss) s.miss = [...new Set(sentences(spaces(s.miss)
     if (at < 0) { if (said) s.title = base(L[near][4]) + (what && !nrm(base(L[near][4])).includes(nrm(what)) ? ' · ' + what : ''); else if (what) s.title = what; else continue; }
     else if (named.some(i => nrm(s.title.slice(0, at)).includes(nrm(base(L[i][4]))))) s.title = said ? base(L[near][4]) + s.title.slice(at) : s.title.slice(at + 3); else continue;
     nFar++; }
+  // ---------- headings that are not the stop's place (tools/headings.mjs) ----------
+  // The line under a title ("area") was the heading of the wiki section the stop was cut from, and the title began with
+  // it where the builder had found no place. A heading that says what a section does ("Exploring Altus Plateau"), whom
+  // it is about ("Boss: Night's Cavalry"), or that names a place the stop is not at ("Ainsel River Main" for a stop in
+  // Deeproot Depths) is no place to stand under a title: the line becomes the named location the stop is at (the one
+  // the heading itself names when it is here; else the nearest within reach; else the stop's own grace), or the chapter.
+  // A title that began with such a heading is named like every other stop: that place, then what the stop is for.
+  let nArea = 0, nHead = 0; const headLog = [];
+  { const J = headingJudge(MK, radius), CHAPTERS = new Set(steps.map(s => nrm(J.chapter(s))));
+    for (const s of steps) { const h = s.area; if (!h) continue; const doing = J.doing(h), whom = !doing && J.whom(h), far = !doing && !whom && J.far(h, s); if (!doing && !whom && !far) continue;
+      const inHead = J.named(h, s), near = J.nearest(h, s), words = nrm(s.title + ' ' + s.text.join(' ') + ' ' + everything(s).map(i => L[i][4]).join(' ')), ownGrace = s.m.find(i => L[i][3] === 'Sites of Grace');
+      // maps lie on top of each other (the sewers under Leyndell, the Abyssal Woods under the Jagged Peak): a location the
+      // heading does not name counts only if the stop speaks of it, in its text or in the name of one of its things
+      // the heading's own place stands unless it is out of the stop's reach and the stop itself speaks of a nearer one (the Ravine-Veiled Village stretch of "Exploring Altus Plateau" lies under the plateau's grace)
+      const said = near != null && words.includes(nrm(base(L[near][4]))), hd = inHead != null ? J.d(inHead, s) : Infinity;
+      // the stop's own things say they are in the chapter ("Euporia - Enir-Ilim" under the heading "Belurat Tower Settlement Section"): then the heading's other place is not where it is
+      const chName = nrm(J.chapter(s)), hName = inHead != null ? nrm(base(L[inHead][4])) : '', mine = nrm(everything(s).map(i => L[i][4] + ' ' + L[i][5]).join(' ')), ownCh = !whom && chName.length > 7 && hd <= 2 * radius && hName !== chName && CHAPTERS.has(hName) && mine.includes(chName) && !mine.includes(hName);   // the heading names another chapter of the route
+      // ... or the nearest place the stop speaks of is the very chapter the plan put it in
+      const inChap = said && nrm(base(L[near][4])) === nrm(J.chapter(s));
+      const at = inChap ? near : ownCh ? null : hd <= 2 * radius && !(said && hd > radius && J.d(near, s) < hd) ? inHead : said ? near : ownGrace ?? null;
+      const place = at != null ? base(L[at][4]).replace(/\.$/, '') : null, was = [s.title, s.area];
+      if (doing || far) { const cut = s.title.indexOf(' · '), head = cut < 0 ? s.title : s.title.slice(0, cut);
+        if (nrm(head) === nrm(h)) { const l = lead(s), more = l == null ? 0 : goalsOf(s).filter(i => s.m.includes(i) && i !== l && L[i][3] !== 'Sites of Grace').length;
+          let what = cut >= 0 ? s.title.slice(cut + 3) : l != null ? nameOf(l) + (more ? ' +' + more : '') : s.m.length ? base(L[s.m[0]][4]) : null;
+          if (!place && l != null && /^Map( \+\d+)?$/.test(what || '')) what = L[l][4] + what.slice(3);   // "Map" alone says nothing
+          const t = what ? (place && !nrm(what).includes(nrm(place)) ? place + ' · ' + what : what) : place; if (t && t !== s.title) { s.title = t; nHead++; } } }
+      // a title that already leads with a named place says where the stop is: the line under it is then that place or the chapter, never a second place
+      const lead0 = s.title.includes(' · ') ? s.title.slice(0, s.title.indexOf(' · ')) : null, clash = place && lead0 && J.isPlace(lead0) && !nrm(lead0).includes(nrm(place)) && !nrm(place).includes(nrm(lead0));
+      const own = clash ? J.named(lead0, s) : null, a = clash ? (own != null && J.d(own, s) <= 2 * radius ? lead0 : s.region) : place ?? s.region; if (a !== s.area) { s.sect = s.area; s.area = a; nArea++; }   // sect: the section of the walkthrough the text was cut from; the app does not show it, the validator groups by it
+      if (was[0] !== s.title || was[1] !== s.area) headLog.push([s.id, was[0], s.title, was[1], s.area, doing ? 'says what the section does' : whom ? 'names a fight or a person' : 'names a place the stop is not at']); }
+    // the wiki also names stretches after parts of a place that are no pin of the map ("The Great Hall", "Avenue Balcony Site") and lets them run on:
+    // a stop whose title leads with the named place it stands at keeps such a line only if the line is that place; else the chapter stands there
+    for (const s of steps) { const h = s.area; if (!h || h === s.region) continue; const cut = s.title.indexOf(' · '), head = cut < 0 ? s.title : s.title.slice(0, cut); if (!J.isPlace(head)) continue;
+      const p = J.named(head, s); if (p == null || J.d(p, s) > 2 * radius || nrm(head).includes(nrm(h)) || nrm(h).includes(nrm(head))) continue;
+      const q = J.isPlace(h) ? J.named(h, s) : null; if (q != null && J.d(q, s) <= 2 * radius) continue;
+      headLog.push([s.id, s.title, s.title, h, s.region, 'the title names the place the stop is at, the line another']); s.sect = s.sect || h; s.area = s.region; nArea++; } }
+  // a stop that holds nothing but drops to farm says so, like the pieces of a split stop do
+  for (const s of steps) if (!s.m.length && !s.n.length && !(s.sell || []).length && (s.farm || []).length && !/(Farm|Buy): /.test(s.title)) s.title += ' · Farm: ' + base(L[s.farm[0]][4]) + (s.farm.length > 1 ? ' +' + (s.farm.length - 1) : '');
+  fs.writeFileSync('data/headings-report.json', JSON.stringify(headLog, null, 0).replace(/\],\[/g, '],\n['));
   const groups = () => { const g = new Map(); for (const s of steps) (g.get(s.title) || g.set(s.title, []).get(s.title)).push(s); return [...g.values()].filter(l => l.length > 1); };
   nSame = groups().reduce((n, l) => n + l.length, 0);
   const place = () => { for (const l of groups()) for (const s of l) { const c = [...s.m, ...s.n, ...(s.sell || []), ...(s.farm || [])].filter(i => suffix(i) && s.title.includes(base(L[i][4]))).sort((a, b) => base(L[b][4]).length - base(L[a][4]).length)[0]; if (c == null) continue;
@@ -585,6 +625,7 @@ for (const s of steps) if (s.miss) s.miss = [...new Set(sentences(spaces(s.miss)
   // still the same (two Ulcerated Tree Spirits in one chapter): the named place on the map each one is nearest to
   for (const l of groups()) { const nearest = s => LOCS.filter(i => dTo(i, s) <= 400 && !nrm(s.title).includes(nrm(base(L[i][4])))).sort((a, b) => dTo(a, s) - dTo(b, s))[0], n = l.map(nearest); if (new Set(n.map(i => i == null ? '' : base(L[i][4]))).size < l.length) continue; l.forEach((s, k) => { s.title = tag(s.title, 'near ' + base(L[n[k]][4])); }); }
   for (const l of groups()) l.forEach((s, k) => { if (k) s.title = tag(s.title, String(k + 1)); });   // two different things of one name at one place: numbered
+  report.push('headings: ' + nArea + ' lines under a title and ' + nHead + ' titles no longer carry a section heading that is not the stop\'s place (data/headings-report.json)');
   report.push('titles: ' + nGrace + ' grace-only stops named after their grace, ' + nFar + ' no longer name a far location, ' + nSame + ' stops shared a title and ' + groups().reduce((n, l) => n + l.length, 0) + ' do now'); }
 const ids = new Set(); for (const s of steps) { if (ids.has(s.id)) throw Error('step id twice: ' + s.id); ids.add(s.id); }
 MK.key = {}; L.forEach((a, i) => { if (a.slice(0, 3).join('_') !== before[i]) MK.key[i] = before[i]; });

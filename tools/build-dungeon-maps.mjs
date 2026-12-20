@@ -27,7 +27,7 @@ const MAX = 1400, HOST = 'https://static0.fextralifeimages.com/file/eldenring/';
 const DUNGEONS = [
   { prefix: 'Stormveil_castle', name: 'Stormveil Castle', r: 0.04, page: 'raw/places/stormveil-castle.html', regions: ['Stormveil Castle', 'Stormveil revisited'] },
   { prefix: 'Academy_of_raya_lucaria', name: 'Raya Lucaria Academy', r: 0.045, page: 'raw/places/raya-lucaria-academy.html', regions: ['Academy of Raya Lucaria'] },
-  { prefix: 'Volcano_manor', name: 'Volcano Manor', r: 0.032, page: 'raw/places/volcano-manor.html', regions: ['Volcano Manor'], area: '^(The Volcano Manor|Returning to the Inhabitants of the Volcano Manor)$' },
+  { prefix: 'Volcano_manor', name: 'Volcano Manor', r: 0.032, page: 'raw/places/volcano-manor.html', regions: ['Volcano Manor', 'West Mountaintops', 'Leyndell, Royal Capital'], area: '^(The Volcano Manor|Returning to the Inhabitants of the Volcano Manor)$' },
   { prefix: 'Leyndell_royal_capital', name: 'Leyndell, Royal Capital', r: 0.035, page: 'raw/walkthrough.html', regions: ['Leyndell, Royal Capital'] },
   { prefix: 'Subterranean_shunning_grounds', name: 'Subterranean Shunning-Grounds', page: 'raw/places/subterranean-shunning-grounds.html', regions: [], area: '^Subterranean Shunning-Grounds$' },
   { prefix: "Miquella's_haligtree", name: "Miquella's Haligtree", r: 0.04, page: 'raw/places/miquella-s-haligtree.html', regions: ["Miquella's Haligtree"] },
@@ -39,9 +39,9 @@ const DUNGEONS = [
   { prefix: 'Dragons_pit', name: "Dragon's Pit", page: 'raw/places/dragon-s-pit.html', regions: [], area: "^(Heading to )?Dragon's Pit$" },
   { prefix: 'Bonny_gaol', name: 'Bonny Gaol', page: 'raw/places/bonny-gaol.html', regions: [], area: '^Bonny Gaol$' },
   { prefix: 'Fort_of_reprimand', name: 'Fort of Reprimand', page: 'raw/places/fort-of-reprimand.html', regions: [], area: 'Fort of Reprimand' },
-  { prefix: 'Shadow_keep', name: 'Shadow Keep', r: 0.07, page: 'raw/places/shadow-keep.html', regions: ['Shadow Keep (Church District and Scadutree Base)', 'Shadow Keep Depths (Main Gate to Recluse River)', 'Shadow Keep (Main)'], area: '^(Shadow Keep|Storehouse,|Specimen Storehouse,|The Flooded Church District)', except: '^(Path to Ruins of Unte|Boss: Furnace Golem|Eastern Nameless Mausoleum|Boss: Rakshasa|Village of Flies|Boss: Jori)' },
+  { prefix: 'Shadow_keep', name: 'Shadow Keep', r: 0.07, page: 'raw/places/shadow-keep.html', regions: ['Shadow Keep (Church District and Scadutree Base)', 'Shadow Keep Depths (Main Gate to Recluse River)', 'Shadow Keep (Main)'], area: '^(Shadow Keep|Storehouse,|Specimen Storehouse,|The Flooded Church District)', except: '^(Ruins of Unte|Recluses\' River Upstream|Path to Ruins of Unte|Boss: Furnace Golem|Eastern Nameless Mausoleum|Boss: Rakshasa|Village of Flies|Boss: Jori)' },
   { prefix: 'Darklight-catacombs', name: 'Darklight Catacombs', page: 'raw/places/darklight-catacombs.html', regions: [], area: '^Darklight Catacombs$' },
-  { prefix: 'Midras_manse', name: "Midra's Manse", page: 'raw/places/midra-s-manse.html', regions: [], area: "^Midra('s Manse|'s Library|, Lord of Frenzied Flame)$" },
+  { prefix: 'Midras_manse', name: "Midra's Manse", page: 'raw/places/midra-s-manse.html', regions: [], area: "^Midra('s Manse|'s Library|, Lord of Frenzied Flame)$|^Discussion Chamber$" },
   { prefix: 'Enir_ilim', name: 'Enir-Ilim', r: 0.055, page: 'raw/places/enir-ilim.html', regions: ['Enir-Ilim'] },
 ];
 const FLOOR = /\/File:([^"'<> ]*?(?:dungeon_map|map_legacy_dungeons|dungeon_legacy_map|complete_map)[^"'<> ]*?\.(?:png|jpe?g|webp))/gi;
