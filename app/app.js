@@ -630,6 +630,8 @@
     $('.back').onclick = () => { showOpen = false; renderRoute(); const s = currentStep(); if (s) drawStep(s, true); };
     refreshCounts = () => { save(); const y = $('.list').scrollTop; renderBuy(); $('.list').scrollTop = y; };
   }
+  // the area under a step's title, only when it says something the title and the chapter do not
+  const areaNew = s => { if (!s.area || s.area === s.title || s.area === s.region) return false; const low = x => x.toLowerCase(), a = low(s.area), tail = a.split(' - ').pop(); return !low(s.title).includes(tail) && !low(s.region).includes(tail); };
   function renderOpen() {
     if (showOpen === 'buy') return renderBuy();
     const all = leftOpen(), by = new Map(); for (const m of all) { const k = stepOf.get(m.i); if (!by.has(k)) by.set(k, []); by.get(k).push(m); }
@@ -873,8 +875,7 @@
         <div class="steprow"><span class="over gold">Step ${pos} of ${total}${s.journey===2?' · NG+':''}</span><span style="display:flex;align-items:center">${openAll ? `<button class="chip" id="openb" aria-label="${openAll} things left open on stops you passed">${openAll} open</button>` : ''}${buyAll ? `<button class="chip buy" id="buyb" aria-label="${buyAll} things still to buy from merchants you have been to">${buyAll} to buy</button>` : ''}<span class="meta">${walkedTxt()} walked</span></span></div>
         <div class="bar"><i style="width:${walkedShare() * 100}%;min-width:${walkedShare() ? 3 : 0}px"></i></div>
         <h1 class="title">${esc(s.title)}</h1>
-        ${s.region ? `<div class="reg">${esc(s.region)}${s.area && s.area!==s.title && s.area!==s.region ? ' &middot; '+esc(s.area) : ''}</div>` : ''}
-        ${S.profile === 'comp' ? '' : `<button class="ptag${inP(s) ? '' : ' out'}" id="ptag">${esc(profName())} &middot; ${inP(s) ? dn + ' of ' + profTotal() + ' stops' : 'this stop is outside the profile'}</button>`}
+        <div class="regrow">${s.region ? `<div class="reg">${esc(s.region)}${areaNew(s) ? ' &middot; '+esc(s.area) : ''}</div>` : '<span></span>'}${S.profile === 'comp' ? '' : `<button class="ptag${inP(s) ? '' : ' out'}" id="ptag" aria-label="${esc(profName())} profile: ${inP(s) ? dn + ' of ' + profTotal() + ' stops walked' : 'this stop is outside the profile'}. Open the settings">${inP(s) ? esc(profName()) : 'outside the profile'}</button>`}</div>
         </div><div class="body">
         ${s.advice ? `<aside><strong>${s.journey===2?'Journey 2':'Route note'}</strong>${esc(s.advice)}</aside>` : ''}
         ${noReturn}

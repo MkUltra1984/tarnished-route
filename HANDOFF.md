@@ -700,3 +700,9 @@ Owner, playing on Absolute 100%: after the Tree Sentinel many things were "left 
   LOCATION"), now step 18. Route: 1,366 steps.
 - Also since UPDATE 34: the pill behind the selected bottom tab icon is gone (owner's request).
 - tools/test-profiles.mjs checks the shop behaviour. sw.js cache v18; 78d24e7e added to RELEASES in build-moved.
+
+## UPDATE 36 - compact step header (2026-12-21)
+
+Owner: the step header took too much room on the phone. The title is smaller there, the area is shown only when it
+adds to the title and chapter (`areaNew`), and the profile tag sits on the area line with the name only (its count
+is in its aria-label, Progress and Settings). sw.js cache v19; de7ce747 added to RELEASES in build-moved.
