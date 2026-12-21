@@ -715,3 +715,18 @@ Owner asked for it: 36 px high under 560 px width, smaller text. sw.js cache v20
 
 Owner: "slimmer". Under 560 px: title 17 px, header about 82 px high, Later / Next step 30 px, footer about 60 px.
 sw.js cache v21; 3a2363bc added to RELEASES.
+
+## UPDATE 39 - caves walked in one go, titles without a counter, step row on one line (2026-12-21)
+
+Owner: "On step 15 the middle part looks broken, also it sends you to groveside cave without fighting the boss then
+coming back later fix both"; "Why does it say shield +8 remove the +8".
+- Caves: Groveside, Murkwater, Earthbore and Rivermouth Cave, Caelid and War-Dead Catacombs had a stop with only their
+  first steps (grace, first pickup) several stops before the stop that clears them. data/grace-moves.json rows with
+  `whole: true` fold such a stop into the cave's own (a row may name another thing than a grace: `cat`). The graces of
+  Tombsward and Murkwater Catacombs moved to the stop that walks them. The Wyndham Catacombs grace stays early (at the
+  entrance, next to the ruins). Boc's first place no longer lands inside the Limgrave Tunnels. Route: 1,359 steps.
+- Titles: the " +N" that counted what else a stop holds is removed in tools/build-journey.mjs before titles are told
+  apart; a "+1" that belongs to an item's name stays.
+- Step row: with both chips ("open" and "to buy") it wrapped at 360 px. It never wraps now; the word "walked" is dropped
+  under 560 px when both show. tools/test-profiles.mjs measures it at 320 and 360 px.
+- sw.js cache v22; e0bfa481 added to RELEASES.

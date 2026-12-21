@@ -506,21 +506,21 @@ report.push(thereAndBack() + ' stops that lay far between two neighbouring stops
   // reach. A stop kept by hand is never dropped.
   if (fs.existsSync('data/grace-moves.json')) { let n = 0, gone = 0; const left = new Map(), took = new Set();
     for (const r of read('data/grace-moves.json').rows) { if (r.decision !== 'move') continue; const i = r.marker;
-      if (!L[i] || L[i][3] !== 'Sites of Grace' || L[i][4] !== r.grace) throw Error('data/grace-moves.json: marker ' + i + ' is not the grace "' + r.grace + '"');
+      if (!L[i] || L[i][3] !== (r.cat || 'Sites of Grace') || L[i][4] !== r.grace) throw Error('data/grace-moves.json: marker ' + i + ' is not the grace "' + r.grace + '"');
       const e = steps.find(t => !t.journey && t.id === r.to) || steps.find(t => !t.journey && (t.was || []).includes(r.to)); if (!e) throw Error('data/grace-moves.json: no step ' + r.to + ' (for ' + r.grace + ')');
       if (e.map !== MK.maps[L[i][0]] || px(L[i][1], L[i][2], e.x, e.y) > radius) throw Error('data/grace-moves.json: ' + r.grace + ' is out of reach of "' + e.title + '"');
       const s = steps.find(t => !t.journey && holds(t, i)); took.add(e); if (s === e) continue;
-      if (s) { const key = holds(s, i); s[key] = s[key].filter(j => j !== i); if (s.title.includes(' · ')) retitle(s, i); if (!left.has(s)) left.set(s, []); left.get(s).push([i, e]); }
-      e.m.push(i); n++; }
-    for (const [s, l] of left) { const e = l[0][1];
-      if (!s.m.length && s.n.some(j => kindOf(j) === 'g')) { const h = s.n.find(j => kindOf(j) === 'g'); s.m = [h]; s.n = s.n.filter(j => j !== h); }
+      if (s) { const key = holds(s, i); s[key] = s[key].filter(j => j !== i); if (s.title.includes(' · ')) retitle(s, i); if (!left.has(s)) left.set(s, []); left.get(s).push([i, e, r.whole]); }
+      if (r.whole) e.m.unshift(i); else e.m.push(i); n++; }   /* what lies at the entrance comes first */
+    for (const [s, l] of left) { const e = l[0][1], whole = l.some(x => x[2]);   // whole: only the first steps into the cave e clears, never a stop of its own
+      if (!whole && !s.m.length && s.n.some(j => kindOf(j) === 'g')) { const h = s.n.find(j => kindOf(j) === 'g'); s.m = [h]; s.n = s.n.filter(j => j !== h); }
       if (l.some(x => x[0] === s.card)) { if (s.m.length) s.card = s.m[0]; else delete s.card; }
       const bare = !KEYS.some(k => (s[k] || []).some(j => kindOf(j) === 'g' || L[j][3] === 'NPCs' && k === 'm'));
-      if (!bare || took.has(s) || s.advice || s.hand || !/^(fx|rm):/.test(s.id) || !steps.includes(e)) continue;
+      if (!bare && !whole || took.has(s) || s.advice || s.hand || !/^(fx|rm):/.test(s.id) || !steps.includes(e)) continue;
       e.was = [...new Set([...(e.was || [e.id]), ...(s.was || [s.id])])];
       const line = new Set(l.map(x => base(L[x[0]][4]).replace(/\.$/, '') + ': ' + L[x[0]][5])), said = new Set([...steps.filter(t => t !== s).flatMap(t => t.text), ...(e.tips || []).flatMap(t => t.text)]), text = s.text.filter(p => !line.has(p) && !said.has(p));
       if (text.length) (e.tips ??= []).push({ title: s.title, text });
-      for (const k of KEYS) for (const j of s[k] || []) { if (e.map === MK.maps[L[j][0]] && px(L[j][1], L[j][2], e.x, e.y) <= radius && !holds(e, j)) (e[k === 'm' ? 'n' : k] ??= []).push(j); else refs.push(j); }
+      for (const k of KEYS) for (const j of s[k] || []) { if (whole && (k === 'farm' || k === 'sell') && !holds(e, j) || e.map === MK.maps[L[j][0]] && px(L[j][1], L[j][2], e.x, e.y) <= radius && !holds(e, j)) (e[k === 'm' ? 'n' : k] ??= []).push(j); else refs.push(j); }
       steps.splice(steps.indexOf(s), 1); gone++; }
     report.push(`${n} graces listed at the stop data/grace-moves.json names for them (each row read from the saved text); ${gone} stops that held nothing else folded into that stop`);
     const back = thereAndBack(); if (back) report.push(back + ' more stops moved behind the later stop they lie next to, once those stops were folded'); } }
@@ -534,6 +534,7 @@ report.push(thereAndBack() + ' stops that lay far between two neighbouring stops
   if (!boc || !cave) throw Error("Boc's first place or the Coastal Cave's boss is not in the route");
   if (steps.indexOf(boc) > steps.indexOf(cave)) { steps.splice(steps.indexOf(boc), 1); const ci = steps.indexOf(cave); let best = -1, bd = Infinity;
     for (let k = 0; k < ci; k++) { const s = steps[k]; if (s.journey || s.map !== boc.map) continue; const d = px(s.x, s.y, boc.x, boc.y); if (d < bd) { bd = d; best = k; } }
+    while (steps[best + 1] !== cave && steps[best + 1].area && steps[best + 1].area === steps[best].area) best++;   // not into the middle of a place
     steps.splice(best + 1, 0, boc); report.push('Boc\'s first place moved before the Coastal Cave, behind "' + steps[best].title + '" (' + Math.round(bd) + ' px from it)'); } }
 
 // ---------- gated areas (data/gates.json, "areas") ----------
@@ -770,14 +771,19 @@ for (const s of steps) if (s.miss) s.miss = [...new Set(sentences(spaces(s.miss)
   // a stop that holds nothing but drops to farm says so, like the pieces of a split stop do
   for (const s of steps) if (!s.m.length && !s.n.length && !(s.sell || []).length && (s.farm || []).length && !/(Farm|Buy): /.test(s.title)) s.title += ' · Farm: ' + base(L[s.farm[0]][4]) + (s.farm.length > 1 ? ' +' + (s.farm.length - 1) : '');
   fs.writeFileSync('data/headings-report.json', JSON.stringify(headLog, null, 0).replace(/\],\[/g, '],\n['));
+  // Up to here a title counts what else the stop holds ("Farm: Lordsworn's Shield +8"). In this game "+8" is an upgrade level, so the
+  // count goes; the "+1" of a name ("Pearldrake Talisman +1") stays. Before the titles are told apart, so two that become equal are.
+  { let n = 0;
+    for (const s of steps) if (/ \+\d+$/.test(s.title) && !everything(s).some(i => s.title.endsWith(base(L[i][4])))) { s.title = s.title.replace(/ \+\d+$/, ''); n++; }
+    report.push(n + ' titles no longer count what else the stop holds'); }
   const groups = () => { const g = new Map(); for (const s of steps) (g.get(s.title) || g.set(s.title, []).get(s.title)).push(s); return [...g.values()].filter(l => l.length > 1); };
   nSame = groups().reduce((n, l) => n + l.length, 0);
   const place = () => { for (const l of groups()) for (const s of l) { const c = [...s.m, ...s.n, ...(s.sell || []), ...(s.farm || [])].filter(i => suffix(i) && s.title.includes(base(L[i][4]))).sort((a, b) => base(L[b][4]).length - base(L[a][4]).length)[0]; if (c == null) continue;
     const b = base(L[c][4]); let sf = suffix(c); if (!sf || nrm(s.title).includes(nrm(sf))) continue; const at = s.title.lastIndexOf(b);
     { const w = sf.split(' '); let k = w.length; while (k > 0 && !nrm(s.title).includes(nrm(w.slice(0, k).join(' ')))) k--; if (k && k < w.length && nrm(w.slice(0, k).join(' ')).length > 5) sf = w.slice(k).join(' '); } s.title = s.title.slice(0, at + b.length) + ' (' + sf + ')' + s.title.slice(at + b.length); } };
-  const tag = (t, x) => { const m = t.match(/^(.*?)( \+\d+)?$/); return m[1] + ' (' + x + ')' + (m[2] || ''); };   // the count stays last
+  const tag = (t, x) => t + ' (' + x + ')';
   place();
-  for (const l of groups()) for (const s of l) { if (s.title.includes(' · ')) continue; const p = lead(s); if (p == null || nrm(s.title).includes(nrm(base(L[p][4])))) continue; const more = goalsOf(s).filter(i => s.m.includes(i) && i !== p && L[i][3] !== 'Sites of Grace').length; s.title += ' · ' + nameOf(p) + (more ? ' +' + more : ''); }
+  for (const l of groups()) for (const s of l) { if (s.title.includes(' · ')) continue; const p = lead(s); if (p == null || nrm(s.title).includes(nrm(base(L[p][4])))) continue; s.title += ' · ' + nameOf(p); }
   place();
   for (const l of groups()) { const ch = new Set(l.map(chapterOf)); if (ch.size < 2) continue; for (const s of l) if (!nrm(s.title).includes(nrm(chapterOf(s))) && l.filter(x => chapterOf(x) === chapterOf(s)).length < l.length) s.title = tag(s.title, chapterOf(s).replace(/\s*\(([^)]*)\)/g, ', $1')); }
   // still the same (two Ulcerated Tree Spirits in one chapter): the named place on the map each one is nearest to

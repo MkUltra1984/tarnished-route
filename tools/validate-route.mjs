@@ -304,7 +304,7 @@ const derived = [], guesses = []; let ordinary = 0, ordered = 0;
       open.push(label(k) + ': the grace ' + L[i][4] + ' (marker ' + i + ') is listed here, but ' + label(j) + ' lay ' + Math.round(d) + ' px from it ' + (k - j) + ' steps earlier'); break; } } });
   const holds = (s, r) => s.id === r.to || (s.was || []).includes(r.to);
   for (const r of TABLE) { const i = r.marker, a = L[i];
-    if (!a || a[3] !== 'Sites of Grace' || a[4] !== r.grace) { wrong.push('marker ' + i + ' is not the grace "' + r.grace + '"'); continue; }
+    if (!a || a[3] !== (r.cat || 'Sites of Grace') || a[4] !== r.grace) { wrong.push('marker ' + i + ' is not the grace "' + r.grace + '"'); continue; }
     if (!r.reason || !r.source || (r.decision !== 'move' && r.decision !== 'stay')) { wrong.push(r.grace + ': the row lacks a decision, a reason or a source'); continue; }
     if (r.decision === 'stay') { stays++; continue; }
     const k = stepOf.get(i);

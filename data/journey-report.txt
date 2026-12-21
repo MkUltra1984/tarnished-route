@@ -234,8 +234,8 @@ kept from the sheet (no wiki stop within 160 px): Bloodsoaked Set [Bloodsoaked S
 10 graces listed late (in a step kept from the sheet, or after the stops were split) moved to the earlier stop that reaches them
 5 stops that lay far between two neighbouring stops moved behind the later stop they lie next to
 86 things moved behind the boss, key or quest step the wiki says they come after
-67 graces listed at the stop data/grace-moves.json names for them (each row read from the saved text); 25 stops that held nothing else folded into that stop
-Boc's first place moved before the Coastal Cave, behind "Murkwater Cave · Farm: Spear +3" (84 px from it)
+74 graces listed at the stop data/grace-moves.json names for them (each row read from the saved text); 32 stops that held nothing else folded into that stop
+Boc's first place moved before the Coastal Cave, behind "Limgrave Tunnels · Roar Medallion" (105 px from it)
 4 stops inside a gated place moved behind the stop that opens it (data/gates.json, "areas")
 39 far stops are a first arrival: no grace lit before lies within 410 px, so no grace is named; 2 more have lit graces within 410 px, but each lies across a level or a gate
 warnings of the sheet at the stop of their own thing: 117 rebuilt stops carried one, 104 do now; 1 followed their things to another step: rm:w36-85 -> "Outer moat · Dung Eater’s invasion"
@@ -244,12 +244,13 @@ point of no return /giving ranni the fingerslayer blade/i ("Ranni's Rise · Cari
 point of no return /messmer's chamber|kill(ing|ed)? messmer/i ("Boss: Messmer the Impaler"): 2 later stops name it (not counted: a note about what follows, not something the step closes): Message from Leda; Soiled Loincloth
 point of no return /leda and her allies/i ("Leda's Sword, Invader: Needle Knight Leda (Enir-Ilim)"): 2 later stops name it (not counted: a note about what follows, not something the step closes): Thiollier's Hidden Needle, Thiollier's Set; Obsidian Lamina, Furious Blade of Ansbach
 11 points of no return carry the 69 stops that close there
-walkthrough paragraphs an earlier stop already shows, not repeated: 280 at 90 stops
+walkthrough paragraphs an earlier stop already shows, not repeated: 278 at 89 stops
 page furniture taken out of the written text: 0 paragraphs; 22 stops left without wiki text say what the sheet and the map say, 0 keep a repeated text for want of any other
 world-map screenshots: 1 no longer the first picture of their stop, 27 left out where they were the only picture
 title banners (wider than 5:1) not shown as pictures: 11 files, 11 uses
+337 titles no longer count what else the stop holds
 headings: 555 lines under a title and 119 titles no longer carry a section heading that is not the stop's place (data/headings-report.json)
-titles: 7 grace-only stops named after their grace, 5 no longer name a far location, 154 stops shared a title and 0 do now
+titles: 6 grace-only stops named after their grace, 5 no longer name a far location, 162 stops shared a title and 0 do now
 190 bosses in data/boss-order.json: 147 placed by a line of the page, 43 by the region of their place
 45 pieces of rune-boost, overlevelling or cheese advice taken out:
    rm:w2-69 | Optional: You can do the Lenne's Rise rune farm if you need some quick runes for an item or upgrade.

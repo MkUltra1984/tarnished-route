@@ -1,5 +1,5 @@
 {
- "about": "Hand-kept table for tools/build-journey.mjs and tools/validate-route.mjs: every Site of Grace that the route lists later than an earlier stop within a stop's reach of it (112 px, same map) after the walk had left the place in between, settled one by one from the saved sources. 'decision': 'move' = build-journey lists the grace at the step 'to' (a step id) instead; 'stay' = it keeps its place, for the reason given. 'earlier' names the nearest earlier stops that made it a candidate, 'listed' where the route had it. 'source' is where the decision was read: the walkthrough text the step carries (data/walkthrough-base.json, the completion sheet) or the marker's own map line. A grace moves only where the text shows the walk reaches it at that stop, on the same level, and not before the boss, key, lift or story step that opens it.",
+ "about": "Hand-kept table for tools/build-journey.mjs and tools/validate-route.mjs: every Site of Grace that the route lists later than an earlier stop within a stop's reach of it (112 px, same map) after the walk had left the place in between, settled one by one from the saved sources. 'decision': 'move' = build-journey lists the grace at the step 'to' (a step id) instead; 'stay' = it keeps its place, for the reason given. 'earlier' names the nearest earlier stops that made it a candidate, 'listed' where the route had it. 'source' is where the decision was read: the walkthrough text the step carries (data/walkthrough-base.json, the completion sheet) or the marker's own map line. A grace moves only where the text shows the walk reaches it at that stop, on the same level, and not before the boss, key, lift or story step that opens it. A row with 'whole': the stop 'from' is not a visit of its own but the first steps into the cave that 'to' clears; the whole stop is folded into 'to', so the cave is walked in one go. Such a row may also name another thing than a grace (then 'cat' gives its category).",
  "rows": [
   {
    "marker": 2813,
@@ -28,23 +28,43 @@
    "marker": 2651,
    "grace": "Murkwater Cave (Site of Grace)",
    "map": "overland",
-   "decision": "stay",
+   "decision": "move",
    "listed": "\"Murkwater Cave · Farm: Spear +3\" [West Limgrave]",
    "earlier": "\"Talk to Boc the Seamster\" [First steps in Limgrave] 84 px",
-   "reason": "Inside Murkwater Cave: the earlier stop is outside it; the grace is lit where the walk goes in, at its own stop.",
-   "source": "markers.json description of Murkwater Cave (Site of Grace): \"Site of grace just inside Murkwater Cave\"",
-   "from": "fx:west-limgrave/limgrave-tunnels:overland:459:0|0.4229|0.72703|Sites of Grace|Murkwater Cave (Site of Grace)"
+   "reason": "The cave is walked in one go: listed at an earlier stop, the thing inside sent the reader into the cave and out again, with the rest of the cave coming only later.",
+   "source": "route text of \"Murkwater Cave · Boss: Patches\" (fx:west-limgrave/murkwater-cave:overland:1218:1): \"It is recommended to use a Torch to be able to see. Keep moving, until you reach the first room, in which you will find two people. One is running around, while the second one is sitting on the other corner of the room. There are two traps near the entrance of the room and a third one in its centre:\"",
+   "from": "fx:west-limgrave/limgrave-tunnels:overland:459:0|0.4229|0.72703|Sites of Grace|Murkwater Cave (Site of Grace)",
+   "to": "fx:west-limgrave/murkwater-cave:overland:1218:1",
+   "toTitle": "Murkwater Cave · Boss: Patches",
+   "whole": true
+  },
+  {
+   "marker": 2723,
+   "grace": "Cracked Pot - Groveside Cave",
+   "cat": "Key Items",
+   "map": "overland",
+   "decision": "move",
+   "to": "fx:west-limgrave/the-groveside-cave:overland:401",
+   "toTitle": "The Groveside Cave",
+   "whole": true,
+   "from": "fx:west-limgrave/the-gatefront-ruins:overland:402:0|0.38863|0.74192|Key Items|Cracked Pot - Groveside Cave",
+   "listed": "\"The Gatefront Ruins · Cracked Pot\" [West Limgrave]",
+   "reason": "The cave is walked in one go: listed at an earlier stop, the thing inside sent the reader into the cave and out again, with the rest of the cave coming only later.",
+   "source": "data/walkthrough-base.json [The Groveside Cave]: \"By the bonfire, there is a body that you can loot to find x1 Cracked Pot. [...] Next, head to the east side of the cave where you'll find a gold fog door, beyond it is a boss arena\""
   },
   {
    "marker": 2708,
    "grace": "Groveside Cave",
    "map": "overland",
-   "decision": "stay",
+   "decision": "move",
    "listed": "\"Groveside Cave\" [West Limgrave]",
    "earlier": "\"Church of Elleh · Talk to Merchant Kale +1\" [First steps in Limgrave] 75 px",
-   "reason": "Inside Groveside Cave: the earlier stop is outside it; the grace is lit where the walk goes in, at its own stop.",
-   "source": "markers.json description of Groveside Cave: \"Site of Grace found inside the Groveside Cave, right before the boss fight.\"",
-   "from": "fx:west-limgrave/limgrave-tunnels:overland:459:0|0.38912|0.73872|Sites of Grace|Groveside Cave"
+   "reason": "The cave is walked in one go: listed at an earlier stop, the thing inside sent the reader into the cave and out again, with the rest of the cave coming only later.",
+   "source": "data/walkthrough-base.json [The Groveside Cave]: \"By the bonfire, there is a body that you can loot to find x1 Cracked Pot. [...] Next, head to the east side of the cave where you'll find a gold fog door, beyond it is a boss arena\"",
+   "from": "fx:west-limgrave/limgrave-tunnels:overland:459:0|0.38912|0.73872|Sites of Grace|Groveside Cave",
+   "to": "fx:west-limgrave/the-groveside-cave:overland:401",
+   "toTitle": "The Groveside Cave",
+   "whole": true
   },
   {
    "marker": 2892,
@@ -75,15 +95,12 @@
    "marker": 2498,
    "grace": "Murkwater Catacombs",
    "map": "overland",
-   "decision": "move",
-   "to": "fx:west-limgrave/a-familiar-feeling:overland:6901:0|0.42861|0.7147|Sites of Grace|Murkwater Coast",
-   "toTitle": "Murkwater Catacombs · Farm: Dismounter",
-   "px": 99,
+   "decision": "stay",
    "from": "fx:west-limgrave/murkwater-catacombs:overland:1212:1",
    "listed": "\"Murkwater Catacombs · Boss: Grave Warden Duelist +1\" [West Limgrave]",
    "earlier": "\"Murkwater Catacombs · Farm: Dismounter\" [West Limgrave] 99 px",
-   "reason": "The earlier stop walks into the catacombs and activates the grace; the boss stop only followed.",
-   "source": "route text of \"Murkwater Catacombs · Farm: Dismounter\" (fx:west-limgrave/a-familiar-feeling:overland:6901:0|0.42861|0.7147|Sites of Grace|Murkwater Coast): \"Head inside and activate the Murkwater Catacombs grace.\""
+   "reason": "The boss stop walks the catacombs from the entrance, so the grace is lit there: the cave is walked in one go.",
+   "source": "route text of \"Murkwater Catacombs · Boss: Grave Warden Duelist +1\" (fx:west-limgrave/murkwater-catacombs:overland:1212:1): \"As you enter the Catacombs, you will immediately find the Site of grace. Head down the stairs and you can examine the object to your left. Then it will tell you this summoning pool is now functional. By heading down a little longer, you will be welcomed by a couple of Cat Imps that dwell on the roof\""
   },
   {
    "marker": 2697,
@@ -122,12 +139,15 @@
    "marker": 2937,
    "grace": "Earthbore Cave",
    "map": "overland",
-   "decision": "stay",
+   "decision": "move",
    "listed": "\"Earthbore Cave\" [Weeping Peninsula]",
    "earlier": "\"Forest Lookout Tower · Large Club\" [First steps in Limgrave] 48 px; \"Forest Lookout Tower\" [Weeping Peninsula] 86 px",
-   "reason": "Inside Earthbore Cave: the earlier stop is outside it; the grace is lit where the walk goes in, at its own stop. The lookout tower stop only shares the cave's paragraph.",
-   "source": "markers.json description of Earthbore Cave: \"Site of Grace found inside the Earthbore Cave, near the entrance.\"",
-   "from": "fx:weeping-peninsula/demi-human-forest-ruins:overland:727:0|0.43648|0.80757|Sites of Grace|Earthbore Cave"
+   "reason": "The cave is walked in one go: listed at an earlier stop, the thing inside sent the reader into the cave and out again, with the rest of the cave coming only later.",
+   "source": "route text of \"Earthbore Cave · Boss: Runebear\" (fx:weeping-peninsula/earthbore-cave:overland:494:2): \"Earthbore Cave can be found on the north side of Weeping Peninsula. Players can get to the cave by heading west from the Lookout Tower along the cliffside of the map or going north through the forest area. At the entrance of the cave players can see a small fire on the left, and will find a Site of \"",
+   "from": "fx:weeping-peninsula/demi-human-forest-ruins:overland:727:0|0.43648|0.80757|Sites of Grace|Earthbore Cave",
+   "to": "fx:weeping-peninsula/earthbore-cave:overland:494:2",
+   "toTitle": "Earthbore Cave · Boss: Runebear",
+   "whole": true
   },
   {
    "marker": 3049,
@@ -477,12 +497,15 @@
    "marker": 2753,
    "grace": "Caelid Catacombs",
    "map": "overland",
-   "decision": "stay",
+   "decision": "move",
    "listed": "\"Caelid Catacombs\" [Caelid]",
    "earlier": "\"Cathedral of Dragon Communion · Map +1\" [Early Liurnia and Caelid] 109 px",
-   "reason": "Inside Caelid Catacombs: the earlier stop is outside it; the grace is lit where the walk goes in, at its own stop.",
-   "source": "route text of \"Caelid Catacombs\" (fx:caelid/cathedral-of-dragon-communion:overland:2931:0|0.55094|0.74855|Sites of Grace|Caelid Catacombs): \"Head inside and activate the Caelid Catacombs grace.\"",
-   "from": "fx:caelid/cathedral-of-dragon-communion:overland:2931:0|0.55094|0.74855|Sites of Grace|Caelid Catacombs"
+   "reason": "The cave is walked in one go: listed at an earlier stop, the thing inside sent the reader into the cave and out again, with the rest of the cave coming only later.",
+   "source": "route text of \"Caelid Catacombs · Miranda Sprout Ashes\" (fx:caelid/caelid-catacombs:overland:4465): \"The catacombs are very straightforward, without any forks. All you'll need is some way to deal with Scarlet Rot and perhaps some fire or frostbite damage to deal with the Rotten Giant Miranda Sprout.\"",
+   "from": "fx:caelid/cathedral-of-dragon-communion:overland:2931:0|0.55094|0.74855|Sites of Grace|Caelid Catacombs",
+   "to": "fx:caelid/caelid-catacombs:overland:4465",
+   "toTitle": "Caelid Catacombs · Miranda Sprout Ashes",
+   "whole": true
   },
   {
    "marker": 2525,
@@ -1527,12 +1550,15 @@
    "marker": 4229,
    "grace": "Rivermouth Cave",
    "map": "shadow",
-   "decision": "stay",
+   "decision": "move",
    "listed": "\"Rivermouth Cave\" [Rauh Base]",
    "earlier": "\"Two-Headed Turtle Talisman\" [Ellac River] 58 px; \"Mushroom-Seller's Bell Bearing\" [Ellac River] 53 px",
-   "reason": "Inside Rivermouth Cave: the earlier stop is outside it; the grace is lit where the walk goes in, at its own stop.",
-   "source": "markers.json description of Rivermouth Cave: \"Proceed through the entrance of the Rivermouth Cave to find the Site of Grace.\"",
-   "from": "fx:rauh-base:2"
+   "reason": "The cave is walked in one go: listed at an earlier stop, the thing inside sent the reader into the cave and out again, with the rest of the cave coming only later.",
+   "source": "route text of \"Rivermouth Cave · Revered Spirit Ash\" (fx:rivermouth-cave-exploration): \"The Rivermouth Cave is an optional dungeon that can be accessed from Temple Town Ruins. This is still part of Gravesite Plain but this is our recommended path after defeating Rellana and unlocking a gate to Scadu Altus. This is the optimal path that minimizes backtracking. To get here, you need to r\"",
+   "from": "fx:rauh-base:2",
+   "to": "fx:rivermouth-cave-exploration",
+   "toTitle": "Rivermouth Cave · Revered Spirit Ash",
+   "whole": true
   },
   {
    "marker": 3720,
@@ -2308,6 +2334,31 @@
    "earlier": "\"Seethewater Cave · Boss: Kindred of Rot +2\" [Mt. Gelmir]",
    "reason": "Right outside Rykard's boss room, reached only through the Volcano Manor; the earlier stop is a cave on the mountain outside.",
    "source": "markers.json description of Audience Pathway: \"Site of Grace found right outside Rykard's boss room. Accessed by completing all 3 assassination quests for the Volcano Manor and talking to Tanith, or completing the manor's hidden dungeon and taking the waygate.\""
+  },
+  {
+   "marker": 2107,
+   "grace": "War-Dead Catacombs",
+   "map": "overland",
+   "decision": "move",
+   "to": "fx:redmane-castle/the-war-dead-catacombs:overland:4404:1",
+   "toTitle": "War-Dead Catacombs · Collapsing Stars",
+   "whole": true,
+   "from": "fx:redmane-castle/lenne-s-rise:overland:2322",
+   "listed": "\"War-Dead Catacombs\" [Redmane Castle]",
+   "reason": "The cave is walked in one go: listed at an earlier stop, the thing inside sent the reader into the cave and out again, with the rest of the cave coming only later.",
+   "source": "route text of \"War-Dead Catacombs · Collapsing Stars\" (fx:redmane-castle/the-war-dead-catacombs:overland:4404:1): \"Entering into the War-Dead catacombs you'll find a staircase down immediately leading to the site of grace. From the grace, head down the stairs and you’ll emerge in a room full of spirits fighting each other. They can still aggro onto you if you get too close so be careful.\""
+  },
+  {
+   "marker": 2981,
+   "grace": "Tombsward Catacombs",
+   "map": "overland",
+   "decision": "move",
+   "to": "fx:weeping-peninsula/tombsward-catacombs:overland:514:1",
+   "toTitle": "Tombsward Catacombs · Nomadic Warrior's Cookbook [9]",
+   "from": "fx:weeping-peninsula/demi-human-forest-ruins:overland:727:2",
+   "listed": "\"Demi-human Forest Ruins · Shield of the Guilty\" [Weeping Peninsula]",
+   "reason": "The cave is walked in one go: listed at an earlier stop, the thing inside sent the reader into the cave and out again, with the rest of the cave coming only later.",
+   "source": "route text of \"Tombsward Catacombs · Nomadic Warrior's Cookbook [9]\" (fx:weeping-peninsula/tombsward-catacombs:overland:514:1): \"The entrance to Tombsward Catacombs is a set of doors hidden behind a stone pillar on the side of the mountain. It can be easily found by heading directly south from the Church of Pilgrimage. Stepping into the Catacombs players will immediately find a Site of Grace to use. Heading into the catacombs\""
   }
  ]
 }
