@@ -710,3 +710,8 @@ is in its aria-label, Progress and Settings). sw.js cache v19; de7ce747 added to
 ## UPDATE 37 - slimmer Later / Next step buttons on the phone (2026-12-21)
 
 Owner asked for it: 36 px high under 560 px width, smaller text. sw.js cache v20; 457225f9 added to RELEASES.
+
+## UPDATE 38 - header and footer slimmer again on the phone (2026-12-21)
+
+Owner: "slimmer". Under 560 px: title 17 px, header about 82 px high, Later / Next step 30 px, footer about 60 px.
+sw.js cache v21; 3a2363bc added to RELEASES.
