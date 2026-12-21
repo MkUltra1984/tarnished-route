@@ -706,3 +706,7 @@ Owner, playing on Absolute 100%: after the Tree Sentinel many things were "left 
 Owner: the step header took too much room on the phone. The title is smaller there, the area is shown only when it
 adds to the title and chapter (`areaNew`), and the profile tag sits on the area line with the name only (its count
 is in its aria-label, Progress and Settings). sw.js cache v19; de7ce747 added to RELEASES in build-moved.
+
+## UPDATE 37 - slimmer Later / Next step buttons on the phone (2026-12-21)
+
+Owner asked for it: 36 px high under 560 px width, smaller text. sw.js cache v20; 457225f9 added to RELEASES.

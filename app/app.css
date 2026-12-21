@@ -216,7 +216,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .regrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;min-height:20px}
 .regrow .reg{margin-top:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:calc(12px*var(--ts));line-height:calc(18px*var(--ts))}
 .regrow .ptag{margin-top:0;flex:none;padding:0 8px;font-size:calc(11px*var(--ts));line-height:calc(18px*var(--ts))}
-@media(max-width:559px){.head{padding-block:7px 6px}.head .bar{margin-top:5px}.head .title{font-size:calc(20px*var(--ts));line-height:calc(24px*var(--ts));margin-top:5px}.steprow .over{font-size:calc(12px*var(--ts))}.steprow .meta{font-size:calc(13px*var(--ts))}}
+@media(max-width:559px){.head{padding-block:7px 6px}.head .bar{margin-top:5px}.head .title{font-size:calc(20px*var(--ts));line-height:calc(24px*var(--ts));margin-top:5px}.steprow .over{font-size:calc(12px*var(--ts))}.steprow .meta{font-size:calc(13px*var(--ts))}.foot{padding:5px 16px 2px}.foot .done{height:36px;font-size:calc(14px*var(--ts));line-height:calc(18px*var(--ts));gap:8px}.foot .done small{font-size:calc(12px*var(--ts));padding:1px 6px}.foot .later{font-size:calc(12px*var(--ts));padding:0 10px}.foot .later img{width:16px;height:16px;margin-right:4px}}
 .chip.buy{border-color:var(--gold);color:var(--gold)}
 .chip{height:24px;padding:0 8px;margin-right:8px;border-radius:12px;border:1px solid var(--danger);color:var(--danger);font-size:calc(13px*var(--ts));line-height:calc(22px*var(--ts));font-weight:700;white-space:nowrap}
 .over.warn{color:var(--danger)}
