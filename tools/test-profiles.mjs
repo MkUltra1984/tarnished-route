@@ -135,13 +135,26 @@ for (const [name, w, h] of [['phone', 412, 915], ['tablet', 1180, 820]]) {
     const st = R.find(x => grab(x).some(i => ach.has(i)) && grab(x).some(i => !ach.has(i)) && !x.journey);
     if (st) { await jump(R.indexOf(st) + 1); const quiet = await page.locator('.chk.nodue').count(), exq = grab(st).filter(i => !ach.has(i)).length; ok(quiet === exq, `${name}: in "${st.title}" the ${exq} things no achievement asks for are shown quieter`); await shot('ach-step'); }
   }
-  // Absolute 100%: what is farmed or sold holds the stop open
-  { const st = R.find(x => !x.journey && !grab(x).length && [...(x.farm || []), ...(x.sell || [])].some(i => kind(i) === 'g' && !dropOf.has(i) && MK.alias[i] == null && L[i][7] !== 'start'));
+  // Absolute 100%: what is farmed holds the stop open; what is sold waits under "to buy" and holds nothing
+  { const st = R.find(x => !x.journey && !grab(x).length && !(x.sell || []).length && [...(x.farm || [])].some(i => kind(i) === 'g' && !dropOf.has(i) && MK.alias[i] == null && L[i][7] !== 'start'));
     if (st) { await pick('comp'); await jump(R.indexOf(st) + 1); const comp = (await page.locator('.done').innerText()).trim();
       await pick('abs'); await jump(R.indexOf(st) + 1); const abs = (await page.locator('.done').innerText()).replace(/\s+/g, ' ').trim();
       ok(/^done$/i.test(comp) && /left open/i.test(abs), `${name}: "${st.title}" is simply Done on Completionist and has things left open on Absolute 100% ("${abs}")`); await shot('absolute-step');
       const [, tot] = await (async () => { await tab('settings'); return figure(); })(); ok(tot === R.length, `${name}: Absolute 100% counts all ${R.length} stops`); }
-    else ok(false, `${name}: no stop with only farm or shop things to test Absolute 100% on`); }
+    else ok(false, `${name}: no stop with only farm things to test Absolute 100% on`);
+    const due = i => kind(i) === 'g' && !dropOf.has(i) && MK.alias[i] == null;
+    const sh = R.find(x => !x.journey && !grab(x).length && !(x.farm || []).length && (x.sell || []).filter(due).length > 1);
+    if (sh) { const n = sh.sell.filter(due).length; await pick('abs'); await jump(R.indexOf(sh) + 1); const b = (await page.locator('.done').innerText()).trim();
+      ok(/^done$/i.test(b) && await page.locator('#buyb').count() === 0, `${name}: the shop "${sh.title}" is simply Done on Absolute 100% and nothing is to buy before you have been there`);
+      await page.locator('.done').click(); await page.waitForTimeout(400); const a = await saved();
+      ok(a.st[sh.id] === 'd', `${name}: moving on leaves the shop done, not left open (state ${a.st[sh.id]}, open chip ${await page.locator('#openb').count() ? await page.locator('#openb').innerText() : 'none'})`);
+      const chip = page.locator('#buyb'); ok(await chip.count() === 1 && (await chip.innerText()).trim() === n + ' to buy', `${name}: its ${n} wares wait under "to buy" (${await chip.count() ? await chip.innerText() : 'no chip'})`); await shot('buy-chip');
+      await chip.click(); await page.waitForTimeout(300); ok(await page.locator('.row').count() === n && /Still to buy/.test(await page.locator('#pane').innerText()), `${name}: the "Still to buy" list shows the ${n} wares`); await shot('buy-list');
+      await page.locator('.row .tile').first().click(); await page.waitForTimeout(300);
+      await page.locator('.back').click(); await page.waitForTimeout(300); const left = await page.locator('#buyb').count() ? (await page.locator('#buyb').innerText()).trim() : '';
+      ok(left === (n - 1) + ' to buy', `${name}: buying one leaves ${n - 1} ("${left}")`);
+      await pick('comp'); await jump(R.indexOf(sh) + 2); ok(await page.locator('#buyb').count() === 0, `${name}: Completionist shows no "to buy"`); }
+    else ok(false, `${name}: no stop with only shop things to test on`); }
   // Custom: only the chosen kinds
   { await pick('custom'); const cats = Object.keys(MK.cats).filter(c => MK.cats[c].kind === 'g'); ok(await page.locator('#pc .fchip').count() === cats.length, `${name}: Custom lists the ${cats.length} kinds of things`);
     for (const c of cats) if (c !== 'Talismans' && await page.locator(`#pc .fchip[data-c="${c}"]`).getAttribute('aria-pressed') === 'true') { await page.locator(`#pc .fchip[data-c="${c}"]`).click(); await page.waitForTimeout(60); }

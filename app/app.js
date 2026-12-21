@@ -207,7 +207,7 @@
   const STORY = new Set(PROF.story || []), ACH = new Set((PROF.ach || []).filter(i => M[i]).map(i => owner(i)));
   const GCATS = Object.keys(MK.cats).filter(c => MK.cats[c].kind === 'g');
   const PROFILES = [['story', 'Story', 'Only the stops the main progression needs.'], ['ach', 'Achievements', 'The story plus every boss and legendary item the achievements ask for.'],
-    ['comp', 'Completionist', 'Every stop and every objective. Shops and farm drops are optional.'], ['abs', 'Absolute 100%', 'Everything, and what is sold or farmed at a stop holds it open too.'],
+    ['comp', 'Completionist', 'Every stop and every objective. Shops and farm drops are optional.'], ['abs', 'Absolute 100%', 'Everything, and what is farmed at a stop holds it open too. Shop wares wait in a “to buy” list.'],
     ['custom', 'Custom', 'Only the kinds of things you pick below.']].filter(p => (p[0] !== 'story' || STORY.size) && (p[0] !== 'ach' || STORY.size && ACH.size));
   if (!PROFILES.some(p => p[0] === S.profile)) S.profile = 'comp';
   if (!Array.isArray(S.pcats)) S.pcats = GCATS.slice(); if (!S.pcur || typeof S.pcur !== 'object') S.pcur = {};
@@ -218,6 +218,10 @@
     if (p === 'ach') return g.filter(m => ACH.has(m.i));
     if (p === 'story') { const own = new Set(s.m); return g.filter(m => own.has(m.i)); }
     return g.filter(m => S.pcats.includes(m.cat)); };
+  // what holds a stop open: what the profile asks for, without what is only sold there. A shop's wares are bought when
+  // the runes are there, so they wait in their own "to buy" list instead of counting as left open. Farm drops still hold.
+  const holdOf = s => { const d = dueOf(s); if (S.profile !== 'abs' || !(s.sell || []).length) return d; const g = grabOf(s), f = new Set(s.farm || []); return d.filter(m => g.includes(m) || f.has(m.i)); };
+  const buyOf = s => S.profile !== 'abs' || !(s.sell || []).length ? [] : (g => dueOf(s).filter(m => !g.includes(m) && s.sell.includes(m.i)))(grabOf(s));
   const pin = new Map();   // step id -> is it part of the profile (cleared on every switch)
   const inP = s => { const p = S.profile; if (p === 'comp' || p === 'abs') return true; let v = pin.get(s.id);
     if (v == null) pin.set(s.id, v = p === 'story' ? STORY.has(s.id) : p === 'ach' ? STORY.has(s.id) || dueOf(s).length > 0 : STORY.has(s.id) || dueOf(s).length > 0); return v; };   /* Custom walks the story stops too: the progression needs them */
@@ -225,7 +229,7 @@
   function setProfile(p, cats) {
     if (p !== S.profile) S.pcur[S.profile] = S.cursor || null;
     const was = S.profile; S.profile = p; if (cats) S.pcats = cats; pin.clear();
-    for (const s of ROUTE) if (S.st[s.id] === 'd' || S.st[s.id] === 'l') S.st[s.id] = dueOf(s).some(m => !S.got[m.i] && !S.skip[m.i]) ? 'l' : 'd';
+    for (const s of ROUTE) if (S.st[s.id] === 'd' || S.st[s.id] === 'l') S.st[s.id] = holdOf(s).some(m => !S.got[m.i] && !S.skip[m.i]) ? 'l' : 'd';
     if (p !== was) { const back = ROUTE.find(s => s.id === S.pcur[p]), cur = ROUTE.find(s => s.id === S.cursor);
       S.cursor = back ? back.id : cur && inP(cur) ? cur.id : cur ? (ROUTE.find((x, i) => i > ROUTE.indexOf(cur) && inP(x) && !S.st[x.id]) || {}).id || null : null; }
     peek = null; save();
@@ -253,10 +257,11 @@
     if (n) save(); }
   for(const id of stale) delete S.st[id];
   S.hist=S.hist.filter(id=>knownIds.has(id));
+  for(const s of ROUTE) if(S.st[s.id]==='l'&&!holdOf(s).some(m=>!S.got[m.i]&&!S.skip[m.i])) S.st[s.id]='d';   // a stop that only a shop's wares held open is done
   let remapped = false;   // a save made for another route order was fitted to this one
   if (S.routeV!==ROUTE.length || stale.length) {
     const had=Object.keys(S.st).length+stale.length>0; remapped = had;
-    for(const s of ROUTE) if(S.st[s.id]) S.st[s.id]=dueOf(s).some(m=>!S.got[m.i]&&!S.skip[m.i])?'l':'d';
+    for(const s of ROUTE) if(S.st[s.id]) S.st[s.id]=holdOf(s).some(m=>!S.got[m.i]&&!S.skip[m.i])?'l':'d';
     // The route was rebuilt. Stops that are new but whose things are all ticked are done; and you carry on where
     // you were (the end of the stretch you have walked; a few stops the rebuild moved far ahead do not count),
     // not at the first stop the rebuild added. New stops behind you wait under Jump to > Unfinished.
@@ -530,14 +535,15 @@
   let openInfo = null, showOpen = false;   // openInfo: the objective whose wiki note is unfolded
   const NEAR = radius / 8192;                        // about 330 px on the 8192 px map: "you are passing by"
   const isOpen = m => !S.got[m.i] && !S.skip[m.i];
-  const leftOpen = () => ROUTE.flatMap(s=>S.st[s.id]==='l'?dueOf(s).filter(isOpen):[]);
+  const leftOpen = () => ROUTE.flatMap(s=>S.st[s.id]==='l'?holdOf(s).filter(isOpen):[]);
+  const toBuy = () => S.profile === 'abs' ? ROUTE.flatMap((s, k) => S.st[s.id] ? buyOf(s).filter(isOpen).map(m => [k, m]) : []) : [];   // wares of the merchants you have been to
   function nearbyLeft(s) {
     const mine = new Set([...s.m, ...s.n]);
     return leftOpen().filter(m => m.map === s.map && !mine.has(m.i) && Math.hypot(s.x-m.x,s.y-m.y) <= NEAR);
   }
   function settle(i) { // a passed step is done exactly when nothing in it is open any more
     const st = stepOf.has(i) ? ROUTE[stepOf.get(i)] : null; if (!st || !S.st[st.id]) return;
-    S.st[st.id] = dueOf(st).some(isOpen) ? 'l' : 'd';
+    S.st[st.id] = holdOf(st).some(isOpen) ? 'l' : 'd';
   }
   // ---------- the Journey 2 plan: read-only sums over the save (PLAN.md section 03) ----------
   // What a second journey still has to bring, worked out from what is ticked. It never changes a tick.
@@ -617,7 +623,15 @@
       box.innerHTML = c.rows.map(o => row(o.m, ROUTE[o.k].title + (o.by ? ' · closed at ' + o.by.title : o.unsure ? ' · ' + ROUTE[o.k].miss : ''), o.k, o.by ? 'Closed this journey' : o.unsure ? 'Check' : '')).join(''); wire(box); });
     const h = $('#j2hold', pane); if (h) h.onclick = () => { showPlan = false; S.tab = 'collection'; openCat = '@hold'; save(); render(); };
   }
+  function renderBuy() {
+    const all = toBuy(), by = new Map(); for (const [k, m] of all) { if (!by.has(k)) by.set(k, []); by.get(k).push(m); }
+    const html = [...by.keys()].map(k => `<div class="over sec qh"><span>${esc(ROUTE[k].title.replace(/^(.* · )?(Talk to |Buy: )?/, '').replace(/ \+\d+$/, ''))} &middot; step ${k + 1}</span><span>${by.get(k).length}</span></div>` + by.get(k).map(m => rowHTML(m, (m.desc || m.label).replace(/^Sold by .*? for /, '').replace(/\.$/, ''))).join('')).join('');
+    listPage('Still to buy', all.length + ' wares of merchants you have been to', '<button class="back">&lsaquo; Back to the route</button><p class="lead">Buy these when you can afford them. They do not hold a step open.</p>' + (html || '<p class="lead">Nothing to buy. You own everything the merchants behind you sell.</p>'));
+    $('.back').onclick = () => { showOpen = false; renderRoute(); const s = currentStep(); if (s) drawStep(s, true); };
+    refreshCounts = () => { save(); const y = $('.list').scrollTop; renderBuy(); $('.list').scrollTop = y; };
+  }
   function renderOpen() {
+    if (showOpen === 'buy') return renderBuy();
     const all = leftOpen(), by = new Map(); for (const m of all) { const k = stepOf.get(m.i); if (!by.has(k)) by.set(k, []); by.get(k).push(m); }
     const html = [...by.keys()].sort((a, b) => a - b).map(k => `<div class="over sec qh"><span>${esc(ROUTE[k].title)}</span><span>${by.get(k).length}</span></div>` + by.get(k).map(m => rowHTML(m, m.desc || m.label)).join('')).join('');
     listPage('Left open', all.length + ' objectives from steps you moved past', '<button class="back">&lsaquo; Back to the route</button>' + (html || '<p class="lead">Nothing is open. Everything in the steps behind you is ticked.</p>'));
@@ -838,7 +852,7 @@
     if (!s) { stepLayer.clearLayers(); pathLayer.clearLayers(); markerOf.clear(); spot.clearLayers(); pane.innerHTML = `${toolbar(null)}<div class="listhead"><h1>Route complete</h1></div><div class="list"><p class="lead">Every step is done.</p>${S.hist.length ? '<button class="link wide" id="undo">&#8630; Undo the last step</button>' : ''}</div>`;
       wireTools(null); const u = $('#undo', pane); if (u) u.onclick = () => { const id = S.hist.pop(); delete S.st[id]; save(); renderRoute(); const c = currentStep(); if (c) drawStep(c, true); }; return; }
     const keep = $('.body', pane) ? $('.body', pane).scrollTop : 0;
-    const pos = ROUTE.indexOf(s) + 1, grab = grabOf(s), extra = extraOf(s), nx = nextAfter(s), open = grab.filter(isOpen).length, dueP = dueOf(s), openP = dueP.filter(isOpen).length;
+    const pos = ROUTE.indexOf(s) + 1, grab = grabOf(s), extra = extraOf(s), nx = nextAfter(s), open = grab.filter(isOpen).length, dueP = dueOf(s), openP = holdOf(s).filter(isOpen).length;
     // what the step is about, and what merely lies close to its path
     const own = new Set(s.m), here = grab.filter(m => own.has(m.i)), onway = grab.filter(m => !own.has(m.i)), got = l => l.filter(m => S.got[m.i]).length, due = l => l.filter(m => !S.skip[m.i] || S.got[m.i]).length;
     const twins = new Map(); for (const m of grab) { if (!twins.has(m.title)) twins.set(m.title, []); twins.get(m.title).push(m); }
@@ -847,7 +861,7 @@
     // long wiki text: s.show = [from, to) is shown, the paragraphs before and after it are folded, never left out
     const show = s.show || [0, para.length], paras = l => l.map(p => p.startsWith('## ') ? `<h3>${esc(p.slice(3))}</h3>` : `<p>${esc(p)}</p>`).join('');
     const fold = (a, b, label) => b > a ? `<details class="guide wfold"><summary>${label} &middot; ${b - a} paragraph${b - a > 1 ? 's' : ''}</summary>${paras(para.slice(a, b))}</details>` : '';
-    const back = nearbyLeft(s), openAll = leftOpen().length;
+    const back = nearbyLeft(s), openAll = leftOpen().length, buyAll = toBuy().length;
     /* point of no return: the earlier stops that close once this step is done (route.json "closes"). They all lie
        before the step shown, so their names are never veiled; a warning that names a boss ahead still is. */
     const closing = (s.closes || []).map(id => ROUTE.findIndex(x => x.id === id)).filter(i => i >= 0), unsafe = closing.filter(i => S.st[ROUTE[i].id] !== 'd');
@@ -856,7 +870,7 @@
     const noReturn = closing.length ? `<details class="guide noreturn"${unsafe.length ? ' open' : ''}><summary>Point of no return &middot; ${closing.length - unsafe.length} of ${closing.length} secured</summary><p class="soldnote">${unsafe.length ? 'These stops close once you do this step. Finish them first, or go on knowingly.' : 'Every stop that closes here is done.'}</p>${unsafe.map(i => `<button class="nr" data-nr="${i}"><em>${i + 1}</em><span>${esc(ROUTE[i].title)}<small>${txHTML(unSubj(ROUTE[i].title, ROUTE[i].miss || ''), 'Hidden note')}</small></span><b>&rsaquo;</b></button>`).join('')}</details>` : '';
     pane.innerHTML = `
       ${toolbar(s)}<div class="head">
-        <div class="steprow"><span class="over gold">Step ${pos} of ${total}${s.journey===2?' · NG+':''}</span><span style="display:flex;align-items:center">${openAll ? `<button class="chip" id="openb" aria-label="${openAll} things left open on stops you passed">${openAll} open</button>` : ''}<span class="meta">${walkedTxt()} walked</span></span></div>
+        <div class="steprow"><span class="over gold">Step ${pos} of ${total}${s.journey===2?' · NG+':''}</span><span style="display:flex;align-items:center">${openAll ? `<button class="chip" id="openb" aria-label="${openAll} things left open on stops you passed">${openAll} open</button>` : ''}${buyAll ? `<button class="chip buy" id="buyb" aria-label="${buyAll} things still to buy from merchants you have been to">${buyAll} to buy</button>` : ''}<span class="meta">${walkedTxt()} walked</span></span></div>
         <div class="bar"><i style="width:${walkedShare() * 100}%;min-width:${walkedShare() ? 3 : 0}px"></i></div>
         <h1 class="title">${esc(s.title)}</h1>
         ${s.region ? `<div class="reg">${esc(s.region)}${s.area && s.area!==s.title && s.area!==s.region ? ' &middot; '+esc(s.area) : ''}</div>` : ''}
@@ -908,12 +922,13 @@ ${(s.farm || []).length ? `<details class="guide farm"${S.farmOpen ? ' open' : '
     pane.querySelectorAll('[data-nr]').forEach(b => b.onclick = () => go(+b.dataset.nr));
     if ($('#nxveil')) $('#nxveil').onclick = () => { revealed.add('s' + ROUTE.indexOf(nx)); renderRoute(); };
     const ob = $('#openb', pane); if (ob) ob.onclick = () => { showOpen = true; renderRoute(); };
+    const bb = $('#buyb', pane); if (bb) bb.onclick = () => { showOpen = 'buy'; renderRoute(); };
     const jump = $('#jump', pane); if (jump) jump.onclick = () => $('#todo', pane).scrollIntoView({ behavior: 'smooth', block: 'start' });
     pane.querySelectorAll('.shot:not(.cardlead)').forEach(im => im.onclick = () => zoomPicture(im.src));
     $('.done', pane).onclick = () => finish(s, openP ? 'l' : 'd');
     // what the profile does not ask for is shown, only quieter; in Absolute 100% the shop and farm lists count
     if (S.profile !== 'comp') { const dueSet = new Set(dueP.map(m => m.i)); pane.querySelectorAll('#todo ~ .chk, .body > .chk').forEach(r => { if (!r.closest('details') && !dueSet.has(+r.dataset.i) && M[+r.dataset.i].kind === 'g') r.classList.add('nodue'); });
-      if (S.profile === 'abs') pane.querySelectorAll('.soldnote').forEach(p => p.textContent = p.textContent.replace('They do not hold the step open.', 'In Absolute 100% they hold the step open.')); }
+      if (S.profile === 'abs') pane.querySelectorAll('.soldnote').forEach(p => p.textContent = p.textContent.replace('They do not hold the step open.', 'They do not hold the step open. What you have not bought waits under “to buy”.')); }
     const pt = $('#ptag', pane); if (pt) pt.onclick = () => { S.tab = 'settings'; save(); render(); };
     // "Later": a return visit. Nothing is ticked or completed; the step waits under Jump to > Later.
     $('#later', pane).onclick = () => { if (S.later[s.id]) { delete S.later[s.id]; save(); renderRoute(); return; } S.later[s.id] = 1; const i = ROUTE.indexOf(s); if (ROUTE[i + 1]) go(i + 1); else { save(); renderRoute(); } };

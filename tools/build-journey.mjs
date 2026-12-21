@@ -525,6 +525,17 @@ report.push(thereAndBack() + ' stops that lay far between two neighbouring stops
     report.push(`${n} graces listed at the stop data/grace-moves.json names for them (each row read from the saved text); ${gone} stops that held nothing else folded into that stop`);
     const back = thereAndBack(); if (back) report.push(back + ' more stops moved behind the later stop they lie next to, once those stops were folded'); } }
 
+// ---------- Boc is met before the Coastal Cave ----------
+// data/walkthrough-base.json [Clear out the Coastal Cave]: "First, is the Coastal Cave Site of Grace, a Martyr's Effigy, and Boc ONLY IF YOU
+// WERE ABLE TO FIND HIM AT HIS INITIAL LOCATION." His first place therefore comes before the cave: behind the stop nearest to it among the
+// stops the walk makes before the cave.
+{ const at = i => steps.find(s => !s.journey && s.m.includes(i)), named = (t, cat, d) => L.flatMap((a, i) => a[4] === t && a[3] === cat && (!d || d.test(a[5] || '')) ? [i] : []);
+  const boc = named('Boc the Seamster (First Location)', 'NPCs').map(at).find(Boolean), cave = named('Demi-Human Chief', 'Bosses', /Coastal Cave/).map(at).find(Boolean);
+  if (!boc || !cave) throw Error("Boc's first place or the Coastal Cave's boss is not in the route");
+  if (steps.indexOf(boc) > steps.indexOf(cave)) { steps.splice(steps.indexOf(boc), 1); const ci = steps.indexOf(cave); let best = -1, bd = Infinity;
+    for (let k = 0; k < ci; k++) { const s = steps[k]; if (s.journey || s.map !== boc.map) continue; const d = px(s.x, s.y, boc.x, boc.y); if (d < bd) { bd = d; best = k; } }
+    steps.splice(best + 1, 0, boc); report.push('Boc\'s first place moved before the Coastal Cave, behind "' + steps[best].title + '" (' + Math.round(bd) + ' px from it)'); } }
+
 // ---------- gated areas (data/gates.json, "areas") ----------
 // A place the route cannot enter before something else is done: a legacy dungeon behind its boss, the Ashen Capital
 // behind Maliketh. Where the opener stands in the area's own chapter, a stop of that chapter that is inside the area

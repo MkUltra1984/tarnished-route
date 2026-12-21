@@ -684,3 +684,19 @@ mohg stays"; no early rune boosts or overpowered-build detours; the Tree Sentine
 - Open: Roundtable Hold stops are pinned at the map points of gestures learnt there (the Hold has no map record);
   the Dectus Medallion (right) pickup stays before the Amber Starlight trip in the Carian Study Hall chapter (no boss
   on that road); a few older placement quirks (e.g. "West Capital Rampart" in Weeping Peninsula).
+
+## UPDATE 35 - shop wares no longer hold a step open; Boc before the Coastal Cave (2026-12-21)
+
+Owner, playing on Absolute 100%: after the Tree Sentinel many things were "left open" although nothing was skipped
+("its kales shop items"); and "Step 12 coastal cave talks about a boc that i havent encountered yet".
+- app/app.js: `holdOf(s)` is what holds a stop open (the profile's `dueOf` without what is only sold there);
+  `buyOf(s)` / `toBuy()` are the wares of merchants already visited. In Absolute 100% the wares still count for
+  Progress and the Journey 2 plan, but not for the "open" chip, "N left open" on the button or the Left open list.
+  A gold "N to buy" chip beside it opens "Still to buy", grouped by merchant stop with the price. Farm drops still
+  hold a stop open in Absolute 100%. Saves are settled on load (a stop only wares held open becomes done).
+- data/grace-moves.json: the Coastal Cave grace is listed at the stop that clears the cave (it was a stop of its own
+  at step 12, right behind the Church of Elleh, with the cave's text). tools/build-journey.mjs: Boc's first place
+  comes before the Coastal Cave (walkthrough: he is in the cave "ONLY IF YOU WERE ABLE TO FIND HIM AT HIS INITIAL
+  LOCATION"), now step 18. Route: 1,366 steps.
+- Also since UPDATE 34: the pill behind the selected bottom tab icon is gone (owner's request).
+- tools/test-profiles.mjs checks the shop behaviour. sw.js cache v18; 78d24e7e added to RELEASES in build-moved.

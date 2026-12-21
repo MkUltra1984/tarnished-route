@@ -5,11 +5,12 @@
    "marker": 2813,
    "grace": "Coastal Cave",
    "map": "overland",
-   "decision": "stay",
+   "decision": "move",
+   "to": "fx:west-limgrave/clear-out-the-coastal-cave:overland:38:2",
    "listed": "\"Coastal Cave\" [West Limgrave]",
    "earlier": "\"Meeting Melina and Renna\" [First steps in Limgrave] 81 px",
-   "reason": "Inside Coastal Cave: the earlier stop is outside it; the grace is lit where the walk goes in, at its own stop.",
-   "source": "markers.json description of Coastal Cave: \"Site of Grace found inside Coastal Cave, near the beginning.\"",
+   "reason": "Inside Coastal Cave: the grace is lit where the walk goes into the cave, at the stop that clears it. As a stop of its own it stood right behind the Church of Elleh and sent the reader into the cave, and to Boc, before Boc has been met.",
+   "source": "data/walkthrough-base.json [Clear out the Coastal Cave]: \"You'll find a few things here when you reach the bonfire past the cave's entrance. First, is the Coastal Cave Site of Grace, a Martyr's Effigy, and Boc ONLY IF YOU WERE ABLE TO FIND HIM AT HIS INITIAL LOCATION.\"; markers.json description of Coastal Cave: \"Site of Grace found inside Coastal Cave, near the beginning.\"",
    "from": "fx:west-limgrave/limgrave-church-of-elleh:overland:39"
   },
   {
