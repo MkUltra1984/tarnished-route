@@ -50,14 +50,14 @@
   "source": "Dropped by the Demi-Human Chief boss upon defeat"
  },
  {
-  "thing": "Ash of War: Repeating Thrust",
-  "cat": "Ashes of War",
-  "marker": 2711,
-  "after": "Night's Cavalry (Limgrave)",
-  "afterMarker": 2717,
-  "certain": false,
+  "thing": "Reduvia",
+  "cat": "Weapons",
+  "marker": 2657,
+  "after": "Bloody Finger Nerijus",
+  "afterMarker": 2675,
+  "certain": true,
   "own": true,
-  "source": "Dropped by Night's Cavalry that roams the bridge near Agheel Lake North, only appears at ni"
+  "source": "Dropped by Bloody Finger Nerijus"
  },
  {
   "thing": "Spear",
@@ -70,14 +70,14 @@
   "source": "drops from Patches in Murkwater Cave if he is killed after pleading for mercy"
  },
  {
-  "thing": "Reduvia",
-  "cat": "Weapons",
-  "marker": 2657,
-  "after": "Bloody Finger Nerijus",
-  "afterMarker": 2675,
-  "certain": true,
+  "thing": "Ash of War: Repeating Thrust",
+  "cat": "Ashes of War",
+  "marker": 2711,
+  "after": "Night's Cavalry (Limgrave)",
+  "afterMarker": 2717,
+  "certain": false,
   "own": true,
-  "source": "Dropped by Bloody Finger Nerijus"
+  "source": "Dropped by Night's Cavalry that roams the bridge near Agheel Lake North, only appears at ni"
  },
  {
   "thing": "Battle Hammer",

@@ -537,6 +537,56 @@ report.push(thereAndBack() + ' stops that lay far between two neighbouring stops
     while (steps[best + 1] !== cave && steps[best + 1].area && steps[best + 1].area === steps[best].area) best++;   // not into the middle of a place
     steps.splice(best + 1, 0, boc); report.push('Boc\'s first place moved before the Coastal Cave, behind "' + steps[best].title + '" (' + Math.round(bd) + ' px from it)'); } }
 
+// ---------- Murkwater Cave: the way there, Patches and both gestures in one stop ----------
+// The owner asked for it at this place, right after the Church of Dragon Communion. The invader on the way, the cave, the fight and the
+// room behind it were three stops, and the two gestures a fourth. The directions are put together from the saved pages:
+//   raw/places/murkwater-cave.html ("halfway through the Murkwater River", the rooms, the chest, the surrender),
+//   raw/redmaw/walkthrough.html ("a cave opening along the western cliff, where you got invaded"; "your answer doesn't matter"; "Remove your weapon"),
+//   raw/npc/patches.html ("you can attack Patches three times to make him become aggressive again. If you allow him to reduce your HP to one
+//   quarter, he will offer to spare you if you use Grovel for Mercy gesture, and teach you the Extreme Repentance gesture"),
+//   data/walkthrough-base.json (up the ravine from Agheel Lake; Torch from Kale; Yura joins against Nerijus).
+// The wiki's own paragraphs stay below them, folded.
+{ const one = (t, cat) => { const l = L.flatMap((a, i) => a[4] === t && a[3] === cat ? [i] : []); if (l.length !== 1) throw Error('Murkwater Cave: ' + l.length + ' markers named ' + t); return l[0]; };
+  const at = i => steps.find(s => !s.journey && KEYS.some(k => (s[k] || []).includes(i))) || (() => { throw Error('Murkwater Cave: no stop holds ' + L[i][4]); })();
+  const patches = one('Patches (Bossfight)', 'Bosses'), nerijus = one('Bloody Finger Nerijus', 'NPC Invaders'), grovel = one('Grovel for Mercy (Gesture)', 'Key Items'), repent = one('Extreme Repentance (Gesture)', 'Key Items');
+  const garb = one('Cloth Garb', 'Armor'), trousers = one('Cloth Trousers', 'Armor'), reduvia = one('Reduvia', 'Weapons'), grace = one('Murkwater Cave (Site of Grace)', 'Sites of Grace'), book = one("Armorer's Cookbook [1]", 'Key Items'), coastGrace = one('Murkwater Coast', 'Sites of Grace');
+  const way = steps.find(s => s.id === 'fx:west-limgrave/a-familiar-feeling:overland:6901'), cave = at(patches), coast = at(coastGrace), remedy = way && way.m.find(i => L[i][4] === 'Furlcalling Finger Remedy');
+  if (!way || remedy == null || at(book) !== way) throw Error('Murkwater Cave: the stop on the way to it changed');
+  const goals = [nerijus, reduvia, remedy, grace, patches, garb, trousers, grovel, repent], from = [...new Set([way, cave, ...goals.map(at)])];
+  for (const s of from) if (s !== cave && s.m.some(i => !goals.includes(i) && i !== book)) throw Error('Murkwater Cave: "' + s.title + '" holds more than the cave: ' + s.m.filter(i => !goals.includes(i)).map(i => L[i][4]).join(', '));
+  const end = way.text.findIndex(p => /^Go back outside/.test(p)); if (end < 0) throw Error('Murkwater Cave: the walkthrough text changed');
+  const after = way.text.slice(end), wiki = [...new Set([...way.text.slice(0, end), ...from.filter(s => s !== way).sort((a, b) => steps.indexOf(a) - steps.indexOf(b)).flatMap(s => s.text)])];
+  const guide = ['## How to get to the cave',
+    'Start at the Agheel Lake North grace. Take the road southeast to the bridge, get down to the river under it and follow the water north, away from Agheel Lake. Murkwater Cave is about halfway up the river: an opening in the cliff on the west side.',
+    'Bring a Torch, the cave is dark. Merchant Kale at the Church of Elleh sells one.',
+    'Close to the cave Bloody Finger Nerijus invades you. Hold out for a few minutes and Bloody Finger Hunter Yura joins the fight. Nerijus drops the Reduvia and a Furlcalling Finger Remedy.',
+    '## Through the cave',
+    'Light the grace just inside. In the first room watch the floor: two alarm traps near the entrance and one in the middle call more Highwaymen. The far room has a chest with 5 Mushrooms. Then go back to the first room and take the other way to the fog gate.',
+    '## Patches and Grovel for Mercy',
+    'The room behind the fog looks empty. Open the chest for the Cloth Garb and Cloth Trousers, and Patches attacks you.',
+    'Bring him to half health. When he cowers behind his shield, stop attacking and wait for "Enemy Felled". You get the Grovel for Mercy gesture. Do not kill him.',
+    '## Extreme Repentance',
+    'Talk to Patches after the fight; it does not matter what you answer. Then take off your weapon, so you cannot kill him, and punch him three times until he turns hostile again.',
+    'Do not fight back. Let him bring you down to about a quarter of your health: he offers to spare you if you use Grovel for Mercy, and teaches you Extreme Repentance. Use the gesture in front of him before he kills you and he is friendly again.',
+    'He opens his shop here when you come back later. Leave the new chest alone for now: it is a trap that takes you to Mistwood.'];
+  const holdsAny = i => KEYS.some(k => (cave[k] || []).includes(i));
+  for (const s of from) { if (s === cave) continue;
+    for (const g of s.tips || []) if (!/Armorer's Cookbook/.test(g.title) && !(cave.tips || []).some(t => t.title === g.title)) (cave.tips ??= []).push(g);
+    for (const k of ['n', 'farm', 'sell', 'buy']) for (const j of s[k] || []) if (!goals.includes(j) && j !== book && !holdsAny(j)) (cave[k] ??= []).push(j);
+    for (const e of s.missBy || []) (cave.missBy ??= []).push(e);
+    if (s.miss && !(cave.miss || '').includes(s.miss)) cave.miss = cave.miss ? cave.miss + ' ' + s.miss : s.miss;
+    for (const f of s.imgs || []) if (!cave.imgs.includes(f)) cave.imgs.push(f);
+    cave.was = [...new Set([...(cave.was || []), ...(s.was || [s.id])])]; }   /* the wiki ids of released stops are carried by moved.json */
+  cave.n = cave.n.filter(i => !goals.includes(i)); cave.m = [...goals, ...cave.m.filter(i => !goals.includes(i))];
+  cave.title = 'Murkwater Cave · Boss: Patches'; cave.boss = true; cave.card = patches; cave.text = [...guide, ...wiki]; cave.show = [0, guide.length];
+  coast.m.push(book); coast.n = coast.n.filter(i => i !== book); coast.text.push(...after.filter(p => !coast.text.includes(p)));
+  for (const s of from) steps.splice(steps.indexOf(s), 1);
+  let k = steps.findLastIndex(s => !s.journey && s.area === 'Church of Dragon Communion' && chapterOf(s) === chapterOf(cave)); if (k < 0) throw Error('Murkwater Cave: the Church of Dragon Communion is not in the route');
+  steps.splice(k + 1, 0, cave);
+  // the coast lies on the way to the catacombs, past the bridge where the Night's Cavalry rides
+  const duel = at(one('Grave Warden Duelist (Limgrave)', 'Bosses')); steps.splice(steps.indexOf(coast), 1); steps.splice(steps.indexOf(duel), 0, coast);
+  report.push('Murkwater Cave is one stop with the way to it, Patches and both gestures, behind "' + steps[k].title + '"; ' + (from.length - 1) + ' stops folded into it'); }
+
 // ---------- gated areas (data/gates.json, "areas") ----------
 // A place the route cannot enter before something else is done: a legacy dungeon behind its boss, the Ashen Capital
 // behind Maliketh. Where the opener stands in the area's own chapter, a stop of that chapter that is inside the area

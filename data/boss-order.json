@@ -349,6 +349,14 @@
    "line": "This quest will take you to the Coastal Cave (southern portion of the western beach), which also unlocks access to the Church of Dragon Communion (if you continue further in the cave without exiting it via portal)."
   },
   {
+   "marker": 2649,
+   "title": "Patches (Bossfight)",
+   "stage": "west-limgrave",
+   "page": "Game Progress Route, \"West Limgrave\"",
+   "line": "Complete Murkwater Cave",
+   "note": "The fight in Murkwater Cave; the sheet listed the marker with its last step, where Patches is killed for his armor."
+  },
+  {
    "marker": 2742,
    "title": "Mad Pumpkin Head (Waypoint Ruins)",
    "stage": "west-limgrave",
@@ -361,14 +369,6 @@
    "stage": "west-limgrave",
    "page": "Game Progress Route, \"West Limgrave\"",
    "line": "Defeat Night's Cavalry."
-  },
-  {
-   "marker": 2649,
-   "title": "Patches (Bossfight)",
-   "stage": "west-limgrave",
-   "page": "Game Progress Route, \"West Limgrave\"",
-   "line": "Complete Murkwater Cave",
-   "note": "The fight in Murkwater Cave; the sheet listed the marker with its last step, where Patches is killed for his armor."
   },
   {
    "marker": 2474,

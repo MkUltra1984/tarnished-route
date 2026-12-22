@@ -730,3 +730,14 @@ coming back later fix both"; "Why does it say shield +8 remove the +8".
 - Step row: with both chips ("open" and "to buy") it wrapped at 360 px. It never wraps now; the word "walked" is dropped
   under 560 px when both show. tools/test-profiles.mjs measures it at 320 and 360 px.
 - sw.js cache v22; e0bfa481 added to RELEASES.
+
+## UPDATE 40 - Murkwater Cave with Patches and both gestures is step 25 (2026-12-22)
+
+Owner: "step 25, grovel for mercy should be the patches bossfight with instructions on how to get to the cave and how to
+get both gestures".
+- tools/build-journey.mjs, block "Murkwater Cave": the way there (Nerijus), the cave, Patches, the room and both
+  gestures are one stop behind the Church of Dragon Communion, with written directions; the wiki's paragraphs are
+  folded below them. The Armorer's Cookbook [1] is listed at the Murkwater Coast stop, now right before the catacombs.
+- data/sheet-fixes.json: the two gesture pins sit at Patches (they were at a ruin by Agheel Lake). Ticks keep their key.
+- Route: 1,356 steps. sw.js cache v23; 15330e32 added to RELEASES.
+- Owner: "dont overtest things". Match the checks to the size of the change.

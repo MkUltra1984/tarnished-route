@@ -39,10 +39,10 @@ Stormveil Castle: 46 sheet steps -> 36 wiki-led stops + 0 kept sheet steps + 0 h
 Fringefolk Hero's Grave: 16 sheet steps -> 15 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 32 things, 21 objectives
 Castle Morne: 7 sheet steps -> 6 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 30 things, 13 objectives
 Weeping Peninsula: 44 sheet steps -> 40 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 193 things, 92 objectives
-Southern Limgrave: 5 sheet steps -> 4 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 18 things, 10 objectives
+Southern Limgrave: 5 sheet steps -> 4 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 20 things, 10 objectives
 East Limgrave: 21 sheet steps -> 22 wiki-led stops + 0 kept sheet steps + 1 hand-placed, 2 oversized stops split; 75 things, 38 objectives
 North Limgrave: 31 sheet steps -> 30 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 121 things, 68 objectives
-West Limgrave: 33 sheet steps -> 35 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 158 things, 100 objectives
+West Limgrave: 33 sheet steps -> 34 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 156 things, 100 objectives
 Enir-Ilim: 15 sheet steps -> 9 wiki-led stops + 1 kept sheet steps + 0 hand-placed; 60 things, 27 objectives
 Belurat: 13 sheet steps -> 12 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 67 things, 22 objectives
 Ancient Ruins of Rauh: 26 sheet steps -> 23 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 98 things, 40 objectives
@@ -152,6 +152,7 @@ East Limgrave: 1 side entries moved behind the stop that names them: Talk to Ken
 wiki paragraph with materials only, kept as map references: Waypoint Ruins
 wiki paragraph with materials only, kept as map references: The Smoldering Church
 wiki paragraph with materials only, kept as map references: Shack of the Rotting
+wiki paragraph with materials only, kept as map references: Optional Field Boss: Tree Sentinel
 wiki paragraph with materials only, kept as map references: Forlorn Hound Evergaol
 wiki paragraph with materials only, kept as map references: Morne Tunnel
 wiki paragraph with materials only, kept as map references: Earthbore Cave
@@ -236,6 +237,7 @@ kept from the sheet (no wiki stop within 160 px): Bloodsoaked Set [Bloodsoaked S
 86 things moved behind the boss, key or quest step the wiki says they come after
 74 graces listed at the stop data/grace-moves.json names for them (each row read from the saved text); 32 stops that held nothing else folded into that stop
 Boc's first place moved before the Coastal Cave, behind "Limgrave Tunnels · Roar Medallion" (105 px from it)
+Murkwater Cave is one stop with the way to it, Patches and both gestures, behind "Church of Dragon Communion"; 2 stops folded into it
 4 stops inside a gated place moved behind the stop that opens it (data/gates.json, "areas")
 39 far stops are a first arrival: no grace lit before lies within 410 px, so no grace is named; 2 more have lit graces within 410 px, but each lies across a level or a gate
 warnings of the sheet at the stop of their own thing: 117 rebuilt stops carried one, 104 do now; 1 followed their things to another step: rm:w36-85 -> "Outer moat · Dung Eater’s invasion"
@@ -248,8 +250,8 @@ walkthrough paragraphs an earlier stop already shows, not repeated: 278 at 89 st
 page furniture taken out of the written text: 0 paragraphs; 22 stops left without wiki text say what the sheet and the map say, 0 keep a repeated text for want of any other
 world-map screenshots: 1 no longer the first picture of their stop, 27 left out where they were the only picture
 title banners (wider than 5:1) not shown as pictures: 11 files, 11 uses
-337 titles no longer count what else the stop holds
-headings: 555 lines under a title and 119 titles no longer carry a section heading that is not the stop's place (data/headings-report.json)
+334 titles no longer count what else the stop holds
+headings: 553 lines under a title and 118 titles no longer carry a section heading that is not the stop's place (data/headings-report.json)
 titles: 6 grace-only stops named after their grace, 5 no longer name a far location, 162 stops shared a title and 0 do now
 190 bosses in data/boss-order.json: 147 placed by a line of the page, 43 by the region of their place
 45 pieces of rune-boost, overlevelling or cheese advice taken out:

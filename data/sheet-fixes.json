@@ -122,6 +122,34 @@
    "as": "m",
    "why": "The sheet has six lines with a Stonesword Key in Leyndell and the map seven markers. Lines and wiki text tie (A), (E) and the Shunning-Grounds key to their lines (data/sheet-picks.json); no line can be tied to (B), so the matcher only lists it near the closest step. A key is a thing to collect: it stays an objective of its own, as in the released routes.",
    "source": "raw/gaps/stonesword-key.html: \"Found on a corpse below West Capital Rampart Site of Grace . Drop down, jump on petrified dragon foot onto barn, then into 2nd story wooden building.\""
+  },
+  {
+   "op": "place",
+   "marker": {
+    "title": "Grovel for Mercy (Gesture)",
+    "cat": "Key Items"
+   },
+   "at": {
+    "title": "Patches (Bossfight)",
+    "cat": "Bosses"
+   },
+   "step": "rm:w4-34",
+   "why": "The map has no marker for the gesture; the sheet's own marker was put at a ruin by Agheel Lake, next to a Golden Rune [1] of the same name as the one Patches gives. Patches is fought in Murkwater Cave.",
+   "source": "raw/places/murkwater-cave.html: \"Do not kill him, and wait for the 'Enemy Felled' notice. You will still receive Golden Rune (1) and the Grovel for Mercy Gesture.\" and \"Come back to engage in combat again and during the fight he may drop another Gesture, Extreme Repentance.\""
+  },
+  {
+   "op": "place",
+   "marker": {
+    "title": "Extreme Repentance (Gesture)",
+    "cat": "Key Items"
+   },
+   "at": {
+    "title": "Patches (Bossfight)",
+    "cat": "Bosses"
+   },
+   "step": "rm:w4-36",
+   "why": "The map has no marker for the gesture; the sheet's own marker was put at a ruin by Agheel Lake, next to a Golden Rune [1] of the same name as the one Patches gives. Patches is fought in Murkwater Cave.",
+   "source": "raw/places/murkwater-cave.html: \"Do not kill him, and wait for the 'Enemy Felled' notice. You will still receive Golden Rune (1) and the Grovel for Mercy Gesture.\" and \"Come back to engage in combat again and during the fight he may drop another Gesture, Extreme Repentance.\""
   }
  ]
 }
