@@ -593,7 +593,17 @@ report.push(thereAndBack() + ' stops that lay far between two neighbouring stops
   way.m = hunt; way.n = way.n.filter(i => !hunt.includes(i) && i !== book); way.title = 'Invader: ' + L[nerijus][4]; way.card = nerijus; way.x = L[nerijus][1]; way.y = L[nerijus][2]; way.text = [...hunting, ...way.text.slice(0, into)]; way.show = [0, hunting.length];
   way.tips = (way.tips || []).filter(g => !/Armorer's Cookbook/.test(g.title));
   cave.title = 'Murkwater Cave · Boss: Patches'; cave.boss = true; cave.card = patches; cave.text = [...guide, ...wiki]; cave.show = [0, guide.length];
-  coast.m.push(book); coast.n = coast.n.filter(i => i !== book); coast.text.push(...after.filter(p => !coast.text.includes(p)));
+  // the camp first, then the grace below it (raw/redmaw/walkthrough.html: "Travel to Agheel Lake North and head northeast toward a camp with Kaiden
+  // Sellswords ... in front of some pots. Just past the camp you'll see a pack of wolves ... Below the ledge east of the wolves, you'll discover the
+  // Murkwater Coast grace. Drop down northeast of the grace ..."; "follow the water northwest to reach Murkwater Catacombs")
+  const climb = ['## Armorer\'s Cookbook [1]',
+    'The camp is up on the high ground west of the river, not down by the water. Fast travel to the Agheel Lake North grace and ride northeast to a camp of Kaiden Sellswords. The cookbook lies in front of some pots.',
+    '## Murkwater Coast grace',
+    'Ride on past the camp to a pack of wolves. There is a Golden Rune [2] below the pack leader. The grace is below the ledge east of the wolves.',
+    '## On to the catacombs',
+    'Drop down northeast of the grace to the water and follow it northwest to Murkwater Catacombs.'];
+  coast.m = [book, ...coast.m]; coast.n = coast.n.filter(i => i !== book); coast.card = book; coast.title = "Armorer's Cookbook [1] and Murkwater Coast"; coast.area = 'Murkwater Coast';
+  coast.text = [...climb, ...coast.text, ...after.filter(p => !coast.text.includes(p))]; coast.show = [0, climb.length];
   for (const s of [way, ...from]) steps.splice(steps.indexOf(s), 1);
   let k = steps.findLastIndex(s => !s.journey && s.area === 'Church of Dragon Communion' && chapterOf(s) === chapterOf(cave)); if (k < 0) throw Error('Murkwater Cave: the Church of Dragon Communion is not in the route');
   steps.splice(k + 1, 0, way, cave);

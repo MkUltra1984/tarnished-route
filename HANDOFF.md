@@ -758,3 +758,8 @@ guaranteed one, elsewhere it is a 2% drop at Caria Manor. sw.js cache v25; 08ad9
 Found by the owner: the Murkwater Catacombs boss only drops the Engvall ashes. The Battle Hammer (pre-1.03 drop there) is listed
 with the Duelist Greataxe near the Leyndell colosseum. Its old tick is not carried over, since it came with the wrong boss.
 sw.js cache v26; efb7c382 added to RELEASES.
+
+## UPDATE 44 - directions for step 33 (2026-12-22)
+
+The owner came along the river and could not find the cookbook. Step 33 is "Armorer's Cookbook [1] and Murkwater Coast" with
+directions from the Agheel Lake North grace over the high ground. sw.js cache v27; 21b297bc added to RELEASES.
