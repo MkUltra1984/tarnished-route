@@ -1,8 +1,8 @@
 A. Acquisition text: 2207 objectives have a line from the wiki, 1 have none (Flask Upgrades 1)
    without: Golden Seed (Ordina Liturgical Town)
 
-B. How it is obtained, by the wiki's wording: unclear 281, found 998, sold 214, dropped 492, given 57, farmed 120, boss 45
-   listed differently in the route: 17
+B. How it is obtained, by the wiki's wording: unclear 281, found 998, sold 214, dropped 491, given 57, farmed 121, boss 45
+   listed differently in the route: 18
     178 Courtyard Stock Room · Godslayer's Seal | Godskin Prayerbook: the wiki says enemies drop it by chance, the step lists it as a plain pickup | "Can be found at Stormveil Castle, Nearest Site of Grace: Rampart Tower. From the Rampart Tower site of grace, go out the door to the outside (where the birds ar"
     237 Main Academy Gate · Ash of War: Raptor of the Mists | Fanged Imp Ashes: the wiki says sold, the step lists it as a pickup and has no seller (Isolated Merchant) | "Down the slope east-southeast of the grace, you'll find the Isolated Merchant (Raya Lucaria). Buy the Fanged Imp Ashes for solving a puzzle later."
     285 Cliffbottom Catacombs · Prattling Pate | Prattling Pate (Wonderful): the wiki says enemies drop it by chance, the step lists it as a plain pickup | "Found in Cliffbottom Catacombs, in the very bottom level of the large multi-leveled hall. You can drop down to this level via the gap on either side of the cent"
@@ -14,6 +14,7 @@ B. How it is obtained, by the wiki's wording: unclear 281, found 998, sold 214, 
     758 Auriza Hero's Grave · Tree Sentinel Set | Ash of War: Holy Ground: the wiki says enemies drop it by chance, the step lists it as a plain pickup | "Ash of War obtained inside the Auriza Hero's Grave by destroying three specific Chariots. Doing this involves a few steps: From this first Chariot Hall, drop do"
     758 Auriza Hero's Grave · Tree Sentinel Set | Crucible Feather Talisman: the wiki says enemies drop it by chance, the step lists it as a plain pickup | "Talisman found inside the Auriza Hero's Grave. Reaching it is quite complex: From the first Chariot Hall, drop down through the opening on either side just befo"
     758 Auriza Hero's Grave · Tree Sentinel Set | Tree Sentinel Set: the wiki says enemies drop it by chance, the step lists it as a plain pickup | "Armor Set comprised of the Tree Sentinel Helm, Tree Sentinel Armor, Tree Sentinel Gauntlets and Tree Sentinel Greaves. Obtained inside the Auriza Hero's Grave b"
+    788 Upper Leyndell · Duelist Greataxe | Battle Hammer: the wiki says enemies drop it by chance, the step lists it as a plain pickup | "Random drop from the hammer-wielding Duelists near the colosseum in Leyndell, Royal Capital (4% at 100 discovery). Before patch 1.03 the Grave Warden Duelist in"
     896 Albinauric Rise · Theodorix's Magma | Theodorix's Magma: the wiki says sold, the step lists it as a pickup and has no seller | "Unlocked after the defeat of Great Wyrm Theodorix. This item can then be purchased after its defeat."
    1218 Priestess Heart & Flowerstone Gavel | Bayle's Flame Lightning: the wiki says sold, the step lists it as a pickup and has no seller | "Sold by Dragon Communion for 1 Heart of Bayle. Only available at the Grand Altar of Dragon Communion:SOTE"
    1247 Spiral Rise Site of Grace | Furlcalling Finger Remedy - Enir-Ilim: the wiki says enemies drop it by chance, the step lists it as a plain pickup | "After dealing with the Horned Warrior, you will see a platform on the northern side with a tree shaman and an item. You can drop down to the tree branches below"
@@ -21,7 +22,7 @@ B. How it is obtained, by the wiki's wording: unclear 281, found 998, sold 214, 
    1298 Pearldrake Talisman | Lord's Divine Fortification: the wiki says sold, the step lists it as a pickup and has no seller | "Talk to Gideon Ofnir about the Haligtree roots to receive Lord's Divine Fortification."
    1357 Dragonbolt of Florissax | Bayle's Tyranny: the wiki says sold, the step lists it as a pickup and has no seller | "Sold by Dragon Communion for 1 Heart of Bayle. Only available at the Grand Altar of Dragon Communion:SOTE"
 
-C. "After defeating ...": 387 orders read from the wiki, 2 not kept by the route and not explained, 7 explained
+C. "After defeating ...": 386 orders read from the wiki, 2 not kept by the route and not explained, 7 explained
     152 Divine Tower of Limgrave · Rogier's Rapier | Rogier's Rapier is listed 39 steps before Godrick the Grafted (step 191) [read from the page, not from this copy's own line: check] | "after defeating Godrick the Grafted"
     153 Divine Tower of Limgrave · Ash of War: Glintblade Phalanx | Ash of War: Glintblade Phalanx is listed 38 steps before Godrick the Grafted (step 191) [read from the page, not from this copy's own line: check] | "After defeating Godrick the Grafted in Stormveil Castle, Rogier can be found in Roundtable Hold,"
    explained:

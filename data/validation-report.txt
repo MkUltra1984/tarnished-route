@@ -54,7 +54,7 @@ Summary
   SOFT      0  chapter with three or more jumps over 400 px   (+ 2 explained)
   SOFT      0  grace the walk passes early, listed late   (+ 2 explained)
   SOFT      0  thing listed before what opens the way to it — data/gates.json (43 rows, 43 in order)
-  SOFT      0  thing listed before the boss that drops it or the key that unlocks it — derived from 312 + 10 marker descriptions
+  SOFT      0  thing listed before the boss that drops it or the key that unlocks it — derived from 311 + 10 marker descriptions
   SOFT      0  row of data/gates.json that matches nothing
   SOFT      2  entry of data/validation-accepted.json that matches nothing
   CHECK     0  one name, two objectives in the first journey   (+ 5 explained)
@@ -290,7 +290,7 @@ SOFT — worth a look
 --- thing listed before what opens the way to it — data/gates.json (43 rows, 43 in order): 0
     Each row is a sentence of the saved wiki text. A thing in the same step as its gate is in order.
 
---- thing listed before the boss that drops it or the key that unlocks it — derived from 312 + 10 marker descriptions: 0
+--- thing listed before the boss that drops it or the key that unlocks it — derived from 311 + 10 marker descriptions: 0
     Matched by name; a boss name used several times is matched to the nearest one within 300 px.
 
 --- row of data/gates.json that matches nothing: 0

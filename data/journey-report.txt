@@ -42,7 +42,7 @@ Weeping Peninsula: 44 sheet steps -> 40 wiki-led stops + 0 kept sheet steps + 1 
 Southern Limgrave: 5 sheet steps -> 4 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 20 things, 10 objectives
 East Limgrave: 21 sheet steps -> 22 wiki-led stops + 0 kept sheet steps + 1 hand-placed, 2 oversized stops split; 75 things, 38 objectives
 North Limgrave: 31 sheet steps -> 30 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 121 things, 68 objectives
-West Limgrave: 33 sheet steps -> 34 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 156 things, 100 objectives
+West Limgrave: 33 sheet steps -> 34 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 155 things, 99 objectives
 Enir-Ilim: 15 sheet steps -> 9 wiki-led stops + 1 kept sheet steps + 0 hand-placed; 60 things, 27 objectives
 Belurat: 13 sheet steps -> 12 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 67 things, 22 objectives
 Ancient Ruins of Rauh: 26 sheet steps -> 23 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 98 things, 40 objectives
@@ -251,7 +251,7 @@ walkthrough paragraphs an earlier stop already shows, not repeated: 278 at 89 st
 page furniture taken out of the written text: 0 paragraphs; 22 stops left without wiki text say what the sheet and the map say, 0 keep a repeated text for want of any other
 world-map screenshots: 1 no longer the first picture of their stop, 27 left out where they were the only picture
 title banners (wider than 5:1) not shown as pictures: 11 files, 11 uses
-332 titles no longer count what else the stop holds
+331 titles no longer count what else the stop holds
 headings: 555 lines under a title and 117 titles no longer carry a section heading that is not the stop's place (data/headings-report.json)
 titles: 6 grace-only stops named after their grace, 5 no longer name a far location, 162 stops shared a title and 0 do now
 190 bosses in data/boss-order.json: 147 placed by a line of the page, 43 by the region of their place

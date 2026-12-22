@@ -752,3 +752,9 @@ Route: 1,357 steps. sw.js cache v24; a7851ccc added to RELEASES.
 Owner: just go to the ruins and Sellen. Sellen was listed before the Mad Pumpkin Head who guards her. Now: 27 boss, 28 Sellen
 (cellar grace, Nod In Thought), 29 Glintstone Staff, 30 Greataxe. The staff stays: its spot below the ruins is the only
 guaranteed one, elsewhere it is a 2% drop at Caria Manor. sw.js cache v25; 08ad94c3 added to RELEASES.
+
+## UPDATE 43 - Battle Hammer moved to Leyndell (2026-12-22)
+
+Found by the owner: the Murkwater Catacombs boss only drops the Engvall ashes. The Battle Hammer (pre-1.03 drop there) is listed
+with the Duelist Greataxe near the Leyndell colosseum. Its old tick is not carried over, since it came with the wrong boss.
+sw.js cache v26; efb7c382 added to RELEASES.

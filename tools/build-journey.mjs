@@ -48,6 +48,15 @@ const carried = [];   // [id of a dropped step, the marker whose stop carries th
     else bad(r, 'unknown operation'); };
   for (const r of FIX) if (r.when !== 'planned') apply(r);
   var applyPlanned = () => { for (const r of FIX) if (r.when === 'planned') apply(r); }; }
+// The Battle Hammer is no drop of the Grave Warden Duelist any more. raw/cards/battle-hammer.html: "Dropped randomly by hammer-wielding Duelists
+// near the colosseum in Leyndell Royal Capital ... Prior to patch 1.03 was dropped by Grave Warden Duelist in Murkwater Catacombs."
+// (found by the owner). It belongs to the sheet's step that farms those two Duelists.
+const HAMMER = L.findIndex(a => a[4] === 'Battle Hammer' && a[3] === 'Weapons');
+{ const axe = L.findIndex(a => a[4] === 'Duelist Greataxe'), s = steps.find(t => t.id === 'rm:w4-27'), e = steps.find(t => t.id === 'rm:w35-118'); if (HAMMER < 0 || axe < 0 || !s || !e || !e.m.includes(axe)) throw Error('the Battle Hammer or its steps changed');
+  for (const k of ['m', 'n']) s[k] = s[k].filter(i => i !== HAMMER); s.text = s.text.filter(p => !/^Battle Hammer: /.test(p)); e.m = e.m.filter(i => i !== HAMMER);   // listed at the finished stop below: here it would change how the Leyndell stops are cut
+  for (const m of e.missBy) if (m.m.includes(axe) && !m.m.includes(HAMMER)) m.m.push(HAMMER);
+  Object.assign(L[HAMMER], { 0: L[axe][0], 1: +(L[axe][1] + 0.0007).toFixed(5), 2: +(L[axe][2] + 0.0004).toFixed(5), 5: 'Random drop from the hammer-wielding Duelists near the colosseum in Leyndell, Royal Capital (4% at 100 discovery). Before patch 1.03 the Grave Warden Duelist in Murkwater Catacombs dropped it.' });
+  for (const b in MK.drops) { MK.drops[b] = MK.drops[b].filter(i => i !== HAMMER); if (!MK.drops[b].length) delete MK.drops[b]; } }
 // Names as the saved wiki writes them. The map has two bosses titled "Golden Hippopotamus"; the one in the Fog Rift
 // Catacombs is, by its own line, "the lesser Golden Hippopotamus", and under the shared name it showed the Shadow Keep
 // boss's card (200,000 runes, Aspects of the Crucible: Thorns). The walkthrough writes "Charo's Hidden Grave" throughout.
@@ -610,6 +619,9 @@ report.push(thereAndBack() + ' stops that lay far between two neighbouring stops
   const k = Math.min(...[B, T, A].map(s => steps.indexOf(s))); for (const s of [B, T, A]) steps.splice(steps.indexOf(s), 1); steps.splice(k, 0, B, T, own, A);
   report.push('Waypoint Ruins: the Mad Pumpkin Head, then Sellen behind his door, then the Glintstone Staff and the Greataxe as stops of their own'); }
 
+{ const s = steps.find(s => !s.journey && s.m.some(i => L[i][4] === 'Duelist Greataxe')); if (!s) throw Error('no stop holds the Duelist Greataxe');
+  for (const t of steps) for (const k of KEYS) if (t[k]) t[k] = t[k].filter(i => i !== HAMMER); s.m.push(HAMMER); }
+
 // ---------- gated areas (data/gates.json, "areas") ----------
 // A place the route cannot enter before something else is done: a legacy dungeon behind its boss, the Ashen Capital
 // behind Maliketh. Where the opener stands in the area's own chapter, a stop of that chapter that is inside the area
@@ -871,6 +883,7 @@ MK.key = {}; L.forEach((a, i) => { if (a.slice(0, 3).join('_') !== before[i]) MK
 // (the earlier builders rewrite the app's marker file, so the names of the last build are kept in a file of their own: [title, name] per marker)
 const NAMES = 'data/marker-names.json';
 if (fs.existsSync(NAMES)) { const prev = read(NAMES); if (prev.length === L.length) L.forEach((a, i) => { const p = prev[i]; if (p && p[0] === a[4] && p[1] !== a.slice(0, 3).join('_') && MK.key[i] === undefined) MK.key[i] = p[1]; }); }
+delete MK.key[HAMMER];   // an old tick came with the boss that does not drop it: it is not carried over
 fs.writeFileSync(NAMES, JSON.stringify(L.map((a, i) => [a[4], MK.key[i] || a.slice(0, 3).join('_')])));
 MK.refs = refs; MK.radius = radius;
 // data/boss-order.json: every boss of the first journey's base game, its stage on the wiki's Game Progress Route and the words it rests on

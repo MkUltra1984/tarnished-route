@@ -80,16 +80,6 @@
   "source": "Dropped by Night's Cavalry that roams the bridge near Agheel Lake North, only appears at ni"
  },
  {
-  "thing": "Battle Hammer",
-  "cat": "Weapons",
-  "marker": 2464,
-  "after": "Grave Warden Duelist (Limgrave)",
-  "afterMarker": 2474,
-  "certain": false,
-  "own": true,
-  "source": "Dropped by Grave Warden Duelist in Murkwater Catacombs"
- },
- {
   "thing": "Noble Sorcerer Ashes",
   "cat": "Spirit Ashes",
   "marker": 2676,
