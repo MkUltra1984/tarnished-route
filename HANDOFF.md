@@ -779,3 +779,7 @@ own and their reward is a step only once its region is discovered.
 ## UPDATE 46 - Dragon-Burnt Ruins in one stop (2026-12-22)
 
 Owner: the Twinblade belongs in step 34 with the Stonesword Key. Route: 1,344 steps. sw.js cache v29; f5c5fb22 added to RELEASES.
+
+## UPDATE 47 - Yura right after Nerijus (2026-12-22)
+
+Owner's wish: his second place is step 26, between Nerijus and Murkwater Cave (it was step 36). Shipped together with UPDATE 46.
