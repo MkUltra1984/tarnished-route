@@ -794,3 +794,7 @@ stop that walks that area in the Weeping Peninsula. Shipped together with UPDATE
 Owner's wish: the evergaol next to the Arrow's Reach Talisman is step 38 with its boss (was two stops, 43 and 62). The wiki section about
 the Stormveil Crucible Knight, wrongly shown at this boss, moved to the Stormveil stops. sw.js cache v30; 6a03e199 added to RELEASES.
 Step 37 has the owner's own directions to the gate tower. Shipped together.
+
+## UPDATE 50
+
+Crossed Legs, Dozing Cross-Legged, Erudition and Calm Down stood in the route twice (map marker and sheet marker). The copies are aliases now (`MK.alias`, block "one gesture, one tick" in tools/build-journey.mjs); old ticks carry over. The Stormfoot Catacombs notes are gone from the evergaol stop. RELEASES has 6df97562, cache v31.

@@ -762,6 +762,18 @@ const insideArea = (a, s) => !!a.map && s.map === a.map || a.names.test(s.title.
   const cat = E.n.filter(i => /Stormfoot Catacombs/.test(L[i][4])); E.n = [...E.n.filter(i => !cat.includes(i)), ...K.n]; dog.n.push(...cat); E.tips = (E.tips || []).filter(g => !/Watchdog/.test(g.title));
   E.was = [...new Set([...(E.was || []), ...(K.was || [])])]; for (const s of [K, E]) steps.splice(steps.indexOf(s), 1); steps.splice(steps.indexOf(G) + 1, 0, E); }
 
+// ---------- one gesture, one tick ----------
+// Four gestures stood twice: the map's marker and the sheet's own (its name is written differently, so it was taken for a thing without a marker).
+// [the copy, the one that stays]. The copy becomes an alias: a tick made on it goes to the other (app.js). The map's Calm Down stood at Mt. Gelmir.
+for (const [copy, stays] of [['Crossed Legs (Gesture)', 'Crossed Legs Gesture'], ['Dozing Cross-Legged (Gesture)', 'Dozing Cross-Legged Gesture'], ['Erudition (Gesture)', 'Erudition Gesture (Thops Quest)'], ['Calm Down Gesture', 'Calm Down! (Gesture)']]) {
+  const one = t => { const l = L.flatMap((a, i) => a[4] === t ? [i] : []); if (l.length !== 1) throw Error('gestures: ' + l.length + ' markers named ' + t); return l[0]; }, a = one(copy), b = one(stays), has = i => steps.find(s => KEYS.some(k => (s[k] || []).includes(i))), A = has(a), B = has(b);
+  if (!A || !B) throw Error('gestures: no stop holds ' + (A ? stays : copy));
+  for (const s of steps) { for (const k of KEYS) if (s[k]) s[k] = s[k].filter(i => i !== a); if (s.card === a) s.card = s === B ? b : s.m[0] ?? null; for (const e of s.missBy || []) e.m = [...new Set(e.m.map(i => i === a ? b : i))]; }
+  if (A !== B) A.text = A.text.filter(p => !p.startsWith(copy + ':')); if (!A.m.length && A !== B) throw Error('gestures: ' + A.title + ' is empty');
+  (MK.alias ??= {})[a] = b; }
+// notes of the Stormfoot Catacombs on the evergaol's stop: the catacombs' own stops, right behind it, have them
+{ const E = steps.find(s => s.title === 'Stormhill Evergaol · Boss: Crucible Knight'), n = (E.tips || []).length; E.tips = (E.tips || []).filter(g => !['Wandering Noble Ashes', 'Prattling Pate'].includes(g.title)); for (const g of E.tips) if (g.title === 'Crossed Legs, Crossed Legs Gesture') g.title = 'Crossed Legs Gesture'; if (E.tips.length !== n - 2) throw Error('Stormhill Evergaol: its notes changed'); }
+
 // ---------- the Dragon-Burnt Ruins in one stop ----------
 // Owner's wish: the Stonesword Key and the Twinblade lie in the same ruins. The lines above the wiki's text are taken from it and from
 // raw/redmaw/walkthrough.html ("Use Torrent to get inside the rightmost ruin and open the chest in the cellar to obtain the Twinblade").

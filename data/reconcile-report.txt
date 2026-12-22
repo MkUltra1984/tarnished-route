@@ -1,7 +1,7 @@
-A. Acquisition text: 2204 objectives have a line from the wiki, 1 have none (Flask Upgrades 1)
+A. Acquisition text: 2200 objectives have a line from the wiki, 1 have none (Flask Upgrades 1)
    without: Golden Seed (Ordina Liturgical Town)
 
-B. How it is obtained, by the wiki's wording: unclear 279, found 997, sold 214, dropped 491, given 57, farmed 121, boss 45
+B. How it is obtained, by the wiki's wording: unclear 277, found 995, sold 214, dropped 491, given 57, farmed 121, boss 45
    listed differently in the route: 18
     169 Courtyard Stock Room · Godslayer's Seal | Godskin Prayerbook: the wiki says enemies drop it by chance, the step lists it as a plain pickup | "Can be found at Stormveil Castle, Nearest Site of Grace: Rampart Tower. From the Rampart Tower site of grace, go out the door to the outside (where the birds ar"
     229 Main Academy Gate · Ash of War: Raptor of the Mists | Fanged Imp Ashes: the wiki says sold, the step lists it as a pickup and has no seller (Isolated Merchant) | "Down the slope east-southeast of the grace, you'll find the Isolated Merchant (Raya Lucaria). Buy the Fanged Imp Ashes for solving a puzzle later."
