@@ -746,6 +746,19 @@ const insideArea = (a, s) => !!a.map && s.map === a.map || a.names.test(s.title.
   for (const i of C.n) { const h = near(i); if (px(L[i][1], L[i][2], h.x, h.y) > radius) throw Error('Calm Down: no later stop near ' + L[i][4]); (i === dagger ? h.m : h.n).push(i); if (i === dagger) h.text.push(L[i][4] + ': ' + L[i][5]); }
   for (const g of C.tips || []) (P.tips ??= []).push(g); P.was = [...new Set([...(P.was || []), ...(C.was || [])])]; steps.splice(steps.indexOf(C), 1); }
 
+// ---------- Stormhill Evergaol right after the Stormgate ----------
+// Owner's wish. The evergaol (its text, the gesture beside it) and its boss were two stops 19 apart; raw/redmaw/walkthrough.html: "Enter the gate just
+// northeast of the evergoal for a chest containing the Arrow's Reach Talisman." The boss's stop carried a section of the wiki that is about the other
+// Crucible Knight, in Stormveil, and about what follows Godrick: those paragraphs go to the stops they describe.
+{ const at = (t, cat) => steps.find(s => !s.journey && s.m.some(i => L[i][4] === t && (!cat || L[i][3] === cat))), G = at("Arrow's Reach Talisman"), E = steps.find(s => s.id === 'fx:north-limgrave/stormhill-evergaol:overland:30'), K = at('Crucible Knight', 'Bosses'),
+    horns = at('Aspects of the Crucible: Horns'), god = at('Godrick the Grafted', 'Bosses'), dog = at('Erdtree Burial Watchdog (Stormfoot Catacombs)', 'Bosses');
+  if (!G || !E || !K || !horns || !god || !dog || K === E || K.text.length !== 3 || !/^Head out from the Rampart Tower/.test(K.text[0]) || K.m.length !== 2) throw Error('Stormhill Evergaol: the stops changed');
+  const boss = K.m.find(i => L[i][3] === 'Bosses'), guide = ['The evergaol is just southwest of the gate with the Arrow\'s Reach Talisman. Enter it from the middle of the stone circle and fight the Crucible Knight.', 'You fight alone: no Spirit Ashes and no summons. The knight drops Aspects of the Crucible: Tail and 2,100 runes.', 'The Crossed Legs gesture is next to it: it is on a corpse on top of the nearby ruin, at the cliff edge.'];
+  E.m = [...K.m, ...E.m]; E.card = boss; E.boss = true; E.title = 'Stormhill Evergaol · Boss: Crucible Knight'; E.text = [...guide, ...E.text]; E.show = [0, guide.length];
+  if (!horns.text.includes(K.text[0])) horns.text.push(K.text[0]); for (const p of K.text.slice(1)) if (!god.text.includes(p)) god.text.push(p);
+  const cat = E.n.filter(i => /Stormfoot Catacombs/.test(L[i][4])); E.n = [...E.n.filter(i => !cat.includes(i)), ...K.n]; dog.n.push(...cat); E.tips = (E.tips || []).filter(g => !/Watchdog/.test(g.title));
+  E.was = [...new Set([...(E.was || []), ...(K.was || [])])]; for (const s of [K, E]) steps.splice(steps.indexOf(s), 1); steps.splice(steps.indexOf(G) + 1, 0, E); }
+
 // ---------- the Dragon-Burnt Ruins in one stop ----------
 // Owner's wish: the Stonesword Key and the Twinblade lie in the same ruins. The lines above the wiki's text are taken from it and from
 // raw/redmaw/walkthrough.html ("Use Torrent to get inside the rightmost ruin and open the chest in the cellar to obtain the Twinblade").

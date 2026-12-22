@@ -80,6 +80,16 @@
   "source": "Dropped by Night's Cavalry that roams the bridge near Agheel Lake North, only appears at ni"
  },
  {
+  "thing": "Aspects of the Crucible: Tail",
+  "cat": "Spells",
+  "marker": 2653,
+  "after": "Crucible Knight",
+  "afterMarker": 2666,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by the Crucible Knight boss in Stormhill Evergaol"
+ },
+ {
   "thing": "Noble Sorcerer Ashes",
   "cat": "Spirit Ashes",
   "marker": 2676,
@@ -148,16 +158,6 @@
   "certain": false,
   "own": true,
   "source": "Dropped by Black Knife Assassin, found inside Deathtouched Catacombs"
- },
- {
-  "thing": "Aspects of the Crucible: Tail",
-  "cat": "Spells",
-  "marker": 2653,
-  "after": "Crucible Knight",
-  "afterMarker": 2666,
-  "certain": true,
-  "own": true,
-  "source": "Dropped by the Crucible Knight boss in Stormhill Evergaol"
  },
  {
   "thing": "Deathroot - Summonwater Village",

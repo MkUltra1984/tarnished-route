@@ -253,8 +253,8 @@ walkthrough paragraphs an earlier stop already shows, not repeated: 277 at 88 st
 page furniture taken out of the written text: 0 paragraphs; 22 stops left without wiki text say what the sheet and the map say, 0 keep a repeated text for want of any other
 world-map screenshots: 1 no longer the first picture of their stop, 27 left out where they were the only picture
 title banners (wider than 5:1) not shown as pictures: 11 files, 11 uses
-327 titles no longer count what else the stop holds
-headings: 552 lines under a title and 117 titles no longer carry a section heading that is not the stop's place (data/headings-report.json)
+326 titles no longer count what else the stop holds
+headings: 551 lines under a title and 116 titles no longer carry a section heading that is not the stop's place (data/headings-report.json)
 titles: 6 grace-only stops named after their grace, 5 no longer name a far location, 160 stops shared a title and 0 do now
 190 bosses in data/boss-order.json: 147 placed by a line of the page, 43 by the region of their place
 45 pieces of rune-boost, overlevelling or cheese advice taken out:

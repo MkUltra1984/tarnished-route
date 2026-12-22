@@ -378,6 +378,12 @@
    "line": "You will now want to return to the lower area of Limgrave, to go up the ravine from Agheel Lake until you find Murkwater Cave that has a special surprise, and then Murkwater Catacombs."
   },
   {
+   "marker": 2666,
+   "title": "Crucible Knight",
+   "stage": "west-limgrave",
+   "source": "region of its location: the sheet's chapter \"North Limgrave\" belongs to the page's \"West Limgrave\""
+  },
+  {
    "marker": 2669,
    "title": "Erdtree Burial Watchdog (Stormfoot Catacombs)",
    "stage": "west-limgrave",
@@ -409,12 +415,6 @@
    "stage": "west-limgrave",
    "page": "Game Progress Route, \"West Limgrave\"",
    "line": "Before the bridge, follow the path next to the cliff and you will find Deathtouched Catacombs."
-  },
-  {
-   "marker": 2666,
-   "title": "Crucible Knight",
-   "stage": "west-limgrave",
-   "source": "region of its location: the sheet's chapter \"North Limgrave\" belongs to the page's \"West Limgrave\""
   },
   {
    "marker": 2336,

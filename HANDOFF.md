@@ -788,3 +788,8 @@ Owner's wish: 24 Nerijus, 25 Murkwater Cave with Patches, 26 Yura's second place
 
 Owner's wish: all three gestures of Patches in step 25. The Bloodstained Dagger that lay "nearby" the old stop is an objective of the
 stop that walks that area in the Weeping Peninsula. Shipped together with UPDATE 46 and 47.
+
+## UPDATE 49 - Stormhill Evergaol after the Stormgate (2026-12-22)
+
+Owner's wish: the evergaol next to the Arrow's Reach Talisman is step 38 with its boss (was two stops, 43 and 62). The wiki section about
+the Stormveil Crucible Knight, wrongly shown at this boss, moved to the Stormveil stops. sw.js cache v30; 6a03e199 added to RELEASES.
