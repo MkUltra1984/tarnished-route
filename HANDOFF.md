@@ -775,3 +775,7 @@ own and their reward is a step only once its region is discovered.
 - "a painting's reward comes after the painting": Incantation Scarab, Warhawk Ashes, Fire's Deadly Sin and Serpent Crest Shield
   were listed before their painting; each is a stop of its own behind it now (behind the dungeon for Stormveil and Leyndell).
 - Route: 1,345 steps. sw.js cache v28; dfab2129 added to RELEASES.
+
+## UPDATE 46 - Dragon-Burnt Ruins in one stop (2026-12-22)
+
+Owner: the Twinblade belongs in step 34 with the Stonesword Key. Route: 1,344 steps. sw.js cache v29; f5c5fb22 added to RELEASES.

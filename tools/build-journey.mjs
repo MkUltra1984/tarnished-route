@@ -725,6 +725,18 @@ const insideArea = (a, s) => !!a.map && s.map === a.map || a.names.test(s.title.
     h.was = [...new Set([...(h.was || []), ...(s.was || [])])]; if (!h.was.length) delete h.was; gone.push(s.title); steps.splice(steps.indexOf(s), 1); }
   report.push(gone.length + ' stops that held only what a boss drops folded into the boss\'s stop: ' + gone.join('; ')); }
 
+// ---------- the Dragon-Burnt Ruins in one stop ----------
+// Owner's wish: the Stonesword Key and the Twinblade lie in the same ruins. The lines above the wiki's text are taken from it and from
+// raw/redmaw/walkthrough.html ("Use Torrent to get inside the rightmost ruin and open the chest in the cellar to obtain the Twinblade").
+{ const at = t => steps.find(s => !s.journey && s.m.some(i => L[i][4] === t)), K = at('Stonesword Key - Dragon-Burnt Ruins'), T = at('Twinblade'); if (!K || !T || K === T || T.m.length !== 1) throw Error('Dragon-Burnt Ruins: the stops changed');
+  const guide = ['## Stonesword Key', 'In the middle of the ruins, behind the open cellar entrance, is a small walled room with a large rat. The key is on the body in the corner.',
+    '## Twinblade', 'It is in the other cellar, in the southeast part of the ruins (the rightmost ruin). The entrance is walled off on all sides: jump in with Torrent, go down and open the chest.',
+    'Leave the chest in the cellar full of rats alone: it is a trap that takes you to the Sellia Crystal Tunnel.', '## Seaside Ruins grace', 'Light it next to the cliff, south of the ruins.'];
+  K.m = [K.m[0], ...T.m, ...K.m.slice(1)]; K.n.push(...T.n.filter(i => !K.n.includes(i))); K.text = [...guide, ...K.text, ...T.text]; K.show = [0, guide.length]; K.title = 'Dragon-Burnt Ruins · Stonesword Key and Twinblade';
+  for (const g of T.tips || []) if (!(K.tips || []).some(t => t.title === g.title)) (K.tips ??= []).push(g);
+  for (const f of T.imgs || []) if (!K.imgs.includes(f)) K.imgs.push(f);
+  K.was = [...new Set([...(K.was || []), ...(T.was || [])])]; steps.splice(steps.indexOf(T), 1); }
+
 // nearest grace for a stop far from the one before
 // The app prints the line as "Nearest grace": the grace to travel to before walking to the stop. It must be one the
 // player can stand at and walk from: a grace listed at an earlier stop (the stop's own grace is not lit yet), within
