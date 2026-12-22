@@ -746,3 +746,9 @@ get both gestures".
 
 Owner's wish: Nerijus, Reduvia and the Furlcalling Finger Remedy are step 25, Murkwater Cave with Patches is step 26.
 Route: 1,357 steps. sw.js cache v24; a7851ccc added to RELEASES.
+
+## UPDATE 42 - Waypoint Ruins in the right order (2026-12-22)
+
+Owner: just go to the ruins and Sellen. Sellen was listed before the Mad Pumpkin Head who guards her. Now: 27 boss, 28 Sellen
+(cellar grace, Nod In Thought), 29 Glintstone Staff, 30 Greataxe. The staff stays: its spot below the ruins is the only
+guaranteed one, elsewhere it is a 2% drop at Caria Manor. sw.js cache v25; 08ad94c3 added to RELEASES.

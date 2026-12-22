@@ -238,6 +238,7 @@ kept from the sheet (no wiki stop within 160 px): Bloodsoaked Set [Bloodsoaked S
 74 graces listed at the stop data/grace-moves.json names for them (each row read from the saved text); 32 stops that held nothing else folded into that stop
 Boc's first place moved before the Coastal Cave, behind "Limgrave Tunnels · Roar Medallion" (105 px from it)
 Bloody Finger Nerijus, then Murkwater Cave as one stop with Patches and both gestures, behind "Church of Dragon Communion"; 1 stops folded into it
+Waypoint Ruins: the Mad Pumpkin Head, then Sellen behind his door, then the Glintstone Staff and the Greataxe as stops of their own
 4 stops inside a gated place moved behind the stop that opens it (data/gates.json, "areas")
 39 far stops are a first arrival: no grace lit before lies within 410 px, so no grace is named; 2 more have lit graces within 410 px, but each lies across a level or a gate
 warnings of the sheet at the stop of their own thing: 117 rebuilt stops carried one, 104 do now; 1 followed their things to another step: rm:w36-85 -> "Outer moat · Dung Eater’s invasion"
@@ -250,8 +251,8 @@ walkthrough paragraphs an earlier stop already shows, not repeated: 278 at 89 st
 page furniture taken out of the written text: 0 paragraphs; 22 stops left without wiki text say what the sheet and the map say, 0 keep a repeated text for want of any other
 world-map screenshots: 1 no longer the first picture of their stop, 27 left out where they were the only picture
 title banners (wider than 5:1) not shown as pictures: 11 files, 11 uses
-334 titles no longer count what else the stop holds
-headings: 554 lines under a title and 118 titles no longer carry a section heading that is not the stop's place (data/headings-report.json)
+332 titles no longer count what else the stop holds
+headings: 555 lines under a title and 117 titles no longer carry a section heading that is not the stop's place (data/headings-report.json)
 titles: 6 grace-only stops named after their grace, 5 no longer name a far location, 162 stops shared a title and 0 do now
 190 bosses in data/boss-order.json: 147 placed by a line of the page, 43 by the region of their place
 45 pieces of rune-boost, overlevelling or cheese advice taken out:

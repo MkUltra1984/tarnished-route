@@ -592,6 +592,24 @@ report.push(thereAndBack() + ' stops that lay far between two neighbouring stops
   const duel = at(one('Grave Warden Duelist (Limgrave)', 'Bosses')); steps.splice(steps.indexOf(coast), 1); steps.splice(steps.indexOf(duel), 0, coast);
   report.push('Bloody Finger Nerijus, then Murkwater Cave as one stop with Patches and both gestures, behind "' + steps[k].title + '"; ' + (from.length - 1) + ' stops folded into it'); }
 
+// ---------- Waypoint Ruins: the ruins and the boss, then Sellen behind him, then the staff and the caravan ----------
+// Sellen was listed before the Mad Pumpkin Head who guards her door (data/walkthrough-base.json: "After defeating it, open the steel door and
+// you'll find Sorceress Sellen"), with the Glintstone Staff in her stop. The staff stays on the route: raw/cards/glintstone-staff.html has it as
+// a "Guaranteed drop from a lone Noble Sorcerer south of the Waypoint Ruins", elsewhere only as a chance drop at Caria Manor (2.04%).
+{ const one = (t, cat) => { const l = L.flatMap((a, i) => a[4] === t && a[3] === cat ? [i] : []); if (l.length !== 1) throw Error('Waypoint Ruins: ' + l.length + ' markers named ' + t); return l[0]; };
+  const at = i => steps.find(s => !s.journey && s.m.includes(i)) || (() => { throw Error('Waypoint Ruins: no stop holds ' + L[i][4]); })();
+  const boss = one('Mad Pumpkin Head (Waypoint Ruins)', 'Bosses'), sellen = one('Sorceress Sellen (First Location)', 'NPCs'), staff = one('Glintstone Staff', 'Weapons'), axe = one('Greataxe', 'Weapons'), grace = one('Waypoint Ruins Cellar', 'Sites of Grace'), nod = one('Nod In Thought (Gesture)', 'Key Items');
+  const B = at(boss), T = at(sellen), A = at(axe); if (new Set([B, T, A]).size !== 3 || at(staff) !== T || at(grace) !== A || at(nod) !== A || T.text.length !== 3 || A.text.length !== 1) throw Error('Waypoint Ruins: the stops changed');
+  const tip = (s, re) => (s.tips || []).filter(g => re.test(g.title)), staffTip = tip(B, /^Glintstone Staff/)[0] || tip(A, /^Glintstone Staff/)[0], axeTip = tip(A, /^Greataxe/)[0]; if (!staffTip || !axeTip) throw Error('Waypoint Ruins: the sheet notes changed');
+  B.text.push(...T.text.slice(0, 2)); B.tips = tip(B, /Mad Pumpkin Head/);
+  T.text = ['Open the steel door behind the Mad Pumpkin Head: Sorceress Sellen is in the room behind it. Light the Waypoint Ruins Cellar grace.',
+    'Talk to her and answer "I want to learn sorcery", then "I still want to learn". She becomes your teacher, opens her shop and gives you the Nod In Thought gesture.', T.text[2], ...A.text]; T.show = [0, 2];
+  T.m = [grace, sellen, nod]; T.card = sellen; T.tips = [...tip(T, /Sellen/)]; T.title = 'Waypoint Ruins · Talk to Sorceress Sellen';
+  A.m = A.m.filter(i => i !== grace && i !== nod); A.text = axeTip.text.filter(p => !/^(Greataxe|Gold-Pickled Fowl Foot): /.test(p)); A.tips = tip(A, /^Greataxe/); A.title = 'Greataxe';
+  const own = { id: 'after:' + L[staff].slice(0, 5).join('|'), game: T.game, region: T.region, area: T.area, title: 'Glintstone Staff', map: T.map, x: L[staff][1], y: L[staff][2], text: [...staffTip.text, 'This is the only guaranteed one. Elsewhere the staff is a rare drop from Noble Sorcerers at Caria Manor (about 2%). Prisoners start with it.'], miss: null, boss: false, m: [staff], n: [], imgs: [], place: null, card: staff };
+  const k = Math.min(...[B, T, A].map(s => steps.indexOf(s))); for (const s of [B, T, A]) steps.splice(steps.indexOf(s), 1); steps.splice(k, 0, B, T, own, A);
+  report.push('Waypoint Ruins: the Mad Pumpkin Head, then Sellen behind his door, then the Glintstone Staff and the Greataxe as stops of their own'); }
+
 // ---------- gated areas (data/gates.json, "areas") ----------
 // A place the route cannot enter before something else is done: a legacy dungeon behind its boss, the Ashen Capital
 // behind Maliketh. Where the opener stands in the area's own chapter, a stop of that chapter that is inside the area
