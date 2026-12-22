@@ -798,3 +798,7 @@ Step 37 has the owner's own directions to the gate tower. Shipped together.
 ## UPDATE 50
 
 Crossed Legs, Dozing Cross-Legged, Erudition and Calm Down stood in the route twice (map marker and sheet marker). The copies are aliases now (`MK.alias`, block "one gesture, one tick" in tools/build-journey.mjs); old ticks carry over. The Stormfoot Catacombs notes are gone from the evergaol stop. RELEASES has 6df97562, cache v31.
+
+## UPDATE 51
+
+Stormfoot Catacombs is one stop with a written guide (block "the Stormfoot Catacombs in one stop" in tools/build-journey.mjs); the other dungeons are still split. RELEASES has 2acc9635, cache v32.

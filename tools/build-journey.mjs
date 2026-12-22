@@ -774,6 +774,20 @@ for (const [copy, stays] of [['Crossed Legs (Gesture)', 'Crossed Legs Gesture'],
 // notes of the Stormfoot Catacombs on the evergaol's stop: the catacombs' own stops, right behind it, have them
 { const E = steps.find(s => s.title === 'Stormhill Evergaol · Boss: Crucible Knight'), n = (E.tips || []).length; E.tips = (E.tips || []).filter(g => !['Wandering Noble Ashes', 'Prattling Pate'].includes(g.title)); for (const g of E.tips) if (g.title === 'Crossed Legs, Crossed Legs Gesture') g.title = 'Crossed Legs Gesture'; if (E.tips.length !== n - 2) throw Error('Stormhill Evergaol: its notes changed'); }
 
+// ---------- the Stormfoot Catacombs in one stop ----------
+// Owner's wish: the grace, Prattling Pate, the Wandering Noble Ashes and the boss are one walk through a small catacomb. The lines on top are the
+// wiki's walkthrough of it and the sheet's, shortened; the full text stays folded below.
+{ const at = t => steps.find(s => !s.journey && s.m.some(i => L[i][4] === t)), G = steps.find(s => !s.journey && s.m.some(i => L[i][4] === 'Stormfoot Catacombs' && L[i][3] === 'Sites of Grace')), P = at('Prattling Pate (Hello)'), A = at('Wandering Noble Ashes'), B = at('Erdtree Burial Watchdog (Stormfoot Catacombs)'), all = [G, P, A, B];
+  if (all.some(s => !s) || new Set(all).size !== 4 || all.some((s, k) => steps.indexOf(s) !== steps.indexOf(G) + k) || G.m.length !== 1 || P.m.length !== 1 || A.m.length !== 1) throw Error('Stormfoot Catacombs: the stops changed');
+  const guide = ['## The way in', 'The entrance is at the base of the cliff northwest of the Church of Elleh. Light the grace just inside.', 'At the first intersection two Fanged Imps wait in the dead end straight ahead, with Root Resin x2. The path on the right leads on, past the locked boss door (Grave Glovewort [1] by the stone coffin) and down the stairs to the next room (another Grave Glovewort [1]).',
+    '## Prattling Pate "Hello"', 'A pillar breathes fire down the narrow corridor. Wait at the corner until it stops, run up to it and hit it: it sinks into the floor. An arrow from afar does it too. The Prattling Pate is on the body behind the pillar.',
+    '## Wandering Noble Ashes', 'Do the same with the second pillar. Behind it, guarded by several imps, are Smoldering Butterfly x3 and Ghost Glovewort [1].', 'Go back to the corner where you took cover and climb the ladder. An imp hides on the left at the top, next to a Grave Glovewort [1]. In the room at the end, with two more imps, the ashes are on the body leaning on the stone coffin. A Grave Glovewort [1] is in the middle of the room.',
+    '## Boss: Erdtree Burial Watchdog', 'Walk back and drop to the platform below, on the right side: the last Grave Glovewort [1] and the lever for the boss door are there. Jump down and run back to the door. Resting at the grace first refills your flasks, but the imps come back.', 'The Watchdog drops the Noble Sorcerer Ashes and 1,300 runes.'];
+  const uniq = l => [...new Set(l)], keys = KEYS.filter(k => all.some(s => (s[k] || []).length)); for (const k of keys) B[k] = uniq(all.flatMap(s => s[k] || []));
+  B.text = uniq([...guide, ...A.text, ...B.text, ...G.text, ...P.text]); B.show = [0, guide.length]; B.imgs = uniq(all.flatMap(s => s.imgs || [])).sort((a, b) => /-entrance-/.test(b) - /-entrance-/.test(a)); B.x = G.x; B.y = G.y;
+  B.tips = all.flatMap(s => s.tips || []).filter((g, k, l) => l.findIndex(h => h.title === g.title) === k); B.was = uniq(all.flatMap(s => s.was || [])); for (const s of [G, P, A]) steps.splice(steps.indexOf(s), 1);
+  /* the evergaol's stop carried these too: a note kept under them belongs here */ const E = steps.find(s => s.title === 'Stormhill Evergaol · Boss: Crucible Knight'); E.was = E.was.filter(w => !B.was.includes(w)); }
+
 // ---------- the Dragon-Burnt Ruins in one stop ----------
 // Owner's wish: the Stonesword Key and the Twinblade lie in the same ruins. The lines above the wiki's text are taken from it and from
 // raw/redmaw/walkthrough.html ("Use Torrent to get inside the rightmost ruin and open the chest in the cellar to obtain the Twinblade").
