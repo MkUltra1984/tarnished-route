@@ -180,16 +180,6 @@
   "source": "Dropped by the boss of Forlorn Hound Evergaol, Bloodhound Knight Darriwil"
  },
  {
-  "thing": "Viridian Amber Medallion",
-  "cat": "Talismans",
-  "marker": 3000,
-  "after": "Miranda the Blighted Bloom",
-  "afterMarker": 3009,
-  "certain": false,
-  "own": true,
-  "source": "dropped by Miranda the Blighted Bloom, found inside the Tombsward Cave"
- },
- {
   "thing": "Rusted Anchor",
   "cat": "Weapons",
   "marker": 3015,
@@ -198,6 +188,16 @@
   "certain": true,
   "own": true,
   "source": "dropped by Scaly Misbegotten located in Morne Tunnel"
+ },
+ {
+  "thing": "Viridian Amber Medallion",
+  "cat": "Talismans",
+  "marker": 3000,
+  "after": "Miranda the Blighted Bloom",
+  "afterMarker": 3009,
+  "certain": false,
+  "own": true,
+  "source": "dropped by Miranda the Blighted Bloom, found inside the Tombsward Cave"
  },
  {
   "thing": "Demi-Human Ashes",
@@ -2910,16 +2910,6 @@
   "source": "Dropped by the Death Rite Bird"
  },
  {
-  "thing": "Glovewort Crystal Tear",
-  "cat": "Flask Upgrades",
-  "marker": 4987,
-  "after": "Furnace Golem - Charo's Grave",
-  "afterMarker": 4990,
-  "certain": false,
-  "own": true,
-  "source": "drops from the Furnace Golem located around Charo's Grave"
- },
- {
   "thing": "Lamenter's Mask - Lamenter's Gaol",
   "cat": "Key Items",
   "marker": 4923,
@@ -2928,6 +2918,16 @@
   "certain": true,
   "own": true,
   "source": "Dropped by Lamenter at Lamenter's Gaol"
+ },
+ {
+  "thing": "Glovewort Crystal Tear",
+  "cat": "Flask Upgrades",
+  "marker": 4987,
+  "after": "Furnace Golem - Charo's Grave",
+  "afterMarker": 4990,
+  "certain": false,
+  "own": true,
+  "source": "drops from the Furnace Golem located around Charo's Grave"
  },
  {
   "thing": "Moonrithyll's Knight Sword",

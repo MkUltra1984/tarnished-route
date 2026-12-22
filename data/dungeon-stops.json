@@ -1,0 +1,675 @@
+{
+ "note": "Dungeons that are one stop (the owner's wish): their stops in the order they are walked, as tools/build-journey.mjs has them before this step. fold: beginnings of paragraphs that are not about the dungeon; they stay below the fold. A row that no longer fits stops the build. head: the heading over a part, where the names of its things would not do.",
+ "rows": [
+  {
+   "title": "Deathtouched Catacombs · Boss: Black Knife Assassin",
+   "stops": [
+    {
+     "id": "fx:north-limgrave/deathtouched-catacombs:overland:835:1"
+    },
+    {
+     "id": "fx:north-limgrave/deathtouched-catacombs:overland:835:2"
+    }
+   ]
+  },
+  {
+   "title": "Morne Tunnel · Boss: Scaly Misbegotten",
+   "stops": [
+    {
+     "id": "fx:weeping-peninsula/morne-tunnel:overland:2318:2",
+     "head": "The way through"
+    },
+    {
+     "id": "fx:weeping-peninsula/explore-the-weeping-peninsula:overland:2326",
+     "fold": [
+      "Next, from the Agheel Lake South Site of Grace, if you head ",
+      "Castle Morne can be found at the end of the main road, situa",
+      "Oridys's Rise: You can find a Memory Stone here at the top o",
+      "Impaler's Catacombs: Located near Irina, if you want to farm",
+      "Demi-Human Forest Ruins: Inhabited by Demi-Humans and the De",
+      "Make sure you also check the north section of the Demi-human",
+      "Callu Baptismal Church: You can loot the \"The Flame of Frenz",
+      "Morne Tunnel: Heavily guarded by Misbegotten enemies and is "
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tombsward Cave · Boss: Miranda the Blighted Bloom",
+   "stops": [
+    {
+     "id": "fx:weeping-peninsula/tombsward-cave:overland:3201:1"
+    },
+    {
+     "id": "fx:weeping-peninsula/tombsward-cave:overland:3201:2"
+    },
+    {
+     "id": "fx:weeping-peninsula/tombsward-cave:overland:3201:3"
+    }
+   ]
+  },
+  {
+   "title": "Impaler's Catacombs · Boss: Erdtree Burial Watchdog",
+   "stops": [
+    {
+     "id": "fx:weeping-peninsula/impaler-s-catacombs:overland:495:1"
+    },
+    {
+     "id": "fx:weeping-peninsula/impaler-s-catacombs:overland:495:2"
+    }
+   ]
+  },
+  {
+   "title": "Tombsward Catacombs · Boss: Cemetery Shade",
+   "stops": [
+    {
+     "id": "fx:weeping-peninsula/tombsward-catacombs:overland:514:1"
+    },
+    {
+     "id": "fx:weeping-peninsula/tombsward-catacombs:overland:514:2"
+    }
+   ]
+  },
+  {
+   "title": "Fringefolk Hero's Grave · Boss: Ulcerated Tree Spirit",
+   "stops": [
+    {
+     "id": "fx:fringefolk-hero-s-grave/fringefolk-hero-s-grave:overland:3850:2"
+    },
+    {
+     "id": "fx:fringefolk-hero-s-grave/fringefolk-hero-s-grave:overland:3850:3"
+    },
+    {
+     "id": "fx:fringefolk-hero-s-grave/fringefolk-hero-s-grave:overland:3850:4"
+    }
+   ]
+  },
+  {
+   "title": "Stillwater Cave · Boss: Cleanrot Knight",
+   "stops": [
+    {
+     "id": "fx:south-liurnia/stillwater-cave:overland:744:4"
+    },
+    {
+     "id": "fx:south-liurnia/stillwater-cave:overland:744:2"
+    },
+    {
+     "id": "fx:south-liurnia/stillwater-cave:overland:744:3"
+    }
+   ]
+  },
+  {
+   "title": "Academy Crystal Cave · Boss: Crystalians",
+   "stops": [
+    {
+     "id": "fx:academy-of-raya-lucaria/academy-crystal-cave:overland:942:1"
+    },
+    {
+     "id": "fx:academy-of-raya-lucaria/academy-crystal-cave:overland:942:2"
+    },
+    {
+     "id": "fx:academy-of-raya-lucaria/academy-crystal-cave:overland:942:3"
+    }
+   ]
+  },
+  {
+   "title": "Cliffbottom Catacombs · Boss: Erdtree Burial Watchdog",
+   "stops": [
+    {
+     "id": "fx:east-liurnia/cliffbottom-catacombs-in-liurnia:overland:1533:4",
+     "fold": [
+      "After clearing the Cliffbottom Catacombs, from this location"
+     ]
+    },
+    {
+     "id": "fx:east-liurnia/cliffbottom-catacombs-in-liurnia:overland:1533:2",
+     "fold": [
+      "Once you've cleared Raya Lucaria Academy, it's time to explo"
+     ]
+    },
+    {
+     "id": "fx:east-liurnia/cliffbottom-catacombs-in-liurnia:overland:1533:3"
+    }
+   ]
+  },
+  {
+   "title": "Raya Lucaria Crystal Tunnel · Boss: Crystalian",
+   "stops": [
+    {
+     "id": "fx:east-liurnia/raya-lucaria-crystal-tunnel:overland:5905:1",
+     "fold": [
+      "Two things to note right off the bat:1) I explored the first"
+     ]
+    },
+    {
+     "id": "fx:east-liurnia/raya-lucaria-crystal-tunnel:overland:5905:2"
+    },
+    {
+     "id": "fx:east-liurnia/raya-lucaria-crystal-tunnel:overland:5905:3"
+    }
+   ]
+  },
+  {
+   "title": "Black Knife Catacombs · Bosses: Black Knife Assassin and Cemetery Shade",
+   "stops": [
+    {
+     "id": "fx:east-liurnia/black-knife-catacombs:overland:1599:1",
+     "head": "The way in"
+    },
+    {
+     "id": "fx:east-liurnia/black-knife-catacombs:overland:1599:2"
+    },
+    {
+     "id": "fx:east-liurnia/black-knife-catacombs:overland:1599:3"
+    },
+    {
+     "id": "fx:east-liurnia/black-knife-catacombs:overland:1599:4"
+    }
+   ]
+  },
+  {
+   "title": "Road's End Catacombs · Boss: Spirit-Caller Snail",
+   "stops": [
+    {
+     "id": "fx:west-liurnia/minor-erdtree-road-s-end-catacombs:overland:1070:2",
+     "head": "The way in"
+    },
+    {
+     "id": "fx:west-liurnia/minor-erdtree-road-s-end-catacombs:overland:1070:3"
+    }
+   ]
+  },
+  {
+   "title": "Gael Tunnel · Boss: Magma Wyrm",
+   "stops": [
+    {
+     "id": "fx:caelid/gael-tunnel:overland:2906:1"
+    },
+    {
+     "id": "fx:caelid/gael-tunnel:overland:2906:2"
+    }
+   ]
+  },
+  {
+   "title": "Minor Erdtree Catacombs · Boss: Erdtree Burial Watchdog",
+   "stops": [
+    {
+     "id": "fx:caelid/minor-erdtree-catacombs:overland:2930:1"
+    },
+    {
+     "id": "fx:caelid/minor-erdtree-catacombs:overland:2930:2"
+    }
+   ]
+  },
+  {
+   "title": "Abandoned Cave · Boss: Cleanrot Knights",
+   "stops": [
+    {
+     "id": "fx:caelid/abandoned-cave:overland:4150:1"
+    },
+    {
+     "id": "fx:caelid/abandoned-cave:overland:4150:2",
+     "head": "Venomous Fang and the boss"
+    }
+   ]
+  },
+  {
+   "title": "Gaol Cave · Boss: Frenzied Duelist",
+   "stops": [
+    {
+     "id": "fx:caelid/gaol-cave:overland:4203:0|0.5181|0.70512|Shields|Pillory Shield"
+    },
+    {
+     "id": "fx:caelid/gaol-cave:overland:4203:0|0.51002|0.70545|Weapons|Wakizashi"
+    },
+    {
+     "id": "fx:caelid/gaol-cave:overland:4203:0|0.51362|0.70313|Bosses|Frenzied Duelist"
+    },
+    {
+     "id": "fx:caelid/gaol-cave:overland:4203"
+    }
+   ]
+  },
+  {
+   "title": "Sellia Crystal Tunnel · Boss: Fallingstar Beast",
+   "stops": [
+    {
+     "id": "fx:sellia/sellia-crystal-tunnel:overland:1177:1"
+    },
+    {
+     "id": "fx:sellia/sellia-crystal-tunnel:overland:1177:2"
+    },
+    {
+     "id": "fx:sellia/sellia-crystal-tunnel:overland:1177:3"
+    }
+   ]
+  },
+  {
+   "title": "War-Dead Catacombs",
+   "stops": [
+    {
+     "id": "fx:redmane-castle/the-war-dead-catacombs:overland:4404:1"
+    },
+    {
+     "id": "fx:redmane-castle/the-war-dead-catacombs:overland:4404:2"
+    }
+   ]
+  },
+  {
+   "title": "Unsightly Catacombs · Boss: Perfumer Tricia and Misbegotten Warrior",
+   "stops": [
+    {
+     "id": "fx:west-altus/perfumer-s-ruins:overland:1953:2"
+    },
+    {
+     "id": "fx:west-altus/unsightly-catacombs:overland:1955:2"
+    },
+    {
+     "id": "fx:west-altus/unsightly-catacombs:overland:1955:3"
+    },
+    {
+     "id": "fx:west-altus/side:perfumer-tricia:910"
+    }
+   ]
+  },
+  {
+   "title": "Old Altus Tunnel · Boss: Stonedigger Troll",
+   "stops": [
+    {
+     "id": "fx:west-altus/the-old-altus-tunnel:overland:1196:1"
+    },
+    {
+     "id": "fx:west-altus/the-old-altus-tunnel:overland:1196:2"
+    },
+    {
+     "id": "fx:west-altus/the-old-altus-tunnel:overland:1196:3"
+    }
+   ]
+  },
+  {
+   "title": "Sage's Cave · Bosses: Necromancer Garris and Black Knife Assassin",
+   "stops": [
+    {
+     "id": "fx:west-altus/sage-s-cave:overland:4484:2"
+    },
+    {
+     "id": "fx:west-altus/sage-s-cave:overland:4484:3"
+    },
+    {
+     "id": "fx:west-altus/side:black-knife-assassin-sage-s-cave:890"
+    }
+   ]
+  },
+  {
+   "title": "Wyndham Catacombs · Boss: Erdtree Burial Watchdog",
+   "stops": [
+    {
+     "id": "fx:west-altus/wyndham-catacombs:overland:2253:1"
+    },
+    {
+     "id": "fx:west-altus/wyndham-catacombs:overland:2253:2"
+    },
+    {
+     "id": "fx:west-altus/wyndham-catacombs:overland:2253:3"
+    }
+   ]
+  },
+  {
+   "title": "Altus Tunnel · Boss: Crystalians",
+   "stops": [
+    {
+     "id": "fx:central-altus/altus-tunnel:overland:5837:2"
+    },
+    {
+     "id": "fx:central-altus/altus-tunnel:overland:5837:3",
+     "head": "Arsenal Charm +1 and the boss"
+    }
+   ]
+  },
+  {
+   "title": "Sainted Hero's Grave · Boss: Ancient Hero of Zamor",
+   "stops": [
+    {
+     "id": "fx:east-altus/sainted-hero-s-grave:overland:5735:1"
+    },
+    {
+     "id": "fx:east-altus/sainted-hero-s-grave:overland:5735:2"
+    },
+    {
+     "id": "fx:east-altus/sainted-hero-s-grave:overland:5735:3"
+    },
+    {
+     "id": "fx:east-altus/sainted-hero-s-grave:overland:5735:4"
+    },
+    {
+     "id": "fx:east-altus/sainted-hero-s-grave:overland:5735:5"
+    }
+   ]
+  },
+  {
+   "title": "Gelmir Hero's Grave · Boss: Red Wolf of the Champion",
+   "stops": [
+    {
+     "id": "fx:mt-gelmir/gelmir-hero-s-grave:overland:2311:1"
+    },
+    {
+     "id": "fx:mt-gelmir/gelmir-hero-s-grave:overland:2311:2"
+    },
+    {
+     "id": "fx:mt-gelmir/gelmir-hero-s-grave:overland:2311:3"
+    },
+    {
+     "id": "fx:mt-gelmir/gelmir-hero-s-grave:overland:2311:4"
+    }
+   ]
+  },
+  {
+   "title": "Dragonbarrow Cave · Boss: Beastman of Farum Azula",
+   "stops": [
+    {
+     "id": "fx:greyoll-s-dragonbarrow/dragonbarrow-cave:overland:2962:1"
+    },
+    {
+     "id": "fx:greyoll-s-dragonbarrow/dragonbarrow-cave:overland:2962:2"
+    }
+   ]
+  },
+  {
+   "title": "Sealed Tunnel · Boss: Onyx Lord",
+   "stops": [
+    {
+     "id": "fx:capital-outskirts/sealed-tunnel:overland:2858"
+    },
+    {
+     "id": "rm:w15-37"
+    }
+   ]
+  },
+  {
+   "title": "Auriza Hero's Grave · Boss: Crucible Knight Ordovis",
+   "stops": [
+    {
+     "id": "fx:capital-outskirts/auriza-hero-s-grave:overland:1159:1"
+    },
+    {
+     "id": "fx:capital-outskirts/auriza-hero-s-grave:overland:1159:2"
+    },
+    {
+     "id": "fx:capital-outskirts/auriza-hero-s-grave:overland:1159:4"
+    },
+    {
+     "id": "fx:capital-outskirts/auriza-hero-s-grave:overland:1159:3",
+     "head": "Boss: Crucible Knight Ordovis"
+    }
+   ]
+  },
+  {
+   "title": "Giants' Mountaintop Catacombs · Boss: Ulcerated Tree Spirit",
+   "stops": [
+    {
+     "id": "fx:west-mountaintops/continuing-through-the-mountaintop-of-gi:overland:8284",
+     "fold": [
+      "You will now travel south and down the eastern slopes to the",
+      "Once you are done with the lake, head south on the upper por",
+      "Your first step will be to follow the cliff edge and go west"
+     ]
+    },
+    {
+     "id": "fx:west-mountaintops/giants-mountaintop-catacombs:overland:3545",
+     "fold": [
+      "We will now take a detour to complete Castle Sol, which we l"
+     ],
+     "head": "The way through"
+    }
+   ]
+  },
+  {
+   "title": "Spiritcaller Cave · Boss: Godskin Apostle and Godskin Noble",
+   "stops": [
+    {
+     "id": "fx:east-mountaintops/heretical-rise:overland:2804:0|0.66284|0.26059|Armor|White Reed Set"
+    },
+    {
+     "id": "fx:east-mountaintops/spiritcaller-cave:overland:2801:2"
+    }
+   ]
+  },
+  {
+   "title": "Giant-Conquering Hero's Grave · Boss: Ancient Hero of Zamor",
+   "stops": [
+    {
+     "id": "fx:east-mountaintops/giant-conquering-hero-s-grave:overland:3601:1"
+    },
+    {
+     "id": "fx:east-mountaintops/giant-conquering-hero-s-grave:overland:3601:2"
+    },
+    {
+     "id": "fx:east-mountaintops/giant-conquering-hero-s-grave:overland:3601:3"
+    },
+    {
+     "id": "fx:east-mountaintops/giant-conquering-hero-s-grave:overland:3601:4"
+    },
+    {
+     "id": "fx:east-mountaintops/giant-conquering-hero-s-grave:overland:3601:5"
+    }
+   ]
+  },
+  {
+   "title": "Consecrated Snowfield Catacombs · Boss: Putrid Grave Warden Duelist",
+   "stops": [
+    {
+     "id": "fx:consecrated-snowfield/consecrated-snowfield-catacombs:overland:5755:1"
+    },
+    {
+     "id": "fx:consecrated-snowfield/consecrated-snowfield-catacombs:overland:5755:2"
+    },
+    {
+     "id": "fx:consecrated-snowfield/consecrated-snowfield-catacombs:overland:5755:3"
+    }
+   ]
+  },
+  {
+   "title": "Cave of the Forlorn · Boss: Misbegotten Crusader",
+   "stops": [
+    {
+     "id": "fx:consecrated-snowfield/cave-of-the-forlorn:overland:4652:1"
+    },
+    {
+     "id": "fx:consecrated-snowfield/cave-of-the-forlorn:overland:4652:2"
+    }
+   ]
+  },
+  {
+   "title": "Belurat Gaol · Boss: Demi-Human Swordmaster Onze",
+   "stops": [
+    {
+     "id": "fx:descending-the-gaol:1",
+     "head": "The way in"
+    },
+    {
+     "id": "fx:descending-the-gaol:2"
+    },
+    {
+     "id": "fx:descending-the-gaol:3",
+     "fold": [
+      "See the next tab for the Second Path: Western Gravesite Plai"
+     ]
+    },
+    {
+     "id": "fx:side:demi-human-swordmaster-onze:4457"
+    }
+   ]
+  },
+  {
+   "title": "Fog Rift Catacombs · Boss: Death Knight",
+   "stops": [
+    {
+     "id": "fx:clear-fog-rift-catacombs:1"
+    },
+    {
+     "id": "fx:clear-fog-rift-catacombs:2"
+    },
+    {
+     "id": "fx:clear-fog-rift-catacombs:3"
+    },
+    {
+     "id": "fx:clear-fog-rift-catacombs:4"
+    }
+   ]
+  },
+  {
+   "title": "Lamenter's Gaol · Boss: Lamenter",
+   "stops": [
+    {
+     "id": "fx:lamenter-s-gaol:1"
+    },
+    {
+     "id": "fx:lamenter-s-gaol:2"
+    },
+    {
+     "id": "fx:lamenter-s-gaol:4"
+    },
+    {
+     "id": "fx:lamenter-s-gaol:5"
+    },
+    {
+     "id": "fx:lamenter-s-gaol:6",
+     "fold": [
+      "Notes & Tips go here"
+     ]
+    },
+    {
+     "id": "fx:lamenter-s-gaol:7",
+     "fold": [
+      "See the next tab for the Scaduview Walkthrough.to return to "
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bonny Gaol · Boss: Curseblade Labirith",
+   "stops": [
+    {
+     "id": "fx:bonny-gaol:2"
+    },
+    {
+     "id": "fx:bonny-gaol:3|0.51702|0.56702|Ashes of War|Lost Ashes of War - Bonny Gaol"
+    },
+    {
+     "id": "fx:bonny-gaol:3"
+    },
+    {
+     "id": "fx:bonny-gaol:3|0.52148|0.56429|Sites of Grace|Bonny Gaol Site of Grace"
+    },
+    {
+     "id": "fx:bonny-gaol:4"
+    }
+   ]
+  },
+  {
+   "title": "Scorpion River Catacombs · Boss: Death Knight",
+   "stops": [
+    {
+     "id": "fx:path-to-scorpion-river-catacombs:1"
+    },
+    {
+     "id": "fx:path-to-scorpion-river-catacombs:2"
+    },
+    {
+     "id": "fx:path-to-scorpion-river-catacombs:3"
+    },
+    {
+     "id": "fx:side:death-knight-scorpion-river-catacombs:4131"
+    }
+   ]
+  },
+  {
+   "title": "Leyndell Catacombs · Boss: Esgar, Priest of Blood",
+   "stops": [
+    {
+     "id": "fx:subterranean-shunning-grounds/leyndell-catacombs:overland:6694",
+     "head": "The way through"
+    },
+    {
+     "id": "fx:subterranean-shunning-grounds/leyndell-catacombs:overland:6694:0|0.45389|0.42043|Talismans|Crucible Scale Talisman"
+    }
+   ]
+  },
+  {
+   "title": "Ruined Forge Lava Intake · Anvil Hammer",
+   "stops": [
+    {
+     "id": "fx:clearing-the-ruined-forge-lava-intake:3|0.46972|0.57782|Sites of Grace|Ruined Forge Lava Intake",
+     "fold": [
+      "Igon - Ruined Forge Lava Intake: Igon is first heard screami"
+     ]
+    },
+    {
+     "id": "fx:clearing-the-ruined-forge-lava-intake:2"
+    },
+    {
+     "id": "fx:clearing-the-ruined-forge-lava-intake:3"
+    }
+   ]
+  },
+  {
+   "title": "Ruined Forge of Starfall Past · Ancient Meteoric Ore Greatsword",
+   "stops": [
+    {
+     "id": "fx:ruined-forge-of-starfall-past:1"
+    },
+    {
+     "id": "fx:ruined-forge-of-starfall-past:2"
+    },
+    {
+     "id": "fx:ruined-forge-of-starfall-past:3"
+    },
+    {
+     "id": "fx:ruined-forge-of-starfall-past:4"
+    },
+    {
+     "id": "fx:ruined-forge-of-starfall-past:5",
+     "fold": [
+      "ADDITIONAL INFO: You will notice that if you look at our Sha",
+      "Going back to Scadu Altus Eastern Region, cross the bridge t",
+      "Main Gate Cross - Site of Grace: Ansbach and Moore",
+      "Three-Path Cross - Site of Grace: Redmane Freyja",
+      "Highroad Cross - Site of Grace: Needle Knight Leda and Horns",
+      "Pillar Path Cross - Site of Grace: Thiollier",
+      "Talking to Moore",
+      "Moore will ask you \"Must we be sad forever?\" Your answer her",
+      "Put it behind you",
+      "Remain sad forever",
+      "I don't know",
+      "If you choose the first one, he will move on from this locat",
+      "The other NPC that you need to make a choice with is Needle ",
+      "For the rest of the conversations with other NPCs, you will ",
+      "After talking to all of the NPCs, you can now return to the "
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Taylew's Ruined Forge · Taylew the Golem Smith",
+   "stops": [
+    {
+     "id": "fx:taylew-s-ruined-forge:1"
+    },
+    {
+     "id": "fx:taylew-s-ruined-forge:2"
+    },
+    {
+     "id": "fx:taylew-s-ruined-forge:3"
+    },
+    {
+     "id": "fx:taylew-s-ruined-forge:4",
+     "fold": [
+      "IMPORTANT: This is another reminder to speak with all NPCs b",
+      "See the next tab for the Shadow Keep (Church District and Sc"
+     ],
+     "head": "Taylew the Golem Smith"
+    }
+   ]
+  }
+ ]
+}

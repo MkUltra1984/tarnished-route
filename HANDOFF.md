@@ -802,3 +802,7 @@ Crossed Legs, Dozing Cross-Legged, Erudition and Calm Down stood in the route tw
 ## UPDATE 51
 
 Stormfoot Catacombs is one stop with a written guide (block "the Stormfoot Catacombs in one stop" in tools/build-journey.mjs); the other dungeons are still split. RELEASES has 2acc9635, cache v32.
+
+## UPDATE 52
+
+Every small dungeon is one stop: data/dungeon-stops.json (title, stops in walking order, paragraphs kept below the fold), applied by the block "a dungeon is one stop" in tools/build-journey.mjs. Things filed under a dungeon they are not in went to their own place (block above it). The Castleward Tunnel grace is on Margit's stop. Legacy dungeons stay split. RELEASES has 54918927, cache v33.

@@ -67,16 +67,6 @@
    "why": "Step of the completion sheet (rm:d1-60), kept at the place the sheet gives it; the step prints its nearest grace."
   },
   {
-   "check": "there and straight back",
-   "match": "\"Forager Brood Cookbook (6)\"",
-   "why": "Step of the completion sheet (rm:d9-4), kept at the place the sheet gives it; the step prints its nearest grace."
-  },
-  {
-   "check": "there and straight back",
-   "match": "\"Lamenter's Gaol · Boss: Furnace Golem +2\"",
-   "why": "275 px: a walk. The sheet's text goes from the gaol to the golem and back (\"Take the spiritspring at the top, then kill the Furnace Golem\")."
-  },
-  {
    "check": "place interrupted",
    "match": "interrupted by \"Talk to Nomadic Merchant Caelid South\"",
    "why": "Step of the completion sheet (rm:w3-13), kept at the place the sheet gives it; the step prints its nearest grace."
@@ -85,11 +75,6 @@
    "check": "place interrupted",
    "match": "interrupted by \"Forager Brood Cookbook (7)\"",
    "why": "Step of the completion sheet (rm:d8-95), kept at the place the sheet gives it; the step prints its nearest grace."
-  },
-  {
-   "check": "place interrupted",
-   "match": "interrupted by \"Forager Brood Cookbook (6)\"",
-   "why": "Step of the completion sheet (rm:d9-4), kept at the place the sheet gives it; the step prints its nearest grace."
   },
   {
    "check": "chapter with three or more jumps",
@@ -190,11 +175,6 @@
    "check": "long jump without a grace",
    "match": "\"Crimson Seed Talisman +1\"",
    "why": "The only grace lit before within 410 px is the Grand Altar of Dragon Communion, which belongs to the Jagged Peak side behind Dragon's Pit (data/gates.json, areas: \"You can reach this location by heading east then south from the Dragon's Pit Terminus Site of Grace\"); the bell is in the Finger Ruins of Rhia, reached \"by traveling southeast from the Cerulean Coast Site of Grace\" (raw/places/cathedral-of-manus-metyr.html), more than 410 px away. No walkable grace is near, so none is named."
-  },
-  {
-   "check": "long jump without a grace",
-   "match": "\"Maleigh Marais, Shaded Castle Castellan +1\"",
-   "why": "The only grace lit before within 410 px is Old Altus Tunnel, which lies inside the tunnel below its lift (\"Site of Grace found within the Old Altus Tunnel. Found after descending the lift at the entrance.\"); the stop is on the plateau above."
   },
   {
    "check": "grace the walk passes early",

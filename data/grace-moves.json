@@ -174,8 +174,9 @@
    "from": "fx:stormveil-castle/the-woman-in-the-red-hood:overland:5949",
    "listed": "\"Castleward Tunnel\" [Stormveil Castle]",
    "earlier": "\"Stormhill Shack · Talk to Roderika +3\" [First steps in Limgrave] 110 px; \"Stormhill Shack · Golden Seed\" [West Limgrave] 99 px; \"The Woman in the Red Hood\" [North Limgrave] 60 px",
-   "reason": "Open ground with no gate between it and the earlier stop, so it is listed there. The road from Stormhill Shack leads to it and it stands before any fight.",
-   "source": "raw/Game_Progress_Route.html: \"There will be a site of grace named \"Castleward Tunnel\" right before a mini-boss inside the tunnel.\""
+   "reason": "The build first lists it in Stormhill; the block \"the Castleward Tunnel grace belongs to Margit\" hands it to the boss right behind it (found by the owner).",
+   "source": "raw/Game_Progress_Route.html: \"There will be a site of grace named \"Castleward Tunnel\" right before a mini-boss inside the tunnel.\"",
+   "final": "fx:stormveil-castle/side:margit-the-fell-omen:2613"
   },
   {
    "marker": 2612,
@@ -1329,8 +1330,9 @@
    "from": "fx:clearing-belurat-gaol",
    "listed": "\"Clearing Belurat Gaol\" [Gravesite Plain (Central)]",
    "earlier": "\"Belurat Gaol · Boss: Ghostflame Dragon +4\" [Gravesite Plain (Central)] 93 px; \"Belurat Gaol · Gravebird Armor\" [Gravesite Plain (Central)] 67 px",
-   "reason": "The first Belurat Gaol stop enters the gaol; the grace is by its entrance.",
-   "source": "route text of \"Belurat Gaol · Boss: Ghostflame Dragon +4\" (fx:miquella-s-followers-at-the-three-path-c:5): \"Head inside and grab the Belurat Gaol grace down the stairs.\""
+   "reason": "The Ghostflame Dragon is outside; the block \"things filed under a dungeon they are not in\" hands the grace to the gaol's own stop.",
+   "source": "route text of \"Belurat Gaol · Boss: Ghostflame Dragon +4\" (fx:miquella-s-followers-at-the-three-path-c:5): \"Head inside and grab the Belurat Gaol grace down the stairs.\"",
+   "final": "fx:side:demi-human-swordmaster-onze:4457"
   },
   {
    "marker": 4809,
@@ -2359,6 +2361,16 @@
    "listed": "\"Demi-human Forest Ruins · Shield of the Guilty\" [Weeping Peninsula]",
    "reason": "The cave is walked in one go: listed at an earlier stop, the thing inside sent the reader into the cave and out again, with the rest of the cave coming only later.",
    "source": "route text of \"Tombsward Catacombs · Nomadic Warrior's Cookbook [9]\" (fx:weeping-peninsula/tombsward-catacombs:overland:514:1): \"The entrance to Tombsward Catacombs is a set of doors hidden behind a stone pillar on the side of the mountain. It can be easily found by heading directly south from the Church of Pilgrimage. Stepping into the Catacombs players will immediately find a Site of Grace to use. Heading into the catacombs\""
+  },
+  {
+   "marker": 1877,
+   "grace": "Road's End Catacombs (Site of Grace)",
+   "map": "overland",
+   "decision": "stay",
+   "listed": "\"Road's End Catacombs · Boss: Spirit-Caller Snail\" [West Liurnia]",
+   "earlier": "\"Minor Erdtree · Ash of War: Sword Dance\" [West Liurnia] 74 px",
+   "reason": "Inside the catacombs; the earlier stop is a scarab on the slope above. The catacombs are walked in one go, later.",
+   "source": "route text: \"Go inside and grab the Road's End Catacombs grace.\""
   }
  ]
 }

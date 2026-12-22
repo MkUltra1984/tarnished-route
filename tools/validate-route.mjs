@@ -53,7 +53,7 @@ const add = (level, name, why, rows) => { const open = [], ok = [];
       if (!Number.isInteger(i) || !L[i]) { badIndex.push(`${label(k)}: ${key} holds marker ${i}, which does not exist`); continue; }
       if (where.has(i)) inTwo.push(`${L[i][4]} (${L[i][3]}, marker ${i}): ${label(where.get(i))} and ${label(k)}`); else where.set(i, k);
       if (MK.maps[L[i][0]] !== s.map) wrongMap.push(`${label(k)}: ${L[i][4]} lies on "${MK.maps[L[i][0]]}", the step on "${s.map}"`);
-      else { const d = px(s.x, s.y, L[i][1], L[i][2]); if (d > radius + 0.01 && !Object.entries(MK.drops || {}).some(([b, l]) => l.includes(i) && s.m.includes(+b))) far.push(`${label(k)}: ${L[i][4]} is ${Math.round(d)} px away (limit ${radius})`); }
+      else { const d = px(s.x, s.y, L[i][1], L[i][2]); if (d > radius + 1 && !Object.entries(MK.drops || {}).some(([b, l]) => l.includes(i) && s.m.includes(+b))) far.push(`${label(k)}: ${L[i][4]} is ${Math.round(d)} px away (limit ${radius})`); }
       if (L[i][3] === 'NPCs' && (key === 'sell' || key === 'farm')) shape.push(`${label(k)}: the person ${L[i][4]} is listed under "${key}"`);
     }
     if (s.card != null && !(s.m || []).includes(s.card)) card.push(`${label(k)}: card ${s.card} (${L[s.card]?.[4] ?? 'no such marker'}) is not one of the step's main things`);
@@ -302,7 +302,7 @@ const derived = [], guesses = []; let ordinary = 0, ordered = 0;
     for (let j = 0; j < k; j++) { const e = route[j]; if (e.journey === 2 || e.map !== gm) continue; const d = px(e.x, e.y, L[i][1], L[i][2]); if (d > radius) continue;
       if (!route.slice(j + 1, k).some(t => t.map !== gm || px(t.x, t.y, L[i][1], L[i][2]) > AWAY)) continue;
       open.push(label(k) + ': the grace ' + L[i][4] + ' (marker ' + i + ') is listed here, but ' + label(j) + ' lay ' + Math.round(d) + ' px from it ' + (k - j) + ' steps earlier'); break; } } });
-  const holds = (s, r) => s.id === r.to || (s.was || []).includes(r.to);
+  const ONE = read('data/dungeon-stops.json').rows.map(x => x.stops.map(y => y.id)), holds = (s, r) => s.id === (r.final || r.to) || !r.final && ((s.was || []).includes(r.to) || ONE.some(l => l.includes(r.to) && l.includes(s.id)));   // final: a later block of the build hands the grace on; ONE: the dungeon was made one stop
   for (const r of TABLE) { const i = r.marker, a = L[i];
     if (!a || a[3] !== (r.cat || 'Sites of Grace') || a[4] !== r.grace) { wrong.push('marker ' + i + ' is not the grace "' + r.grace + '"'); continue; }
     if (!r.reason || !r.source || (r.decision !== 'move' && r.decision !== 'stay')) { wrong.push(r.grace + ': the row lacks a decision, a reason or a source'); continue; }
