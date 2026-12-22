@@ -587,7 +587,10 @@ report.push(thereAndBack() + ' stops that lay far between two neighbouring stops
     '## Extreme Repentance',
     'Talk to Patches after the fight; it does not matter what you answer. Then take off your weapon, so you cannot kill him, and punch him three times until he turns hostile again.',
     'Do not fight back. Let him bring you down to about a quarter of your health: he offers to spare you if you use Grovel for Mercy, and teaches you Extreme Repentance. Use the gesture in front of him before he kills you and he is friendly again.',
-    'He opens his shop here when you come back later. Leave the new chest alone for now: it is a trap that takes you to Mistwood.'];
+    '## Shop and Calm Down!',
+    'Rest at the grace and go back to Patches: he has opened his shop. Talk to him about the bandits, then about the new chest.',
+    'Open the new chest. It is a trap that takes you to Mistwood, next to sleeping bears. Around you in the pond are 5 Gold-Tinged Excrement, a Golden Rune [5] and 5 Throwing Daggers.',
+    'Travel back to the Murkwater Cave grace and talk to Patches again: he teaches you the Calm Down! gesture.'];
   const holdsAny = i => KEYS.some(k => (cave[k] || []).includes(i));
   for (const s of from) { if (s === cave) continue;
     for (const g of s.tips || []) if (!/Nerijus/.test(g.title) && !(cave.tips || []).some(t => t.title === g.title)) (cave.tips ??= []).push(g);
@@ -731,6 +734,17 @@ const insideArea = (a, s) => !!a.map && s.map === a.map || a.names.test(s.title.
 { const at = t => steps.find(s => !s.journey && s.m.some(i => L[i][4] === t)), Y = at('Bloody Finger Hunter Yura (Second Location)'), N = at('Bloody Finger Nerijus'), P = at('Patches (Bossfight)'); if (!Y || !N || !P || Y === N || steps.indexOf(P) < steps.indexOf(N) || Y.m.length !== 1) throw Error('Yura or Nerijus changed');
   const guide = ['Yura is here once Nerijus is dead and you have rested at a grace. If you have not rested since, use the one just inside Murkwater Cave.', 'Leave the cave and follow the river north. Yura is at the water, below the arched ruin at Murkwater Coast. Talk to him.'];
   Y.text = [...guide, ...Y.text]; Y.show = [0, guide.length]; steps.splice(steps.indexOf(Y), 1); steps.splice(steps.indexOf(P) + 1, 0, Y); }
+
+// ---------- Calm Down! belongs to Patches ----------
+// Owner's wish. raw/npc/patches.html: "There is a new chest there, which you can ask him about. Opening the chest will reveal a trap set up by Patches that
+// teleports you near to Mistwood Ruins. You can go back to the Patches and talk to him. After that you will get a Calm Down gesture." The map has no marker for
+// the gesture; the sheet's own stood in the Weeping Peninsula and drew the Bloodstained Dagger to it. The things there go to the stops that walk that area.
+{ const one = t => { const l = L.flatMap((a, i) => a[4] === t ? [i] : []); if (l.length !== 1) throw Error('Calm Down: ' + l.length + ' markers named ' + t); return l[0]; }, at = i => steps.find(s => !s.journey && s.m.includes(i));
+  const calm = one('Calm Down! (Gesture)'), boss = one('Patches (Bossfight)'), dagger = one('Bloodstained Dagger'), C = at(calm), P = at(boss); if (!C || !P || C === P || C.m.length !== 1 || !C.n.includes(dagger)) throw Error('Calm Down: the stops changed');
+  Object.assign(L[calm], { 1: +(L[boss][1] + 0.0007).toFixed(5), 2: +(L[boss][2] + 0.0004).toFixed(5) }); P.m.push(calm);
+  const late = steps.slice(steps.indexOf(C) + 1).filter(s => !s.journey && s.map === C.map && !s.hand && !s.advice), near = i => late.reduce((a, b) => px(L[i][1], L[i][2], b.x, b.y) < px(L[i][1], L[i][2], a.x, a.y) ? b : a);
+  for (const i of C.n) { const h = near(i); if (px(L[i][1], L[i][2], h.x, h.y) > radius) throw Error('Calm Down: no later stop near ' + L[i][4]); (i === dagger ? h.m : h.n).push(i); if (i === dagger) h.text.push(L[i][4] + ': ' + L[i][5]); }
+  for (const g of C.tips || []) (P.tips ??= []).push(g); P.was = [...new Set([...(P.was || []), ...(C.was || [])])]; steps.splice(steps.indexOf(C), 1); }
 
 // ---------- the Dragon-Burnt Ruins in one stop ----------
 // Owner's wish: the Stonesword Key and the Twinblade lie in the same ruins. The lines above the wiki's text are taken from it and from

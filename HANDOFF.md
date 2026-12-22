@@ -783,3 +783,8 @@ Owner: the Twinblade belongs in step 34 with the Stonesword Key. Route: 1,344 st
 ## UPDATE 47 - Yura after Nerijus and Patches (2026-12-22)
 
 Owner's wish: 24 Nerijus, 25 Murkwater Cave with Patches, 26 Yura's second place (it was step 36). Shipped together with UPDATE 46.
+
+## UPDATE 48 - Calm Down! is part of the Patches step (2026-12-22)
+
+Owner's wish: all three gestures of Patches in step 25. The Bloodstained Dagger that lay "nearby" the old stop is an objective of the
+stop that walks that area in the Weeping Peninsula. Shipped together with UPDATE 46 and 47.
