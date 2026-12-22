@@ -43,7 +43,7 @@ Southern Limgrave: 5 sheet steps -> 4 wiki-led stops + 0 kept sheet steps + 0 ha
 East Limgrave: 21 sheet steps -> 22 wiki-led stops + 0 kept sheet steps + 1 hand-placed, 2 oversized stops split; 75 things, 38 objectives
 North Limgrave: 31 sheet steps -> 30 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 121 things, 68 objectives
 West Limgrave: 33 sheet steps -> 34 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 155 things, 99 objectives
-Enir-Ilim: 15 sheet steps -> 9 wiki-led stops + 1 kept sheet steps + 0 hand-placed; 60 things, 27 objectives
+Enir-Ilim: 15 sheet steps -> 9 wiki-led stops + 1 kept sheet steps + 0 hand-placed; 60 things, 26 objectives
 Belurat: 13 sheet steps -> 12 wiki-led stops + 0 kept sheet steps + 0 hand-placed, 1 oversized stops split; 67 things, 22 objectives
 Ancient Ruins of Rauh: 26 sheet steps -> 23 wiki-led stops + 0 kept sheet steps + 1 hand-placed; 98 things, 40 objectives
 Abyss: 16 sheet steps -> 12 wiki-led stops + 3 kept sheet steps + 0 hand-placed; 42 things, 25 objectives
@@ -54,7 +54,7 @@ Cerulean Coast: 22 sheet steps -> 23 wiki-led stops + 1 kept sheet steps + 1 han
 Rauh Base: 28 sheet steps -> 24 wiki-led stops + 5 kept sheet steps + 0 hand-placed, 1 oversized stops split; 135 things, 53 objectives
 Scadu Altus: 67 sheet steps -> 50 wiki-led stops + 3 kept sheet steps + 1 hand-placed, 2 oversized stops split; 219 things, 115 objectives
 Castle Ensis: 11 sheet steps -> 7 wiki-led stops + 0 kept sheet steps + 0 hand-placed; 45 things, 18 objectives
-Gravesite Plain: 77 sheet steps -> 49 wiki-led stops + 3 kept sheet steps + 2 hand-placed; 243 things, 108 objectives
+Gravesite Plain: 77 sheet steps -> 49 wiki-led stops + 3 kept sheet steps + 2 hand-placed; 243 things, 107 objectives
 188 warnings of the sheet that did not say what they are about now name their thing
 4 chance drops listed as pickups are now things to farm
 boss order: the marker Patches (Bossfight) is listed at "Cloth Garb, Cloth Trousers" (West Limgrave), not at "Final sweep & Patches"
@@ -240,20 +240,22 @@ Boc's first place moved before the Coastal Cave, behind "Limgrave Tunnels · Roa
 Bloody Finger Nerijus, then Murkwater Cave as one stop with Patches and both gestures, behind "Church of Dragon Communion"; 1 stops folded into it
 Waypoint Ruins: the Mad Pumpkin Head, then Sellen behind his door, then the Glintstone Staff and the Greataxe as stops of their own
 4 stops inside a gated place moved behind the stop that opens it (data/gates.json, "areas")
+painting rewards moved behind their painting: Incantation Scarab, Warhawk Ashes, Fire's Deadly Sin, Serpent Crest Shield
+15 stops that held only what a boss drops folded into the boss's stop: Limgrave Tunnels · Roar Medallion; Murkwater Catacombs · Banished Knight Engvall Ashes; Tombsward Cave · Viridian Amber Medallion; Impaler's Catacombs · Demi-Human Ashes +1; Earthbore Cave · Spelldrake Talisman; Tombsward Catacombs · Lhutel the Headless; Swamp Lookout Tower · Commander's Standard; Bestial Sanctum · Gargoyle's Blackblade +1; Boss: Valiant Gargoyle · Gargoyle's Great Axe; Lord Contender's Evergaol · Vyke's Dragonbolt; Lord Contender's Evergaol · Fingerprint Set; Yelough Anix Tunnel · Meteorite of Astel; Bonny Gaol · Helm of Night +3; Cathedral of Manus Metyr · Finger Robe; Crumbling Farum Azula · Malformed Dragon Set
 39 far stops are a first arrival: no grace lit before lies within 410 px, so no grace is named; 2 more have lit graces within 410 px, but each lies across a level or a gate
-warnings of the sheet at the stop of their own thing: 117 rebuilt stops carried one, 104 do now; 1 followed their things to another step: rm:w36-85 -> "Outer moat · Dung Eater’s invasion"
+warnings of the sheet at the stop of their own thing: 117 rebuilt stops carried one, 103 do now; 1 followed their things to another step: rm:w36-85 -> "Outer moat · Dung Eater’s invasion"
 point of no return /kill(ing|ed)? rykard|rykard's death/i ("Audience Pathway · Boss: Rykard, Lord of Blasphemy +2"): 5 later stops name it and close there: Talk to Bernahl; West Capital Rampart · Stormhawk Axe +4; Invader: Vargram the Raging Wolf; Volcano Manor Assassination Quests; Invader: Juno Hoslow, Knight of Blood
 point of no return /giving ranni the fingerslayer blade/i ("Ranni's Rise · Carian Inverted Statue"): 2 later stops name it and close there: Administer Seluvis’s Potion; Dung Eater Puppet
 point of no return /messmer's chamber|kill(ing|ed)? messmer/i ("Boss: Messmer the Impaler"): 2 later stops name it (not counted: a note about what follows, not something the step closes): Message from Leda; Soiled Loincloth
 point of no return /leda and her allies/i ("Leda's Sword, Invader: Needle Knight Leda (Enir-Ilim)"): 2 later stops name it (not counted: a note about what follows, not something the step closes): Thiollier's Hidden Needle, Thiollier's Set; Obsidian Lamina, Furious Blade of Ansbach
 11 points of no return carry the 69 stops that close there
-walkthrough paragraphs an earlier stop already shows, not repeated: 278 at 89 stops
+walkthrough paragraphs an earlier stop already shows, not repeated: 277 at 88 stops
 page furniture taken out of the written text: 0 paragraphs; 22 stops left without wiki text say what the sheet and the map say, 0 keep a repeated text for want of any other
 world-map screenshots: 1 no longer the first picture of their stop, 27 left out where they were the only picture
 title banners (wider than 5:1) not shown as pictures: 11 files, 11 uses
-331 titles no longer count what else the stop holds
-headings: 554 lines under a title and 117 titles no longer carry a section heading that is not the stop's place (data/headings-report.json)
-titles: 6 grace-only stops named after their grace, 5 no longer name a far location, 162 stops shared a title and 0 do now
+328 titles no longer count what else the stop holds
+headings: 552 lines under a title and 117 titles no longer carry a section heading that is not the stop's place (data/headings-report.json)
+titles: 6 grace-only stops named after their grace, 5 no longer name a far location, 160 stops shared a title and 0 do now
 190 bosses in data/boss-order.json: 147 placed by a line of the page, 43 by the region of their place
 45 pieces of rune-boost, overlevelling or cheese advice taken out:
    rm:w2-69 | Optional: You can do the Lenne's Rise rune farm if you need some quick runes for an item or upgrade.

@@ -53,7 +53,7 @@ const add = (level, name, why, rows) => { const open = [], ok = [];
       if (!Number.isInteger(i) || !L[i]) { badIndex.push(`${label(k)}: ${key} holds marker ${i}, which does not exist`); continue; }
       if (where.has(i)) inTwo.push(`${L[i][4]} (${L[i][3]}, marker ${i}): ${label(where.get(i))} and ${label(k)}`); else where.set(i, k);
       if (MK.maps[L[i][0]] !== s.map) wrongMap.push(`${label(k)}: ${L[i][4]} lies on "${MK.maps[L[i][0]]}", the step on "${s.map}"`);
-      else { const d = px(s.x, s.y, L[i][1], L[i][2]); if (d > radius + 0.01) far.push(`${label(k)}: ${L[i][4]} is ${Math.round(d)} px away (limit ${radius})`); }
+      else { const d = px(s.x, s.y, L[i][1], L[i][2]); if (d > radius + 0.01 && !Object.entries(MK.drops || {}).some(([b, l]) => l.includes(i) && s.m.includes(+b))) far.push(`${label(k)}: ${L[i][4]} is ${Math.round(d)} px away (limit ${radius})`); }
       if (L[i][3] === 'NPCs' && (key === 'sell' || key === 'farm')) shape.push(`${label(k)}: the person ${L[i][4]} is listed under "${key}"`);
     }
     if (s.card != null && !(s.m || []).includes(s.card)) card.push(`${label(k)}: card ${s.card} (${L[s.card]?.[4] ?? 'no such marker'}) is not one of the step's main things`);

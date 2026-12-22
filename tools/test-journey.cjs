@@ -11,6 +11,7 @@ for (const s of route) {
     const [layer, x, y, cat, title] = L[i];
     assert(!assigned.has(i), 'in two steps: ' + title + ' at ' + s.id); assigned.add(i);
     assert.equal(mk.maps[layer], s.map, s.id + ' ' + title);
+    if (Object.entries(mk.drops).some(([b, l]) => l.includes(i) && s.m.includes(+b))) continue;   // what this stop's boss drops is ticked with it, wherever the map draws it
     const d = 8192 * Math.hypot(s.x - x, s.y - y); maximum = Math.max(maximum, d);
     assert(d <= radius, s.id + ' ' + title + ' is ' + Math.round(d) + ' px from its step');
     if (cat === 'NPCs') assert(!['sell', 'farm'].includes(k));

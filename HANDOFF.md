@@ -763,3 +763,15 @@ sw.js cache v26; efb7c382 added to RELEASES.
 
 The owner came along the river and could not find the cookbook. Step 33 is "Armorer's Cookbook [1] and Murkwater Coast" with
 directions from the Agheel Lake North grace over the high ground. sw.js cache v27; 21b297bc added to RELEASES.
+
+## UPDATE 45 - boss drops are no stops, paintings are a category (2026-12-22)
+
+Owner: a stop that only holds what a boss drops is an auto collect, remove it and all like it; paintings get a category of their
+own and their reward is a step only once its region is discovered.
+- tools/build-journey.mjs, "what a boss drops is no stop of its own": 15 stops folded into the boss's stop, their text follows
+  there. Lamenter and Red Bear moved to the stop that tells the way to them.
+- Category "Paintings" (10), icon app/icons/painting.png. MK.wasCat carries ticks saved under Key Items (app.js). The three
+  "Painting Solution" markers are Locations.
+- "a painting's reward comes after the painting": Incantation Scarab, Warhawk Ashes, Fire's Deadly Sin and Serpent Crest Shield
+  were listed before their painting; each is a stop of its own behind it now (behind the dungeon for Stormveil and Leyndell).
+- Route: 1,345 steps. sw.js cache v28; dfab2129 added to RELEASES.

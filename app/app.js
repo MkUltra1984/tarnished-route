@@ -127,7 +127,7 @@
   const saveLook = () => { try { localStorage.setItem(LOOK_KEY, JSON.stringify(LOOK)); } catch {} };
   const applyLook = () => { const h = document.documentElement; h.dataset.text = LOOK.text; h.classList.toggle('oled', LOOK.oled); $('meta[name=theme-color]')?.setAttribute('content', LOOK.oled ? '#000000' : '#16150F'); };
   applyLook();
-  if (S.gotV === 3) { const at = new Map(MK.list.map((a, i) => [tickKey(a), i])); for (const f of ['got', 'skip']) { const g = {}; for (const k in S[f]) { const i = at.get(k); if (i != null) g[i] = 1; } S[f] = g; } }
+  if (S.gotV === 3) { const at = new Map(MK.list.map((a, i) => [tickKey(a), i])); for (const i in MK.wasCat || {}) at.set(spotKey(MK.list[i]) + '_' + MK.wasCat[i] + '_' + MK.list[i][4], +i);   /* a thing that changed its category */  for (const f of ['got', 'skip']) { const g = {}; for (const k in S[f]) { const i = at.get(k); if (i != null) g[i] = 1; } S[f] = g; } }
   else if (S.gotV === 2) { const at = new Map(); MK.list.forEach((a, i) => { const k = spotKey(a); if (!at.has(k)) at.set(k, []); at.get(k).push(i); }); const g = {}; for (const k in S.got) for (const i of at.get(k) || []) g[i] = 1; S.got = g; }
   const stored = () => { const g = {}, k = {}; for (const i in S.got) if (S.got[i] && MK.list[i]) g[tickKey(MK.list[i])] = 1; for (const i in S.skip) if (S.skip[i] && MK.list[i]) k[tickKey(MK.list[i])] = 1; return { ...S, got: g, skip: k, gotV: 3, tab: keptTab == null ? S.tab : keptTab }; };
   let keptTab = null;   // the tab to remember while a tab from the address (?tab=) is only being looked at
@@ -210,7 +210,7 @@
     ['comp', 'Completionist', 'Every stop and every objective. Shops and farm drops are optional.'], ['abs', 'Absolute 100%', 'Everything, and what is farmed at a stop holds it open too. Shop wares wait in a “to buy” list.'],
     ['custom', 'Custom', 'Only the kinds of things you pick below.']].filter(p => (p[0] !== 'story' || STORY.size) && (p[0] !== 'ach' || STORY.size && ACH.size));
   if (!PROFILES.some(p => p[0] === S.profile)) S.profile = 'comp';
-  if (!Array.isArray(S.pcats)) S.pcats = GCATS.slice(); if (!S.pcur || typeof S.pcur !== 'object') S.pcur = {};
+  if (!Array.isArray(S.pcats)) S.pcats = GCATS.slice(); if (!S.pcPaint) { if (S.pcats.includes('Key Items') && !S.pcats.includes('Paintings')) S.pcats.push('Paintings'); S.pcPaint = 1; } if (!S.pcur || typeof S.pcur !== 'object') S.pcur = {};
   const profName = () => PROFILES.find(p => p[0] === S.profile)[1];
   const tradeOf = s => [...new Set([...(s.sell || []), ...(s.farm || [])])].map(i => M[i]).filter(m => m.kind === 'g' && !dropOf.has(m.i) && m.alias == null);
   const dueOf = s => { const g = grabOf(s), p = S.profile; if (p === 'comp') return g;
@@ -1273,7 +1273,7 @@ cats.map(c => { const l = all.filter(m => m.cat === c); return `<button class="g
   // ---------- characters and automatic backups (Settings) ----------
   const activeChar = () => CHARS.list.find(c => c.id === CHARS.active);
   // what a new save keeps: how this device shows things and which profile is walked, nothing of the progress
-  const freshSave = () => ({ size: S.size, all: S.all, spoil: S.spoil, profile: S.profile, pcats: S.pcats });
+  const freshSave = () => ({ size: S.size, all: S.all, spoil: S.spoil, profile: S.profile, pcats: S.pcats, pcPaint: 1 });
   const stampActive = () => { const c = activeChar(); c.last = Date.now(); c.profile = profName(); c.pct = Math.round(doneCount() / Math.max(1, profTotal()) * 100); return c; };
   const parkActive = () => { save(); stampActive(); localStorage.setItem(CKEY + CHARS.active, localStorage.getItem(KEY)); saveChars(); };
   // Starting the page again (another character, a restored save): the history entries of the layers that are open

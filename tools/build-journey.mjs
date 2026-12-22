@@ -27,6 +27,11 @@ export const reachesGrace = (text, g) => sentences(text).some(t => { const w = t
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const steps = read('data/route-redmaw.json'), MK = read('data/markers-base.json'), FX = read('data/route-fextra.json');
 const L = MK.list, before = L.map(a => a.slice(0, 3).join('_'));
+// Paintings are a category of their own (owner's wish). The three "... Painting Solution" markers are the places the shadow paintings show, nothing
+// to collect: Locations. MK.wasCat keeps the category a saved tick was written under.
+{ if (!MK.cats.Paintings) MK.cats = Object.fromEntries(Object.entries(MK.cats).flatMap(e => e[0] === 'Key Items' ? [e, ['Paintings', { f: 'painting', label: 'Painting', kind: 'g' }]] : [e]));
+  MK.wasCat = {}; let n = 0; L.forEach((a, i) => { const to = /Painting Solution$/.test(a[4]) ? 'Locations' : /\bPainting"?$/.test(a[4]) ? 'Paintings' : null; if (!to) return; if (!['Key Items', to].includes(a[3])) throw Error(a[4] + ' is of the category ' + a[3]); a[3] = to; MK.wasCat[i] = 'Key Items'; n++; });
+  if (n !== 13) throw Error(n + ' paintings and solutions instead of 13'); }
 // Hand corrections of the sheet's matches (data/sheet-fixes.json). The sheet's lines are matched to markers by name;
 // a name that stands for several markers, or for none, can put a step at the wrong place: Mohg's Shackle of the sewers
 // stood in Castle Sol, the sewers' Frenzied Flame Proscription was the copy on the Ashen Capital map. Each row repairs
@@ -57,6 +62,8 @@ const HAMMER = L.findIndex(a => a[4] === 'Battle Hammer' && a[3] === 'Weapons');
   for (const m of e.missBy) if (m.m.includes(axe) && !m.m.includes(HAMMER)) m.m.push(HAMMER);
   Object.assign(L[HAMMER], { 0: L[axe][0], 1: +(L[axe][1] + 0.0007).toFixed(5), 2: +(L[axe][2] + 0.0004).toFixed(5), 5: 'Random drop from the hammer-wielding Duelists near the colosseum in Leyndell, Royal Capital (4% at 100 discovery). Before patch 1.03 the Grave Warden Duelist in Murkwater Catacombs dropped it.' });
   for (const b in MK.drops) { MK.drops[b] = MK.drops[b].filter(i => i !== HAMMER); if (!MK.drops[b].length) delete MK.drops[b]; } }
+// "Unobtainable without the Flightless Bird Painting" is about the painting's reward, not about the other incantation of the step
+{ const s = steps.find(t => t.id === 'rm:w35-134'), sin = L.findIndex(a => a[4] === "Fire's Deadly Sin"); for (const e of s.missBy || []) if (/Flightless Bird/.test(e.t) && e.m.includes(sin)) e.m = [sin]; }
 // Names as the saved wiki writes them. The map has two bosses titled "Golden Hippopotamus"; the one in the Fog Rift
 // Catacombs is, by its own line, "the lesser Golden Hippopotamus", and under the shared name it showed the Shadow Keep
 // boss's card (200,000 runes, Aspects of the Crucible: Thorns). The walkthrough writes "Charo's Hidden Grave" throughout.
@@ -669,6 +676,55 @@ const insideArea = (a, s) => !!a.map && s.map === a.map || a.names.test(s.title.
   const head = steps.findIndex(s => !s.journey && chapterOf(s) === chapterOf(keyA)); if (steps.indexOf(keyA) > head) { steps.splice(steps.indexOf(keyA), 1); steps.splice(head, 0, keyA); }
   for (const s of [give, ash]) steps.splice(steps.indexOf(s), 1); steps.splice(steps.indexOf(keyB) + 1, 0, give, ash); }
 
+// ---------- a painting's reward comes after the painting, once its region is discovered ----------
+// raw/index/Paintings.html: "Upon finding and inspecting one of the seven drawings, a ghost of the artist will manifest at the location from which
+// they were painted, granting a specific reward." Where the route passed the place before it had the painting, the reward is a stop of its own: right
+// behind the painting, or behind the dungeon the painting hangs in. A reward whose region comes later stays where the route gets there.
+// (The Spiraltree Seal waits for Enir-Ilim: raw/cards/spiraltree-seal.html "can only be completed after gaining access to Enir-Ilim".)
+{ const PAINT = [['Homing Instinct Painting', 'Incantation Scarab', null, null, 'Seaside Ruins', 'It is northwest of the Seaside Ruins grace, south of the Dragon-Burnt Ruins.'], ['Prophecy Painting', 'Warhawk Ashes', 'Stormveil Castle', null, 'Church of Pilgrimage', 'It is behind the Church of Pilgrimage.'], ['Resurrection Painting', 'Juvenile Scholar Set'], ['Redmane Painting', 'Ash of War: Rain of Arrows'],
+    ["Champion's Song Painting", 'Harp Bow'], ['Flightless Bird Painting', "Fire's Deadly Sin", 'Leyndell, Royal Capital', null, 'Windmill Heights', 'It is at the edge of the cliff south-southeast of the Windmill Heights grace.'], ['Sorcerer Painting', 'Greathood'], ['"Incursion" Painting', 'Serpent Crest Shield', null, 'Incursion Painting Solution', 'Greatbrdige, North', 'Head west of the Greatbridge, North grace until you can see the large bridge leading into Belurat Tower Settlement in the distance.'],
+    ['"The Sacred Tower" Painting', 'Spiraltree Seal'], ['Domain of Dragons Painting', 'Rock Heart']];
+  const one = t => { const l = L.flatMap((a, i) => a[4] === t ? [i] : []); if (l.length !== 1) throw Error('paintings: ' + l.length + ' markers named ' + t); return l[0]; };
+  const at = i => steps.find(s => !s.journey && KEYS.some(k => (s[k] || []).includes(i))) || (() => { throw Error('paintings: no stop holds ' + L[i][4]); })();
+  const about = r => p => p.includes(r) || /painting reward/i.test(p), moved = [];
+  for (const [pt, rt, dungeon, sol, grace, where] of PAINT) { const p = one(pt), r = one(rt), P1 = at(p), R = at(r); if (steps.indexOf(P1) <= steps.indexOf(R) && P1 !== R) continue; if (P1 === R) throw Error('paintings: ' + rt + ' is listed with its painting');
+    const take = [r, ...(sol ? [one(sol)] : [])]; for (const k of KEYS) if (R[k]) R[k] = R[k].filter(i => !take.includes(i));
+    // the words about it go along, from the stop's text and its notes
+    const lines = [...new Set([...(R.tips || []).filter(g => g.title.includes(rt)).flatMap(g => g.text).filter(about(rt)), ...R.text.filter(x => about(rt)(x) || x.includes(pt))])].filter(x => !/^Warhawk Ashes can be obtained close/.test(x));
+    if (!grace || !L.some(a => a[3] === 'Sites of Grace' && a[4] === grace)) throw Error('paintings: no grace for ' + rt);
+    R.text = R.text.filter(x => !lines.includes(x) && !/^Warhawk Ashes can be obtained close/.test(x)); if (R.tips) R.tips = R.tips.map(g => ({ ...g, title: g.title.split(', ').filter(x => x !== rt).join(', ') || 'Around here', text: g.text.filter(x => !lines.includes(x)) })).filter(g => g.title && g.text.length);
+    const from = P1.title.split(' · ')[0], s = { id: 'after:' + L[r].slice(0, 5).join('|'), game: R.game, region: P1.region, area: R.area, title: pt.replace(/"/g, '') + ' · ' + rt, map: MK.maps[L[r][0]], x: L[r][1], y: L[r][2],
+      text: ['You have the painting now and this region is open already, so its reward can be picked up: the ghost of the painter waits at the spot the picture was painted from. ' + where, ...lines], via: grace, miss: null, boss: false, m: take, n: [], imgs: [], place: null, card: r };
+    let k = steps.indexOf(P1); if (dungeon) while (steps[k + 1] && chapterOf(steps[k + 1]) === dungeon && !steps[k + 1].journey && !steps[k + 1].m.some(i => L[i][4] === 'Hyetta (First Location)')) k++;   // (Hyetta stands at the first grace of Liurnia, where the walk goes on)
+    steps.splice(k + 1, 0, s); moved.push(rt);
+    if (R.card === r) { if (R.m.length) R.card = R.m[0]; else delete R.card; }
+    if (!R.m.length) { if ((R.tips || []).length) s.tips = R.tips; s.was = [...new Set(R.was || [R.id])]; for (const j of [...R.n, ...(R.farm || []), ...(R.sell || [])]) { const h = steps.filter(t => t !== R && !t.journey && t.map === MK.maps[L[j][0]]).reduce((a, b) => px(L[j][1], L[j][2], a.x, a.y) <= px(L[j][1], L[j][2], b.x, b.y) ? a : b); h.n.push(j); } steps.splice(steps.indexOf(R), 1); } }
+  for (const [pt, rt] of PAINT) if (steps.indexOf(at(one(rt))) <= steps.indexOf(at(one(pt)))) throw Error('paintings: ' + rt + ' still comes before ' + pt);
+  report.push('painting rewards moved behind their painting: ' + moved.join(', ')); }
+
+// ---------- what a boss drops is no stop of its own ----------
+// The app ticks a boss's drops with the boss (MK.drops), so a stop that holds nothing else to do is folded into the boss's stop: its text follows
+// there, its things nearby go to the nearer of that stop and the next one. Three texts walk on to somewhere and are placed by hand.
+{ const owner = new Map(); for (const b in MK.drops) for (const i of MK.drops[b]) owner.set(i, +b);
+  const at = i => steps.find(s => !s.journey && s.m.includes(i)), boss = t => L.findIndex(a => a[4] === t && a[3] === 'Bosses'), gone = [];
+  // the walk to these two bosses is told at the stop of their drops: the boss goes there
+  for (const [b, drop, head] of [['Lamenter - Lamenter\'s Gaol', "Lamenter's Mask - Lamenter's Gaol", "Lamenter's Gaol"], ['Red Bear', 'Iron Rivet Set', 'Northern Nameless Mausoleum']]) {
+    const i = boss(b), d = L.findIndex(a => a[4] === drop), B = at(i), D = at(d); if (i < 0 || !B || !D) throw Error('boss drops: ' + b + ' changed'); if (B === D) continue;
+    B.m = B.m.filter(j => j !== i); D.m.unshift(i); D.card = i; D.boss = true; D.title = head + ' · Boss: ' + base(L[i][4]); if (B.card === i) { if (B.m.length) B.card = B.m[0]; else delete B.card; }
+    const mine = (B.tips || []).filter(g => g.title.includes(base(L[i][4]))); B.tips = (B.tips || []).filter(g => !mine.includes(g)); for (const g of mine) if (!(D.tips || []).some(t => t.title === g.title)) (D.tips ??= []).push(g);
+    if (!B.m.length) { D.was = [...new Set([...(D.was || []), ...(B.was || [B.id])])]; D.n.push(...B.n.filter(j => !D.n.includes(j))); D.text.push(...B.text.filter(p => p.length > 60 && !D.text.includes(p))); steps.splice(steps.indexOf(B), 1); } else B.boss = B.m.some(j => L[j][3] === 'Bosses'); }
+  for (const s of [...steps]) { if (s.journey || s.hand || s.advice) continue; const goals = s.m.filter(i => kindOf(i) === 'g'); if (!goals.length || goals.length !== s.m.length || !goals.every(i => owner.has(i))) continue;
+    if ((s.farm || []).length || (s.sell || []).length) continue;
+    const hosts = [...new Set(goals.map(i => at(owner.get(i))))]; if (hosts.length !== 1 || !hosts[0] || hosts[0] === s || steps.indexOf(hosts[0]) > steps.indexOf(s)) continue;
+    const h = hosts[0], next = steps[steps.indexOf(s) + 1]; if (steps.indexOf(s) - steps.indexOf(h) > 40) continue;
+    let text = s.text; if (goals.some(i => L[i][4] === 'Malformed Dragon Set')) { const m = at(boss('Beast Clergyman / Maliketh, The Black Blade')); if (!/^Fighting this Sentinel/.test(text[0]) || !m) throw Error('boss drops: the Farum Azula text changed'); m.text = [...text.slice(1), ...m.text]; text = text.slice(0, 1); }
+    if (h.show) h.show = [h.show[0], h.show[1]]; h.text.push(...text.filter(p => !h.text.includes(p)));
+    h.m.push(...goals); for (const j of s.n) { const to = next && next.map === MK.maps[L[j][0]] && px(L[j][1], L[j][2], next.x, next.y) < px(L[j][1], L[j][2], h.x, h.y) ? next : h; if (!KEYS.some(k => (to[k] || []).includes(j))) to.n.push(j); }
+    for (const g of s.tips || []) if (!(h.tips || []).some(t => t.title === g.title)) (h.tips ??= []).push(g);
+    for (const f of s.imgs || []) if (!h.imgs.includes(f)) h.imgs.push(f);
+    h.was = [...new Set([...(h.was || []), ...(s.was || [])])]; if (!h.was.length) delete h.was; gone.push(s.title); steps.splice(steps.indexOf(s), 1); }
+  report.push(gone.length + ' stops that held only what a boss drops folded into the boss\'s stop: ' + gone.join('; ')); }
+
 // nearest grace for a stop far from the one before
 // The app prints the line as "Nearest grace": the grace to travel to before walking to the stop. It must be one the
 // player can stand at and walk from: a grace listed at an earlier stop (the stop's own grace is not lit yet), within
@@ -691,6 +747,7 @@ steps.forEach((s, k) => { const p = steps[k - 1], own = [...s.m, ...s.n].filter(
     if (!lit.length) unreached++; else if (!pool.length) apart++;
     const near = pool.reduce((a, b) => a == null || px(s.x, s.y, L[b][1], L[b][2]) < px(s.x, s.y, L[a][1], L[a][2]) ? b : a, null);
     if (near != null) s.travel = L[near][4]; }
+  if (s.via) { if (![...reached].some(i => L[i][4] === s.via)) throw Error('the grace ' + s.via + ' is not lit before ' + s.title); s.travel = s.via; delete s.via; }
   for (const i of own) reached.add(i); });
 report.push(unreached + ' far stops are a first arrival: no grace lit before lies within 410 px, so no grace is named; ' + apart + ' more have lit graces within 410 px, but each lies across a level or a gate');
 
@@ -703,7 +760,7 @@ report.push(unreached + ' far stops are a first arrival: no grace lit before lie
   for (const s of built) { const have = new Set(all(s)), l = [];
     for (const id of s.was) for (const e of (sheet.get(id) || {}).missBy || []) if (!e.m.length || e.m.some(i => have.has(i))) { l.push(e.t); placed.add(id + '|' + e.t); }
     mine.set(s, l); }
-  for (const [id, x] of sheet) for (const e of x.missBy) if (!placed.has(id + '|' + e.t)) { const host = built.find(s => s.was.includes(id)); if (host) mine.get(host).push(e.t); }
+  for (const [id, x] of sheet) for (const e of x.missBy) if (!placed.has(id + '|' + e.t) && !steps.some(s => s.id.startsWith('after:') && e.m.some(i => all(s).includes(i)))) { const host = built.find(s => s.was.includes(id)); if (host) mine.get(host).push(e.t); }
   let was = 0, now = 0; for (const s of built) { if (s.miss) was++; s.miss = [...new Set(mine.get(s))].join(' ') || null; if (s.miss) now++; }
   // a thing that moved behind its gate into a stop of its own takes its warning along
   for (const s of steps) if (s.id.startsWith('after:') && !s.miss) { const have = new Set(all(s)), l = [...sheet.values()].flatMap(x => x.missBy.filter(e => e.m.some(i => have.has(i))).map(e => e.t)); if (l.length) s.miss = [...new Set(l)].join(' '); }

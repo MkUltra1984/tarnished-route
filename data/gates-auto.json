@@ -980,16 +980,6 @@
   "source": "dropped by Commander O'Neil located in the deep scarlet Swamp of Aeonia"
  },
  {
-  "thing": "Nox Flowing Sword",
-  "cat": "Weapons",
-  "marker": 2263,
-  "after": "Nox Swordstress & Nox Priest",
-  "afterMarker": 2267,
-  "certain": true,
-  "own": true,
-  "source": "Dropped by the Nox Swordstress & Nox Priest bosses upon defeat"
- },
- {
   "thing": "Commander's Standard",
   "cat": "Weapons",
   "marker": 2580,
@@ -998,6 +988,16 @@
   "certain": true,
   "own": true,
   "source": "Dropped by Commander O'Neil upon defeat"
+ },
+ {
+  "thing": "Nox Flowing Sword",
+  "cat": "Weapons",
+  "marker": 2263,
+  "after": "Nox Swordstress & Nox Priest",
+  "afterMarker": 2267,
+  "certain": true,
+  "own": true,
+  "source": "Dropped by the Nox Swordstress & Nox Priest bosses upon defeat"
  },
  {
   "thing": "Radahn's Great Rune",
@@ -3161,7 +3161,7 @@
  },
  {
   "thing": "Domain of Dragons Painting",
-  "cat": "Key Items",
+  "cat": "Paintings",
   "marker": 3921,
   "after": "Golden Hippopotamus",
   "afterMarker": 3908,
