@@ -780,6 +780,6 @@ own and their reward is a step only once its region is discovered.
 
 Owner: the Twinblade belongs in step 34 with the Stonesword Key. Route: 1,344 steps. sw.js cache v29; f5c5fb22 added to RELEASES.
 
-## UPDATE 47 - Yura right after Nerijus (2026-12-22)
+## UPDATE 47 - Yura after Nerijus and Patches (2026-12-22)
 
-Owner's wish: his second place is step 26, between Nerijus and Murkwater Cave (it was step 36). Shipped together with UPDATE 46.
+Owner's wish: 24 Nerijus, 25 Murkwater Cave with Patches, 26 Yura's second place (it was step 36). Shipped together with UPDATE 46.

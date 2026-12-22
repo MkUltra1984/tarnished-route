@@ -725,12 +725,12 @@ const insideArea = (a, s) => !!a.map && s.map === a.map || a.names.test(s.title.
     h.was = [...new Set([...(h.was || []), ...(s.was || [])])]; if (!h.was.length) delete h.was; gone.push(s.title); steps.splice(steps.indexOf(s), 1); }
   report.push(gone.length + ' stops that held only what a boss drops folded into the boss\'s stop: ' + gone.join('; ')); }
 
-// ---------- Yura right after Nerijus ----------
-// Owner's wish, and the order of raw/redmaw/npc-walkthrough.html: "you'll be invaded by Bloody Finger Nerijus ... Talk to Yura below the ruin just north
+// ---------- Yura after Nerijus and Patches ----------
+// Owner's wish: Nerijus, then the cave with Patches, then Yura. raw/redmaw/npc-walkthrough.html has him right behind Nerijus: "you'll be invaded by Bloody Finger Nerijus ... Talk to Yura below the ruin just north
 // of where you got invaded ... Open the chest in Murkwater Cave's boss room". His map line: "by resting at a grace after defeating NPC invader Bloody Finger Nerijus".
-{ const at = t => steps.find(s => !s.journey && s.m.some(i => L[i][4] === t)), Y = at('Bloody Finger Hunter Yura (Second Location)'), N = at('Bloody Finger Nerijus'); if (!Y || !N || Y === N || Y.m.length !== 1) throw Error('Yura or Nerijus changed');
-  const guide = ['After Nerijus is dead, rest at a grace. The nearest one is just inside Murkwater Cave, right where he invaded you.', 'Then follow the river north. Yura sits at the water, below the arched ruin at Murkwater Coast. Talk to him, then go back to the cave for the next step.'];
-  Y.text = [...guide, ...Y.text]; Y.show = [0, guide.length]; steps.splice(steps.indexOf(Y), 1); steps.splice(steps.indexOf(N) + 1, 0, Y); }
+{ const at = t => steps.find(s => !s.journey && s.m.some(i => L[i][4] === t)), Y = at('Bloody Finger Hunter Yura (Second Location)'), N = at('Bloody Finger Nerijus'), P = at('Patches (Bossfight)'); if (!Y || !N || !P || Y === N || steps.indexOf(P) < steps.indexOf(N) || Y.m.length !== 1) throw Error('Yura or Nerijus changed');
+  const guide = ['Yura is here once Nerijus is dead and you have rested at a grace. If you have not rested since, use the one just inside Murkwater Cave.', 'Leave the cave and follow the river north. Yura is at the water, below the arched ruin at Murkwater Coast. Talk to him.'];
+  Y.text = [...guide, ...Y.text]; Y.show = [0, guide.length]; steps.splice(steps.indexOf(Y), 1); steps.splice(steps.indexOf(P) + 1, 0, Y); }
 
 // ---------- the Dragon-Burnt Ruins in one stop ----------
 // Owner's wish: the Stonesword Key and the Twinblade lie in the same ruins. The lines above the wiki's text are taken from it and from
