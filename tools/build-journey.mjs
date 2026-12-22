@@ -755,6 +755,9 @@ const insideArea = (a, s) => !!a.map && s.map === a.map || a.names.test(s.title.
   if (!G || !E || !K || !horns || !god || !dog || K === E || K.text.length !== 3 || !/^Head out from the Rampart Tower/.test(K.text[0]) || K.m.length !== 2) throw Error('Stormhill Evergaol: the stops changed');
   const boss = K.m.find(i => L[i][3] === 'Bosses'), guide = ['The evergaol is just southwest of the gate with the Arrow\'s Reach Talisman. Enter it from the middle of the stone circle and fight the Crucible Knight.', 'You fight alone: no Spirit Ashes and no summons. The knight drops Aspects of the Crucible: Tail and 2,100 runes.', 'The Crossed Legs gesture is next to it: it is on a corpse on top of the nearby ruin, at the cliff edge.'];
   E.m = [...K.m, ...E.m]; E.card = boss; E.boss = true; E.title = 'Stormhill Evergaol · Boss: Crucible Knight'; E.text = [...guide, ...E.text]; E.show = [0, guide.length];
+  // the way up to the talisman, as the owner rode it
+  const ride = ['Start at the Gatefront Ruins grace and ride north through the Stormgate, up the slope. The soldiers and the Troll on the way can be ridden past.', 'At the top of the slope turn left and ride back towards the gate, until you reach the gate tower. The chest inside holds the Arrow\'s Reach Talisman.'];
+  G.text = [...ride, ...G.text]; G.show = [0, ride.length]; G.title = "Stormgate · Arrow's Reach Talisman";
   if (!horns.text.includes(K.text[0])) horns.text.push(K.text[0]); for (const p of K.text.slice(1)) if (!god.text.includes(p)) god.text.push(p);
   const cat = E.n.filter(i => /Stormfoot Catacombs/.test(L[i][4])); E.n = [...E.n.filter(i => !cat.includes(i)), ...K.n]; dog.n.push(...cat); E.tips = (E.tips || []).filter(g => !/Watchdog/.test(g.title));
   E.was = [...new Set([...(E.was || []), ...(K.was || [])])]; for (const s of [K, E]) steps.splice(steps.indexOf(s), 1); steps.splice(steps.indexOf(G) + 1, 0, E); }

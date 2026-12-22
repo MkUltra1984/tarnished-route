@@ -793,3 +793,4 @@ stop that walks that area in the Weeping Peninsula. Shipped together with UPDATE
 
 Owner's wish: the evergaol next to the Arrow's Reach Talisman is step 38 with its boss (was two stops, 43 and 62). The wiki section about
 the Stormveil Crucible Knight, wrongly shown at this boss, moved to the Stormveil stops. sw.js cache v30; 6a03e199 added to RELEASES.
+Step 37 has the owner's own directions to the gate tower. Shipped together.
