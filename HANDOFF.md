@@ -741,3 +741,8 @@ get both gestures".
 - data/sheet-fixes.json: the two gesture pins sit at Patches (they were at a ruin by Agheel Lake). Ticks keep their key.
 - Route: 1,356 steps. sw.js cache v23; 15330e32 added to RELEASES.
 - Owner: "dont overtest things". Match the checks to the size of the change.
+
+## UPDATE 41 - Bloody Finger Nerijus is a step of its own (2026-12-22)
+
+Owner's wish: Nerijus, Reduvia and the Furlcalling Finger Remedy are step 25, Murkwater Cave with Patches is step 26.
+Route: 1,357 steps. sw.js cache v24; a7851ccc added to RELEASES.
