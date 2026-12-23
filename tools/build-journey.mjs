@@ -845,6 +845,14 @@ for (const [copy, stays] of [['Crossed Legs (Gesture)', 'Crossed Legs Gesture'],
     for (const s of all) steps.splice(steps.indexOf(s), 1); steps.splice(at, 0, B); log.push(r.title.split(' · ')[0] + ' ' + all.length); }
   report.push('dungeons made one stop: ' + log.join(', ')); }
 
+// ---------- Recusant Henricus on the way to the colosseum ----------
+// Found by the owner. raw/redmaw/walkthrough.html: "follow the path north-northwest of the grace until you get invaded by Recusant Henricus. Kill him for
+// the Hammer Talisman. Pick up Small Red Effigy and Duelist's Furled Finger from the corpse in front of the colosseum." He stood six stops after it.
+{ const by = id => steps.find(s => s.id === id), H = by('fx:north-limgrave/side:recusant-henricus:2243'), F = steps.find(s => !s.journey && s.m.some(i => L[i][4] === "Duelist's Furled Finger")); if (!H || !F || steps.indexOf(H) < steps.indexOf(F) || !(F.tips || []).some(g => /Henricus/.test(g.title))) throw Error('Recusant Henricus: the stops changed');
+  H.text = ["From the Warmaster's Shack grace, follow the path north-northwest until Recusant Henricus invades you. Kill him for the Hammer Talisman.", ...H.text];
+  F.tips = F.tips.filter(g => !/Henricus/.test(g.title)); F.was = (F.was || []).filter(w => !(H.was || []).includes(w));
+  steps.splice(steps.indexOf(H), 1); steps.splice(steps.indexOf(F), 0, H); }
+
 // nearest grace for a stop far from the one before
 // The app prints the line as "Nearest grace": the grace to travel to before walking to the stop. It must be one the
 // player can stand at and walk from: a grace listed at an earlier stop (the stop's own grace is not lit yet), within

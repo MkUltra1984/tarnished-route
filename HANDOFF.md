@@ -806,3 +806,7 @@ Stormfoot Catacombs is one stop with a written guide (block "the Stormfoot Catac
 ## UPDATE 52
 
 Every small dungeon is one stop: data/dungeon-stops.json (title, stops in walking order, paragraphs kept below the fold), applied by the block "a dungeon is one stop" in tools/build-journey.mjs. Things filed under a dungeon they are not in went to their own place (block above it). The Castleward Tunnel grace is on Margit's stop. Legacy dungeons stay split. RELEASES has 54918927, cache v33.
+
+## UPDATE 53
+
+Recusant Henricus (Hammer Talisman) comes right before Duelist's Furled Finger (block "Recusant Henricus on the way to the colosseum" in tools/build-journey.mjs). RELEASES has 11534d06, cache v34.

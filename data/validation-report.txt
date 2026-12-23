@@ -1,5 +1,5 @@
-Route validation — 1251 steps, 5895 markers, 43 hand-kept gates. 2026-12-22
-3 findings without an explanation (SOFT and CHECK), 37 explained in data/validation-accepted.json.
+Route validation — 1251 steps, 5895 markers, 43 hand-kept gates. 2026-12-23
+4 findings without an explanation (SOFT and CHECK), 37 explained in data/validation-accepted.json.
 
 Summary
   HARD      0  step id used twice
@@ -50,7 +50,7 @@ Summary
   SOFT      0  chapter left and entered again   (+ 2 explained)
   SOFT      0  title names a place the stop is not at
   SOFT      1  there and straight back   (+ 6 explained)
-  SOFT      1  place interrupted by a short visit elsewhere   (+ 3 explained)
+  SOFT      2  place interrupted by a short visit elsewhere   (+ 3 explained)
   SOFT      0  chapter with three or more jumps over 400 px   (+ 2 explained)
   SOFT      0  grace the walk passes early, listed late   (+ 2 explained)
   SOFT      0  thing listed before what opens the way to it — data/gates.json (43 rows, 43 in order)
@@ -257,8 +257,9 @@ SOFT — worth a look
     step  953 "Verdigris Discus" [Scadu Altus]: 252 px away from "Church of the Crusade", and the next step "Invader: Fire Knight Queelign" is back within 12 px of it
         explained: Nothing is walked twice: the stop after it is the tick for the invasion the church stop already tells ("Go inside and walk down the aisle here and you will be invaded by the Fire Knight Queelign NPC"), listed as the church's side entry after the sheet's step d8-12. The order is the shipped one; only the fragment that stood between them is now held by the church stop.
 
---- place interrupted by a short visit elsewhere: 1
+--- place interrupted by a short visit elsewhere: 2
     Inside one chapter: place A, then one or two steps of place B more than 200 px away, then place A again.
+  North Limgrave: "Warmaster's Shack" (to step 46) is interrupted by "Invader: Recusant Henricus" (step 47, 203 px away) and resumes at step 48
   East Limgrave: "Summonwater Village" (to step 63) is interrupted by "Dragon-Burnt Ruins" (step 64, 558 px away) and resumes at step 65
   explained (3):
     Caelid: "Minor Erdtree - Caelid" (to step 359) is interrupted by "Talk to Nomadic Merchant Caelid South" (step 360, 817 px away) and resumes at step 361

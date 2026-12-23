@@ -120,16 +120,6 @@
   "source": "Dropped by the Bell Bearing Hunter that invades the War Master's Shack at night"
  },
  {
-  "thing": "Blue-Feathered Branchsword",
-  "cat": "Talismans",
-  "marker": 2530,
-  "after": "Deathbird (Stormhill)",
-  "afterMarker": 2516,
-  "certain": false,
-  "own": false,
-  "source": "Drops from a Deathbird east of the Warmaster's Shack near collapsed structure with Rune Fra"
- },
- {
   "thing": "Furlcalling Finger Remedy A",
   "cat": "Key Items",
   "marker": 2271,
@@ -148,6 +138,16 @@
   "certain": true,
   "own": false,
   "source": "Dropped by Recusant Henricus, located north of Warmaster's Shack, and northeast of Stormhil"
+ },
+ {
+  "thing": "Blue-Feathered Branchsword",
+  "cat": "Talismans",
+  "marker": 2530,
+  "after": "Deathbird (Stormhill)",
+  "afterMarker": 2516,
+  "certain": false,
+  "own": false,
+  "source": "Drops from a Deathbird east of the Warmaster's Shack near collapsed structure with Rune Fra"
  },
  {
   "thing": "Assassin's Crimson Dagger",
